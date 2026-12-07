@@ -477,6 +477,317 @@
     };
   }
 
+  /* ---------------- 대출 이자·대환 ---------------- */
+
+  // 원리금균등·원금균등·만기일시의 월 납입액과 총 이자
+  function loanSummary(input) {
+    var src = input || {};
+    var P = Math.round(clampNonNeg(src.principal));
+    var n = Math.floor(clampNonNeg(src.months));
+    var annualRate = clampNonNeg(src.rate);
+    var method = src.method === 'principal' || src.method === 'bullet' ? src.method : 'equal';
+    var i = annualRate / 1200;
+    var out = {
+      principal: P,
+      months: n,
+      rate: annualRate,
+      method: method,
+      monthly: 0,
+      first: 0,
+      last: 0,
+      totalInterest: 0,
+      totalPayment: 0
+    };
+    if (P <= 0 || n <= 0) return out;
+
+    if (i <= 0) {
+      var flat = P / n;
+      out.monthly = flat;
+      out.first = method === 'bullet' ? 0 : flat;
+      out.last = flat;
+      out.totalPayment = P;
+      return out;
+    }
+
+    if (method === 'bullet') {
+      var only = P * i;
+      out.monthly = only;
+      out.first = only;
+      out.last = only + P;
+      out.totalInterest = only * n;
+      out.totalPayment = P + out.totalInterest;
+      return out;
+    }
+
+    if (method === 'principal') {
+      var principalPart = P / n;
+      out.first = principalPart + P * i;
+      out.last = principalPart + principalPart * i;
+      out.totalInterest = P * i * (n + 1) / 2;
+      out.totalPayment = P + out.totalInterest;
+      out.monthly = out.totalPayment / n;
+      return out;
+    }
+
+    var pay = P * i / (1 - Math.pow(1 + i, -n));
+    out.monthly = pay;
+    out.first = pay;
+    out.last = pay;
+    out.totalPayment = pay * n;
+    out.totalInterest = out.totalPayment - P;
+    return out;
+  }
+
+  // 대환 손익: 같은 잔액·기간을 새 금리로 갈아탈 때
+  function calcRefinance(input) {
+    var src = input || {};
+    var P = Math.round(clampNonNeg(src.principal));
+    var n = Math.floor(clampNonNeg(src.months));
+    var oldRate = clampNonNeg(src.oldRate);
+    var newRate = clampNonNeg(src.newRate);
+    var feeRate = clampNonNeg(src.feeRate);
+    var feeMonths = Math.min(36, clampNonNeg(src.feeMonths));
+
+    var before = loanSummary({ principal: P, months: n, rate: oldRate, method: 'equal' });
+    var after = loanSummary({ principal: P, months: n, rate: newRate, method: 'equal' });
+
+    var monthlySave = before.monthly - after.monthly;
+    var interestSave = before.totalInterest - after.totalInterest;
+    var fee = Math.round(P * feeRate / 100 * feeMonths / 36);
+    var netSave = Math.round(interestSave - fee);
+    var breakEven = null;
+    if (monthlySave > 0) {
+      breakEven = fee > 0 ? Math.ceil(fee / monthlySave) : 0;
+    }
+
+    return {
+      principal: P,
+      months: n,
+      before: before,
+      after: after,
+      monthlySave: Math.round(monthlySave),
+      interestSave: Math.round(interestSave),
+      fee: fee,
+      netSave: netSave,
+      breakEvenMonths: breakEven,
+      worth: monthlySave > 0 && netSave > 0
+    };
+  }
+
+  /* ---------------- 퇴직금·실업급여 ---------------- */
+
+  var SEVERANCE = {
+    minWage: { 2026: 10320, 2027: 10700 },
+    baseDayCap: 113500,          // 고용보험법 시행령 §68 (2026년 현행)
+    dailyCap: 68100,             // 113,500 × 60%
+    lowerRateOfMinWage: 0.8      // 최저구직급여일액 = 최저임금 × 소정근로시간 × 80%
+  };
+
+  function dateMs(s) {
+    if (!s) return NaN;
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s));
+    if (!m) return NaN;
+    return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+
+  // 근속연수공제 (소득세법 §48, 2023.1.1 이후 퇴직분)
+  function serviceYearsDeduction(years) {
+    var y = clampNonNeg(years);
+    if (y <= 0) return 0;
+    if (y <= 5) return Math.round(y * 1000000);
+    if (y <= 10) return Math.round(5000000 + (y - 5) * 2000000);
+    if (y <= 20) return Math.round(15000000 + (y - 10) * 2500000);
+    return Math.round(40000000 + (y - 20) * 3000000);
+  }
+
+  // 환산급여공제 (소득세법 §48)
+  function convertedPayDeduction(converted) {
+    var c = clampNonNeg(converted);
+    if (c <= 8000000) return c;
+    if (c <= 70000000) return 8000000 + (c - 8000000) * 0.6;
+    if (c <= 100000000) return 45200000 + (c - 70000000) * 0.55;
+    if (c <= 300000000) return 61700000 + (c - 100000000) * 0.45;
+    return 151700000 + (c - 300000000) * 0.35;
+  }
+
+  // 퇴직소득세 (2020년 이후 퇴직자, 연분연승법)
+  function severanceTax(pay, years) {
+    var y = Math.max(1, clampNonNeg(years));
+    var gross = clampNonNeg(pay);
+    var serviceDed = Math.min(gross, serviceYearsDeduction(y));
+    var converted = Math.max(0, (gross - serviceDed) * 12 / y);
+    var convertedDed = Math.min(converted, convertedPayDeduction(converted));
+    var base = Math.max(0, converted - convertedDed);
+    var convertedTax = progressiveTax(base);
+    var tax = Math.round(convertedTax / 12 * y);
+    var local = Math.round(tax * LIMITS.localTaxRate);
+    return {
+      years: y,
+      serviceDeduction: Math.round(serviceDed),
+      convertedPay: Math.round(converted),
+      convertedDeduction: Math.round(convertedDed),
+      taxableBase: Math.round(base),
+      convertedTax: convertedTax,
+      tax: tax,
+      localTax: local,
+      totalTax: tax + local,
+      net: Math.round(gross - tax - local)
+    };
+  }
+
+  // 소정급여일수 (고용보험법 별표1)
+  function benefitDays(insuranceMonths, age) {
+    var m = clampNonNeg(insuranceMonths);
+    var senior = clampNonNeg(age) >= 50;
+    if (m < 12) return 120;
+    if (m < 36) return senior ? 180 : 150;
+    if (m < 60) return senior ? 210 : 180;
+    if (m < 120) return senior ? 240 : 210;
+    return senior ? 270 : 240;
+  }
+
+  function calcSeverance(input) {
+    var src = input || {};
+    var hire = dateMs(src.hireDate);
+    var leave = dateMs(src.leaveDate);
+    var monthly = Math.round(clampNonNeg(src.monthlyWage));
+    var bonus = clampNonNeg(src.bonus);
+    var leavePay = clampNonNeg(src.leaveAllowance);
+    var age = clampNonNeg(src.age);
+    var hours = Number(src.hours) === 7 || Number(src.hours) === 6 || Number(src.hours) === 4 ? Number(src.hours) : 8;
+    var insuranceMonths = clampNonNeg(src.insuranceYears) * 12 + clampNonNeg(src.insuranceMonths);
+
+    if (!isFinite(hire) || !isFinite(leave) || leave <= hire || monthly <= 0) {
+      return { valid: false };
+    }
+
+    var days = Math.round((leave - hire) / 86400000) + 1;
+    var d = new Date(leave);
+    var lm = d.getUTCMonth() - 3;
+    var ly = d.getUTCFullYear();
+    var lastDayOfMonth = new Date(Date.UTC(ly, lm + 1, 0)).getUTCDate();
+    var anchor = Date.UTC(ly, lm, Math.min(d.getUTCDate(), lastDayOfMonth));
+    var threeMonthDays = Math.max(1, Math.round((leave - anchor) / 86400000));
+    var wage3 = monthly * 3 + bonus * 3 / 12 + leavePay * 3 / 12;
+    var avgDaily = wage3 / threeMonthDays;
+    var years = Math.max(1, Math.ceil(days / 30.4375) / 12);
+    var eligible = days >= 365;
+    var gross = eligible ? Math.round(avgDaily * 30 * (days / 365)) : 0;
+    var tax = severanceTax(gross, years);
+
+    var year = new Date(leave).getUTCFullYear();
+    var minWage = SEVERANCE.minWage[year >= 2027 ? 2027 : 2026];
+    var lower = Math.floor(minWage * hours * SEVERANCE.lowerRateOfMinWage);
+    var base = Math.min(avgDaily, SEVERANCE.baseDayCap);
+    var daily = Math.max(lower, Math.floor(base * 0.6));
+    var bDays = benefitDays(insuranceMonths, age);
+
+    return {
+      valid: true,
+      hireDate: src.hireDate,
+      leaveDate: src.leaveDate,
+      days: days,
+      years: years,
+      threeMonthDays: threeMonthDays,
+      wage3: Math.round(wage3),
+      monthlyWage: monthly,
+      avgDaily: avgDaily,
+      eligible: eligible,
+      gross: gross,
+      tax: tax,
+      net: tax.net,
+      unemployment: {
+        year: year,
+        legacy: year < 2026,
+        hours: hours,
+        minWage: minWage,
+        lower: lower,
+        upper: SEVERANCE.dailyCap,
+        daily: daily,
+        baseDaily: Math.round(avgDaily),
+        days: bDays,
+        total: daily * bDays,
+        monthly30: daily * 30,
+        insuranceMonths: Math.round(insuranceMonths)
+      }
+    };
+  }
+
+  /* ---------------- 전월세 전환율·전세 vs 월세 ---------------- */
+
+  var HOUSING = {
+    baseRate: 3.25,       // 한국은행 기준금리 (2026.11.26~)
+    legalCap: 10,         // 주택임대차보호법 시행령 §9 ①
+    addRate: 2,           // 같은 조 ②
+    rentCreditLimit: 10000000
+  };
+
+  function calcHousing(input) {
+    var src = input || {};
+    var jeonse = Math.round(clampNonNeg(src.jeonse));
+    var deposit = Math.round(clampNonNeg(src.deposit));
+    var rent = Math.round(clampNonNeg(src.rent));
+    var rate = clampNonNeg(src.rate);
+    var loanRate = clampNonNeg(src.loanRate);
+    var loanShare = Math.min(100, clampNonNeg(src.loanShare));
+    var yieldRate = clampNonNeg(src.yieldRate);
+    var years = Math.max(1, clampNonNeg(src.years));
+    var creditRate = src.income === '5500' ? 0.17 : src.income === 'over' ? 0.15 : 0;
+
+    var legalRate = Math.min(HOUSING.legalCap, HOUSING.baseRate + HOUSING.addRate);
+    var gap = Math.max(0, jeonse - deposit);
+    var impliedRate = gap > 0 ? rent * 12 / gap * 100 : 0;
+    var legalMaxRent = Math.round(gap * legalRate / 100 / 12);
+    var convertedMaxRent = Math.round(gap * rate / 100 / 12);
+    var excessRent = rent - legalMaxRent;
+    var jeonseEquivalent = Math.round(deposit + (rate > 0 ? rent * 12 / (rate / 100) : 0));
+
+    var loanAmount = Math.round(jeonse * loanShare / 100);
+    var ownCapital = Math.max(0, jeonse - loanAmount);
+    var jeonseInterest = loanAmount * loanRate / 100 * years;
+    var jeonseOpportunity = ownCapital * yieldRate / 100 * years;
+    var jeonseCost = jeonseInterest + jeonseOpportunity;
+
+    var rentAnnual = rent * 12;
+    var creditBase = Math.min(rentAnnual, HOUSING.rentCreditLimit);
+    var creditPerYear = creditBase * creditRate;
+    var rentCredit = creditPerYear * years;
+    var rentOpportunity = deposit * yieldRate / 100 * years;
+    var rentCost = rentAnnual * years - rentCredit + rentOpportunity;
+
+    var diff = rentCost - jeonseCost;
+
+    return {
+      jeonse: jeonse,
+      deposit: deposit,
+      rent: rent,
+      rate: rate,
+      legalRate: legalRate,
+      gap: gap,
+      impliedRate: impliedRate,
+      legalMaxRent: legalMaxRent,
+      convertedMaxRent: convertedMaxRent,
+      excessRent: excessRent,
+      withinCap: excessRent <= 0,
+      jeonseEquivalent: jeonseEquivalent,
+      years: years,
+      loanRate: loanRate,
+      loanShare: loanShare,
+      loanAmount: loanAmount,
+      ownCapital: ownCapital,
+      jeonseInterest: Math.round(jeonseInterest),
+      jeonseOpportunity: Math.round(jeonseOpportunity),
+      jeonseCost: Math.round(jeonseCost),
+      rentAnnual: rentAnnual,
+      creditRate: creditRate,
+      rentCredit: Math.round(rentCredit),
+      rentOpportunity: Math.round(rentOpportunity),
+      rentCost: Math.round(rentCost),
+      diff: Math.round(diff),
+      jeonseWins: diff > 0
+    };
+  }
+
   /* ---------------- 내보내기 ---------------- */
 
   var api = {
@@ -495,6 +806,17 @@
     calcNetSalary: calcNetSalary,
     compareNetSalary: compareNetSalary,
     calcFreelance: calcFreelance,
+    loanSummary: loanSummary,
+    calcRefinance: calcRefinance,
+    calcSeverance: calcSeverance,
+    severanceTax: severanceTax,
+    serviceYearsDeduction: serviceYearsDeduction,
+    convertedPayDeduction: convertedPayDeduction,
+    benefitDays: benefitDays,
+    calcHousing: calcHousing,
+    HOUSING: HOUSING,
+    SEVERANCE: SEVERANCE,
+    dateMs: dateMs,
     floor10: floor10
   };
 
