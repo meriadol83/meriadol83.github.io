@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TubeNote — YouTube Transcript to Markdown, SRT &amp; AI Prompt</title>
+<meta name="description" content="TubeNote copies any YouTube transcript in one click, exports Markdown, SRT and TXT, and sends the whole transcript to ChatGPT or Claude with a ready-made prompt. 100% local, no data collection.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/tubenote/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TubeNote — YouTube Transcript to Markdown">
+<meta property="og:description" content="One click: YouTube transcript with timestamps, Markdown, SRT, TXT, and an AI prompt for ChatGPT or Claude.">
+<meta property="og:url" content="https://meriadol83.github.io/tubenote/">
+<meta property="og:image" content="https://meriadol83.github.io/tubenote/img/screenshot-1-1280x800.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="img/icon128.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon128.png">
+<style>
+  :root{
+    --bg:#0b0d12; --bg-2:#11151d; --card:#151a23; --line:#222a36;
+    --text:#eef1f6; --muted:#9aa5b5; --brand:#e03131; --brand-2:#ff5a5a; --brand-soft:rgba(224,49,49,.12);
+    --max:1080px; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  code{background:#1b202a;padding:1px 5px;border-radius:5px;font-size:13.5px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  header.nav{position:sticky;top:0;z-index:20;background:rgba(11,13,18,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:12px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;text-decoration:none}
+  .brand img{width:30px;height:30px;border-radius:8px}
+  nav.links{margin-left:auto;display:flex;gap:22px;align-items:center;font-size:14px}
+  nav.links a{color:var(--muted);text-decoration:none}
+  nav.links a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;
+    padding:12px 20px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-2)}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:transparent}
+  .btn-ghost:hover{border-color:#3a4557}
+  .btn-sm{padding:8px 14px;font-size:13.5px;border-radius:9px}
+
+  .hero{padding:72px 0 20px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:-200px 0 auto -10%;height:520px;
+    background:radial-gradient(600px 320px at 20% 30%,rgba(224,49,49,.20),transparent 65%);pointer-events:none}
+  .hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#ffb0a8;
+    background:var(--brand-soft);border:1px solid rgba(224,49,49,.30);padding:6px 11px;border-radius:999px}
+  h1{font-size:45px;line-height:1.12;letter-spacing:-.025em;margin:18px 0 14px;font-weight:800}
+  h1 span{color:var(--brand-2)}
+  .lede{font-size:17px;color:var(--muted);max-width:520px;margin:0 0 26px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .note{font-size:12.5px;color:var(--muted);margin-top:14px}
+  .hero-shot{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .hero-shot img{display:block;width:100%;height:auto}
+
+  section{padding:64px 0}
+  h2{font-size:29px;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+  .sub{color:var(--muted);margin:0 0 34px;max-width:660px}
+  .grid{display:grid;gap:18px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card h3{margin:0 0 8px;font-size:16.5px;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .ico{width:38px;height:38px;border-radius:10px;background:var(--brand-soft);border:1px solid rgba(224,49,49,.25);
+    display:grid;place-items:center;margin-bottom:14px;color:var(--brand-2);font-size:17px}
+  .steps{counter-reset:s}
+  .step{position:relative;padding-left:52px;margin-bottom:26px}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:10px;
+    background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+  .step h3{margin:4px 0 6px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:14.5px}
+  .shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  .shot img{display:block;width:100%;height:auto}
+  .caption{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+
+  .price{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .plan.pro{border-color:rgba(224,49,49,.45);background:linear-gradient(180deg,rgba(224,49,49,.08),rgba(21,26,35,1) 55%)}
+  .plan h3{font-size:19px;margin:0}
+  .amount{font-size:36px;font-weight:800;letter-spacing:-.02em;margin:12px 0 2px}
+  .amount small{font-size:14px;color:var(--muted);font-weight:600;letter-spacing:0}
+  ul.feat{list-style:none;padding:0;margin:20px 0 24px}
+  ul.feat li{position:relative;padding-left:26px;margin-bottom:10px;font-size:14.5px;color:#cfd6e2}
+  ul.feat li:before{content:"";position:absolute;left:0;top:8px;width:14px;height:8px;border-left:2px solid var(--brand-2);border-bottom:2px solid var(--brand-2);transform:rotate(-45deg)}
+  ul.feat li.off{color:var(--muted)}
+  ul.feat li.off:before{border-color:#4a5568}
+  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:6px;
+    background:linear-gradient(135deg,#ff7b7b,#d61f1f);color:#fff;margin-left:8px;vertical-align:2px}
+
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+  details summary{cursor:pointer;font-weight:700;font-size:15px}
+  details p{margin:10px 0 0;color:var(--muted);font-size:14.5px}
+
+  .stores{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .stores .btn{padding:10px 16px;font-size:14px}
+  footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);font-size:13.5px}
+  footer .frow{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--text)}
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr}
+    h1{font-size:36px}
+    .g3,.g2,.price{grid-template-columns:1fr}
+    nav.links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./"><img src="img/icon128.png" alt="">TubeNote</a>
+    <nav class="links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="btn btn-primary btn-sm" href="https://meriadol.gumroad.com/l/tubenote-pro">Get Pro — $9</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="kicker">● Browser extension · Manifest V3 · 100% local</span>
+      <h1>The whole transcript,<br><span>one click</span>, in Markdown.</h1>
+      <p class="lede">TubeNote reads the captions of the YouTube video you are watching and gives you something you can keep: a clean transcript with timestamps, a Markdown note, an <code>.srt</code> file, or a prompt that hands the whole transcript to ChatGPT or Claude.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#install">Get TubeNote</a>
+        <a class="btn btn-ghost" href="#pricing">See Pro features</a>
+      </div>
+      <p class="note">Free to install. Pro is a $9 one-time license — no subscription, no account, works offline.</p>
+    </div>
+    <div class="hero-shot">
+      <img src="img/screenshot-1-1280x800.png" width="1280" height="800" alt="TubeNote popup showing the transcript of a YouTube video with timestamps">
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Made for people who watch and then need the text</h2>
+    <p class="sub">Students, researchers, writers, marketers, translators and anyone who has ever scrubbed a 40-minute video looking for the one sentence they needed.</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="ico">▤</div>
+        <h3>Every caption track</h3>
+        <p>Manual and auto-generated subtitles, listed with their language names — including all 30+ translations YouTube offers on a video.</p>
+      </div>
+      <div class="card">
+        <div class="ico">◷</div>
+        <h3>Timestamps that link back</h3>
+        <p>Each line starts at its moment in the video. In Markdown every timestamp is a link that jumps to that second on YouTube.</p>
+      </div>
+      <div class="card">
+        <div class="ico">⇩</div>
+        <h3>Markdown, SRT, TXT</h3>
+        <p>A note for Notion or Obsidian, a subtitle file for a player or editor, or plain text for your own tools.</p>
+      </div>
+      <div class="card">
+        <div class="ico">✦</div>
+        <h3>One-click AI prompt</h3>
+        <p>Copy a ready-made summary prompt with the transcript attached — paste it into ChatGPT or Claude and ask your question.</p>
+      </div>
+      <div class="card">
+        <div class="ico">⌘</div>
+        <h3>Your own templates</h3>
+        <p>Keep several prompts — study notes, a blog outline, a meeting summary — and switch between them from the popup.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🔒</div>
+        <h3>Nothing leaves the browser</h3>
+        <p>No analytics, no accounts, no servers. The only network request is the optional Pro license check with Gumroad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Three steps, start to note</h2>
+    <p class="sub">No setup, no sign-in, no YouTube account needed. Pin the icon and open any video with captions.</p>
+    <div class="grid g2" style="align-items:center">
+      <div class="steps">
+        <div class="step">
+          <h3>Open a YouTube video</h3>
+          <p>A lecture, an interview, a conference talk, a product demo — anything with captions or auto-generated subtitles.</p>
+        </div>
+        <div class="step">
+          <h3>Click the TubeNote icon</h3>
+          <p>The popup shows the video, its caption languages and the transcript with timestamps. Toggle timestamps off for a clean read.</p>
+        </div>
+        <div class="step">
+          <h3>Copy or download</h3>
+          <p>Copy the transcript, copy the AI prompt, or (Pro) download <code>.md</code>, <code>.srt</code> or <code>.txt</code>.</p>
+        </div>
+      </div>
+      <div class="shot">
+        <img src="img/screenshot-2-1280x800.png" width="1280" height="800" alt="TubeNote Pro export opened as a Markdown note with clickable timestamps">
+      </div>
+    </div>
+    <p class="caption">Pro export opened as a Markdown note — headings for the video, a bullet list of metadata, and clickable timestamps.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Free to read. Pro to keep.</h2>
+    <p class="sub">The transcript and the AI prompt are free. A one-time $9 license adds file exports, every caption language and your own prompt templates — no subscription, no renewal.</p>
+    <div class="price">
+      <div class="plan">
+        <h3>Free</h3>
+        <div class="amount">$0 <small>forever</small></div>
+        <ul class="feat">
+          <li>Transcript with or without timestamps</li>
+          <li>Copy the transcript to the clipboard</li>
+          <li>AI summary prompt with the transcript attached</li>
+          <li>Works on any video with captions</li>
+          <li>Local processing, no data collection</li>
+          <li class="off">Download <code>.md</code>, <code>.srt</code>, <code>.txt</code></li>
+          <li class="off">Switch caption language · auto-translate</li>
+          <li class="off">Save your own prompt templates</li>
+        </ul>
+        <a class="btn btn-ghost" href="#install">Install TubeNote</a>
+      </div>
+      <div class="plan pro">
+        <h3>Pro <span class="badge">LIFETIME</span></h3>
+        <div class="amount">$9 <small>one-time</small></div>
+        <ul class="feat">
+          <li>Everything in Free</li>
+          <li>Markdown export for Notion &amp; Obsidian</li>
+          <li><code>.srt</code> subtitle file export</li>
+          <li><code>.txt</code> plain-text export</li>
+          <li>Pick any caption track the video has</li>
+          <li>Auto-translate captions into 15 languages</li>
+          <li>Save and switch your own prompt templates</li>
+          <li>License key works across your synced browsers</li>
+        </ul>
+        <a class="btn btn-primary" href="https://meriadol.gumroad.com/l/tubenote-pro">Get Pro — $9 lifetime</a>
+        <p class="note">Secure checkout on Gumroad. You receive a license key by email; paste it into the popup to unlock Pro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg-2);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Send the video to your AI</h2>
+    <p class="sub">The prompt is plain text you can edit: summary, key points with timestamps, quotable lines, claims to check, follow-up questions.</p>
+    <div class="shot">
+      <img src="img/screenshot-3-1280x800.png" width="1280" height="800" alt="TubeNote Pro prompt pasted into ChatGPT with the transcript attached">
+    </div>
+    <p class="caption">One click copies the prompt and the transcript together — paste into ChatGPT or Claude.</p>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <p class="sub">TubeNote is published on the Chrome Web Store, Microsoft Edge Add-ons and Firefox Add-ons. The listings are submitted and appear as each store finishes its review.</p>
+    <div class="stores">
+      <a class="btn btn-primary" href="https://chromewebstore.google.com/">Add to Chrome</a>
+      <a class="btn btn-ghost" href="https://microsoftedge.microsoft.com/addons/">Add to Edge</a>
+      <a class="btn btn-ghost" href="https://addons.mozilla.org/firefox/">Add to Firefox</a>
+    </div>
+    <p class="note">Firefox 128 or newer. Chrome 111 or newer. Works with Manifest V3, no remote code.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <p class="sub">Short answers. If something is missing, write to us — we answer within two business days.</p>
+
+    <details>
+      <summary>Does TubeNote send my data anywhere?</summary>
+      <p>No. The transcript is read and converted inside your browser. There is no analytics and no server of ours. The only outbound request is the license check against Gumroad's API when you activate a Pro key (your key and the product ID — no video or transcript content).</p>
+    </details>
+    <details>
+      <summary>Which videos does it work on?</summary>
+      <p>Any YouTube video that has a caption track — uploaded subtitles or YouTube's auto-generated ones. Videos with captions turned off, private videos and region-locked videos have nothing to read, and the popup says so instead of guessing.</p>
+    </details>
+    <details>
+      <summary>Do I need a YouTube or Google account?</summary>
+      <p>No. TubeNote does not ask for any sign-in; it reads the caption track the YouTube player already loaded for the page you are watching.</p>
+    </details>
+    <details>
+      <summary>Can I use the transcript for my own work?</summary>
+      <p>You are responsible for how you use it. Transcripts belong to the video's creator, and YouTube's terms apply. Use TubeNote for notes, research and accessibility — do not republish a transcript as your own.</p>
+    </details>
+    <details>
+      <summary>Do I need a new license for each computer?</summary>
+      <p>No. The key is stored in your browser's sync profile, so it follows you to browsers signed in with the same account. Use “Deactivate this browser” on a shared computer.</p>
+    </details>
+    <details>
+      <summary>Refunds?</summary>
+      <p>If Pro does not work for you, email us within 30 days of purchase with your Gumroad receipt and we will refund it.</p>
+    </details>
+  </div>
+</section>
+
+<section id="support" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Support</h2>
+    <p class="sub">TubeNote is built by an independent developer. Support is by email:</p>
+    <p><a class="btn btn-ghost" href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a></p>
+    <p class="note">Please include your browser and version, the video URL if it is public, and what you expected to see.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap frow">
+    <div>© 2026 TubeNote · <a href="privacy.html">Privacy policy</a> · <a href="mailto:meriadol83@gmail.com">Contact</a></div>
+    <div><a href="https://meriadol.gumroad.com/l/tubenote-pro">Pro license</a> · <a href="https://meriadol83.github.io/">More tools</a></div>
+  </div>
+  <div class="wrap" style="margin-top:14px;font-size:12px">TubeNote is not affiliated with, endorsed by or sponsored by YouTube or Google.</div>
+</footer>
+</body>
+</html>

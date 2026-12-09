@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TubeNote — Privacy Policy</title>
+<meta name="description" content="TubeNote privacy policy: the extension processes YouTube captions locally in your browser, collects no data, and only contacts Gumroad's API to verify an optional Pro license key.">
+<link rel="canonical" href="https://meriadol83.github.io/tubenote/privacy.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="img/icon128.png" type="image/png">
+<style>
+  :root{--bg:#0b0d12;--card:#151a23;--line:#222a36;--text:#eef1f6;--muted:#9aa5b5;--brand:#e03131;--brand-2:#ff5a5a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,13,18,.9);backdrop-filter:blur(8px)}
+  .nav{height:60px;display:flex;align-items:center;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--text)}
+  .brand img{width:28px;height:28px;border-radius:7px}
+  .nav a.back{margin-left:auto;color:var(--muted);text-decoration:none;font-size:14px}
+  h1{font-size:31px;letter-spacing:-.02em;margin:38px 0 6px}
+  .updated{color:var(--muted);font-size:13.5px;margin:0 0 30px}
+  h2{font-size:19px;margin:32px 0 8px;letter-spacing:-.01em}
+  p,li{color:#c7cedb;font-size:15px}
+  code{background:#1b202a;padding:1px 5px;border-radius:5px;font-size:13.5px}
+  ul{padding-left:22px}
+  li{margin-bottom:7px}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+  code.k{color:var(--brand-2)}
+  footer{border-top:1px solid var(--line);margin-top:46px;padding:26px 0 44px;color:var(--muted);font-size:13.5px}
+  footer a{color:var(--muted)}
+  a{color:var(--brand-2)}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="./"><img src="img/icon128.png" alt="">TubeNote</a><a class="back" href="./">← Back to TubeNote</a></div></header>
+
+<main class="wrap">
+  <h1>Privacy Policy</h1>
+  <p class="updated">TubeNote browser extension · Last updated 10 December 2026</p>
+
+  <div class="note">
+    <strong>The short version.</strong> TubeNote reads the captions of the YouTube page you are on, converts them inside your browser, and shows them to you. It does not collect, transmit, sell or share your data. There are no accounts, no analytics and no advertising. The only network request it makes on its own is an optional license check with Gumroad when you activate a Pro key.
+  </div>
+
+  <h2>1. What TubeNote processes</h2>
+  <p>When you click the TubeNote icon on a YouTube watch page, the extension reads:</p>
+  <ul>
+    <li>the video's title, channel name, length and video ID, from the player the page has already loaded;</li>
+    <li>the list of caption tracks the video offers (language names and track identifiers);</li>
+    <li>the caption text of the track you choose, fetched from <code>youtube.com</code> using the same session your browser already has for that page.</li>
+  </ul>
+  <p>All of this is used only to display the transcript in the popup and to build the exports you ask for. It stays in your browser's memory for the life of the popup and is not written anywhere except the file you choose to download.</p>
+
+  <h2>2. What TubeNote stores</h2>
+  <table>
+    <thead><tr><th>Where</th><th>What</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><code>chrome.storage.sync</code></td><td>Your Pro license key and the date it was last checked</td><td>So Pro stays unlocked on the browsers you are signed into</td></tr>
+      <tr><td><code>chrome.storage.local</code></td><td>Display preference (timestamps on/off), preferred caption language, prompt templates you saved</td><td>So the popup opens the way you left it</td></tr>
+    </tbody>
+  </table>
+  <p>No transcript, video title, page URL or browsing history is stored.</p>
+
+  <h2>3. What TubeNote does not do</h2>
+  <ul>
+    <li>It does not collect personal information, analytics, crash reports or usage statistics.</li>
+    <li>It does not use cookies, tracking pixels or advertising identifiers.</li>
+    <li>It does not read pages other than <code>youtube.com</code>, and it does not run on any other site.</li>
+    <li>It does not download videos, audio or anything other than the caption text you requested.</li>
+    <li>It does not sell, rent or share data with third parties. It has no server of its own.</li>
+  </ul>
+
+  <h2>4. The one outbound request</h2>
+  <p>If you buy a Pro license and paste the key into the popup, the extension sends that key to Gumroad's license API (<code>https://api.gumroad.com/v2/licenses/verify</code>) to confirm the purchase, and repeats the check at most once every 7 days. The request contains your license key, the product identifier, and the fact that it is a validation call. It contains no video, transcript, page or identity data. Gumroad's handling of that request is covered by <a href="https://gumroad.com/privacy" rel="noopener">Gumroad's privacy policy</a>. You can stop the check at any time with “Deactivate this browser”, which deletes the stored key.</p>
+  <p>When you press the ChatGPT or Claude buttons, your browser opens those sites in a new tab. TubeNote does not send anything to them; you decide what to paste.</p>
+
+  <h2>5. Permissions and why they are needed</h2>
+  <table>
+    <thead><tr><th>Permission</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td><code>youtube.com</code> (content script)</td><td>Read the caption track of the video you are watching, only on YouTube pages</td></tr>
+      <tr><td><code>activeTab</code></td><td>Read the current tab's address after you click the icon, to confirm it is a video</td></tr>
+      <tr><td><code>scripting</code></td><td>Attach the same helpers to a YouTube tab that was already open when you installed the extension</td></tr>
+      <tr><td><code>storage</code></td><td>Keep the license key, display options and your prompt templates</td></tr>
+      <tr><td><code>downloads</code></td><td>Save the <code>.md</code>, <code>.srt</code> or <code>.txt</code> file you asked for</td></tr>
+      <tr><td><code>https://api.gumroad.com/*</code></td><td>Verify an optional Pro license key</td></tr>
+    </tbody>
+  </table>
+
+  <h2>6. Limited Use</h2>
+  <p>TubeNote's use of information received from YouTube pages adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements. Data is used only to provide the single purpose described above — showing and exporting the transcript of the video you are watching — and is not transferred to third parties except as needed for that purpose (the license check) or as required by law.</p>
+
+  <h2>7. Children</h2>
+  <p>TubeNote is a general-purpose productivity tool and is not directed at children under 13. It collects no data from anyone.</p>
+
+  <h2>8. Changes</h2>
+  <p>If this policy changes, the new version will be published at this address with a new date. Material changes will also be noted in the extension's release notes.</p>
+
+  <h2>9. Contact</h2>
+  <p>Questions about this policy or a data request: <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a>.</p>
+
+  <footer>
+    <div>© 2026 TubeNote · TubeNote is not affiliated with, endorsed by or sponsored by YouTube or Google.</div>
+  </footer>
+</main>
+</body>
+</html>
