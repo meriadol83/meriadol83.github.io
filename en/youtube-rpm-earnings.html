@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XJVXJ3TXB"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-5XJVXJ3TXB');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube AdSense RPM &amp; Sponsorship Earnings Calculator | CalcLab Global</title>
+<meta name="description" content="Estimate monthly and annual YouTube income from long-form views, Shorts views, RPM, and brand sponsorship deals.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/en/youtube-rpm-earnings.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YouTube AdSense RPM &amp; Sponsorship Earnings Calculator">
+<meta property="og:description" content="Estimate monthly and annual YouTube income from long-form views, Shorts views, RPM, and brand sponsorship deals.">
+<meta property="og:url" content="https://meriadol83.github.io/en/youtube-rpm-earnings.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.calc-wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:start;margin:24px 0}
+@media(max-width:860px){.calc-wrap{grid-template-columns:1fr}}
+.panel{background:var(--surface,#fff);border:1px solid var(--border,#e5e7eb);border-radius:14px;padding:22px}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.field-grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:13px;font-weight:600;color:var(--muted,#4b5563)}
+.field input,.field select{padding:10px 12px;border:1px solid var(--border,#d1d5db);border-radius:9px;font-size:15px;background:var(--bg,#fff);color:var(--text,#111827);width:100%;box-sizing:border-box}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.kpi{padding:14px;border-radius:11px;background:var(--bg-soft,#f8fafc);border:1px solid var(--border,#e5e7eb)}
+.kpi.primary{border-color:#2563eb;background:rgba(37,99,235,0.06)}
+.kpi .label{font-size:12px;color:var(--muted,#6b7280);margin-bottom:4px}
+.kpi .val{font-size:22px;font-weight:700;letter-spacing:-0.02em}
+.breakdown{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.breakdown td{padding:8px 4px;border-bottom:1px solid var(--border,#e5e7eb)}
+.breakdown td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.upsell-box{margin-top:20px;padding:18px;border-radius:12px;border:1px solid #2563eb;background:rgba(37,99,235,0.05)}
+.upsell-box h3{margin:0 0 6px;font-size:16px}
+.upsell-box p{margin:0 0 12px;font-size:14px;color:var(--muted,#4b5563)}
+.action-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.rec-tools{margin-top:20px;padding:16px;border-radius:12px;border:1px solid var(--border,#e5e7eb);background:var(--bg-soft,#f8fafc);font-size:14px}
+@media print{.site-header,.site-footer,.upsell-box,.action-bar,.rec-tools,.theme-toggle{display:none!important}.panel{border:1px solid #ccc}}
+</style>
+<script type="application/ld+json">{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"YouTube AdSense RPM &amp; Sponsorship Earnings Calculator",
+  "url":"https://meriadol83.github.io/en/youtube-rpm-earnings.html",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"All",
+  "inLanguage":"en-US",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/en/"><span class="brand-mark">C</span>CalcLab Global</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/en/">All Tools (8)</a>
+      <a href="/en/freelance-tax-invoice.html">1099 Tax</a>
+      <a href="/en/ecommerce-roas-profit.html">ROAS</a>
+      <a href="/">한국어 (KR)</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
+  </div>
+</header>
+<main id="main" class="container" style="padding-top:28px;padding-bottom:48px">
+  <span class="eyebrow">Creator Economy · AdSense + Sponsors</span>
+  <h1 style="margin-top:8px">YouTube RPM &amp; Sponsorship Earnings Calculator</h1>
+  <p class="lead">Project your realistic YouTube creator revenue across long-form AdSense, Shorts, and monthly brand integrations.</p>
+  <div class="calc-wrap">
+    <div class="panel">
+      <h2 style="margin-top:0;font-size:18px">Inputs</h2>
+
+      <div class="field-grid">
+        <div class="field"><label for="lfViews">Monthly Long-Form Views</label><input id="lfViews" type="number" min="0" step="5000" value="120000"></div>
+        <div class="field"><label for="lfRpm">Long-Form RPM ($ / 1k views)</label><input id="lfRpm" type="number" min="0" step="0.5" value="6.50"></div>
+        <div class="field"><label for="shViews">Monthly Shorts Views</label><input id="shViews" type="number" min="0" step="10000" value="300000"></div>
+        <div class="field"><label for="shRpm">Shorts RPM ($ / 1k views)</label><input id="shRpm" type="number" min="0" step="0.01" value="0.07"></div>
+        <div class="field"><label for="sponsors">Monthly Sponsorships ($)</label><input id="sponsors" type="number" min="0" step="100" value="1500"></div>
+        <div class="field"><label for="taxPct">Creator Tax Reserve (%)</label><input id="taxPct" type="number" min="0" max="50" step="1" value="25"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2 style="margin-top:0;font-size:18px">Results</h2>
+
+      <div class="kpi-grid">
+        <div class="kpi primary"><div class="label">Total Monthly Gross</div><div class="val" id="oMon">$0</div></div>
+        <div class="kpi primary"><div class="label">Annual Gross Revenue</div><div class="val" id="oAnn">$0</div></div>
+        <div class="kpi"><div class="label">AdSense Only (Monthly)</div><div class="val" id="oAds">$0</div></div>
+        <div class="kpi"><div class="label">Est. Monthly Take-Home</div><div class="val" id="oNet">$0</div></div>
+      </div>
+      <table class="breakdown"><tbody>
+        <tr><td>Long-Form AdSense</td><td id="oLf">$0</td></tr>
+        <tr><td>Shorts AdSense</td><td id="oSh">$0</td></tr>
+        <tr><td>Brand Sponsorships</td><td id="oSp">$0</td></tr>
+        <tr><td>Est. Monthly Tax Set-Aside</td><td id="oTax">$0</td></tr>
+      </tbody></table>
+      <div class="action-bar">
+        <button type="button" class="btn" onclick="window.print()">Print / Save PDF Report</button>
+        <a class="btn" href="https://meriadol.gumroad.com/l/free-profit-starter-kit" target="_blank" rel="noopener">Free 2027 Profit Starter PDF ($0)</a>
+      </div>
+      <div class="upsell-box">
+        <h3>Invoice Brand Sponsors &amp; Track 1099 Income</h3>
+        <p>Send clean brand-deal quotes &amp; invoices with our HTML Invoice App + Excel Payment Ledger ($29).</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="https://meriadol.gumroad.com/l/quote-invoice-ledger" target="_blank" rel="noopener">Get Creator Invoice Pack ($29)</a>
+          <a class="btn" href="https://meriadol.gumroad.com/l/free-profit-starter-kit" target="_blank" rel="noopener">Free Starter Kit ($0)</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="rec-tools">
+    <strong>Recommended Stack:</strong> Track invoices &amp; taxes with <a href="https://www.freshbooks.com/" target="_blank" rel="noopener noreferrer">FreshBooks</a>, manage multi-currency payouts with <a href="https://wise.com/business/" target="_blank" rel="noopener noreferrer">Wise Business</a>, or launch your store on <a href="https://www.shopify.com/" target="_blank" rel="noopener noreferrer">Shopify</a>.
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/en/"><span class="brand-mark">C</span>CalcLab Global</a>
+        <p style="margin:0">Free freelance, ecommerce, and creator profit calculators.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/en/">All Calculators</a>
+        <a href="/en/freelance-tax-invoice.html">1099 Tax &amp; Rate</a>
+        <a href="/en/ecommerce-roas-profit.html">ROAS &amp; Profit</a>
+        <a href="/">생활계산소 (KR)</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <p class="footer-note">Estimates only; not financial or tax advice. © 2026 CalcLab Global · gsaver123@naver.com</p>
+  </div>
+</footer>
+<script src="/assets/ui.js"></script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id), fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+  function u(){
+    const lf=(+$('lfViews').value||0)/1000*(+$('lfRpm').value||0);
+    const sh=(+$('shViews').value||0)/1000*(+$('shRpm').value||0);
+    const sp=+$('sponsors').value||0, tp=(+$('taxPct').value||0)/100;
+    const ads=lf+sh, mon=ads+sp, tax=mon*tp;
+    $('oMon').textContent=fmt(mon); $('oAnn').textContent=fmt(mon*12);
+    $('oAds').textContent=fmt(ads); $('oNet').textContent=fmt(mon-tax);
+    $('oLf').textContent=fmt(lf); $('oSh').textContent=fmt(sh);
+    $('oSp').textContent=fmt(sp); $('oTax').textContent=fmt(tax);
+  }
+  document.querySelectorAll('input').forEach(i=>i.addEventListener('input',u)); u();
+})();
+</script>
+</body>
+</html>
