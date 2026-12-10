@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ko" data-theme="light" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XJVXJ3TXB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-5XJVXJ3TXB');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR코드 만들기 무료 — URL·텍스트·Wi-Fi 접속 코드, 로고·색상 커스텀 | QR &amp; Wi-Fi Card Generator</title>
+<meta name="description" content="URL, 텍스트, Wi-Fi 접속 정보를 QR코드로 만들고 로고·색상·여백을 바꿔 고해상도 PNG·SVG로 저장합니다. 만료 없는 정적 QR, 서버 전송 없음. Create QR codes for links, text and Wi-Fi with a custom logo and colour.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/tools/qr-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활계산소 Tools">
+<meta property="og:title" content="QR코드 만들기 무료 — URL·텍스트·Wi-Fi, PNG·SVG 저장">
+<meta property="og:description" content="로그인 없이, 만료 없는 정적 QR코드를 만듭니다. 로고·색상·여백 조절, 고해상도 PNG·SVG 다운로드.">
+<meta property="og:url" content="https://meriadol83.github.io/tools/qr-generator.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://meriadol83.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/tools/tools.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "QR Code & Wi-Fi Card Generator (no sign-up, no expiry)",
+ "url": "https://meriadol83.github.io/tools/qr-generator.html",
+ "description": "Generate static QR codes for URLs, text and Wi-Fi networks with custom colours, margin and a centre logo. Download as high-resolution PNG or SVG.",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "All",
+ "inLanguage": ["ko", "en"],
+ "isAccessibleForFree": true,
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+ "publisher": { "@type": "Organization", "name": "생활계산소", "url": "https://meriadol83.github.io/" }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  { "@type": "Question", "name": "Do these QR codes ever expire?",
+    "acceptedAnswer": { "@type": "Answer", "text": "No. The code is generated from your text directly in the browser, so there is no redirect service and no expiry. Once printed, it keeps working as long as the destination URL exists." } },
+  { "@type": "Question", "name": "How large should a printed QR code be?",
+    "acceptedAnswer": { "@type": "Answer", "text": "A practical rule is at least 1 cm of printed width per 10 cm of scanning distance, plus a quiet margin. For a poster read from 2 m, print the code at least 20 cm wide; for a business card at 30 cm, 4 cm is enough." } },
+  { "@type": "Question", "name": "Can I put my logo in the middle?",
+    "acceptedAnswer": { "@type": "Answer", "text": "Yes. When a logo is used the tool switches to the highest error-correction level (H), which lets about 30% of the code be covered and still scan. Keep the logo under roughly 22% of the code width." } },
+  { "@type": "Question", "name": "How do I make a Wi-Fi QR code?",
+    "acceptedAnswer": { "@type": "Answer", "text": "Switch to the Wi-Fi tab, enter the network name (SSID) and password exactly as they are, choose WPA/WPA2 for home routers, and generate. Guests can join by pointing their camera at the printed code." } }
+ ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/"><span class="brand-mark">계</span>생활계산소</a>
+    <nav class="main-nav" aria-label="주 메뉴">
+      <a href="/tools/">Tools</a>
+      <a href="/tools/pdf-tools.html">PDF</a>
+      <a href="/tools/image-converter.html">이미지</a>
+      <a href="/tools/qr-generator.html" aria-current="page">QR</a>
+      <a href="/tools/dev-formatter.html">JSON·MD</a>
+      <a href="/">계산기</a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" title="다크 모드">☾</button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="tool-hero">
+  <div class="container">
+    <span class="eyebrow"><span class="ko">만료 없는 정적 QR · 회원가입 없음</span><span class="en">Static, non-expiring QR · no sign-up</span></span>
+    <h1>
+      <span class="ko"><em>QR코드</em> · Wi-Fi 접속 카드 만들기</span>
+      <span class="en">Make a <em>QR code</em> or Wi-Fi card</span>
+    </h1>
+    <p class="lead">
+      <span class="ko">링크·텍스트·와이파이 접속 정보를 넣으면 바로 QR코드가 만들어집니다. 로고와 색상, 여백을 바꾸고 고해상도 PNG나 인쇄용 SVG로 저장하세요.</span>
+      <span class="en">Type a link, some text or your Wi-Fi details and the code appears instantly. Restyle it with a logo, colours and margin, then export a high-resolution PNG or a print-ready SVG.</span>
+    </p>
+    <div class="hero-meta">
+      <span class="ko">만료·추적 없음</span><span class="en">No expiry, no tracking</span>
+      <span class="ko">PNG · SVG</span><span class="en">PNG · SVG</span>
+      <span class="ko">Wi-Fi 접속 카드</span><span class="en">Wi-Fi join card</span>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container stack">
+    <div class="tool-card stack">
+
+      <div class="tabs" role="tablist" aria-label="QR 종류">
+        <button type="button" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="true"><span class="ko">링크 · 텍스트</span><span class="en">Link / text</span></button>
+        <button type="button" role="tab" id="tab-wifi" aria-controls="panel-wifi" aria-selected="false"><span class="ko">Wi-Fi 접속</span><span class="en">Wi-Fi</span></button>
+      </div>
+
+      <div class="tool-grid">
+        <div class="stack">
+          <div class="tab-panel active" id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+            <div class="stack">
+              <div>
+                <label class="mini-label" for="content"><span class="ko">내용 (URL 또는 텍스트)</span><span class="en">Content (URL or text)</span></label>
+                <textarea class="txt" id="content" rows="3" placeholder="https://meriadol83.github.io/">https://meriadol83.github.io/</textarea>
+                <p class="hint-line" style="margin-top:6px"><span class="ko">한글·이모지도 됩니다. 내용이 길수록 QR이 촘촘해집니다.</span><span class="en">Korean, emoji and any text work. Longer content makes a denser code.</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-wifi" role="tabpanel" aria-labelledby="tab-wifi">
+            <div class="stack">
+              <div>
+                <label class="mini-label" for="ssid"><span class="ko">네트워크 이름 (SSID)</span><span class="en">Network name (SSID)</span></label>
+                <input type="text" class="txt" id="ssid" placeholder="우리집 Wi-Fi" autocomplete="off">
+              </div>
+              <div>
+                <label class="mini-label" for="wifiPass"><span class="ko">비밀번호</span><span class="en">Password</span></label>
+                <input type="text" class="txt" id="wifiPass" placeholder="" autocomplete="off">
+              </div>
+              <div class="inline-fields">
+                <div>
+                  <label class="mini-label" for="wifiEnc"><span class="ko">보안 방식</span><span class="en">Security</span></label>
+                  <select class="sel" id="wifiEnc">
+                    <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+                    <option value="WEP">WEP</option>
+                    <option value="nopass">없음 / Open (no password)</option>
+                  </select>
+                </div>
+                <div style="display:flex;align-items:flex-end">
+                  <label class="check"><input type="checkbox" id="wifiHidden"> <span class="ko">숨김 네트워크</span><span class="en">Hidden network</span></label>
+                </div>
+              </div>
+              <label class="check"><input type="checkbox" id="cardMode"> <span class="ko">SSID·비밀번호를 적은 '접속 카드'로도 저장</span><span class="en">Also save a printable join card</span></label>
+            </div>
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--line);margin:4px 0">
+
+          <div class="inline-fields">
+            <div>
+              <label class="mini-label" for="size"><span class="ko">이미지 크기 (px)</span><span class="en">Image size (px)</span></label>
+              <input type="number" class="num" id="size" value="1024" min="128" max="4096" step="32">
+            </div>
+            <div>
+              <label class="mini-label" for="margin"><span class="ko">여백 (모듈)</span><span class="en">Margin (modules)</span></label>
+              <input type="number" class="num" id="margin" value="4" min="0" max="12" step="1">
+            </div>
+          </div>
+
+          <div class="inline-fields">
+            <div>
+              <label class="mini-label" for="ec"><span class="ko">오류 복원 레벨</span><span class="en">Error correction</span></label>
+              <select class="sel" id="ec">
+                <option value="L">L — 7%</option>
+                <option value="M" selected>M — 15% (default)</option>
+                <option value="Q">Q — 25% (print)</option>
+                <option value="H">H — 30% (with logo)</option>
+              </select>
+            </div>
+            <div>
+              <label class="mini-label" for="logo"><span class="ko">가운데 로고 (선택)</span><span class="en">Centre logo (optional)</span></label>
+              <input type="file" id="logo" accept="image/png,image/jpeg,image/svg+xml,image/webp" class="txt" style="padding:6px">
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label class="mini-label" for="fg"><span class="ko">코드 색</span><span class="en">Foreground</span></label>
+              <input type="color" id="fg" value="#111418">
+            </div>
+            <div>
+              <label class="mini-label" for="bg"><span class="ko">배경 색</span><span class="en">Background</span></label>
+              <input type="color" id="bg" value="#ffffff">
+            </div>
+            <div class="grow">
+              <label class="mini-label" for="rounded"><span class="ko">스타일</span><span class="en">Style</span></label>
+              <select class="sel" id="rounded">
+                <option value="square" selected>Square (most reliable)</option>
+                <option value="dot">Rounded dots</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <button class="btn primary" type="button" id="btnPng"><span class="ko">PNG 저장</span><span class="en">Download PNG</span></button>
+            <button class="btn" type="button" id="btnSvg"><span class="ko">SVG 저장</span><span class="en">Download SVG</span></button>
+            <button class="btn ghost hidden" type="button" id="btnCard"><span class="ko">접속 카드 PNG</span><span class="en">Join card PNG</span></button>
+          </div>
+          <div class="status" id="status" hidden></div>
+        </div>
+
+        <div class="stack">
+          <h2 class="block-title"><span class="ko">미리보기</span><span class="en">Preview</span> <span class="sub" id="qrInfo"></span></h2>
+          <div class="qr-stage" id="stage">
+            <p class="qr-empty"><span class="ko">내용을 입력하면 QR코드가 여기에 나타납니다.</span><span class="en">Enter content and the code appears here.</span></p>
+          </div>
+          <p class="hint-line" id="scanHint"><span class="ko">휴대폰 카메라를 비추면 바로 열립니다. 인쇄물에는 여백 4모듈 이상을 두세요.</span><span class="en">Point a phone camera at it to open. Keep at least 4 modules of margin in print.</span></p>
+        </div>
+      </div>
+
+      <div class="privacy-strip">
+        <span class="dot" aria-hidden="true">●</span>
+        <span>
+          <span class="ko">입력한 Wi-Fi 비밀번호를 포함한 모든 내용은 브라우저에서만 QR로 바뀌며 어디에도 전송·저장되지 않습니다.</span>
+          <span class="en">Everything, including your Wi-Fi password, is turned into a code inside your browser and never sent or stored.</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="promo">
+      <div>
+        <h3><span class="ko">부업 수익 계산 템플릿이 필요하다면</span><span class="en">Starting a side business?</span></h3>
+        <p><span class="ko">무료 수익 스타터 키트 — 마진·수수료·세금 계산 시트를 무료로 받아 보세요.</span><span class="en">Free profit starter kit — margin, fee and tax worksheets, free to download.</span></p>
+      </div>
+      <a class="btn primary" href="https://meriadol.gumroad.com/l/free-profit-starter-kit" rel="noopener sponsored" target="_blank"><span class="ko">무료로 받기</span><span class="en">Get it free</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    <div class="ko">
+      <h2>정적 QR과 추적 QR, 무엇이 다른가요</h2>
+      <p>많은 “무료 QR” 사이트는 내용을 그 사이트 서버에 저장하고, QR에는 그 사이트의 짧은 주소를 넣습니다. 그래서 무료 기간이 끝나거나 사이트가 문을 닫으면 <strong>이미 인쇄한 QR이 죽습니다.</strong> 이 도구는 내용을 QR에 직접 담는 정적 방식이라 만료가 없고, 스캔 수를 몰래 세지도 않습니다.</p>
+      <h3>인쇄 크기는 얼마가 적당할까</h3>
+      <div class="table-scroll">
+        <table>
+          <caption>스캔 거리별 권장 인쇄 크기</caption>
+          <thead><tr><th>사용 장소</th><th class="num">스캔 거리</th><th class="num">권장 크기</th></tr></thead>
+          <tbody>
+            <tr><td>명함·전단</td><td class="num">20~30cm</td><td class="num">2.5~4cm</td></tr>
+            <tr><td>테이블 메뉴·리플릿</td><td class="num">50cm</td><td class="num">6~8cm</td></tr>
+            <tr><td>매장 포스터</td><td class="num">1~2m</td><td class="num">15~25cm</td></tr>
+            <tr><td>현수막·옥외</td><td class="num">3~5m</td><td class="num">40cm 이상</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>스캔이 안 될 때 확인할 것</h3>
+      <ul>
+        <li><strong>여백</strong>: QR 둘레에 최소 4모듈(코드 폭의 약 10%)의 흰 여백이 필요합니다. 배경색을 어둡게 쓰면 인식이 잘 안 됩니다.</li>
+        <li><strong>대비</strong>: 전경은 어둡게, 배경은 밝게. 색을 바꿀 때 명도 차이를 크게 두세요.</li>
+        <li><strong>로고</strong>: 코드 폭의 22%를 넘으면 복원 레벨 H에서도 실패할 수 있습니다.</li>
+        <li><strong>휘어진 인쇄</strong>: 스티커·현수막처럼 휘면 모듈이 일그러져 인식률이 떨어집니다.</li>
+      </ul>
+      <h2>Wi-Fi QR은 이렇게 동작합니다</h2>
+      <p>QR에는 <code>WIFI:T:WPA;S:네트워크이름;P:비밀번호;;</code> 형식의 문자열이 들어갑니다. 아이폰·안드로이드 카메라가 이 문자열을 알아보고 “연결하시겠습니까?”를 띄웁니다. 카페·사무실·숙소에 붙여 두면 손님이 비밀번호를 직접 입력하지 않아도 됩니다. 비밀번호를 바꾸면 QR도 새로 만들어 붙이세요.</p>
+      <h2>자주 묻는 질문</h2>
+      <h3>스캔 횟수를 알 수 있나요?</h3>
+      <p>이 도구로는 알 수 없습니다. 추적이 필요하면 링크 단축 서비스를 거쳐야 하는데, 그 순간 만료 위험과 개인정보 이슈가 생깁니다.</p>
+      <h3>로고를 넣으면 인식이 안 될까요?</h3>
+      <p>복원 레벨을 H(30%)로 올리고 로고를 작게 두면 대부분 잘 읽힙니다. 출력 전에 실제 휴대폰으로 한 번 테스트하세요.</p>
+    </div>
+    <div class="en">
+      <h2>Static vs. tracked QR codes</h2>
+      <p>Most “free QR” sites store your content on their server and encode their own short link in the image. When the trial ends or the service shuts down, <strong>the codes already printed stop working</strong>. This generator encodes your content directly, so the code never expires — and it does not count scans behind your back.</p>
+      <h3>How big should I print it?</h3>
+      <p>A practical rule: at least 1 cm of code width per 10 cm of scanning distance. Business card (20–30 cm) → 2.5–4 cm; table tent (50 cm) → 6–8 cm; store poster (1–2 m) → 15–25 cm; outdoor banner (3–5 m) → 40 cm or more.</p>
+      <h3>If it will not scan</h3>
+      <ul>
+        <li><strong>Quiet zone</strong>: keep at least 4 modules of light margin around the code.</li>
+        <li><strong>Contrast</strong>: dark foreground, light background — never invert.</li>
+        <li><strong>Logo size</strong>: stay under about 22% of the code width even with error correction H.</li>
+        <li><strong>Curved surfaces</strong> distort modules and lower the read rate.</li>
+      </ul>
+      <h2>How Wi-Fi codes work</h2>
+      <p>The code contains <code>WIFI:T:WPA;S:network;P:password;;</code>. iPhone and Android cameras recognise the string and offer to join the network, so guests never type the password. Regenerate the code whenever the password changes.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark">계</span>생활계산소</a>
+        <p style="margin:0"><span class="ko">돈·세금·문서를 3분 안에 정리하는 무료 도구 모음.</span><span class="en">Free tools for money, tax and documents.</span></p>
+      </div>
+      <div class="footer-links">
+        <a href="/tools/">Tools</a>
+        <a href="/tools/pdf-tools.html">PDF 합치기·분할</a>
+        <a href="/tools/image-converter.html">이미지 압축·변환</a>
+        <a href="/tools/qr-generator.html">QR·Wi-Fi 코드</a>
+        <a href="/tools/dev-formatter.html">JSON·Markdown</a>
+        <a href="/">계산기</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/contact.html">문의</a>
+      </div>
+    </div>
+    <p class="footer-note">
+      <span class="ko">QR 생성은 이용자의 브라우저 안에서만 동작하며 입력한 내용을 서버로 전송하지 않습니다. © 2026 생활계산소 · gsaver123@naver.com</span>
+      <span class="en">Everything here runs in your browser — nothing you type is ever uploaded. © 2026 생활계산소 · gsaver123@naver.com</span>
+    </p>
+  </div>
+</footer>
+
+<script src="/tools/vendor/qrcode.js" defer></script>
+<script src="/tools/tools.js" defer></script>
+<script src="/tools/qr-generator.js" defer></script>
+</body>
+</html>

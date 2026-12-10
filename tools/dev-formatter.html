@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ko" data-theme="light" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XJVXJ3TXB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-5XJVXJ3TXB');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON 포맷터·검증기, Markdown 미리보기, 텍스트 비교(Diff) 무료 | JSON &amp; Markdown Formatter, Diff Checker</title>
+<meta name="description" content="JSON을 예쁘게 정리하고 문법 오류 위치를 찾고, Markdown을 HTML로 미리 보기하고, 두 텍스트의 차이를 줄 단위로 비교합니다. 설치·로그인 없이 브라우저에서 바로. Format and validate JSON, preview Markdown, and diff text locally.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/tools/dev-formatter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활계산소 Tools">
+<meta property="og:title" content="JSON 포맷터·Markdown 미리보기·텍스트 비교 — 무료 브라우저 도구">
+<meta property="og:description" content="JSON 정렬·압축·오류 위치, Markdown → HTML 미리보기, 두 텍스트 줄 단위 비교까지 한 화면에서.">
+<meta property="og:url" content="https://meriadol83.github.io/tools/dev-formatter.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://meriadol83.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/tools/tools.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "JSON Formatter, Markdown Preview & Text Diff",
+ "url": "https://meriadol83.github.io/tools/dev-formatter.html",
+ "description": "Beautify, minify and validate JSON with error positions, preview Markdown as HTML, and compare two texts line by line — all in the browser.",
+ "applicationCategory": "DeveloperApplication",
+ "operatingSystem": "All",
+ "inLanguage": ["ko", "en"],
+ "isAccessibleForFree": true,
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+ "publisher": { "@type": "Organization", "name": "생활계산소", "url": "https://meriadol83.github.io/" }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  { "@type": "Question", "name": "Is my JSON or code sent to a server?",
+    "acceptedAnswer": { "@type": "Answer", "text": "No. Formatting, Markdown rendering and diffing all run in your browser with plain JavaScript. Nothing is uploaded, so you can paste production payloads or private notes." } },
+  { "@type": "Question", "name": "Can it fix invalid JSON?",
+    "acceptedAnswer": { "@type": "Answer", "text": "It reports the line and column of the first syntax error and, for common problems such as trailing commas or single quotes, offers a one-click repair attempt. Values are never silently changed otherwise." } },
+  { "@type": "Question", "name": "Does the Markdown preview allow raw HTML?",
+    "acceptedAnswer": { "@type": "Answer", "text": "No. HTML inside the Markdown is escaped and shown as text, which prevents script injection when you paste Markdown from an unknown source." } },
+  { "@type": "Question", "name": "How does the diff handle big files?",
+    "acceptedAnswer": { "@type": "Answer", "text": "It compares line by line with a longest-common-subsequence algorithm. Above roughly a thousand lines per side it falls back to a faster block comparison so the browser stays responsive." } }
+ ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/"><span class="brand-mark">계</span>생활계산소</a>
+    <nav class="main-nav" aria-label="주 메뉴">
+      <a href="/tools/">Tools</a>
+      <a href="/tools/pdf-tools.html">PDF</a>
+      <a href="/tools/image-converter.html">이미지</a>
+      <a href="/tools/qr-generator.html">QR</a>
+      <a href="/tools/dev-formatter.html" aria-current="page">JSON·MD</a>
+      <a href="/">계산기</a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" title="다크 모드">☾</button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="tool-hero">
+  <div class="container">
+    <span class="eyebrow"><span class="ko">설치 없음 · 붙여넣기만 하면 끝</span><span class="en">No install · paste and go</span></span>
+    <h1>
+      <span class="ko"><em>JSON</em> 정리 · <em>Markdown</em> 미리보기 · 텍스트 비교</span>
+      <span class="en"><em>JSON</em> formatter, <em>Markdown</em> preview &amp; text diff</span>
+    </h1>
+    <p class="lead">
+      <span class="ko">API 응답을 예쁘게 정리하고 오류 위치를 찾고, 블로그 글 Markdown을 바로 확인하고, 두 문서가 어디서 달라졌는지 줄 단위로 봅니다. 붙여넣은 내용은 브라우저 밖으로 나가지 않습니다.</span>
+      <span class="en">Beautify an API response and find the syntax error, check how your Markdown renders, and see exactly which lines changed between two versions. Nothing you paste leaves the browser.</span>
+    </p>
+    <div class="hero-meta">
+      <span class="ko">JSON 검증·정렬</span><span class="en">JSON validate &amp; sort</span>
+      <span class="ko">Markdown → HTML</span><span class="en">Markdown → HTML</span>
+      <span class="ko">줄 단위 Diff</span><span class="en">Line diff</span>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="tool-card stack">
+
+      <div class="tabs" role="tablist" aria-label="도구 선택">
+        <button type="button" role="tab" id="tab-json" aria-controls="panel-json" aria-selected="true"><span class="ko">JSON 정리·검증</span><span class="en">JSON</span></button>
+        <button type="button" role="tab" id="tab-md" aria-controls="panel-md" aria-selected="false"><span class="ko">Markdown 미리보기</span><span class="en">Markdown</span></button>
+        <button type="button" role="tab" id="tab-diff" aria-controls="panel-diff" aria-selected="false"><span class="ko">텍스트 비교</span><span class="en">Diff</span></button>
+      </div>
+
+      <!-- ---------- JSON ---------- -->
+      <div class="tab-panel active" id="panel-json" role="tabpanel" aria-labelledby="tab-json">
+        <div class="stack">
+          <div class="row">
+            <button class="btn sm primary" type="button" id="jsonFormat"><span class="ko">정리하기 (2칸)</span><span class="en">Beautify (2 spaces)</span></button>
+            <button class="btn sm" type="button" id="jsonFormat4"><span class="ko">정리하기 (4칸)</span><span class="en">Beautify (4 spaces)</span></button>
+            <button class="btn sm" type="button" id="jsonMinify"><span class="ko">압축</span><span class="en">Minify</span></button>
+            <button class="btn sm" type="button" id="jsonSort"><span class="ko">키 이름순 정렬</span><span class="en">Sort keys</span></button>
+            <button class="btn sm ghost" type="button" id="jsonRepair"><span class="ko">흔한 오류 고치기</span><span class="en">Try to repair</span></button>
+            <button class="btn sm ghost" type="button" id="jsonSample"><span class="ko">예시 넣기</span><span class="en">Sample</span></button>
+            <button class="btn sm ghost" type="button" id="jsonClear"><span class="ko">지우기</span><span class="en">Clear</span></button>
+          </div>
+
+          <div class="pane-grid">
+            <div>
+              <label class="mini-label" for="jsonInput"><span class="ko">입력</span><span class="en">Input</span></label>
+              <textarea class="code" id="jsonInput" spellcheck="false" placeholder='{"name":"생활계산소","tools":["pdf","image","qr"],"free":true}'></textarea>
+            </div>
+            <div>
+              <label class="mini-label" for="jsonOutput"><span class="ko">결과</span><span class="en">Result</span></label>
+              <textarea class="code" id="jsonOutput" spellcheck="false" readonly></textarea>
+            </div>
+          </div>
+
+          <div class="row">
+            <button class="btn sm" type="button" id="jsonCopy"><span class="ko">결과 복사</span><span class="en">Copy result</span></button>
+            <button class="btn sm" type="button" id="jsonDownload"><span class="ko">.json 저장</span><span class="en">Save .json</span></button>
+            <span class="hint-line" id="jsonStat"></span>
+          </div>
+          <div class="status" id="jsonStatus" hidden></div>
+        </div>
+      </div>
+
+      <!-- ---------- Markdown ---------- -->
+      <div class="tab-panel" id="panel-md" role="tabpanel" aria-labelledby="tab-md">
+        <div class="stack">
+          <div class="row">
+            <button class="btn sm primary" type="button" id="mdCopy"><span class="ko">HTML 복사</span><span class="en">Copy HTML</span></button>
+            <button class="btn sm" type="button" id="mdDownload"><span class="ko">.html 저장</span><span class="en">Save .html</span></button>
+            <button class="btn sm ghost" type="button" id="mdSample"><span class="ko">예시 넣기</span><span class="en">Sample</span></button>
+            <button class="btn sm ghost" type="button" id="mdClear"><span class="ko">지우기</span><span class="en">Clear</span></button>
+            <span class="hint-line" id="mdStat"></span>
+          </div>
+          <div class="pane-grid">
+            <div>
+              <label class="mini-label" for="mdInput"><span class="ko">Markdown</span><span class="en">Markdown</span></label>
+              <textarea class="code" id="mdInput" spellcheck="false" placeholder="# 제목&#10;&#10;본문 **굵게**, *기울임*, `코드`."></textarea>
+            </div>
+            <div>
+              <label class="mini-label"><span class="ko">미리보기 (HTML)</span><span class="en">Preview (HTML)</span></label>
+              <div class="preview" id="mdPreview"></div>
+            </div>
+          </div>
+          <p class="hint-line"><span class="ko">원본 HTML은 안전을 위해 이스케이프되어 글자로 표시됩니다. 지원: 제목, 목록, 표, 코드블록, 인용, 링크, 이미지, 체크박스.</span><span class="en">Raw HTML is escaped on purpose to block script injection. Supports headings, lists, tables, code fences, quotes, links, images and task lists.</span></p>
+        </div>
+      </div>
+
+      <!-- ---------- Diff ---------- -->
+      <div class="tab-panel" id="panel-diff" role="tabpanel" aria-labelledby="tab-diff">
+        <div class="stack">
+          <div class="row">
+            <button class="btn sm primary" type="button" id="diffRun"><span class="ko">비교하기</span><span class="en">Compare</span></button>
+            <label class="check"><input type="checkbox" id="diffIgnoreWs"> <span class="ko">공백 차이 무시</span><span class="en">Ignore whitespace</span></label>
+            <label class="check"><input type="checkbox" id="diffIgnoreCase"> <span class="ko">대소문자 무시</span><span class="en">Ignore case</span></label>
+            <button class="btn sm ghost" type="button" id="diffClear"><span class="ko">지우기</span><span class="en">Clear</span></button>
+          </div>
+          <div class="pane-grid">
+            <div>
+              <label class="mini-label" for="diffA"><span class="ko">원본 (A)</span><span class="en">Original (A)</span></label>
+              <textarea class="code" id="diffA" spellcheck="false" placeholder="첫 번째 버전을 붙여넣으세요"></textarea>
+            </div>
+            <div>
+              <label class="mini-label" for="diffB"><span class="ko">수정본 (B)</span><span class="en">Changed (B)</span></label>
+              <textarea class="code" id="diffB" spellcheck="false" placeholder="두 번째 버전을 붙여넣으세요"></textarea>
+            </div>
+          </div>
+          <div class="row between">
+            <div class="diff-legend">
+              <span><i style="color:var(--accent)">+</i> <span class="ko">추가</span><span class="en">added</span> <b id="diffAdd">0</b></span>
+              <span><i style="color:var(--warn)">−</i> <span class="ko">삭제</span><span class="en">removed</span> <b id="diffDel">0</b></span>
+              <span><span class="ko">변경 없음</span><span class="en">unchanged</span> <b id="diffSame">0</b></span>
+            </div>
+            <span class="hint-line" id="diffStat"></span>
+          </div>
+          <div class="diff-view" id="diffView">
+            <pre style="margin:0;padding:14px;color:var(--muted)"><span class="ko">비교하기를 누르면 결과가 표시됩니다.</span><span class="en">Press Compare to see the result.</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="privacy-strip">
+        <span class="dot" aria-hidden="true">●</span>
+        <span>
+          <span class="ko">붙여넣은 내용은 화면 계산에만 쓰이고 전송·저장되지 않습니다. 새로 고치면 모두 사라집니다.</span>
+          <span class="en">What you paste is used only for the calculation on this screen. Nothing is sent or saved, and a refresh clears everything.</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="promo" style="margin-top:18px">
+      <div>
+        <h3><span class="ko">웹에서 표만 뽑아 쓰고 싶다면</span><span class="en">Grabbing tables from web pages?</span></h3>
+        <p><span class="ko">TableClip Pro — 페이지의 모든 표를 CSV·엑셀로 한 번에 저장 ($9).</span><span class="en">TableClip Pro — export every table on a page to CSV or Excel in one click ($9).</span></p>
+      </div>
+      <a class="btn primary" href="https://meriadol.gumroad.com/l/tableclip-pro" rel="noopener sponsored" target="_blank"><span class="ko">보러 가기</span><span class="en">See it</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    <div class="ko">
+      <h2>JSON이 안 열릴 때 5분 안에 찾는 법</h2>
+      <p>JSON 오류는 대부분 세 가지입니다. <strong>마지막 쉼표</strong>, <strong>홑따옴표</strong>, <strong>따옴표 없는 키</strong>. 이 도구는 오류가 난 줄과 칸을 알려 주고, [흔한 오류 고치기]로 위 세 가지를 자동 교정합니다. 다만 문자열 안의 쉼표까지 건드리지 않도록, 교정 후에는 반드시 결과를 한 번 확인하세요.</p>
+      <h3>정렬과 압축은 언제 쓰나</h3>
+      <ul>
+        <li><strong>정리(Beautify)</strong>: 로그·API 응답을 눈으로 확인할 때. 2칸 들여쓰기가 가장 읽기 좋습니다.</li>
+        <li><strong>압축(Minify)</strong>: 설정 파일이나 전송용으로 용량을 줄일 때. 주석은 원래 JSON에 없습니다.</li>
+        <li><strong>키 정렬</strong>: 두 응답을 비교하거나 Git에서 변경 줄을 줄일 때. 키 순서가 같아야 diff가 깔끔합니다.</li>
+      </ul>
+      <h3>자주 나오는 오류 메시지</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>메시지</th><th>뜻</th><th>해결</th></tr></thead>
+          <tbody>
+            <tr><td>Unexpected token</td><td>그 자리에 올 수 없는 글자</td><td>따옴표·쉼표 위치 확인</td></tr>
+            <tr><td>Unexpected end of JSON input</td><td>닫는 괄호 부족</td><td>{ } [ ] 개수 세기</td></tr>
+            <tr><td>Unexpected string</td><td>키에 따옴표 없음</td><td>키를 "..."로 감싸기</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>Markdown 미리보기, 왜 필요한가</h2>
+      <p>블로그·GitHub·Notion은 Markdown 해석 방식이 조금씩 다릅니다. 표의 파이프 개수, 목록 들여쓰기, 코드블록 언어 표기가 어긋나면 발행 후에 깨져 보입니다. 발행 전에 여기서 한 번 확인하면 그런 실수를 줄일 수 있습니다.</p>
+      <h2>텍스트 비교, 어디에 쓰나</h2>
+      <p>계약서 개정 전후, 설정 파일 변경, 번역본 검수처럼 “어디가 달라졌는지”만 보고 싶을 때 씁니다. 공백 차이를 무시하면 들여쓰기만 바뀐 줄이 빠져 진짜 내용 변경이 눈에 띕니다.</p>
+    </div>
+    <div class="en">
+      <h2>Finding a JSON error in five minutes</h2>
+      <p>Most broken JSON comes down to three things: a trailing comma, single quotes, or an unquoted key. This tool reports the line and column of the first error and offers a one-click repair for those cases. Always glance at the repaired output — a repair that guesses can change meaning.</p>
+      <h3>When to beautify and when to minify</h3>
+      <ul>
+        <li><strong>Beautify</strong> for reading logs and API responses; two spaces reads best.</li>
+        <li><strong>Minify</strong> for shipping config over the wire.</li>
+        <li><strong>Sort keys</strong> before diffing two payloads or committing, so only real changes show up.</li>
+      </ul>
+      <h2>Why preview Markdown</h2>
+      <p>Every platform parses Markdown a little differently — table pipes, list indentation, fenced code language tags. A preview before publishing catches the breakage first.</p>
+      <h2>What the diff is for</h2>
+      <p>Contract revisions, config changes, translation reviews: anywhere you need to see what changed rather than read everything again. Ignoring whitespace hides indentation-only churn.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark">계</span>생활계산소</a>
+        <p style="margin:0"><span class="ko">돈·세금·문서를 3분 안에 정리하는 무료 도구 모음.</span><span class="en">Free tools for money, tax and documents.</span></p>
+      </div>
+      <div class="footer-links">
+        <a href="/tools/">Tools</a>
+        <a href="/tools/pdf-tools.html">PDF 합치기·분할</a>
+        <a href="/tools/image-converter.html">이미지 압축·변환</a>
+        <a href="/tools/qr-generator.html">QR·Wi-Fi 코드</a>
+        <a href="/tools/dev-formatter.html">JSON·Markdown</a>
+        <a href="/">계산기</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/contact.html">문의</a>
+      </div>
+    </div>
+    <p class="footer-note">
+      <span class="ko">모든 변환은 이용자의 브라우저 안에서만 동작하며 입력한 내용을 서버로 전송하지 않습니다. © 2026 생활계산소 · gsaver123@naver.com</span>
+      <span class="en">Everything here runs in your browser — nothing you paste is uploaded. © 2026 생활계산소 · gsaver123@naver.com</span>
+    </p>
+  </div>
+</footer>
+
+<script src="/tools/tools.js" defer></script>
+<script src="/tools/dev-formatter.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko" data-theme="light" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XJVXJ3TXB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-5XJVXJ3TXB');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 합치기·분할·회전·워터마크 무료 (업로드 없이 브라우저에서) | PDF Merge &amp; Split</title>
+<meta name="description" content="PDF 여러 개를 한 번에 합치고, 페이지를 골라 분할하고, 회전·워터마크까지 넣습니다. 파일이 서버로 전송되지 않고 브라우저 안에서만 처리되는 무료 PDF 도구. Merge, split, rotate and watermark PDFs locally — no upload, no signup.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/tools/pdf-tools.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활계산소 Tools">
+<meta property="og:title" content="PDF 합치기·분할·회전·워터마크 무료 — 업로드 없는 브라우저 PDF 도구">
+<meta property="og:description" content="PDF 합치기·페이지 분할·회전·워터마크를 설치 없이. 모든 처리는 브라우저 로컬에서 이루어져 파일이 서버로 가지 않습니다.">
+<meta property="og:url" content="https://meriadol83.github.io/tools/pdf-tools.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://meriadol83.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/tools/tools.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "PDF Merger, Splitter, Rotate & Watermark (local, no upload)",
+ "url": "https://meriadol83.github.io/tools/pdf-tools.html",
+ "description": "Merge several PDFs, extract or split pages, rotate pages and add a text watermark entirely in the browser. Files never leave the device.",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "All",
+ "inLanguage": ["ko", "en"],
+ "isAccessibleForFree": true,
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+ "publisher": { "@type": "Organization", "name": "생활계산소", "url": "https://meriadol83.github.io/" }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  { "@type": "Question", "name": "Are my PDF files uploaded to a server?",
+    "acceptedAnswer": { "@type": "Answer", "text": "No. The files are read by your browser and processed with pdf-lib on your device. Nothing is uploaded, stored or logged, so it is safe for contracts, invoices and ID documents." } },
+  { "@type": "Question", "name": "Can I merge more than two PDFs and change their order?",
+    "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add as many PDFs as you need, then move any file up or down in the list. The merge follows the order shown in the list." } },
+  { "@type": "Question", "name": "How do I split only some pages?",
+    "acceptedAnswer": { "@type": "Answer", "text": "Enter ranges like 1-3,5,8-10 and download them as one PDF, or split every page into separate PDFs packed into a single ZIP file." } },
+  { "@type": "Question", "name": "Does the watermark support Korean text?",
+    "acceptedAnswer": { "@type": "Answer", "text": "The watermark uses the built-in PDF font, which covers Latin letters, digits and basic punctuation. Korean, Chinese and Japanese watermark text is not supported by that font, so use Latin text for the watermark." } },
+  { "@type": "Question", "name": "Is there a file size limit?",
+    "acceptedAnswer": { "@type": "Answer", "text": "There is no server limit. The practical limit is the memory of your device — phones handle around 100–200 MB of PDFs comfortably." } }
+ ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/"><span class="brand-mark">계</span>생활계산소</a>
+    <nav class="main-nav" aria-label="주 메뉴">
+      <a href="/tools/">Tools</a>
+      <a href="/tools/pdf-tools.html" aria-current="page">PDF</a>
+      <a href="/tools/image-converter.html">이미지</a>
+      <a href="/tools/qr-generator.html">QR</a>
+      <a href="/tools/dev-formatter.html">JSON·MD</a>
+      <a href="/">계산기</a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" title="다크 모드">☾</button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="tool-hero">
+  <div class="container">
+    <span class="eyebrow"><span class="ko">업로드 없음 · 100% 브라우저 처리</span><span class="en">No upload · runs 100% in your browser</span></span>
+    <h1>
+      <span class="ko">PDF <em>합치기·분할·회전·워터마크</em></span>
+      <span class="en">Merge, split, rotate &amp; watermark <em>PDF</em></span>
+    </h1>
+    <p class="lead">
+      <span class="ko">계약서·견적서·스캔본을 한 파일로 합치고, 필요한 페이지만 뽑아 내고, 방향을 돌리고, 워터마크까지 넣습니다. 파일이 서버로 전송되지 않아 개인정보 걱정 없이 무료로 쓸 수 있습니다.</span>
+      <span class="en">Combine contracts, invoices and scans into one file, extract just the pages you need, fix page orientation and stamp a watermark. Nothing is uploaded, so it is safe for documents you would not hand to a random website.</span>
+    </p>
+    <div class="hero-meta">
+      <span class="ko">회원가입 없음</span><span class="en">No sign-up</span>
+      <span class="ko">파일 서버 전송 없음</span><span class="en">Files never leave your device</span>
+      <span class="ko">용량 제한 없음(기기 메모리 기준)</span><span class="en">No size cap beyond device memory</span>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container stack">
+
+    <div class="tool-card stack">
+      <div class="row between">
+        <h2 class="block-title">
+          <span class="ko">1. PDF 파일 추가</span><span class="en">1. Add your PDFs</span>
+          <span class="sub"><span class="ko">합칠 순서대로 넣으세요 · 나중에 순서 변경 가능</span><span class="en">Add in the order you want · reorder later</span></span>
+        </h2>
+      </div>
+
+      <label class="drop" id="drop">
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple>
+        <span class="drop-icon" aria-hidden="true">📄</span>
+        <p class="drop-title"><span class="ko">PDF를 끌어다 놓거나 눌러서 선택</span><span class="en">Drop PDFs here, or click to choose</span></p>
+        <p class="drop-sub"><span class="ko">여러 개 선택 가능 · 암호가 걸린 PDF는 열리지 않을 수 있습니다</span><span class="en">Multiple files supported · password-protected PDFs may not open</span></p>
+      </label>
+
+      <ul class="filelist" id="fileList" aria-live="polite"></ul>
+      <p class="hint-line" id="fileSummary"></p>
+      <div class="status" id="pdfStatus" hidden></div>
+
+      <div class="row end">
+        <button class="btn sm ghost" type="button" id="btnClear" disabled>
+          <span class="ko">목록 비우기</span><span class="en">Clear list</span>
+        </button>
+        <button class="btn primary" type="button" id="btnMerge" disabled>
+          <span class="ko">합쳐서 다운로드</span><span class="en">Merge &amp; download</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="tool-card stack">
+      <div class="tabs" role="tablist" aria-label="PDF 도구 선택">
+        <button type="button" role="tab" id="tab-split" aria-controls="panel-split" aria-selected="true"><span class="ko">페이지 분할</span><span class="en">Split pages</span></button>
+        <button type="button" role="tab" id="tab-rotate" aria-controls="panel-rotate" aria-selected="false"><span class="ko">회전</span><span class="en">Rotate</span></button>
+        <button type="button" role="tab" id="tab-watermark" aria-controls="panel-watermark" aria-selected="false"><span class="ko">워터마크</span><span class="en">Watermark</span></button>
+      </div>
+
+      <div class="tab-panel active" id="panel-split" role="tabpanel" aria-labelledby="tab-split">
+        <div class="stack">
+          <div>
+            <label class="mini-label" for="rangeInput"><span class="ko">뽑아 낼 페이지 범위</span><span class="en">Pages to extract</span></label>
+            <input type="text" class="txt" id="rangeInput" placeholder="1-3,5,8-10" value="1-">
+            <p class="hint-line" style="margin-top:6px">
+              <span class="ko">예: <code>1-3,5</code> → 1·2·3·5쪽. 위 목록을 모두 합친 문서 기준입니다.</span>
+              <span class="en">Example: <code>1-3,5</code> → pages 1, 2, 3 and 5 of the merged document.</span>
+            </p>
+          </div>
+          <div class="row">
+            <button class="btn primary" type="button" id="btnExtract" disabled>
+              <span class="ko">선택 페이지만 PDF로</span><span class="en">Download selected pages</span>
+            </button>
+            <button class="btn" type="button" id="btnSplitAll" disabled>
+              <span class="ko">모든 페이지를 낱장 PDF로 (ZIP)</span><span class="en">One PDF per page (ZIP)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-rotate" role="tabpanel" aria-labelledby="tab-rotate">
+        <div class="stack">
+          <div class="inline-fields">
+            <div>
+              <label class="mini-label" for="rotateAngle"><span class="ko">회전 각도</span><span class="en">Angle</span></label>
+              <select class="sel" id="rotateAngle">
+                <option value="90">90° ↻</option>
+                <option value="180">180°</option>
+                <option value="270">270° ↺</option>
+              </select>
+            </div>
+            <div>
+              <label class="mini-label" for="rotateScope"><span class="ko">적용 범위</span><span class="en">Apply to</span></label>
+              <input type="text" class="txt" id="rotateScope" value="" placeholder="1-3,5 · 비우면 전체">
+            </div>
+          </div>
+          <p class="hint-line"><span class="ko">범위를 비우면 모든 페이지를 돌립니다.</span><span class="en">Leave the range empty to rotate every page.</span></p>
+          <div class="row">
+            <button class="btn primary" type="button" id="btnRotate" disabled>
+              <span class="ko">회전해서 다운로드</span><span class="en">Rotate &amp; download</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-watermark" role="tabpanel" aria-labelledby="tab-watermark">
+        <div class="stack">
+          <div class="inline-fields">
+            <div>
+              <label class="mini-label" for="wmText"><span class="ko">워터마크 문구</span><span class="en">Watermark text</span></label>
+              <input type="text" class="txt" id="wmText" value="CONFIDENTIAL" maxlength="60">
+            </div>
+            <div>
+              <label class="mini-label" for="wmSize"><span class="ko">글자 크기 (pt)</span><span class="en">Font size (pt)</span></label>
+              <input type="number" class="num" id="wmSize" value="48" min="8" max="160" step="1">
+            </div>
+          </div>
+          <div class="inline-fields">
+            <div>
+              <label class="mini-label" for="wmOpacity"><span class="ko">투명도 <b id="wmOpacityVal">18%</b></span><span class="en">Opacity <b id="wmOpacityVal2">18%</b></span></label>
+              <input type="range" id="wmOpacity" min="3" max="60" value="18" step="1">
+            </div>
+            <div>
+              <label class="mini-label" for="wmColor"><span class="ko">색상</span><span class="en">Colour</span></label>
+              <input type="color" id="wmColor" value="#d93025">
+            </div>
+          </div>
+          <p class="hint-line"><span class="ko">한글 문구는 PDF 표준 글꼴에 없어 표시되지 않습니다. 영문·숫자를 사용하세요.</span><span class="en">Korean, Chinese and Japanese characters are not in the built-in PDF font — use Latin letters and digits.</span></p>
+          <div class="row">
+            <button class="btn primary" type="button" id="btnWatermark" disabled>
+              <span class="ko">워터마크 넣어 다운로드</span><span class="en">Watermark &amp; download</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="status" id="opStatus" hidden></div>
+      <div class="privacy-strip">
+        <span class="dot" aria-hidden="true">●</span>
+        <span>
+          <span class="ko">추출·회전·워터마크는 위 목록의 PDF를 합친 결과를 기준으로 동작합니다. 처리 결과는 바로 다운로드되며 어디에도 저장되지 않습니다.</span>
+          <span class="en">Extract, rotate and watermark work on the document produced by merging the list above. Results download straight to your device and are never stored.</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="promo">
+      <div>
+        <h3><span class="ko">웹 표를 엑셀·CSV로 한 번에 뽑아야 한다면</span><span class="en">Need to pull web tables into Excel or CSV?</span></h3>
+        <p><span class="ko">TableClip Pro — 페이지의 모든 표를 클릭 한 번에 CSV·엑셀로 저장하는 확장 프로그램 ($9).</span><span class="en">TableClip Pro — a browser extension that exports every table on a page to CSV or Excel in one click ($9).</span></p>
+      </div>
+      <a class="btn primary" href="https://meriadol.gumroad.com/l/tableclip-pro" rel="noopener sponsored" target="_blank"><span class="ko">TableClip Pro 보기</span><span class="en">See TableClip Pro</span></a>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    <div class="ko">
+      <h2>PDF 합치기, 무엇을 조심해야 하나요</h2>
+      <p>PDF 합치기 사이트는 대부분 파일을 서버에 올린 뒤 결과를 돌려줍니다. 계약서, 주민등록등본, 통장 사본처럼 민감한 문서라면 서버에 남는 순간을 피하는 게 좋습니다. 이 페이지는 <strong>파일이 기기 밖으로 나가지 않습니다.</strong> 브라우저가 파일을 읽고, 자바스크립트 라이브러리(pdf-lib)가 기기 안에서 합치고, 그대로 다운로드합니다.</p>
+      <h3>1. 페이지 순서는 목록 위·아래로 바꿉니다</h3>
+      <p>파일을 고른 순서대로 합쳐집니다. 순서를 바꾸려면 목록의 ↑·↓ 버튼을 누르세요. 커버 페이지를 맨 앞에 두고 본문을 뒤에 붙이는 식으로 쓰면 됩니다.</p>
+      <h3>2. 필요한 페이지만 뽑기</h3>
+      <p>분할 탭에서 <code>1-3,7,10-12</code>처럼 범위를 적으면 해당 페이지만 새 PDF로 저장됩니다. 회의록 40쪽 중 결론 2쪽만 보내야 할 때 유용합니다. 모든 페이지를 낱장으로 나눠야 하면 ZIP으로 한 번에 받으세요.</p>
+      <h3>3. 스캔본 방향 바로잡기</h3>
+      <p>스캐너에 종이를 거꾸로 넣어 180도 돌아간 페이지는 회전 탭에서 범위를 지정해 바로잡습니다. 페이지 내용 자체를 다시 그리지 않고 회전 정보만 바꾸므로 화질 손실이 없습니다.</p>
+      <h3>4. 워터마크로 배포본 표시하기</h3>
+      <p>“대외비”, “초안”, “COPY” 같은 문구를 대각선으로 넣으면 배포본임을 표시할 수 있습니다. 투명도 15~20%가 본문을 가리지 않으면서 잘 보입니다. 글꼴은 PDF 표준 글꼴을 쓰기 때문에 영문·숫자만 지원합니다.</p>
+      <h2>자주 묻는 질문</h2>
+      <h3>암호가 걸린 PDF도 되나요?</h3>
+      <p>열람 암호가 걸린 PDF는 브라우저에서 열리지 않을 수 있습니다. 암호를 먼저 풀거나, 소유자 암호만 걸린 파일은 대개 그대로 처리됩니다. 실패하면 화면에 어느 파일인지 표시됩니다.</p>
+      <h3>휴대폰에서도 되나요?</h3>
+      <p>됩니다. 파일 앱에서 PDF를 선택하면 브라우저가 읽고, 결과는 다운로드 폴더에 저장됩니다. 다만 수백 MB 파일은 메모리 부족으로 느려질 수 있으니 큰 작업은 PC를 권합니다.</p>
+      <h3>인터넷이 끊겨도 쓸 수 있나요?</h3>
+      <p>페이지를 이미 열어 두었다면 대부분 동작합니다. pdf-lib는 이 사이트에서 직접 불러오므로 외부 CDN이 막힌 환경에서도 실행됩니다.</p>
+    </div>
+    <div class="en">
+      <h2>Why merge PDFs locally?</h2>
+      <p>Most “free PDF merge” sites upload your file to their server, process it there and hand back the result. For contracts, ID scans or bank statements, that copy on someone else's disk is the real risk. This page never uploads anything: your browser reads the file, the pdf-lib library merges it on your device, and the result is saved straight back to your downloads folder.</p>
+      <h3>1. Order is controlled by the list</h3>
+      <p>Files are merged in the order shown. Use the ↑ and ↓ buttons to move a file — for example a cover page first, then the body.</p>
+      <h3>2. Extract only the pages you need</h3>
+      <p>Type ranges such as <code>1-3,7,10-12</code> and download them as a single PDF, or split every page into separate files packed in one ZIP.</p>
+      <h3>3. Fix sideways or upside-down scans</h3>
+      <p>Rotating changes only the page's rotation flag, not the image data, so there is no quality loss.</p>
+      <h3>4. Stamp a distribution watermark</h3>
+      <p>A diagonal “DRAFT”, “CONFIDENTIAL” or “COPY” at 15–20% opacity marks a copy without hiding the text. The built-in PDF font covers Latin characters only.</p>
+      <h2>Frequently asked questions</h2>
+      <h3>Do my files get uploaded anywhere?</h3>
+      <p>No. There is no server component. You can even disconnect from the internet after the page has loaded and the tools keep working.</p>
+      <h3>Is there a size limit?</h3>
+      <p>No artificial limit — only your device memory. Phones are comfortable up to roughly 100–200 MB; large scans are better handled on a computer.</p>
+      <h3>What about password-protected PDFs?</h3>
+      <p>PDFs that require a password to open usually cannot be loaded in the browser. Owner-password-only files (restrictions on printing or copying) are usually fine.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark">계</span>생활계산소</a>
+        <p style="margin:0"><span class="ko">돈·세금·문서를 3분 안에 정리하는 무료 도구 모음.</span><span class="en">Free tools for money, tax and documents.</span></p>
+      </div>
+      <div class="footer-links">
+        <a href="/tools/">Tools</a>
+        <a href="/tools/pdf-tools.html">PDF 합치기·분할</a>
+        <a href="/tools/image-converter.html">이미지 압축·변환</a>
+        <a href="/tools/qr-generator.html">QR·Wi-Fi 코드</a>
+        <a href="/tools/dev-formatter.html">JSON·Markdown</a>
+        <a href="/">계산기</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/contact.html">문의</a>
+      </div>
+    </div>
+    <p class="footer-note">
+      <span class="ko">PDF 도구는 이용자의 브라우저 안에서만 동작하며 파일을 서버로 전송하지 않습니다. © 2026 생활계산소 · gsaver123@naver.com</span>
+      <span class="en">Everything here runs in your browser — no file is ever uploaded. © 2026 생활계산소 · gsaver123@naver.com</span>
+    </p>
+  </div>
+</footer>
+
+<script src="/tools/vendor/pdf-lib.min.js" defer></script>
+<script src="/tools/vendor/jszip.min.js" defer></script>
+<script src="/tools/tools.js" defer></script>
+<script src="/tools/pdf-tools.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ko" data-theme="light" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XJVXJ3TXB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-5XJVXJ3TXB');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이미지 압축·변환 무료 — 100KB 이하로 한 번에, ZIP 일괄 다운로드 | Bulk Image Compressor</title>
+<meta name="description" content="여러 장의 PNG·JPG·WebP를 끌어다 놓으면 목표 용량(예: 100KB) 이하로 자동 압축하고 리사이즈·포맷 변환해 ZIP으로 한 번에 받습니다. 업로드 없이 브라우저에서만 처리. Bulk compress, resize and convert images to JPEG/WebP locally.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/tools/image-converter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활계산소 Tools">
+<meta property="og:title" content="이미지 압축·변환 무료 — 목표 용량 이하로 일괄 처리">
+<meta property="og:description" content="PNG·JPG·WebP 여러 장을 목표 용량 이하로 압축하고 리사이즈·변환해 ZIP으로 받습니다. 브라우저 로컬 처리.">
+<meta property="og:url" content="https://meriadol83.github.io/tools/image-converter.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://meriadol83.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/tools/tools.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Bulk Image Compressor & Converter (local, no upload)",
+ "url": "https://meriadol83.github.io/tools/image-converter.html",
+ "description": "Compress many PNG, JPG and WebP images to a target file size, resize them and convert between formats, then download everything as one ZIP. Runs entirely in the browser.",
+ "applicationCategory": "MultimediaApplication",
+ "operatingSystem": "All",
+ "inLanguage": ["ko", "en"],
+ "isAccessibleForFree": true,
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+ "publisher": { "@type": "Organization", "name": "생활계산소", "url": "https://meriadol83.github.io/" }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  { "@type": "Question", "name": "Does the compressor upload my photos?",
+    "acceptedAnswer": { "@type": "Answer", "text": "No. Images are decoded and re-encoded by your own browser using the Canvas API. Nothing is sent to a server, which is why it is safe for personal photos and screenshots." } },
+  { "@type": "Question", "name": "How does the target file size work?",
+    "acceptedAnswer": { "@type": "Answer", "text": "The tool lowers JPEG or WebP quality step by step, and if that is not enough it also shrinks the pixel dimensions, until the result fits under the size you entered — for example 100 KB for a blog upload limit." } },
+  { "@type": "Question", "name": "Which formats are supported?",
+    "acceptedAnswer": { "@type": "Answer", "text": "PNG, JPEG, WebP, GIF (first frame) and BMP can be read. Output can be JPEG, WebP or PNG. If the browser cannot encode WebP, the option is hidden automatically." } },
+  { "@type": "Question", "name": "Is the Exif data removed?",
+    "acceptedAnswer": { "@type": "Answer", "text": "Yes. Re-encoding through a canvas strips EXIF metadata, including GPS location and camera details — often cutting the file size a lot on its own." } }
+ ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/"><span class="brand-mark">계</span>생활계산소</a>
+    <nav class="main-nav" aria-label="주 메뉴">
+      <a href="/tools/">Tools</a>
+      <a href="/tools/pdf-tools.html">PDF</a>
+      <a href="/tools/image-converter.html" aria-current="page">이미지</a>
+      <a href="/tools/qr-generator.html">QR</a>
+      <a href="/tools/dev-formatter.html">JSON·MD</a>
+      <a href="/">계산기</a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" title="다크 모드">☾</button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="tool-hero">
+  <div class="container">
+    <span class="eyebrow"><span class="ko">업로드 없음 · ZIP 일괄 다운로드</span><span class="en">No upload · one ZIP for everything</span></span>
+    <h1>
+      <span class="ko">이미지 <em>압축·리사이즈·포맷 변환</em> 한 번에</span>
+      <span class="en">Compress, resize &amp; convert <em>images in bulk</em></span>
+    </h1>
+    <p class="lead">
+      <span class="ko">블로그·쇼핑몰 업로드 제한에 맞춰 여러 장을 목표 용량(예: 100KB) 이하로 줄이고, 긴 변 기준으로 리사이즈하고, JPEG·WebP·PNG로 바꿔 ZIP 하나로 받습니다.</span>
+      <span class="en">Fit a blog or marketplace upload limit: set a target size such as 100 KB, cap the long edge, switch between JPEG, WebP and PNG, then download every result in a single ZIP.</span>
+    </p>
+    <div class="hero-meta">
+      <span class="ko">여러 장 동시 처리</span><span class="en">Batch processing</span>
+      <span class="ko">EXIF(위치정보) 제거</span><span class="en">EXIF / GPS stripped</span>
+      <span class="ko">용량 목표 자동 맞춤</span><span class="en">Target-size auto fit</span>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container stack">
+
+    <div class="tool-card stack">
+      <label class="drop" id="drop">
+        <input type="file" id="fileInput" accept="image/*" multiple>
+        <span class="drop-icon" aria-hidden="true">🖼️</span>
+        <p class="drop-title"><span class="ko">이미지를 끌어다 놓거나 눌러서 선택</span><span class="en">Drop images here, or click to choose</span></p>
+        <p class="drop-sub"><span class="ko">PNG · JPG · WebP · GIF · BMP · 여러 장 가능</span><span class="en">PNG · JPG · WebP · GIF · BMP · multiple files</span></p>
+      </label>
+
+      <div class="tool-grid">
+        <div class="stack">
+          <h2 class="block-title"><span class="ko">출력 설정</span><span class="en">Output settings</span></h2>
+
+          <div class="inline-fields">
+            <div>
+              <label class="mini-label" for="fmt"><span class="ko">포맷</span><span class="en">Format</span></label>
+              <select class="sel" id="fmt">
+                <option value="auto">원본 유지 / Keep format</option>
+                <option value="image/jpeg">JPEG</option>
+                <option value="image/webp">WebP</option>
+                <option value="image/png">PNG</option>
+              </select>
+            </div>
+            <div>
+              <label class="mini-label" for="maxEdge"><span class="ko">긴 변 최대 (px)</span><span class="en">Max long edge (px)</span></label>
+              <input type="number" class="num" id="maxEdge" value="1600" min="64" max="8000" step="10">
+            </div>
+          </div>
+
+          <div>
+            <label class="check"><input type="checkbox" id="useTarget" checked> <span class="ko">목표 용량 이하로 맞추기</span><span class="en">Fit under a target size</span></label>
+            <div class="row" style="margin-top:8px">
+              <input type="number" class="num" id="targetKb" value="100" min="10" max="20000" step="10" style="max-width:120px">
+              <span class="hint-line">KB</span>
+              <div class="btn-row" style="margin-left:auto">
+                <button class="btn sm ghost" type="button" data-preset="100">100KB</button>
+                <button class="btn sm ghost" type="button" data-preset="300">300KB</button>
+                <button class="btn sm ghost" type="button" data-preset="1000">1MB</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="mini-label" for="quality"><span class="ko">품질 <b id="qualityVal">85%</b></span><span class="en">Quality <b id="qualityVal2">85%</b></span></label>
+            <input type="range" id="quality" min="30" max="100" value="85" step="1">
+            <p class="hint-line"><span class="ko">목표 용량을 켜면 이 값부터 시작해 자동으로 낮춥니다. PNG는 무손실이라 품질 대신 크기(px)가 줄어듭니다.</span><span class="en">With a target size on, this is the starting quality. PNG is lossless, so only the pixel size is reduced.</span></p>
+          </div>
+
+          <div class="row">
+            <button class="btn primary" type="button" id="btnConvert" disabled>
+              <span class="ko">변환 시작</span><span class="en">Convert</span>
+            </button>
+            <button class="btn" type="button" id="btnZip" disabled>
+              <span class="ko">ZIP으로 모두 받기</span><span class="en">Download all (ZIP)</span>
+            </button>
+            <button class="btn sm ghost" type="button" id="btnClear" disabled>
+              <span class="ko">비우기</span><span class="en">Clear</span>
+            </button>
+          </div>
+          <div class="status" id="status" hidden></div>
+        </div>
+
+        <div class="stack">
+          <h2 class="block-title"><span class="ko">결과</span><span class="en">Results</span> <span class="sub" id="summary"></span></h2>
+          <div class="stat-grid" id="stats" hidden>
+            <div class="stat"><b id="statBefore">–</b><span class="ko">원본 합계</span><span class="en">Before</span></div>
+            <div class="stat"><b id="statAfter">–</b><span class="ko">결과 합계</span><span class="en">After</span></div>
+            <div class="stat"><b id="statSaved">–</b><span class="ko">절감</span><span class="en">Saved</span></div>
+          </div>
+          <div class="img-grid" id="grid"></div>
+          <p class="hint-line" id="emptyHint"><span class="ko">이미지를 넣고 [변환 시작]을 누르면 여기에 결과가 표시됩니다.</span><span class="en">Add images and press Convert — results appear here.</span></p>
+        </div>
+      </div>
+
+      <div class="privacy-strip">
+        <span class="dot" aria-hidden="true">●</span>
+        <span>
+          <span class="ko">캔버스로 다시 그려 저장하므로 EXIF(촬영 위치·기기 정보)가 제거됩니다. 원본 파일은 수정되지 않습니다.</span>
+          <span class="en">Re-encoding through a canvas strips EXIF (GPS, camera model). Your original files are never modified.</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="promo">
+      <div>
+        <h3><span class="ko">프리랜서 세금·청구서를 자동으로 정리하려면</span><span class="en">Want your freelance invoices and tax tracked?</span></h3>
+        <p><span class="ko">Notion 세금·수익 허브 템플릿 — 3.3% 원천징수, 부가세, 경비를 한 화면에서 ($19).</span><span class="en">Notion Tax &amp; Profit Hub — withholding tax, VAT and expenses on one dashboard ($19).</span></p>
+      </div>
+      <a class="btn primary" href="https://meriadol.gumroad.com/l/notion-tax-profit-hub" rel="noopener sponsored" target="_blank"><span class="ko">템플릿 보기</span><span class="en">See the template</span></a>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    <div class="ko">
+      <h2>블로그 업로드 제한, 왜 자꾸 걸릴까</h2>
+      <p>티스토리·네이버 블로그·워드프레스는 이미지 한 장의 용량 제한이 있습니다. 휴대폰으로 찍은 사진은 한 장에 4~8MB라 그대로 올리면 거부되거나, 자동 압축되면서 화질이 뭉개집니다. 이 도구는 <strong>목표 용량을 먼저 정하고, 그 아래로 들어올 때까지 품질과 크기를 자동으로 조정</strong>합니다.</p>
+      <h3>1. 목표 용량을 정한다</h3>
+      <p>블로그 본문용이면 100~300KB, 썸네일이면 100KB 이하, 인쇄·원본 보관용이면 1MB 이상으로 잡습니다. 프리셋 버튼을 누르면 숫자가 바로 들어갑니다.</p>
+      <h3>2. 긴 변 기준으로 줄인다</h3>
+      <p>1920px 사진을 본문 폭 800px에 맞춰도 화면에서는 차이를 거의 못 느낍니다. 긴 변을 1200~1600px로 두면 용량이 크게 줄고 로딩도 빨라집니다.</p>
+      <h3>3. WebP를 써 본다</h3>
+      <p>같은 화질에서 JPEG보다 25~35% 작습니다. 다만 카카오톡·일부 앱은 WebP 미리보기를 지원하지 않으므로, 공유용은 JPEG를 권합니다.</p>
+      <h2>압축해도 되는 것과 안 되는 것</h2>
+      <div class="table-scroll">
+        <table>
+          <caption>용도별 권장 설정</caption>
+          <thead><tr><th>용도</th><th>포맷</th><th class="num">긴 변</th><th class="num">목표 용량</th></tr></thead>
+          <tbody>
+            <tr><td>블로그 본문</td><td>JPEG</td><td class="num">1200px</td><td class="num">200KB</td></tr>
+            <tr><td>썸네일·상품 목록</td><td>WebP</td><td class="num">800px</td><td class="num">80KB</td></tr>
+            <tr><td>증빙·문서 스캔</td><td>PNG</td><td class="num">1600px</td><td class="num">제한 없음</td></tr>
+            <tr><td>인쇄 원본 보관</td><td>원본 유지</td><td class="num">원본</td><td class="num">1MB 이상</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>자주 묻는 질문</h2>
+      <h3>투명 배경이 사라졌어요</h3>
+      <p>JPEG는 투명도를 지원하지 않아 흰색으로 채워집니다. 로고·아이콘은 PNG나 WebP를 선택하세요.</p>
+      <h3>GIF 움직이는 이미지는?</h3>
+      <p>첫 프레임만 처리됩니다. 움직이는 GIF는 원본을 그대로 올리는 편이 좋습니다.</p>
+      <h3>화질이 너무 나빠졌어요</h3>
+      <p>목표 용량을 끄고 품질을 90% 이상으로 올려 보세요. 목표 용량을 맞추려면 화질이나 크기를 포기해야 하므로, 둘 중 하나는 양보가 필요합니다.</p>
+    </div>
+    <div class="en">
+      <h2>Why batch compress before uploading?</h2>
+      <p>Blog platforms and marketplaces cap the size of each image. Phone photos are often 4–8 MB, so they get rejected or silently re-compressed with visible artefacts. This tool takes a <strong>target size and works down to it</strong> by lowering quality, and if needed the pixel dimensions, instead of guessing.</p>
+      <h3>1. Set the target</h3>
+      <p>100–300 KB for blog bodies, under 100 KB for thumbnails, 1 MB or more when you archive originals.</p>
+      <h3>2. Cap the long edge</h3>
+      <p>Dropping a 1920 px photo to 1200–1600 px is invisible on screen but cuts the file size sharply and speeds up page loads.</p>
+      <h3>3. Try WebP</h3>
+      <p>WebP is typically 25–35% smaller than JPEG at the same visual quality. Keep JPEG when the image will be shared in apps that do not preview WebP.</p>
+      <h2>Frequently asked questions</h2>
+      <h3>Where do my images go?</h3>
+      <p>Nowhere. They are decoded by your browser and re-encoded with the Canvas API. No upload, no queue, no account.</p>
+      <h3>Is metadata removed?</h3>
+      <p>Yes — EXIF including GPS coordinates and camera model is dropped in the re-encode, which alone can save a lot of space.</p>
+      <h3>Why did my transparency turn white?</h3>
+      <p>JPEG has no alpha channel. Choose PNG or WebP for logos and icons.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark">계</span>생활계산소</a>
+        <p style="margin:0"><span class="ko">돈·세금·문서를 3분 안에 정리하는 무료 도구 모음.</span><span class="en">Free tools for money, tax and documents.</span></p>
+      </div>
+      <div class="footer-links">
+        <a href="/tools/">Tools</a>
+        <a href="/tools/pdf-tools.html">PDF 합치기·분할</a>
+        <a href="/tools/image-converter.html">이미지 압축·변환</a>
+        <a href="/tools/qr-generator.html">QR·Wi-Fi 코드</a>
+        <a href="/tools/dev-formatter.html">JSON·Markdown</a>
+        <a href="/">계산기</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/contact.html">문의</a>
+      </div>
+    </div>
+    <p class="footer-note">
+      <span class="ko">이미지 변환은 이용자의 브라우저 안에서만 동작하며 파일을 서버로 전송하지 않습니다. © 2026 생활계산소 · gsaver123@naver.com</span>
+      <span class="en">Everything here runs in your browser — no file is ever uploaded. © 2026 생활계산소 · gsaver123@naver.com</span>
+    </p>
+  </div>
+</footer>
+
+<script src="/tools/vendor/jszip.min.js" defer></script>
+<script src="/tools/tools.js" defer></script>
+<script src="/tools/image-converter.js" defer></script>
+</body>
+</html>
