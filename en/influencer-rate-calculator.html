@@ -150,10 +150,10 @@ h3.sub:first-of-type{margin-top:4px}
 
       <h3 class="sub">The brand's side</h3>
       <div class="field-grid">
-        <div class="field"><label for="ctr">Click-through rate (%)</label><input id="ctr" type="number" min="0" step="0.1" value="1.2"></div>
-        <div class="field"><label for="cvr">Conversion rate (%)</label><input id="cvr" type="number" min="0" step="0.1" value="2.5"></div>
-        <div class="field"><label for="aov">Average order value ($)</label><input id="aov" type="number" min="0" step="1" value="64"></div>
-        <div class="field"><label for="margin">Product margin (%)</label><input id="margin" type="number" min="0" max="100" step="1" value="55"></div>
+        <div class="field"><label for="ctr">Click-through rate (%)</label><input id="ctr" type="number" min="0" step="0.1" value="1.8"></div>
+        <div class="field"><label for="cvr">Conversion rate (%)</label><input id="cvr" type="number" min="0" step="0.1" value="3.5"></div>
+        <div class="field"><label for="aov">Average order value ($)</label><input id="aov" type="number" min="0" step="1" value="149"></div>
+        <div class="field"><label for="margin">Product margin (%)</label><input id="margin" type="number" min="0" max="100" step="1" value="65"></div>
       </div>
       <p style="font-size:12.5px;color:var(--muted,#6b7280);margin:4px 0 0">Benchmarks: creator CTR 0.5–2%, brand-site CVR 1–4%, AOV depends on the category. Keep the defaults if you have no data yet.</p>
     </div>
@@ -266,19 +266,16 @@ h3.sub:first-of-type{margin-top:4px}
     $('oRoas').className='val '+(c.roas>=2.5?'pos':(c.roas>=1.5?'':'neg'));
 
     const rows=[
-      ['Deliverable value ('+c.views.toLocaleString('en-US')+' views × $'+c.cpm+' CPM × '+c.erAdj.toFixed(2)+' × '+c.fmt.toFixed(2)+' × '+c.plat.toFixed(2)+')',c.core],
-      ['+ Usage rights',c.usage],
-      ['+ Exclusivity',c.excl],
-      ['Quote',c.quote],
-      ['Expected clicks ('+(c.clicks).toFixed(0)+')',c.clicks],
-      ['Expected orders ('+c.orders.toFixed(1)+')',c.orders],
-      ['Revenue to the brand',c.revenue],
-      ['Gross profit to the brand',c.grossProfit]
+      ['Deliverable value ('+c.views.toLocaleString('en-US')+' views × $'+c.cpm+' CPM × '+c.erAdj.toFixed(2)+' × '+c.fmt.toFixed(2)+' × '+c.plat.toFixed(2)+')',money(c.core)],
+      ['+ Usage rights',money(c.usage)],
+      ['+ Exclusivity',money(c.excl)],
+      ['<strong>Quote</strong>','<strong>'+money(c.quote)+'</strong>'],
+      ['Expected clicks',Math.round(c.clicks).toLocaleString('en-US')],
+      ['Expected orders',c.orders.toFixed(1)],
+      ['Revenue to the brand',money(c.revenue)],
+      ['Gross profit to the brand',money(c.grossProfit)]
     ];
-    $('broke').innerHTML=rows.map(r=>{
-      const v=(r[0]==='Expected clicks ('+c.clicks.toFixed(0)+')'||r[0].startsWith('Expected orders'))?r[1].toFixed(1):money(r[1]);
-      return '<tr><td>'+r[0]+'</td><td>'+v+'</td></tr>';
-    }).join('');
+    $('broke').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');
 
     let msg;
     if(c.roas>=2.5) msg='The brand should say yes: <strong>'+c.roas.toFixed(1)+'× ROAS</strong> at '+money(c.quote)+', with a cost per order of '+money(c.cpa)+'. Lead with that number in the pitch.';

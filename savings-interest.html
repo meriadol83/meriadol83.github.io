@@ -301,8 +301,15 @@ gtag('config', 'G-5XJVXJ3TXB');
     if(gross<=0){ v='금리와 기간을 입력하면 세후 이자를 계산합니다.'; }
     else {
       const simpleGross = mode==='deposit' ? amount*rate*m/12 : amount*rate/12*(m*(m+1)/2);
-      const gap = Math.abs(gross-simpleGross);
-      v='월평균 세후 이자는 <strong>'+won(monthInt)+'</strong>입니다. 같은 조건을 단리로 계산하면 세전 이자가 '+won(simpleGross)+'로 차이는 '+won(gap)+'입니다. 1년 기준으로는 금리를 0.1%포인트 올리는 쪽이 대개 더 큽니다.';
+      const i2=rate/12;
+      const compoundGross = mode==='deposit'
+        ? amount*(Math.pow(1+i2,m)-1)
+        : (i2>0 ? amount*((Math.pow(1+i2,m)-1)/i2)*(1+i2) : amount*m);
+      if(compound){
+        v='월평균 세후 이자는 <strong>'+won(monthInt)+'</strong>입니다. 같은 조건을 단리로 두면 세전 이자가 '+won(simpleGross)+'라서, 월복리로 '+won(compoundGross-simpleGross)+' 더 받습니다.';
+      } else {
+        v='월평균 세후 이자는 <strong>'+won(monthInt)+'</strong>입니다. 같은 금리를 월복리로 바꾸면 세전 이자가 약 '+won(compoundGross-simpleGross)+' 늘어납니다. 짧은 기간에는 금리 0.1%포인트 차이가 더 큽니다.';
+      }
       if(mode==='saving') v='총 납입 '+won(principal)+'에 대한 세후 이자는 '+won(netInt)+'로, 납입액 대비 '+(principal>0?(netInt/principal*100).toFixed(2):'0')+'%입니다. 적금 금리는 매달 넣은 돈 전체에 1년치가 붙는 것이 아닙니다.';
     }
     $('verdict').innerHTML=v;

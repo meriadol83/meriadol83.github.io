@@ -165,7 +165,7 @@ gtag('config', 'G-5XJVXJ3TXB');
       <p>배달앱 정산서에는 <strong>주문금액, 중개이용료, 결제수수료, 배달비 정산, 할인 부담, 부가세</strong>가 따로 찍힙니다. 사장님이 자주 하는 착각은 “메뉴 12,900원이면 12,900원이 들어온다”는 것입니다. 실제로는 할인 부담 2,000원, 중개이용료 9.8%, 내가 부담한 배달비 3,000원이 먼저 빠지고, 재료원가와 포장비를 빼면 남는 금액은 2,000~3,000원대인 경우가 흔합니다.</p>
       <div class="table-scroll">
         <table class="dm-table">
-          <caption>같은 메뉴, 채널만 바꿨을 때 (예시)</caption>
+          <caption>같은 메뉴, 채널만 바꿨을 때 (광고비 제외 예시)</caption>
           <thead><tr><th>항목</th><th>배달앱</th><th>포장·직접 주문</th></tr></thead>
           <tbody>
             <tr><td>판매가</td><td>12,900원</td><td>12,900원</td></tr>
@@ -260,7 +260,7 @@ gtag('config', 'G-5XJVXJ3TXB');
     const margin=sale>0?net/sale*100:0;
     const feeShare=sale>0?(feeAmt+payAmt)/sale*100:0;
     const rate=feeP+payP;
-    const be=(1-rate)>0.0001 ? (myShare+pack+cogs+adsPer)/(1-rate) : 0;
+    const be=(1-rate)>0.0001 ? (myShare+pack+cogs+adsPer)/(1-rate)+disc : 0;
     const monthly=net*orders;
 
     $('oNet').textContent=won(net);
@@ -281,7 +281,7 @@ gtag('config', 'G-5XJVXJ3TXB');
       ['− 재료원가',-cogs],
       ['− 광고비 배분 ('+Math.round(adsPer).toLocaleString('ko-KR')+'원/건)',-adsPer]
     ];
-    $('broke').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+won(r[1])+'</td></tr>').join('')
+    $('broke').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+(Math.round(r[1])===0?'0원':won(r[1]))+'</td></tr>').join('')
       +'<tr><td><strong>주문 1건 순이익</strong></td><td><strong>'+won(net)+'</strong></td></tr>'
       +(vatOn?'<tr><td>참고: 판매가에 포함된 부가세</td><td>'+won(vatAmt)+'</td></tr>':'');
 
@@ -297,6 +297,10 @@ gtag('config', 'G-5XJVXJ3TXB');
   }
 
   document.querySelectorAll('input[type=text]').forEach(money);
+  document.querySelectorAll('input[type=text]').forEach(el=>{
+    const raw=(el.value||'').replace(/[^\d]/g,'');
+    if(raw!=='') el.value=(+raw).toLocaleString('ko-KR');
+  });
   document.querySelectorAll('input[type=number],select').forEach(el=>{
     el.addEventListener('input',render); el.addEventListener('change',render);
   });
