@@ -1,0 +1,1616 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XJVXJ3TXB"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', 'G-5XJVXJ3TXB');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상세페이지 860px 표·배너 생성기 | 스마트스토어·쿠팡 고해상도 PNG | CalcLab Seller</title>
+<meta name="description" content="스마트스토어·쿠팡 상세페이지에 딱 맞는 가로 860px 표와 안내 배너를 브라우저에서 만들고 고해상도 PNG로 저장하세요. 스펙 비교표·배송/교환 안내·영양성분 고지·할인 띠배너 4종 템플릿, 설치·회원가입 없이 무료.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/seller-banner-maker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활계산소">
+<meta property="og:title" content="상세페이지 860px 표·배너 생성기 — 스마트스토어·쿠팡 셀러용">
+<meta property="og:description" content="스펙 비교표, 배송·교환 안내, 영양성분·KC 고지, 할인 띠배너를 860px 고해상도 PNG로 즉시 저장. 워터마크 없는 Pro는 $9.">
+<meta property="og:url" content="https://meriadol83.github.io/seller-banner-maker.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://meriadol83.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .bm-hero{padding:40px 0 8px}
+  .bm-hero .eyebrow{margin-bottom:14px}
+  .bm-hero h1{margin:0 0 12px}
+  .bm-hero .lead{margin-bottom:16px}
+
+  .bm-tabs{display:flex;gap:8px;overflow-x:auto;padding:6px;margin:0 0 18px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px}
+  .bm-tabs::-webkit-scrollbar{display:none}
+  .bm-tab{flex:1 1 0;min-width:150px;display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 13px;border-radius:10px;
+    border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;font:inherit;transition:.15s}
+  .bm-tab b{font-size:.9rem;color:inherit;font-weight:700}
+  .bm-tab small{font-size:.72rem;opacity:.85}
+  .bm-tab:hover{background:var(--surface)}
+  .bm-tab[aria-selected="true"]{background:var(--surface);border-color:var(--brand);color:var(--brand-strong);box-shadow:var(--shadow-sm)}
+  .bm-tab[aria-selected="true"] b{color:var(--brand-strong)}
+
+  .bm-grid{display:grid;grid-template-columns:396px minmax(0,1fr);gap:22px;align-items:start}
+  .bm-side{position:sticky;top:76px}
+  @media(max-width:1000px){.bm-grid{grid-template-columns:1fr}.bm-side{position:static}}
+
+  .bm-editor{padding:18px 18px 20px}
+  .bm-sect{margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--line)}
+  .bm-sect:first-of-type{border-top:0;padding-top:0;margin-top:6px}
+  .bm-sect-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .bm-sect-head > span{font-size:.78rem;font-weight:700;color:var(--text-soft);letter-spacing:.02em}
+  .bm-btn-xs{border:1px solid var(--line);background:var(--surface);color:var(--text-soft);border-radius:8px;padding:5px 10px;font:inherit;
+    font-size:.76rem;font-weight:700;cursor:pointer}
+  .bm-btn-xs:hover{background:var(--surface-2);color:var(--text)}
+  .bm-btn-xs.danger:hover{border-color:var(--warn);color:var(--warn)}
+  .bm-rows{display:grid;gap:7px}
+  .bm-row{display:grid;gap:6px;align-items:center}
+  .bm-row.c2{grid-template-columns:1fr 1.15fr 30px}
+  .bm-row.c3{grid-template-columns:1fr 1fr 1fr 30px}
+  .bm-row.c4{grid-template-columns:1.1fr 1fr 1fr 30px}
+  .bm-row.n4{grid-template-columns:1.35fr .7fr .6fr 30px}
+  .bm-row.i4{grid-template-columns:.9fr 1.5fr 30px}
+  .bm-input,.bm-select{width:100%;border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:8px 9px;
+    font:inherit;font-size:.82rem;color:var(--text);min-width:0}
+  .bm-input:focus,.bm-select:focus{outline:none;border-color:var(--brand);background:var(--surface);box-shadow:0 0 0 3px var(--brand-soft)}
+  .bm-del{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;height:32px;width:30px;
+    cursor:pointer;font-size:.8rem;line-height:1;padding:0}
+  .bm-del:hover{border-color:var(--warn);color:var(--warn)}
+  .bm-area{width:100%;border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:9px 11px;font:inherit;
+    font-size:.84rem;color:var(--text);resize:vertical;min-height:62px;line-height:1.5}
+  .bm-area:focus{outline:none;border-color:var(--brand);background:var(--surface);box-shadow:0 0 0 3px var(--brand-soft)}
+  .bm-empty{font-size:.78rem;color:var(--muted);padding:8px 2px}
+
+  .bm-swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .bm-sw{position:relative;display:flex;flex-direction:column;gap:5px;padding:8px;border:1px solid var(--line);border-radius:10px;
+    background:var(--surface);cursor:pointer;font:inherit;text-align:left}
+  .bm-sw:hover{background:var(--surface-2)}
+  .bm-sw[aria-pressed="true"]{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
+  .bm-sw .dots{display:flex;gap:3px}
+  .bm-sw .dot{width:15px;height:15px;border-radius:4px;border:1px solid rgba(0,0,0,.10)}
+  .bm-sw .nm{font-size:.71rem;font-weight:700;color:var(--text-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bm-sw.locked .nm{opacity:.72}
+  .bm-sw .lk{position:absolute;top:6px;right:6px;font-size:.55rem;font-weight:800;letter-spacing:.02em;color:#8a6a12;
+    background:#ffeaa0;border-radius:5px;padding:1px 4px}
+
+  .bm-colorpick{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .bm-colorpick label{display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--text-soft);font-weight:600}
+  .bm-colorpick input[type=color]{width:42px;height:32px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer}
+  .bm-chipbar{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+  .bm-chip{width:26px;height:22px;border-radius:6px;border:1px solid rgba(0,0,0,.12);cursor:pointer;padding:0}
+
+  .bm-preview{padding:14px}
+  .bm-canvas-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    background:repeating-conic-gradient(#eceef4 0% 25%, #f7f8fb 0% 50%) 50%/18px 18px}
+  [data-theme="dark"] .bm-canvas-wrap{background:repeating-conic-gradient(#1b2030 0% 25%, #232a3c 0% 50%) 50%/18px 18px}
+  #bmCanvas{display:block;width:100%;height:auto}
+  .bm-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 2px 0}
+  .bm-dims{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .bm-badge-free{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:800;letter-spacing:.02em;
+    padding:3px 8px;border-radius:999px;background:var(--surface-3);color:var(--muted)}
+  .bm-badge-free.pro{background:var(--accent-soft);color:var(--accent)}
+  .bm-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .bm-actions .btn{flex:1 1 170px}
+  .bm-hintline{font-size:.75rem;color:var(--muted);margin:9px 2px 0;line-height:1.5}
+
+  .bm-pro{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+  .bm-pro h3{margin:0 0 4px;font-size:.92rem}
+  .bm-pro p{margin:0 0 10px;font-size:.78rem;color:var(--muted);line-height:1.55}
+  .bm-pro .row{display:flex;gap:7px}
+  .bm-pro input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:9px 11px;
+    font:inherit;font-size:.82rem;color:var(--text)}
+  .bm-pro .msg{margin:9px 0 0;font-size:.76rem;min-height:1.1em}
+  .bm-pro .msg.ok{color:var(--accent)}
+  .bm-pro .msg.err{color:var(--warn)}
+  .bm-pro.on{border-color:var(--accent);background:var(--accent-soft)}
+
+  .bm-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#14161c;color:#fff;font-size:.82rem;
+    padding:11px 16px;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.22s;z-index:90;max-width:90vw}
+  .bm-toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .bm-feature{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .bm-feature:last-child{border-bottom:0}
+  .bm-feature .ic{width:38px;height:38px;border-radius:10px;background:var(--brand-soft);color:var(--brand-strong);
+    display:grid;place-items:center;font-weight:800;font-size:.82rem}
+  .bm-feature h3{margin:0 0 4px;font-size:1rem}
+  .bm-feature p{margin:0;font-size:.88rem;color:var(--muted);line-height:1.65}
+
+  .bm-compare{width:100%;border-collapse:collapse;font-size:.9rem}
+  .bm-compare th,.bm-compare td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left}
+  .bm-compare thead th{background:var(--surface-2);font-size:.78rem;color:var(--muted);letter-spacing:.03em}
+  .bm-compare td.c,.bm-compare th.c{text-align:center;width:118px}
+  .bm-compare .yes{color:var(--accent);font-weight:800}
+  .bm-compare .no{color:var(--muted)}
+  .bm-compare .procol{background:var(--brand-soft)}
+
+  .bm-related{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){.bm-related{grid-template-columns:1fr}.bm-tab{min-width:132px}}
+  .bm-related a{display:block;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);
+    text-decoration:none;color:inherit;box-shadow:var(--shadow-sm)}
+  .bm-related a:hover{border-color:var(--brand)}
+  .bm-related b{display:block;font-size:.94rem;margin-bottom:5px}
+  .bm-related span{font-size:.8rem;color:var(--muted);line-height:1.55}
+
+  .bm-steps{counter-reset:s;display:grid;gap:16px}
+  .bm-step{position:relative;padding-left:44px}
+  .bm-step:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:9px;
+    background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem}
+  .bm-step b{display:block;margin:3px 0 4px;font-size:.96rem}
+  .bm-step p{margin:0;font-size:.87rem;color:var(--muted);line-height:1.65}
+  @media print{.site-header,.site-footer,.bm-side,.bm-tabs,.bm-pro,.bm-actions{display:none!important}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "상세페이지 860px 표·배너 생성기 (CalcLab Seller)",
+ "url": "https://meriadol83.github.io/seller-banner-maker.html",
+ "description": "스마트스토어·쿠팡 상세페이지용 860px 폭 표와 배너를 브라우저에서 만들고 고해상도 PNG로 저장하는 무료 도구.",
+ "applicationCategory": "DesignApplication",
+ "operatingSystem": "All",
+ "inLanguage": "ko-KR",
+ "isAccessibleForFree": true,
+ "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+ "publisher": {"@type": "Organization", "name": "생활계산소", "url": "https://meriadol83.github.io/"}
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/"><span class="brand-mark">계</span>생활계산소</a>
+    <nav class="main-nav" aria-label="주 메뉴">
+      <a href="#templates">템플릿 4종</a>
+      <a href="#pricing">무료 · Pro</a>
+      <a href="#howto">사용법</a>
+      <a href="/sellermargin/">셀러마진</a>
+      <a href="https://kmong.com/gig/897378" target="_blank" rel="noopener">배달셀러 엑셀</a>
+      <a href="/tools/">무료 도구</a>
+      <a href="/en/">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" title="다크 모드">☾</button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="bm-hero">
+  <div class="container">
+    <span class="eyebrow">스마트스토어 · 쿠팡 셀러용 · 설치 없이 브라우저에서</span>
+    <h1>상세페이지 표·배너, <em>860px</em>로 바로 뽑기</h1>
+    <p class="lead">스펙 비교표, 배송·교환 안내, 영양성분·인증 고지, 할인 띠배너를 4가지 템플릿에 값만 넣어 만들고 가로 860px 고해상도 PNG로 저장하세요. 회원가입·설치 없이 3분이면 상세페이지에 붙일 수 있습니다.</p>
+    <div class="hero-meta">
+      <span>가로 860px 고정</span>
+      <span>2배 고해상도(1720px) PNG</span>
+      <span>템플릿 4종 무료</span>
+      <span>입력값 서버 전송 없음</span>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+
+    <div class="bm-tabs" role="tablist" aria-label="템플릿 선택" id="bmTabs">
+      <button class="bm-tab" role="tab" data-tpl="spec" aria-selected="true">
+        <b>스펙 비교표</b><small>항목 · 옵션 비교</small>
+      </button>
+      <button class="bm-tab" role="tab" data-tpl="shipping" aria-selected="false">
+        <b>배송·교환 안내</b><small>택배사 · 반품 비용</small>
+      </button>
+      <button class="bm-tab" role="tab" data-tpl="nutrition" aria-selected="false">
+        <b>영양성분·인증</b><small>원산지 · KC 고지</small>
+      </button>
+      <button class="bm-tab" role="tab" data-tpl="promo" aria-selected="false">
+        <b>할인 띠배너</b><small>공지 · 이벤트</small>
+      </button>
+    </div>
+
+    <div class="bm-grid">
+      <div class="panel bm-editor" id="bmEditor">
+        <div class="panel-head">
+          <h2 id="bmFormTitle">스펙 비교표</h2>
+          <button class="bm-btn-xs danger" type="button" id="bmReset">이 템플릿 초기화</button>
+        </div>
+        <form id="bmForm" onsubmit="return false" autocomplete="off"></form>
+
+        <div class="bm-sect">
+          <div class="bm-sect-head"><span>컬러 프리셋</span><span id="bmThemeState" class="bm-dims"></span></div>
+          <div class="bm-swatches" id="bmThemes"></div>
+        </div>
+      </div>
+
+      <div class="bm-side">
+        <div class="panel bm-preview">
+          <div class="bm-meta">
+            <strong style="font-size:.9rem" id="bmPreviewTitle">미리보기</strong>
+            <span id="bmPlan" class="bm-badge-free">FREE</span>
+          </div>
+          <div class="bm-canvas-wrap" style="margin-top:10px">
+            <canvas id="bmCanvas" width="860" height="600" aria-label="생성된 배너 미리보기"></canvas>
+          </div>
+          <div class="bm-meta">
+            <span class="bm-dims" id="bmDims">860 × 600px</span>
+            <span class="bm-dims">PNG · 배경 투명 없음</span>
+          </div>
+
+          <div class="bm-sect" style="margin-top:12px;padding-top:12px">
+            <div class="bm-sect-head"><span>저장 설정</span></div>
+            <label class="field" style="margin:0">
+              <span class="label">해상도<span class="hint">2배를 권장 (스마트스토어 확대 시 선명)</span></span>
+              <span class="input-wrap"><select id="bmScale">
+                <option value="1">1배 — 860px</option>
+                <option value="2" selected>2배 — 1720px (권장)</option>
+                <option value="3">3배 — 2580px</option>
+              </select></span>
+            </label>
+          </div>
+
+          <div class="bm-actions">
+            <button class="btn primary" type="button" id="bmDownload">PNG 다운로드</button>
+            <button class="btn" type="button" id="bmBatch">4종 일괄 저장 <span style="font-size:.68rem;font-weight:800;color:var(--muted)">PRO</span></button>
+          </div>
+          <p class="bm-hintline" id="bmWmNote">무료 버전은 이미지 하단에 ‘Made with CalcLab Seller’가 작게 들어갑니다.</p>
+
+          <div class="bm-pro" id="bmProBox">
+            <h3>Pro 잠금 해제 — $9</h3>
+            <p>워터마크 제거 · 프리미엄 컬러 6종 · 템플릿 4종 일괄 저장. Gumroad에서 결제하면 라이선스 키가 메일로 옵니다.</p>
+            <div class="row">
+              <input id="bmLicKey" type="text" placeholder="라이선스 키 붙여넣기" spellcheck="false">
+              <button class="btn" type="button" id="bmLicBtn" style="flex:0 0 auto">인증</button>
+            </div>
+            <p class="msg" id="bmLicMsg"></p>
+            <p style="margin:0"><a id="bmBuyLink" href="#" target="_blank" rel="noopener" style="font-weight:700">Gumroad에서 Pro 구매 →</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="templates">
+  <div class="container">
+    <div class="section-head">
+      <h2>상세페이지에서 가장 자주 쓰는 4가지</h2>
+      <p>표를 캡처해 붙이면 글자가 뭉개지고, 1000px로 만들면 스마트스토어가 줄이면서 흐려집니다. 860px 정확한 폭으로 처음부터 그립니다.</p>
+    </div>
+    <div class="panel" style="padding:6px 22px">
+      <div class="bm-feature">
+        <div class="ic">01</div>
+        <div>
+          <h3>제품 스펙 · 옵션 비교표</h3>
+          <p>항목과 내용을 행 단위로 추가·삭제하고, 열을 2개(항목/내용) 또는 3개(기본형/프리미엄 비교)로 바꿀 수 있습니다. 사이즈·소재·구성품·보증처럼 구매 전에 꼭 확인하는 정보를 한 장으로 정리합니다.</p>
+        </div>
+      </div>
+      <div class="bm-feature">
+        <div class="ic">02</div>
+        <div>
+          <h3>배송 · 교환 · 반품 안내 배너</h3>
+          <p>택배사, 출고 마감 시간, 제주·도서산간 추가비, 교환·반품 왕복 비용, 환불 기간, 반품 불가 조건까지 6칸 아이콘 카드로 정리합니다. 문의가 반으로 줄어드는 부분입니다.</p>
+        </div>
+      </div>
+      <div class="bm-feature">
+        <div class="ic">03</div>
+        <div>
+          <h3>영양성분 · 원산지 / KC 인증 고지표</h3>
+          <p>식품 영양성분표(열량·나트륨·당류 등)와 원산지·제조원·유통기한·KC 인증번호를 한 장에 담습니다. 전자상거래법상 표시 의무 항목을 빠뜨리지 않게 만드는 용도입니다.</p>
+        </div>
+      </div>
+      <div class="bm-feature">
+        <div class="ic">04</div>
+        <div>
+          <h3>공지 · 할인 이벤트 띠배너</h3>
+          <p>배경색과 강조색을 직접 고르는 가로 띠배너입니다. 쿠폰 코드, 세일 기간, 유의사항을 넣어 상세페이지 맨 위나 중간에 넣기 좋습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <h2>무료로 4종 다 쓰고, 필요한 때만 Pro</h2>
+      <p>템플릿 사용과 PNG 저장은 무료입니다. 워터마크 제거와 프리미엄 컬러, 4종 일괄 저장만 Pro($9, 1회 결제)입니다.</p>
+    </div>
+    <div class="panel" style="padding:0;overflow:hidden">
+      <div class="table-scroll" style="margin:0">
+        <table class="bm-compare">
+          <thead>
+            <tr><th>기능</th><th class="c">무료</th><th class="c procol">Pro · $9</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>템플릿 4종 (스펙·배송·영양·띠배너)</td><td class="c yes">가능</td><td class="c procol yes">가능</td></tr>
+            <tr><td>860px PNG 저장 (1·2·3배 해상도)</td><td class="c yes">가능</td><td class="c procol yes">가능</td></tr>
+            <tr><td>행 추가·삭제, 문구 자유 편집</td><td class="c yes">가능</td><td class="c procol yes">가능</td></tr>
+            <tr><td>하단 워터마크</td><td class="c no">작게 표시</td><td class="c procol yes">제거</td></tr>
+            <tr><td>컬러 프리셋</td><td class="c no">기본 3종</td><td class="c procol yes">+ 프리미엄 6종</td></tr>
+            <tr><td>템플릿 4종 일괄 저장</td><td class="c no">—</td><td class="c procol yes">가능</td></tr>
+            <tr><td>사용 범위</td><td class="c">개인·상업용</td><td class="c procol">개인·상업용</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note" style="margin-top:12px">Pro는 Gumroad 라이선스 키 방식입니다. 결제 후 받은 키를 위 ‘Pro 잠금 해제’에 붙여넣으면 이 브라우저에 저장되고, 같은 키로 본인 기기에서 다시 인증할 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="section" id="howto">
+  <div class="container">
+    <div class="section-head">
+      <h2>3분 사용법</h2>
+      <p>캔버스 앱을 열고 레이어를 만질 필요 없이, 값만 바꾸면 표가 다시 그려집니다.</p>
+    </div>
+    <div class="bm-steps">
+      <div class="bm-step">
+        <b>템플릿을 고르고 값만 바꾸세요</b>
+        <p>왼쪽에서 행을 추가·삭제하고 문구를 고치면 오른쪽 미리보기가 바로 갱신됩니다. 입력값은 서버로 가지 않고 이 브라우저에만 임시 저장됩니다.</p>
+      </div>
+      <div class="bm-step">
+        <b>해상도는 2배(1720px)를 권장</b>
+        <p>스마트스토어는 860px 폭에 맞춰 보여주므로 1배도 충분하지만, 고객이 확대하거나 쿠팡·자사몰에 함께 쓸 때는 2배가 선명합니다.</p>
+      </div>
+      <div class="bm-step">
+        <b>다운로드한 PNG를 상세페이지에 올리세요</b>
+        <p>스마트스토어 에디터의 ‘사진 추가’로 넣으면 폭이 자동으로 860px에 맞습니다. 여러 장을 붙일 때는 표 위아래 여백을 남겨 두면 이어 붙이기 편합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="section-head">
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>왜 860px인가요? 1000px로 만들면 안 되나요?</summary>
+        <div class="faq-body"><p>네이버 스마트스토어 상세페이지 본문 이미지의 표준 폭이 860px입니다. 1000·1080px로 올리면 에디터가 860px로 줄이면서 글자 획이 뭉개지고, 모바일에서는 더 작게 보입니다. 처음부터 860px로 그리면 축소가 일어나지 않아 가장 선명합니다.</p></div>
+      </details>
+      <details>
+        <summary>쿠팡이나 자사몰에도 쓸 수 있나요?</summary>
+        <div class="faq-body"><p>네. 쿠팡 상세페이지도 860px 폭에서 잘리지 않고, 11번가·지마켓·자사몰처럼 폭이 넓은 곳에서는 가운데 정렬로 놓으면 됩니다. 2배 해상도로 저장하면 넓은 화면에서도 선명합니다.</p></div>
+      </details>
+      <details>
+        <summary>워터마크를 없애려면 꼭 결제해야 하나요?</summary>
+        <div class="faq-body"><p>무료 버전은 이미지 하단에 ‘Made with CalcLab Seller’가 아주 작게 들어갑니다. 판매용 상세페이지에 넣기 어렵다면 Pro($9, 1회 결제)로 워터마크를 제거할 수 있습니다. 결제 후 받은 라이선스 키를 페이지 오른쪽 ‘Pro 잠금 해제’에 붙여넣으면 됩니다.</p></div>
+      </details>
+      <details>
+        <summary>라이선스 키는 어떻게 받고, 어디까지 쓸 수 있나요?</summary>
+        <div class="faq-body"><p>Gumroad에서 결제하면 구매 메일과 영수증에 라이선스 키가 표시됩니다. 한 키로 본인이 쓰는 기기에서 다시 인증할 수 있고, 만든 이미지는 개인·상업용 모두 자유롭게 쓸 수 있습니다. 키를 다른 사람에게 공유하거나 재판매하는 것은 안 됩니다.</p></div>
+      </details>
+      <details>
+        <summary>입력한 내용이 저장되거나 전송되나요?</summary>
+        <div class="faq-body"><p>아니요. 모든 그리기와 저장은 브라우저 안에서만 이루어지고, 입력값은 서버로 보내지 않습니다. 작업 중인 내용은 실수로 새로고침해도 남도록 이 브라우저(localStorage)에만 임시 저장되며, 다른 기기와 공유되지 않습니다.</p></div>
+      </details>
+      <details>
+        <summary>글꼴은 무엇인가요? 상세페이지 폰트와 맞출 수 있나요?</summary>
+        <div class="faq-body"><p>이미지는 Pretendard 계열 고딕으로 그려집니다. 상세페이지 본문 폰트와 완전히 같지는 않으므로, 표 안의 글자가 페이지와 어긋나 보이면 표 이미지를 페이지 본문과 같은 톤(무채색)으로 두는 편이 자연스럽습니다.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="section-head">
+      <h2>셀러에게 같이 필요한 것</h2>
+      <p>상세페이지를 만들었다면, 남는 돈과 배송 원가도 같이 확인하세요.</p>
+    </div>
+    <div class="bm-related">
+      <a href="/sellermargin/" target="_blank" rel="noopener">
+        <b>셀러마진 1초 계산기</b>
+        <span>스마트스토어·쿠팡 페이지에서 판매가·수수료·원가를 넣으면 순이익과 손익분기 판매가를 바로 계산하는 무료 확장프로그램.</span>
+      </a>
+      <a href="https://kmong.com/gig/897378" target="_blank" rel="noopener">
+        <b>배달셀러 마진 엑셀 (크몽)</b>
+        <span>배달앱·온라인 판매 건당 순이익과 월 정산을 자동으로 정리하는 엑셀 템플릿. 수수료·배달비·광고비를 한 표에서.</span>
+      </a>
+      <a href="/delivery-margin.html">
+        <b>배달·셀러 마진 계산기</b>
+        <span>중개이용료·포장비·재료원가·광고비를 빼고 주문 1건에 실제로 남는 돈을 계산합니다.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark">계</span>생활계산소</a>
+        <p style="margin:0">연말정산·월급·프리랜서 세금을 3분 안에 확인하는 무료 계산기.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/seller-banner-maker.html">860px 배너·표 생성기</a>
+        <a href="/sellermargin/">셀러마진 확장프로그램</a>
+        <a href="https://kmong.com/gig/897378" target="_blank" rel="noopener">배달셀러 마진 엑셀</a>
+        <a href="/delivery-margin.html">배달·셀러 마진</a>
+        <a href="/savings-interest.html">예·적금 이자</a>
+        <a href="/tools/">무료 도구</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/contact.html">문의</a>
+      </div>
+    </div>
+    <p class="footer-note">
+      이 도구의 이미지 생성과 저장은 모두 이용자의 브라우저 안에서만 이루어지며, 입력한 상품 정보는 서버로 전송되거나 저장되지 않습니다.
+      © 2026 생활계산소 · 문의 gsaver123@naver.com
+    </p>
+  </div>
+</footer>
+
+<div class="bm-toast" id="bmToast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   CalcLab Seller — 860px 상세페이지 배너·표 생성기
+   순수 Canvas 2D. 외부 라이브러리 없음.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var W = 860;
+  var PAD = 40;
+  var CW = W - PAD * 2; // 780
+
+  var GUMROAD = {
+    productId: 'kH7YzW8nRnTgFJV-gST3Cg==',
+    url: 'https://meriadol.gumroad.com/l/sellerbanner-pro',
+    verifyUrl: 'https://api.gumroad.com/v2/licenses/verify'
+  };
+
+  var FONT_STACK = "'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Segoe UI', Roboto, sans-serif";
+  function font(weight, size) { return weight + ' ' + size + 'px ' + FONT_STACK; }
+
+  /* ---------------- 기본값 ---------------- */
+  var DEFAULTS = {
+    spec: {
+      badge: 'PRODUCT SPEC',
+      title: '제품 사양 및 옵션',
+      subtitle: '구매 전 아래 항목을 확인해 주세요',
+      cols: ['항목', '내용'],
+      rows: [
+        { cells: ['제품명', '프리미엄 무선 핸드블렌더 HB-900'] },
+        { cells: ['소재', '본체 ABS / 용기 스테인리스 304'] },
+        { cells: ['크기', '본체 Ø58 × 215mm · 용기 500ml'] },
+        { cells: ['무게', '본체 380g (용기 포함 520g)'] },
+        { cells: ['전원', 'USB-C 충전식 5V 2A · 완충 2시간'] },
+        { cells: ['구성품', '본체 · 용기 · 거치대 · USB-C 케이블'] },
+        { cells: ['보증', '구매일로부터 1년 (소모품 제외)'] }
+      ],
+      note: '* 실제 측정 방식에 따라 1~2cm 오차가 있을 수 있습니다.'
+    },
+    shipping: {
+      badge: 'SHIPPING & RETURN',
+      title: '배송 · 교환 · 반품 안내',
+      subtitle: '주문 전 꼭 확인해 주세요',
+      items: [
+        { icon: 'truck', label: '택배사', value: 'CJ대한통운 (우체국 택배로 대체될 수 있습니다)' },
+        { icon: 'clock', label: '출고 마감', value: '평일 오후 2시 이전 결제 건 당일 출고' },
+        { icon: 'map', label: '제주 · 도서산간', value: '추가 배송비 3,000원 (일부 지역 5,000원)' },
+        { icon: 'swap', label: '교환 · 반품 비용', value: '왕복 6,000원 · 상품 하자 시 판매자 부담' },
+        { icon: 'cash', label: '환불 기간', value: '반품 확인 후 영업일 3일 이내 결제 취소' },
+        { icon: 'info', label: '반품 불가', value: '사용 흔적·포장 훼손·구성품 누락 시' }
+      ],
+      note: '수령 후 7일 이내 교환·반품 신청이 가능합니다. 주말·공휴일은 출고되지 않습니다.'
+    },
+    nutrition: {
+      badge: 'PRODUCT INFO',
+      title: '영양성분 · 원산지 · 인증 정보',
+      subtitle: '1회 제공량 기준 · 표시 의무 항목',
+      nutrition: [
+        { name: '열량', amount: '250 kcal', pct: '12%' },
+        { name: '탄수화물', amount: '32 g', pct: '10%' },
+        { name: '당류', amount: '12 g', pct: '12%' },
+        { name: '단백질', amount: '9 g', pct: '16%' },
+        { name: '지방', amount: '8 g', pct: '15%' },
+        { name: '포화지방', amount: '2.5 g', pct: '17%' },
+        { name: '트랜스지방', amount: '0 g', pct: '-' },
+        { name: '콜레스테롤', amount: '15 mg', pct: '5%' },
+        { name: '나트륨', amount: '480 mg', pct: '24%' }
+      ],
+      info: [
+        { label: '원산지', value: '상품별 상세 표기 (국산/수입)' },
+        { label: '제조원', value: '(주)바른푸드 / 충북 청주시 OO로 123' },
+        { label: '유통기한', value: '제조일로부터 12개월 (냉장 0~4℃)' },
+        { label: 'KC 인증번호', value: 'R-2026-0000-0000' },
+        { label: '보관 방법', value: '직사광선을 피해 서늘한 곳에 보관' },
+        { label: '알레르기', value: '우유, 대두, 밀 함유' }
+      ],
+      note: '* 영양성분은 1회 제공량 기준이며 제품과 측정 방법에 따라 달라질 수 있습니다.'
+    },
+    promo: {
+      badge: 'TIME SALE',
+      headline: '신규 회원 15% 할인',
+      sub: '12.14(월) ~ 12.20(일) · 쿠폰코드 WELCOME15',
+      footnote: '1인 1회 사용 · 일부 상품 제외 · 타 쿠폰과 중복 사용 불가',
+      bg: '#101828',
+      accent: '#ffd25f'
+    }
+  };
+
+  /* ---------------- 컬러 프리셋 ---------------- */
+  var THEMES = [
+    { id: 'clean', name: '클린 화이트', pro: false, bg: '#ffffff', surface: '#ffffff', zebra: '#f6f8fc', headFill: '#eef2ff', text: '#14161c', textSoft: '#333b4a', muted: '#626c7f', line: '#e2e7f0', accent: '#3b5bfd', accentSoft: '#eaeefe', accentOn: '#ffffff' },
+    { id: 'gray', name: '소프트 그레이', pro: false, bg: '#f3f4f7', surface: '#ffffff', zebra: '#f7f8fa', headFill: '#eceef3', text: '#111318', textSoft: '#343a46', muted: '#5f6774', line: '#e1e4ea', accent: '#111827', accentSoft: '#e9ebf0', accentOn: '#ffffff' },
+    { id: 'ink', name: '클래식 블랙', pro: false, bg: '#0f1115', surface: '#161a21', zebra: '#1b202a', headFill: '#232a38', text: '#f2f5fa', textSoft: '#d3dae6', muted: '#98a3b6', line: '#2a3140', accent: '#f5c451', accentSoft: '#2a2416', accentOn: '#161a21' },
+    { id: 'naver', name: '네이버 그린', pro: true, bg: '#ffffff', surface: '#ffffff', zebra: '#f2fbf6', headFill: '#e3f8ee', text: '#0e1712', textSoft: '#2f3d36', muted: '#5d6b64', line: '#dfe9e4', accent: '#03a34a', accentSoft: '#e3f8ee', accentOn: '#ffffff' },
+    { id: 'coral', name: '코랄 레드', pro: true, bg: '#fffafa', surface: '#ffffff', zebra: '#fdf3f2', headFill: '#fde8e6', text: '#1a1110', textSoft: '#3d302f', muted: '#6b5c5b', line: '#eedfdd', accent: '#e8453c', accentSoft: '#fde8e6', accentOn: '#ffffff' },
+    { id: 'navy', name: '딥 네이비', pro: true, bg: '#0c1322', surface: '#121c31', zebra: '#16223a', headFill: '#1d2c49', text: '#eef3ff', textSoft: '#cfdaf2', muted: '#93a3c2', line: '#26334d', accent: '#5b8cff', accentSoft: '#1a2742', accentOn: '#08101f' },
+    { id: 'sand', name: '샌드 베이지', pro: true, bg: '#fbf7f0', surface: '#fffdf9', zebra: '#f9f4ea', headFill: '#f3e8d5', text: '#241d14', textSoft: '#463b2c', muted: '#7a6b56', line: '#e9decc', accent: '#a9743f', accentSoft: '#f3e8d5', accentOn: '#ffffff' },
+    { id: 'purple', name: '모던 퍼플', pro: true, bg: '#ffffff', surface: '#ffffff', zebra: '#f8f5ff', headFill: '#efe9ff', text: '#151020', textSoft: '#372f47', muted: '#655c76', line: '#e7e1f4', accent: '#6d43d8', accentSoft: '#efe9ff', accentOn: '#ffffff' },
+    { id: 'mint', name: '민트 다크', pro: true, bg: '#0a1714', surface: '#0f231e', zebra: '#123029', headFill: '#173c33', text: '#eafaf5', textSoft: '#c4e8dc', muted: '#86ad9f', line: '#1d3c34', accent: '#2dd4a7', accentSoft: '#123b31', accentOn: '#04150f' }
+  ];
+
+  var state = {
+    template: 'spec',
+    themeId: 'clean',
+    theme: null,
+    spec: null,
+    shipping: null,
+    nutrition: null,
+    promo: null,
+    scale: 2,
+    watermark: true
+  };
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function assign(dst, src) {
+    if (!src || typeof src !== 'object') return dst;
+    Object.keys(src).forEach(function (k) { dst[k] = src[k]; });
+    return dst;
+  }
+  function themeById(id) {
+    for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i];
+    return THEMES[0];
+  }
+  function applyTheme(id) {
+    var t = themeById(id);
+    state.themeId = t.id;
+    state.theme = clone(t);
+  }
+
+  /* ---------------- 유틸 ---------------- */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function num(v) { var n = parseFloat(String(v).replace(/[^0-9.\-]/g, '')); return isNaN(n) ? 0 : n; }
+  function setPath(path, value) {
+    var parts = path.split('.');
+    var obj = state;
+    for (var i = 0; i < parts.length - 1; i++) {
+      var key = parts[i];
+      if (obj[key] == null) obj[key] = /^\d+$/.test(parts[i + 1]) ? [] : {};
+      obj = obj[key];
+    }
+    obj[parts[parts.length - 1]] = value;
+  }
+  function getPath(path) {
+    var parts = path.split('.'), obj = state;
+    for (var i = 0; i < parts.length; i++) { if (obj == null) return undefined; obj = obj[parts[i]]; }
+    return obj;
+  }
+  function withAlpha(hex, a) {
+    var h = String(hex || '#000').replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var r = parseInt(h.substr(0, 2), 16) || 0, g = parseInt(h.substr(2, 2), 16) || 0, b = parseInt(h.substr(4, 2), 16) || 0;
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+  }
+  function isLight(hex) {
+    var h = String(hex || '#000').replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var r = parseInt(h.substr(0, 2), 16) / 255, g = parseInt(h.substr(2, 2), 16) / 255, b = parseInt(h.substr(4, 2), 16) / 255;
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) > 0.62;
+  }
+  function roundRect(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  var mcanvas = document.createElement('canvas');
+  mcanvas.width = 20; mcanvas.height = 20;
+  var mctx = mcanvas.getContext('2d');
+  mctx.textBaseline = 'top';
+
+  function wrap(ctx, text, maxW) {
+    text = String(text == null ? '' : text);
+    var out = [];
+    text.split('\n').forEach(function (par) {
+      var line = '';
+      var chars = Array.from(par);
+      for (var i = 0; i < chars.length; i++) {
+        var ch = chars[i];
+        var test = line + ch;
+        if (ctx.measureText(test).width > maxW && line) {
+          var sp = line.lastIndexOf(' ');
+          if (sp > 0 && ctx.measureText(line.slice(0, sp)).width > maxW * 0.45) {
+            out.push(line.slice(0, sp));
+            line = line.slice(sp + 1) + ch;
+          } else {
+            out.push(line);
+            line = ch;
+          }
+        } else {
+          line = test;
+        }
+      }
+      out.push(line);
+    });
+    return out.length ? out : [''];
+  }
+
+  /* 아이콘 (24x24 좌표계) */
+  function icon(ctx, name, x, y, size, color) {
+    var k = size / 24;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(k, k);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (name === 'truck') {
+      ctx.strokeRect(2, 7, 11, 9);
+      ctx.beginPath();
+      ctx.moveTo(13, 10); ctx.lineTo(17, 10); ctx.lineTo(21, 14); ctx.lineTo(21, 16); ctx.lineTo(13, 16);
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(6.5, 18.5, 1.7, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(17.5, 18.5, 1.7, 0, Math.PI * 2); ctx.stroke();
+    } else if (name === 'clock') {
+      ctx.beginPath(); ctx.arc(12, 12, 8.6, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(12, 7.2); ctx.lineTo(12, 12.2); ctx.lineTo(15.8, 14.2); ctx.stroke();
+    } else if (name === 'map') {
+      ctx.beginPath();
+      ctx.moveTo(12, 21.2);
+      ctx.quadraticCurveTo(4.4, 13.2, 12, 3.4);
+      ctx.quadraticCurveTo(19.6, 13.2, 12, 21.2);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(12, 10, 2.7, 0, Math.PI * 2); ctx.stroke();
+    } else if (name === 'swap') {
+      ctx.beginPath(); ctx.moveTo(3.2, 8.6); ctx.lineTo(19, 8.6); ctx.moveTo(15.4, 5.4); ctx.lineTo(19, 8.6); ctx.lineTo(15.4, 11.8); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(20.8, 15.4); ctx.lineTo(5, 15.4); ctx.moveTo(8.6, 12.2); ctx.lineTo(5, 15.4); ctx.lineTo(8.6, 18.6); ctx.stroke();
+    } else if (name === 'cash') {
+      ctx.strokeRect(2.5, 6.5, 19, 11);
+      ctx.beginPath(); ctx.arc(12, 12, 2.6, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(6.5, 9.5); ctx.lineTo(6.5, 9.6); ctx.moveTo(17.5, 14.4); ctx.lineTo(17.5, 14.5); ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.arc(12, 12, 8.6, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(12, 11); ctx.lineTo(12, 16.4); ctx.stroke();
+      ctx.beginPath(); ctx.arc(12, 7.6, 1, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  /* ---------------- 공통 헤더 ---------------- */
+  function planHeader(d) {
+    var badge = (d.badge || '').trim();
+    var badgeW = 0;
+    if (badge) { mctx.font = font(800, 12.5); badgeW = mctx.measureText(badge.toUpperCase()).width + 30; }
+    var title = (d.title || '').trim() || ' ';
+    mctx.font = font(800, 34);
+    var titleLines = wrap(mctx, title, CW - 120);
+    var subLines = [];
+    if ((d.subtitle || '').trim()) {
+      mctx.font = font(500, 16);
+      subLines = wrap(mctx, d.subtitle, CW - 60);
+    }
+    var h = 34;
+    if (badge) h += 26 + 16;
+    h += titleLines.length * 42;
+    if (subLines.length) h += 10 + subLines.length * 24;
+    return { badge: badge, badgeW: badgeW, titleLines: titleLines, subLines: subLines, h: h };
+  }
+
+  function drawHeader(ctx, d, hp, t) {
+    var y = 34;
+    if (hp.badge) {
+      roundRect(ctx, PAD, y, hp.badgeW, 26, 13);
+      ctx.fillStyle = t.accentSoft; ctx.fill();
+      ctx.fillStyle = t.accent;
+      ctx.font = font(800, 12.5);
+      ctx.textAlign = 'center';
+      ctx.fillText(hp.badge.toUpperCase(), PAD + hp.badgeW / 2, y + 6.5);
+      ctx.textAlign = 'left';
+      y += 26 + 16;
+    }
+    ctx.fillStyle = t.text;
+    ctx.font = font(800, 34);
+    hp.titleLines.forEach(function (line) { ctx.fillText(line, PAD, y); y += 42; });
+    if (hp.subLines.length) {
+      y += 10;
+      ctx.fillStyle = t.muted;
+      ctx.font = font(500, 16);
+      hp.subLines.forEach(function (line) { ctx.fillText(line, PAD, y); y += 24; });
+    }
+  }
+
+  function drawWatermark(ctx, h, t) {
+    if (!state.watermark) return;
+    var y = h - 27;
+    ctx.font = font(600, 12);
+    var label = 'Made with CalcLab Seller';
+    var w = ctx.measureText(label).width;
+    var x = W - PAD - w;
+    ctx.fillStyle = withAlpha(t.muted, 0.85);
+    roundRect(ctx, x - 16, y + 2, 9, 9, 2.5);
+    ctx.fill();
+    ctx.textAlign = 'left';
+    ctx.fillText(label, x, y);
+  }
+
+  function drawNote(ctx, lines, y, t, x, width, align) {
+    if (!lines || !lines.length) return y;
+    ctx.fillStyle = t.muted;
+    ctx.font = font(500, 14);
+    ctx.textAlign = align || 'left';
+    var cx = align === 'right' ? (x + width) : x;
+    lines.forEach(function (line) { ctx.fillText(line, cx, y); y += 21; });
+    ctx.textAlign = 'left';
+    return y;
+  }
+
+  /* ---------------- 1. 스펙 비교표 ---------------- */
+  function planSpec() {
+    var d = state.spec, t = state.theme;
+    var hp = planHeader(d);
+    var n = Math.max(2, d.cols.length);
+    var labelW = n >= 3 ? 176 : 224;
+    var valW = (CW - labelW) / (n - 1);
+    var rows = (d.rows || []).map(function (r) {
+      var lines = [];
+      for (var i = 0; i < n; i++) {
+        mctx.font = i === 0 ? font(700, 19) : font(500, 18);
+        lines.push(wrap(mctx, (r.cells && r.cells[i]) || '', (i === 0 ? labelW : valW) - 40));
+      }
+      var maxLines = 1;
+      lines.forEach(function (l) { if (l.length > maxLines) maxLines = l.length; });
+      return { lines: lines, h: 56 + (maxLines - 1) * 26 };
+    });
+    var headH = 48;
+    var tableH = headH + (rows.length ? rows.reduce(function (a, r) { return a + r.h; }, 0) : 60);
+    var noteLines = [];
+    if ((d.note || '').trim()) { mctx.font = font(500, 14); noteLines = wrap(mctx, d.note, CW - 6); }
+    var top = hp.h + 26;
+    var noteH = noteLines.length ? 16 + noteLines.length * 21 : 0;
+    var h = top + tableH + noteH + 34 + 14;
+
+    return {
+      h: h,
+      draw: function (ctx) {
+        ctx.fillStyle = t.bg; ctx.fillRect(0, 0, W, h);
+        drawHeader(ctx, d, hp, t);
+        var ty = top;
+        roundRect(ctx, PAD, ty, CW, tableH, 16);
+        ctx.save();
+        ctx.clip();
+        ctx.fillStyle = t.surface; ctx.fillRect(PAD, ty, CW, tableH);
+        ctx.fillStyle = t.headFill; ctx.fillRect(PAD, ty, CW, headH);
+        ctx.fillStyle = t.muted; ctx.font = font(700, 14);
+        ctx.fillText(d.cols[0] || '항목', PAD + 20, ty + 16);
+        for (var i = 1; i < n; i++) {
+          ctx.fillText(d.cols[i] || '', PAD + labelW + 20 + (i - 1) * valW, ty + 16);
+        }
+        var ry = ty + headH;
+        if (!rows.length) {
+          ctx.fillStyle = t.muted; ctx.font = font(500, 16);
+          ctx.fillText('행을 추가해 내용을 입력하세요.', PAD + 20, ry + 20);
+        }
+        rows.forEach(function (r, ri) {
+          if (ri % 2 === 1) { ctx.fillStyle = t.zebra; ctx.fillRect(PAD, ry, CW, r.h); }
+          var i0 = r.lines[0];
+          ctx.fillStyle = t.text; ctx.font = font(700, 19);
+          var y0 = ry + (r.h - i0.length * 26) / 2 + 2;
+          i0.forEach(function (l) { ctx.fillText(l, PAD + 20, y0); y0 += 26; });
+          for (var c = 1; c < n; c++) {
+            var lc = r.lines[c];
+            ctx.fillStyle = t.textSoft; ctx.font = font(500, 18);
+            var vx = PAD + labelW + 20 + (c - 1) * valW;
+            var vy = ry + (r.h - lc.length * 26) / 2 + 3;
+            lc.forEach(function (l) { ctx.fillText(l, vx, vy); vy += 26; });
+          }
+          ry += r.h;
+          if (ri < rows.length - 1) { ctx.fillStyle = t.line; ctx.fillRect(PAD, ry - 1, CW, 1); }
+        });
+        ctx.restore();
+        roundRect(ctx, PAD, ty, CW, tableH, 16);
+        ctx.strokeStyle = t.line; ctx.lineWidth = 1.5; ctx.stroke();
+        drawNote(ctx, noteLines, ty + tableH + 16, t, PAD, CW);
+        drawWatermark(ctx, h, t);
+      }
+    };
+  }
+
+  /* ---------------- 2. 배송·교환 안내 ---------------- */
+  function planShip() {
+    var d = state.shipping, t = state.theme;
+    var hp = planHeader(d);
+    var gap = 14, cw = (CW - gap) / 2;
+    var items = d.items || [];
+    var cells = items.map(function (it) {
+      mctx.font = font(600, 17);
+      var lines = wrap(mctx, it.value || '', cw - 40 - 58);
+      var contentH = Math.max(40, 22 + lines.length * 25);
+      return { item: it, lines: lines, h: 20 + contentH + 20 };
+    });
+    var rowHs = [];
+    for (var i = 0; i < cells.length; i += 2) rowHs.push(Math.max(cells[i].h, cells[i + 1] ? cells[i + 1].h : 0));
+    var gridH = rowHs.reduce(function (a, b) { return a + b; }, 0) + gap * Math.max(0, rowHs.length - 1);
+    var noteLines = [];
+    if ((d.note || '').trim()) { mctx.font = font(500, 14.5); noteLines = wrap(mctx, d.note, CW - 40); }
+    var noteH = noteLines.length ? 18 + noteLines.length * 21 + 30 : 0;
+    var top = hp.h + 28;
+    var h = top + Math.max(gridH, 120) + noteH + 34 + 14;
+
+    return {
+      h: h,
+      draw: function (ctx) {
+        ctx.fillStyle = t.bg; ctx.fillRect(0, 0, W, h);
+        drawHeader(ctx, d, hp, t);
+        var y = top;
+        if (!cells.length) {
+          ctx.fillStyle = t.muted; ctx.font = font(500, 16);
+          ctx.fillText('안내 항목을 추가해 주세요.', PAD, y);
+        }
+        for (var ri = 0; ri < rowHs.length; ri++) {
+          for (var ci = 0; ci < 2; ci++) {
+            var idx = ri * 2 + ci;
+            var cell = cells[idx];
+            if (!cell) continue;
+            var x = PAD + ci * (cw + gap);
+            roundRect(ctx, x, y, cw, rowHs[ri], 16);
+            ctx.fillStyle = t.surface; ctx.fill();
+            ctx.strokeStyle = t.line; ctx.lineWidth = 1.5; ctx.stroke();
+            roundRect(ctx, x + 20, y + 20, 40, 40, 12);
+            ctx.fillStyle = t.accentSoft; ctx.fill();
+            icon(ctx, cell.item.icon || 'info', x + 30, y + 30, 20, t.accent);
+            var tx = x + 20 + 40 + 16;
+            ctx.fillStyle = t.muted; ctx.font = font(700, 13);
+            ctx.fillText(cell.item.label || '', tx, y + 21);
+            ctx.fillStyle = t.text; ctx.font = font(600, 17);
+            var vy = y + 24 + 20;
+            cell.lines.forEach(function (l) { ctx.fillText(l, tx, vy); vy += 25; });
+          }
+          y += rowHs[ri] + gap;
+        }
+        if (noteLines.length) {
+          y += 4;
+          roundRect(ctx, PAD, y, CW, noteLines.length * 21 + 30, 12);
+          ctx.fillStyle = t.accentSoft; ctx.fill();
+          ctx.fillStyle = t.accent; ctx.font = font(500, 14.5);
+          var ny = y + 15;
+          noteLines.forEach(function (l) { ctx.fillText(l, PAD + 20, ny); ny += 21; });
+        }
+        drawWatermark(ctx, h, t);
+      }
+    };
+  }
+
+  /* ---------------- 3. 영양성분·원산지/KC ---------------- */
+  function planNutri() {
+    var d = state.nutrition, t = state.theme;
+    var hp = planHeader(d);
+    var gap = 20, lw = 468, rw = CW - lw - gap;
+    var headH = 44, rowMin = 38;
+    var nRows = d.nutrition || [];
+    var lH = headH;
+    var rowPlans = nRows.map(function (r) {
+      mctx.font = font(500, 15.5);
+      var lines = wrap(mctx, r.amount || '', 132);
+      var hh = Math.max(rowMin, lines.length * 21 + 16);
+      lH += hh;
+      return { lines: lines, h: hh };
+    });
+    var infoLines = (d.info || []).map(function (it) {
+      mctx.font = font(500, 14.5);
+      return { label: it.label || '', lines: wrap(mctx, it.value || '', rw - 40) };
+    });
+    var rH = 34;
+    infoLines.forEach(function (it) { rH += 20 + Math.max(1, it.lines.length) * 21 + 15; });
+    rH += 8;
+    var bodyH = Math.max(lH, rH);
+    var noteLines = [];
+    if ((d.note || '').trim()) { mctx.font = font(500, 14); noteLines = wrap(mctx, d.note, CW - 6); }
+    var noteH = noteLines.length ? 16 + noteLines.length * 21 : 0;
+    var top = hp.h + 26;
+    var h = top + bodyH + noteH + 34 + 14;
+
+    return {
+      h: h,
+      draw: function (ctx) {
+        ctx.fillStyle = t.bg; ctx.fillRect(0, 0, W, h);
+        drawHeader(ctx, d, hp, t);
+        var y = top;
+        /* 왼쪽: 영양성분표 */
+        roundRect(ctx, PAD, y, lw, lH, 16);
+        ctx.save();
+        ctx.clip();
+        ctx.fillStyle = t.surface; ctx.fillRect(PAD, y, lw, lH);
+        ctx.fillStyle = t.headFill; ctx.fillRect(PAD, y, lw, headH);
+        ctx.fillStyle = t.muted; ctx.font = font(700, 13.5);
+        ctx.fillText('영양성분', PAD + 20, y + 15);
+        ctx.fillText('함량', PAD + lw - 190, y + 15);
+        ctx.textAlign = 'right';
+        ctx.fillText('% 기준치', PAD + lw - 20, y + 15);
+        ctx.textAlign = 'left';
+        var ry = y + headH;
+        rowPlans.forEach(function (rp, i) {
+          if (i % 2 === 1) { ctx.fillStyle = t.zebra; ctx.fillRect(PAD, ry, lw, rp.h); }
+          ctx.fillStyle = t.text; ctx.font = font(600, 15.5);
+          ctx.fillText(nRows[i].name || '', PAD + 20, ry + (rp.h - 21) / 2);
+          ctx.fillStyle = t.textSoft; ctx.font = font(500, 15.5);
+          ctx.fillText(rp.lines[0] || '', PAD + lw - 190, ry + (rp.h - 21) / 2);
+          ctx.fillStyle = t.muted; ctx.font = font(500, 14.5);
+          ctx.textAlign = 'right';
+          ctx.fillText(nRows[i].pct || '-', PAD + lw - 20, ry + (rp.h - 21) / 2);
+          ctx.textAlign = 'left';
+          ry += rp.h;
+          if (i < rowPlans.length - 1) { ctx.fillStyle = t.line; ctx.fillRect(PAD + 20, ry - 1, lw - 40, 1); }
+        });
+        ctx.restore();
+        roundRect(ctx, PAD, y, lw, lH, 16);
+        ctx.strokeStyle = t.line; ctx.lineWidth = 1.5; ctx.stroke();
+
+        /* 오른쪽: 원산지·인증 */
+        var rx = PAD + lw + gap;
+        roundRect(ctx, rx, y, rw, rH, 16);
+        ctx.save();
+        ctx.clip();
+        ctx.fillStyle = t.surface; ctx.fillRect(rx, y, rw, rH);
+        ctx.fillStyle = t.accent; ctx.font = font(800, 12.5);
+        ctx.fillText('원산지 · 인증 정보', rx + 20, y + 16);
+        var iy = y + 34;
+        infoLines.forEach(function (it, i) {
+          ctx.fillStyle = t.muted; ctx.font = font(700, 12.5);
+          ctx.fillText(it.label, rx + 20, iy);
+          ctx.fillStyle = t.text; ctx.font = font(500, 14.5);
+          var vy = iy + 20;
+          it.lines.forEach(function (l) { ctx.fillText(l, rx + 20, vy); vy += 21; });
+          iy = vy + 15;
+          if (i < infoLines.length - 1) { ctx.fillStyle = t.line; ctx.fillRect(rx + 20, iy - 9, rw - 40, 1); }
+        });
+        ctx.restore();
+        roundRect(ctx, rx, y, rw, rH, 16);
+        ctx.strokeStyle = t.line; ctx.lineWidth = 1.5; ctx.stroke();
+
+        drawNote(ctx, noteLines, y + bodyH + 16, t, PAD, CW);
+        drawWatermark(ctx, h, t);
+      }
+    };
+  }
+
+  /* ---------------- 4. 할인 띠배너 ---------------- */
+  function planPromo() {
+    var d = state.promo;
+    var light = isLight(d.bg);
+    var ink = light ? '#14161c' : '#ffffff';
+    var accentInk = isLight(d.accent) ? '#14161c' : '#ffffff';
+    mctx.font = font(800, 46);
+    var headLines = wrap(mctx, (d.headline || '').trim() || ' ', CW - 180);
+    var subLines = [];
+    if ((d.sub || '').trim()) { mctx.font = font(500, 19); subLines = wrap(mctx, d.sub, CW - 200); }
+    mctx.font = font(800, 12.5);
+    var badge = (d.badge || '').trim().toUpperCase();
+    var badgeW = badge ? mctx.measureText(badge).width + 34 : 0;
+    var footLines = [];
+    if ((d.footnote || '').trim()) { mctx.font = font(500, 13.5); footLines = wrap(mctx, d.footnote, CW - 120); }
+
+    var h = 44 + (badge ? 30 + 20 : 0) + headLines.length * 56 + (subLines.length ? 16 + subLines.length * 30 : 0) + 40 + footLines.length * 20 + 44;
+    if (state.watermark) h += 0;
+
+    return {
+      h: h,
+      draw: function (ctx) {
+        ctx.fillStyle = d.bg; ctx.fillRect(0, 0, W, h);
+        /* 장식 */
+        ctx.save();
+        ctx.globalAlpha = 0.13;
+        ctx.fillStyle = d.accent;
+        ctx.beginPath(); ctx.arc(W - 60, 20, 190, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(W - 210, h - 10, 120, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        ctx.save();
+        ctx.globalAlpha = 0.10;
+        ctx.strokeStyle = d.accent; ctx.lineWidth = 12;
+        for (var s = 0; s < 4; s++) {
+          var sx = W - 330 + s * 46;
+          ctx.beginPath(); ctx.moveTo(sx, h); ctx.lineTo(sx + 90, 0); ctx.stroke();
+        }
+        ctx.restore();
+        ctx.fillStyle = d.accent;
+        ctx.fillRect(0, 0, 12, h);
+
+        var y = 44;
+        if (badge) {
+          roundRect(ctx, PAD, y, badgeW, 30, 15);
+          ctx.fillStyle = d.accent; ctx.fill();
+          ctx.fillStyle = accentInk; ctx.font = font(800, 12.5);
+          ctx.textAlign = 'center';
+          ctx.fillText(badge, PAD + badgeW / 2, y + 8);
+          ctx.textAlign = 'left';
+          y += 30 + 20;
+        }
+        ctx.fillStyle = ink; ctx.font = font(800, 46);
+        headLines.forEach(function (l) { ctx.fillText(l, PAD, y); y += 56; });
+        if (subLines.length) {
+          y += 16;
+          ctx.fillStyle = withAlpha(ink, 0.86); ctx.font = font(500, 19);
+          subLines.forEach(function (l) { ctx.fillText(l, PAD, y); y += 30; });
+        }
+        var fy = h - 44 - (footLines.length - 1) * 20;
+        if (footLines.length) {
+          ctx.fillStyle = withAlpha(ink, 0.6); ctx.font = font(500, 13.5);
+          footLines.forEach(function (l) { ctx.fillText(l, PAD, fy); fy += 20; });
+        }
+        if (state.watermark) {
+          ctx.font = font(600, 12);
+          var label = 'Made with CalcLab Seller';
+          var tw = ctx.measureText(label).width;
+          ctx.fillStyle = withAlpha(ink, 0.45);
+          ctx.fillText(label, W - PAD - tw, h - 26);
+        }
+      }
+    };
+  }
+
+  var PLANNERS = { spec: planSpec, shipping: planShip, nutrition: planNutri, promo: planPromo };
+  var TITLES = { spec: '스펙 비교표', shipping: '배송·교환 안내', nutrition: '영양성분·인증', promo: '할인 띠배너' };
+
+  /* ---------------- 렌더 ---------------- */
+  var canvas = document.getElementById('bmCanvas');
+  var paintTimer = null;
+
+  function planFor(key) {
+    var prevT = state.template;
+    state.template = key;
+    var p = PLANNERS[key]();
+    state.template = prevT;
+    return p;
+  }
+
+  function paint() {
+    try {
+      var plan = PLANNERS[state.template]();
+      canvas.width = Math.round(W * state.scale);
+      canvas.height = Math.round(plan.h * state.scale);
+      var ctx = canvas.getContext('2d');
+      ctx.scale(state.scale, state.scale);
+      ctx.textBaseline = 'top';
+      plan.draw(ctx);
+      document.getElementById('bmDims').textContent =
+        '860 × ' + plan.h + 'px · 저장 ' + Math.round(W * state.scale) + ' × ' + Math.round(plan.h * state.scale) + 'px';
+      canvas.setAttribute('data-h', String(plan.h));
+    } catch (e) {
+      console.error(e);
+    }
+  }
+  function schedulePaint() {
+    if (paintTimer) clearTimeout(paintTimer);
+    paintTimer = setTimeout(paint, 70);
+  }
+
+  function buildCanvas(key) {
+    var plan = planFor(key);
+    var c = document.createElement('canvas');
+    c.width = Math.round(W * state.scale);
+    c.height = Math.round(plan.h * state.scale);
+    var ctx = c.getContext('2d');
+    ctx.scale(state.scale, state.scale);
+    ctx.textBaseline = 'top';
+    plan.draw(ctx);
+    return c;
+  }
+
+  /* ---------------- 폼 ---------------- */
+  var form = document.getElementById('bmForm');
+
+  function tfield(label, k, val, hint) {
+    return '<label class="field"><span class="label">' + label +
+      (hint ? '<span class="hint">' + hint + '</span>' : '') +
+      '</span><span class="input-wrap"><input data-k="' + k + '" type="text" value="' + esc(val) + '"></span></label>';
+  }
+  function tfieldWide(label, k, val) {
+    return '<label class="field wide"><span class="label">' + label +
+      '</span><span class="input-wrap"><input data-k="' + k + '" type="text" value="' + esc(val) + '"></span></label>';
+  }
+  function areaField(label, k, val) {
+    return '<label class="field wide" style="margin-top:12px"><span class="label">' + label +
+      '</span><textarea class="bm-area" data-k="' + k + '">' + esc(val) + '</textarea></label>';
+  }
+
+  function formSpec() {
+    var d = state.spec;
+    var n = d.cols.length;
+    var out = '<div class="field-grid">' + tfield('상단 배지', 'spec.badge', d.badge) + tfield('제목', 'spec.title', d.title) + '</div>' +
+      '<div class="field-grid" style="margin-top:10px">' + tfieldWide('부제', 'spec.subtitle', d.subtitle) + '</div>';
+
+    out += '<div class="bm-sect"><div class="bm-sect-head"><span>표 구성</span>' +
+      '<select class="bm-select" data-k="spec.colCount" style="width:auto;padding:5px 8px;font-size:.76rem">' +
+      '<option value="2"' + (n === 2 ? ' selected' : '') + '>2열 · 항목/내용</option>' +
+      '<option value="3"' + (n === 3 ? ' selected' : '') + '>3열 · 옵션 비교</option>' +
+      '</select></div><div class="field-grid">';
+    for (var i = 0; i < n; i++) out += tfield(i === 0 ? '첫 열 이름' : (n === 3 && i === 1 ? '2번째 열' : '열 이름'), 'spec.cols.' + i, d.cols[i]);
+    out += '</div></div>';
+
+    out += '<div class="bm-sect"><div class="bm-sect-head"><span>행 ' + d.rows.length + '개</span>' +
+      '<button class="bm-btn-xs" type="button" data-add="spec">+ 행 추가</button></div><div class="bm-rows">';
+    if (!d.rows.length) out += '<p class="bm-empty">행이 없습니다. ‘+ 행 추가’를 눌러 시작하세요.</p>';
+    d.rows.forEach(function (r, ri) {
+      out += '<div class="bm-row ' + (n === 3 ? 'c3' : 'c2') + '">';
+      for (var ci = 0; ci < n; ci++) {
+        out += '<input class="bm-input" data-k="spec.rows.' + ri + '.cells.' + ci + '" value="' + esc(r.cells[ci] || '') +
+          '" placeholder="' + (ci === 0 ? '항목' : '내용') + '">';
+      }
+      out += '<button class="bm-del" type="button" data-del="spec" data-i="' + ri + '" title="행 삭제">✕</button></div>';
+    });
+    out += '</div></div>';
+    out += areaField('하단 안내 문구', 'spec.note', d.note);
+    return out;
+  }
+
+  function formShipping() {
+    var d = state.shipping;
+    var out = '<div class="field-grid">' + tfield('상단 배지', 'shipping.badge', d.badge) + tfield('제목', 'shipping.title', d.title) + '</div>' +
+      '<div class="field-grid" style="margin-top:10px">' + tfieldWide('부제', 'shipping.subtitle', d.subtitle) + '</div>';
+    out += '<div class="bm-sect"><div class="bm-sect-head"><span>안내 항목 ' + d.items.length + '개</span>' +
+      '<button class="bm-btn-xs" type="button" data-add="shipping">+ 항목 추가</button></div><div class="bm-rows">';
+    var icons = [['truck', '택배'], ['clock', '시간'], ['map', '지역'], ['swap', '교환'], ['cash', '환불'], ['info', '안내']];
+    d.items.forEach(function (it, i) {
+      out += '<div class="bm-row i4">' +
+        '<select class="bm-select" data-k="shipping.items.' + i + '.icon">' +
+        icons.map(function (ic) { return '<option value="' + ic[0] + '"' + (it.icon === ic[0] ? ' selected' : '') + '>' + ic[1] + '</option>'; }).join('') +
+        '</select>' +
+        '<input class="bm-input" data-k="shipping.items.' + i + '.label" value="' + esc(it.label) + '" placeholder="항목명">' +
+        '<input class="bm-input" data-k="shipping.items.' + i + '.value" value="' + esc(it.value) + '" placeholder="내용">' +
+        '<button class="bm-del" type="button" data-del="shipping" data-i="' + i + '">✕</button></div>';
+    });
+    out += '</div></div>';
+    out += areaField('하단 안내 문구', 'shipping.note', d.note);
+    return out;
+  }
+
+  function formNutrition() {
+    var d = state.nutrition;
+    var out = '<div class="field-grid">' + tfield('상단 배지', 'nutrition.badge', d.badge) + tfield('제목', 'nutrition.title', d.title) + '</div>' +
+      '<div class="field-grid" style="margin-top:10px">' + tfieldWide('부제', 'nutrition.subtitle', d.subtitle) + '</div>';
+
+    out += '<div class="bm-sect"><div class="bm-sect-head"><span>영양성분 ' + d.nutrition.length + '행</span>' +
+      '<button class="bm-btn-xs" type="button" data-add="nutrition">+ 행 추가</button></div><div class="bm-rows">';
+    d.nutrition.forEach(function (r, i) {
+      out += '<div class="bm-row n4">' +
+        '<input class="bm-input" data-k="nutrition.nutrition.' + i + '.name" value="' + esc(r.name) + '" placeholder="영양성분">' +
+        '<input class="bm-input" data-k="nutrition.nutrition.' + i + '.amount" value="' + esc(r.amount) + '" placeholder="함량">' +
+        '<input class="bm-input" data-k="nutrition.nutrition.' + i + '.pct" value="' + esc(r.pct) + '" placeholder="%">' +
+        '<button class="bm-del" type="button" data-del="nutrition" data-i="' + i + '">✕</button></div>';
+    });
+    out += '</div></div>';
+
+    out += '<div class="bm-sect"><div class="bm-sect-head"><span>원산지 · 인증 ' + d.info.length + '항목</span>' +
+      '<button class="bm-btn-xs" type="button" data-add="nutritionInfo">+ 항목 추가</button></div><div class="bm-rows">';
+    d.info.forEach(function (r, i) {
+      out += '<div class="bm-row i4">' +
+        '<input class="bm-input" data-k="nutrition.info.' + i + '.label" value="' + esc(r.label) + '" placeholder="항목">' +
+        '<input class="bm-input" data-k="nutrition.info.' + i + '.value" value="' + esc(r.value) + '" placeholder="내용">' +
+        '<button class="bm-del" type="button" data-del="nutritionInfo" data-i="' + i + '">✕</button></div>';
+    });
+    out += '</div></div>';
+    out += areaField('하단 안내 문구', 'nutrition.note', d.note);
+    return out;
+  }
+
+  function formPromo() {
+    var d = state.promo;
+    var bgPresets = ['#101828', '#1f2937', '#7f1d1d', '#0b3d2e', '#4c1d95', '#ffffff', '#fef3c7', '#e11d48'];
+    var acPresets = ['#ffd25f', '#ffffff', '#5b8cff', '#2dd4a7', '#ff8a3d', '#e8453c', '#14161c', '#03c34f'];
+    var out = '<div class="field-grid">' + tfield('상단 배지', 'promo.badge', d.badge) + tfieldWide('헤드라인', 'promo.headline', d.headline) + '</div>' +
+      '<div class="field-grid" style="margin-top:10px">' + tfieldWide('서브 문구', 'promo.sub', d.sub) + '</div>' +
+      '<div class="field-grid" style="margin-top:10px">' + tfieldWide('하단 유의사항', 'promo.footnote', d.footnote) + '</div>';
+
+    out += '<div class="bm-sect"><div class="bm-sect-head"><span>배너 색상</span></div>' +
+      '<div class="bm-colorpick">' +
+      '<label>배경 <input type="color" data-k="promo.bg" value="' + esc(d.bg) + '"></label>' +
+      '<label>강조 <input type="color" data-k="promo.accent" value="' + esc(d.accent) + '"></label>' +
+      '</div>' +
+      '<div class="bm-chipbar">' + bgPresets.map(function (c) { return '<button class="bm-chip" type="button" data-color="promo.bg" data-val="' + c + '" style="background:' + c + '" title="' + c + '"></button>'; }).join('') + '</div>' +
+      '<div class="bm-chipbar">' + acPresets.map(function (c) { return '<button class="bm-chip" type="button" data-color="promo.accent" data-val="' + c + '" style="background:' + c + '" title="' + c + '"></button>'; }).join('') + '</div>' +
+      '</div>';
+    return out;
+  }
+
+  var FORM_BUILD = { spec: formSpec, shipping: formShipping, nutrition: formNutrition, promo: formPromo };
+
+  function renderForm() {
+    form.innerHTML = FORM_BUILD[state.template]();
+    document.getElementById('bmFormTitle').textContent = TITLES[state.template];
+    document.getElementById('bmPreviewTitle').textContent = TITLES[state.template] + ' 미리보기';
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  form.addEventListener('input', function (e) {
+    var el = e.target;
+    var k = el.getAttribute('data-k');
+    if (!k) return;
+    if (el.tagName === 'SELECT' && k === 'spec.colCount') return;
+    setPath(k, el.value);
+    schedulePaint();
+    saveDraft();
+  });
+  form.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el.getAttribute('data-k') === 'spec.colCount') {
+      var n = parseInt(el.value, 10) === 3 ? 3 : 2;
+      var cols = state.spec.cols.slice(0, n);
+      while (cols.length < n) cols.push(n === 3 ? (cols.length === 1 ? '기본형' : '프리미엄') : '내용');
+      state.spec.cols = cols;
+      state.spec.rows = state.spec.rows.map(function (r) {
+        var cells = r.cells.slice(0, n);
+        while (cells.length < n) cells.push('');
+        return { cells: cells };
+      });
+      renderForm();
+      paint();
+      saveDraft();
+    }
+  });
+  form.addEventListener('click', function (e) {
+    var addBtn = e.target.closest('[data-add]');
+    if (addBtn) {
+      var kind = addBtn.getAttribute('data-add');
+      if (kind === 'spec') {
+        var n = state.spec.cols.length;
+        var cells = [];
+        for (var i = 0; i < n; i++) cells.push('');
+        state.spec.rows.push({ cells: cells });
+      } else if (kind === 'shipping') {
+        state.shipping.items.push({ icon: 'info', label: '새 항목', value: '' });
+      } else if (kind === 'nutrition') {
+        state.nutrition.nutrition.push({ name: '', amount: '', pct: '' });
+      } else if (kind === 'nutritionInfo') {
+        state.nutrition.info.push({ label: '', value: '' });
+      }
+      renderForm();
+      paint();
+      saveDraft();
+      return;
+    }
+    var delBtn = e.target.closest('[data-del]');
+    if (delBtn) {
+      var dkind = delBtn.getAttribute('data-del');
+      var idx = parseInt(delBtn.getAttribute('data-i'), 10);
+      if (dkind === 'spec') state.spec.rows.splice(idx, 1);
+      if (dkind === 'shipping') state.shipping.items.splice(idx, 1);
+      if (dkind === 'nutrition') state.nutrition.nutrition.splice(idx, 1);
+      if (dkind === 'nutritionInfo') state.nutrition.info.splice(idx, 1);
+      renderForm();
+      paint();
+      saveDraft();
+      return;
+    }
+    var chip = e.target.closest('[data-color]');
+    if (chip) {
+      var path = chip.getAttribute('data-color');
+      setPath(path, chip.getAttribute('data-val'));
+      renderForm();
+      paint();
+      saveDraft();
+    }
+  });
+
+  /* 탭 */
+  var tabs = document.querySelectorAll('.bm-tab');
+  function selectTemplate(key) {
+    state.template = key;
+    tabs.forEach(function (tb) {
+      var on = tb.getAttribute('data-tpl') === key;
+      tb.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    renderForm();
+    paint();
+    saveDraft();
+  }
+  tabs.forEach(function (tb) {
+    tb.addEventListener('click', function () { selectTemplate(tb.getAttribute('data-tpl')); });
+  });
+
+  /* 초기화 */
+  document.getElementById('bmReset').addEventListener('click', function () {
+    var key = state.template;
+    state[key] = clone(DEFAULTS[key]);
+    renderForm();
+    paint();
+    saveDraft();
+    notify(TITLES[key] + ' 템플릿을 처음 상태로 되돌렸습니다.');
+  });
+
+  /* 컬러 프리셋 */
+  function renderThemes() {
+    var box = document.getElementById('bmThemes');
+    box.innerHTML = THEMES.map(function (t) {
+      var locked = t.pro && !isPro();
+      return '<button class="bm-sw' + (locked ? ' locked' : '') + '" type="button" data-theme="' + t.id + '" aria-pressed="' +
+        (state.themeId === t.id ? 'true' : 'false') + '" title="' + t.name + (locked ? ' (Pro)' : '') + '">' +
+        (t.pro ? '<span class="lk">PRO</span>' : '') +
+        '<span class="dots"><span class="dot" style="background:' + t.bg + '"></span><span class="dot" style="background:' + t.accent + '"></span><span class="dot" style="background:' + t.text + '"></span></span>' +
+        '<span class="nm">' + t.name + '</span></button>';
+    }).join('');
+    document.getElementById('bmThemeState').textContent = isPro() ? 'Pro 9종 사용 가능' : '무료 3종 · Pro 6종';
+  }
+  document.getElementById('bmThemes').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-theme]');
+    if (!b) return;
+    var id = b.getAttribute('data-theme');
+    var t = themeById(id);
+    if (t.pro && !isPro()) {
+      notify('‘' + t.name + '’ 프리셋은 Pro에서 열립니다. 아래 Pro 잠금 해제를 확인하세요.');
+      document.getElementById('bmProBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    applyTheme(id);
+    renderThemes();
+    paint();
+    saveDraft();
+  });
+
+  /* 해상도 */
+  var scaleSel = document.getElementById('bmScale');
+  scaleSel.addEventListener('change', function () {
+    state.scale = parseInt(scaleSel.value, 10) || 2;
+    paint();
+    saveDraft();
+  });
+
+  /* ---------------- 저장 ---------------- */
+  function fileName(key) {
+    return 'detail-860-' + key + '-' + Math.round(W * state.scale) + 'px.png';
+  }
+  function triggerDownload(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  }
+  document.getElementById('bmDownload').addEventListener('click', function () {
+    var c = buildCanvas(state.template);
+    c.toBlob(function (blob) {
+      if (!blob) { notify('이미지를 만들지 못했습니다. 브라우저를 새로고침해 주세요.'); return; }
+      triggerDownload(blob, fileName(state.template));
+      notify('PNG를 저장했습니다 · ' + Math.round(W * state.scale) + 'px 폭');
+      if (window.gtag) gtag('event', 'banner_download', { template: state.template, scale: state.scale, pro: isPro() });
+    }, 'image/png');
+  });
+
+  document.getElementById('bmBatch').addEventListener('click', function () {
+    if (!isPro()) {
+      notify('4종 일괄 저장은 Pro 기능입니다.');
+      document.getElementById('bmProBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    var order = ['spec', 'shipping', 'nutrition', 'promo'];
+    var i = 0;
+    (function next() {
+      if (i >= order.length) {
+        notify('4종 PNG를 저장했습니다. 브라우저가 여러 파일 다운로드를 막으면 주소창 오른쪽에서 허용해 주세요.');
+        if (window.gtag) gtag('event', 'banner_batch_download', { scale: state.scale });
+        return;
+      }
+      var key = order[i++];
+      var c = buildCanvas(key);
+      c.toBlob(function (blob) {
+        if (blob) triggerDownload(blob, fileName(key));
+        setTimeout(next, 800);
+      }, 'image/png');
+    })();
+  });
+
+  /* ---------------- Pro 라이선스 ---------------- */
+  var LIC_KEY = 'bm860_license_v1';
+
+  function isPro() {
+    try {
+      var raw = localStorage.getItem(LIC_KEY);
+      if (!raw) return false;
+      var obj = JSON.parse(raw);
+      return !!(obj && obj.ok && obj.key);
+    } catch (e) { return false; }
+  }
+  function setPro(key, ok) {
+    try {
+      if (ok) localStorage.setItem(LIC_KEY, JSON.stringify({ ok: true, key: key, at: Date.now() }));
+      else localStorage.removeItem(LIC_KEY);
+    } catch (e) {}
+  }
+  function proState() {
+    var on = isPro();
+    state.watermark = !on;
+    document.getElementById('bmPlan').textContent = on ? 'PRO' : 'FREE';
+    document.getElementById('bmPlan').className = 'bm-badge-free' + (on ? ' pro' : '');
+    document.getElementById('bmWmNote').textContent = on
+      ? 'Pro 활성화됨 — 워터마크 없이 저장되고 프리미엄 컬러 6종과 4종 일괄 저장을 쓸 수 있습니다.'
+      : '무료 버전은 이미지 하단에 ‘Made with CalcLab Seller’가 작게 들어갑니다.';
+    var box = document.getElementById('bmProBox');
+    box.classList.toggle('on', on);
+    document.getElementById('bmLicBtn').textContent = on ? '재인증' : '인증';
+    if (on) {
+      var obj = {};
+      try { obj = JSON.parse(localStorage.getItem(LIC_KEY)) || {}; } catch (e) {}
+      document.getElementById('bmLicKey').value = obj.key || '';
+      document.getElementById('bmLicMsg').textContent = 'Pro 인증 완료 · 이 브라우저에 저장됨';
+      document.getElementById('bmLicMsg').className = 'msg ok';
+    }
+    renderThemes();
+  }
+
+  async function verifyLicense(key) {
+    if (!key) return { ok: false, msg: '라이선스 키를 입력해 주세요.' };
+    if (!GUMROAD.productId || GUMROAD.productId.indexOf('PLACEHOLDER') === 0) {
+      return { ok: false, msg: 'Pro 상품 준비 중입니다. 잠시 후 다시 시도해 주세요.' };
+    }
+    try {
+      var body = new URLSearchParams();
+      body.set('product_id', GUMROAD.productId);
+      body.set('license_key', key);
+      body.set('increment_uses_count', 'false');
+      var res = await fetch(GUMROAD.verifyUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString()
+      });
+      var data = await res.json();
+      if (!data || !data.success) {
+        return { ok: false, msg: '키를 확인할 수 없습니다. 구매 메일의 라이선스 키를 다시 확인해 주세요.' };
+      }
+      var p = data.purchase || {};
+      if (p.refunded || p.chargebacked || p.subscription_cancelled_at) {
+        return { ok: false, msg: '환불·취소된 라이선스입니다.' };
+      }
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, msg: 'Gumroad에 연결하지 못했습니다. 네트워크 확인 후 다시 시도해 주세요.' };
+    }
+  }
+
+  document.getElementById('bmLicBtn').addEventListener('click', async function () {
+    var key = document.getElementById('bmLicKey').value.trim();
+    var msgEl = document.getElementById('bmLicMsg');
+    msgEl.className = 'msg';
+    msgEl.textContent = '확인 중…';
+    var r = await verifyLicense(key);
+    if (r.ok) {
+      setPro(key, true);
+      proState();
+      paint();
+      msgEl.className = 'msg ok';
+      msgEl.textContent = 'Pro 인증 완료 · 워터마크가 제거되었습니다.';
+      if (window.gtag) gtag('event', 'pro_license_activated');
+    } else {
+      msgEl.className = 'msg err';
+      msgEl.textContent = r.msg;
+    }
+  });
+
+  /* 저장된 라이선스 재확인 (조용히) */
+  async function revalidate() {
+    if (!isPro()) return;
+    var obj = {};
+    try { obj = JSON.parse(localStorage.getItem(LIC_KEY)) || {}; } catch (e) { return; }
+    if (!obj.key) return;
+    var r = await verifyLicense(obj.key);
+    if (r.ok === false && /환불|취소/.test(r.msg)) {
+      setPro(null, false);
+      proState();
+      paint();
+      var msgEl = document.getElementById('bmLicMsg');
+      msgEl.className = 'msg err';
+      msgEl.textContent = '라이선스가 더 이상 유효하지 않습니다: ' + r.msg;
+    }
+  }
+
+  /* ---------------- 임시 저장 ---------------- */
+  var DRAFT_KEY = 'bm860_draft_v1';
+  var draftTimer = null;
+  function saveDraft() {
+    if (draftTimer) clearTimeout(draftTimer);
+    draftTimer = setTimeout(function () {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({
+          template: state.template, themeId: state.themeId, scale: state.scale,
+          spec: state.spec, shipping: state.shipping, nutrition: state.nutrition, promo: state.promo
+        }));
+      } catch (e) {}
+    }, 400);
+  }
+  function loadDraft() {
+    var raw = null;
+    try { raw = localStorage.getItem(DRAFT_KEY); } catch (e) {}
+    if (!raw) return;
+    try {
+      var d = JSON.parse(raw);
+      if (d.spec && d.spec.rows) state.spec = d.spec;
+      if (d.shipping && d.shipping.items) state.shipping = d.shipping;
+      if (d.nutrition && d.nutrition.nutrition) state.nutrition = d.nutrition;
+      if (d.promo && d.promo.headline != null) state.promo = d.promo;
+      if (d.themeId) applyTheme(d.themeId);
+      if (d.scale) state.scale = d.scale;
+      if (d.template && PLANNERS[d.template]) state.template = d.template;
+    } catch (e) {}
+  }
+
+  /* ---------------- 토스트 ---------------- */
+  var toastEl = document.getElementById('bmToast');
+  var toastTimer = null;
+  function notify(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+
+  /* ---------------- 초기화 ---------------- */
+  function init() {
+    state.spec = clone(DEFAULTS.spec);
+    state.shipping = clone(DEFAULTS.shipping);
+    state.nutrition = clone(DEFAULTS.nutrition);
+    state.promo = clone(DEFAULTS.promo);
+    applyTheme('clean');
+    loadDraft();
+    applyTheme(state.themeId);
+
+    document.getElementById('bmBuyLink').href = GUMROAD.url;
+
+    proState();
+    scaleSel.value = String(state.scale);
+    tabs.forEach(function (tb) {
+      tb.setAttribute('aria-selected', tb.getAttribute('data-tpl') === state.template ? 'true' : 'false');
+    });
+    renderForm();
+    paint();
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { paint(); });
+    }
+    setTimeout(revalidate, 1500);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
