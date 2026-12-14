@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KR Dev Dummy &amp; Hangul Fixer — VS Code 더미 데이터·한글 정규화 확장 | CalcLab Global</title>
+<meta name="description" content="한국 개발자용 VS Code 확장. 국세청 체크섬을 통과하는 테스트용 사업자등록번호, 가상 휴대폰·주소, 한글 자모 NFD→NFC 정규화, \uXXXX ↔ 한글 변환을 에디터에서 한 번에. 네트워크 요청·데이터 수집 없음, 무료.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/krdev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KR Dev Dummy &amp; Hangul Fixer — VS Code 확장">
+<meta property="og:description" content="테스트용 사업자번호·가상 연락처, 한글 자모 NFD→NFC 정규화, \uXXXX ↔ 한글 변환. 한국 개발자를 위한 VS Code 툴킷.">
+<meta property="og:url" content="https://meriadol83.github.io/krdev/">
+<meta property="og:image" content="https://meriadol83.github.io/krdev/images/icon-256.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="images/icon.png" type="image/png">
+<style>
+  :root{
+    --bg:#0b1020;--bg2:#0f1730;--card:#131c38;--line:#22305a;--text:#eef1f8;--muted:#9aa7c2;
+    --blue:#3b82f6;--blue2:#60a5fa;--yellow:#facc15;--green:#86efac;--max:1080px;--r:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  a{color:var(--blue2)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  header.nav{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:12px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--text)}
+  .brand img{width:30px;height:30px;border-radius:8px}
+  nav.links{margin-left:auto;display:flex;gap:20px;align-items:center;font-size:14px}
+  nav.links a{color:var(--muted);text-decoration:none}
+  nav.links a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:12px 20px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:#2f6fd8}
+  .btn-ghost{border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:#3a4d80}
+  .hero{padding:64px 0 28px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:-220px 0 auto -10%;height:520px;background:radial-gradient(620px 320px at 22% 34%,rgba(59,130,246,.25),transparent 66%);pointer-events:none}
+  .hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#bfdbfe;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.35);padding:6px 11px;border-radius:999px}
+  h1{font-size:40px;line-height:1.18;letter-spacing:-.02em;margin:16px 0 14px;font-weight:800}
+  h1 span{color:var(--blue2)}
+  .lede{font-size:17px;color:var(--muted);margin:0 0 24px;max-width:520px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .note{font-size:12.5px;color:var(--muted);margin-top:14px}
+  .shot{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 60px rgba(0,0,0,.5)}
+  .shot img{display:block;width:100%;height:auto}
+  section{padding:56px 0}
+  h2{font-size:26px;letter-spacing:-.02em;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 26px}
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .ico{font-size:22px;margin-bottom:6px}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  pre{background:#0a1024;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:13.5px;line-height:1.6}
+  .kbd{display:inline-block;background:#0a1024;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px;font-size:12.5px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:13px}
+  .warn{background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);border-radius:12px;padding:14px 16px;font-size:14px;color:#fde68a}
+  footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:13.5px}
+  footer a{color:var(--muted)}
+  @media(max-width:860px){.hero-in{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}h1{font-size:31px}nav.links{display:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/"><img src="images/icon.png" alt=""> KR Dev <span style="font-weight:500;color:var(--muted);font-size:13px">by CalcLab Global</span></a>
+    <nav class="links">
+      <a href="#features">기능</a>
+      <a href="#install">설치</a>
+      <a href="#escape">변환 예시</a>
+      <a href="https://meriadol83.github.io">계산 도구</a>
+    </nav>
+    <a class="btn btn-primary" style="padding:9px 16px;font-size:14px" href="https://marketplace.visualstudio.com/items?itemName=calclab-global.kr-dev-dummy-hangul-fixer" target="_blank" rel="noopener">VS Code에서 설치</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="kicker">VS Code 확장 · 무료 · 오프라인</span>
+        <h1>더미 데이터와 <span>한글 깨짐</span>,<br>에디터에서 한 번에</h1>
+        <p class="lede">국세청 체크섬을 통과하는 테스트용 사업자등록번호, 가상 휴대폰·우편번호·도로명주소,
+        macOS에서 풀린 한글 자모(NFD→NFC), JSON·CSV의 <code>\uXXXX</code> 이스케이프까지.
+        Command Palette와 우클릭 메뉴에서 바로 실행합니다.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://marketplace.visualstudio.com/items?itemName=calclab-global.kr-dev-dummy-hangul-fixer" target="_blank" rel="noopener">Visual Studio Marketplace</a>
+          <a class="btn btn-ghost" href="#install">설치 방법 보기</a>
+        </div>
+        <p class="note">네트워크 요청 없음 · 사용 통계 없음 · 생성·변환은 전부 로컬</p>
+      </div>
+      <div class="shot"><img src="images/demo-dummy.png" width="1200" height="660" alt="KR Dev 확장으로 더미 데이터 세트를 삽입한 화면"></div>
+    </div>
+  </section>
+
+  <section id="features" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <h2>한국 개발에서 반복되는 네 가지</h2>
+      <p class="sub">테스트 데이터 만들기, 폼 채우기, 인코딩 정리 — 매번 검색하던 작업을 명령 하나로.</p>
+      <div class="grid g4">
+        <div class="card">
+          <div class="ico">🔢</div>
+          <h3>가상 사업자등록번호</h3>
+          <p>국세청 검증 규칙(가중치 1·3·7·1·3·7·1·3·5)을 통과하는 번호. 기본 <code>000</code> 대역은 미발급 대역이라 실존 사업자와 겹치지 않습니다.</p>
+        </div>
+        <div class="card">
+          <div class="ico">📇</div>
+          <h3>가상 연락처·주소</h3>
+          <p><code>010-0000-XXXX</code> 휴대폰, 형식상 유효한 5자리 우편번호, 존재하지 않는 이름으로 조합한 도로명주소. JSON 픽스처로도 삽입.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🈳</div>
+          <h3>한글 자모 정규화</h3>
+          <p>NFD로 풀린 <code>한</code>을 완성형 <code>한</code>으로. 선택 영역 또는 문서 전체, 되돌리기 한 번으로 복구.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🔄</div>
+          <h3>\uXXXX ↔ 한글</h3>
+          <p>JSON·CSV에 저장된 <code>\ud55c\uae00</code>을 읽을 수 있게 되돌리고, 반대로 내보낼 때 이스케이프. 서로게이트 쌍(이모지)도 정확히.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="escape">
+    <div class="wrap grid g2" style="align-items:center">
+      <div>
+        <h2>이런 작업이 한 줄이 됩니다</h2>
+        <p class="sub">명령 이름은 <code>KR Dev:</code>로 시작합니다. Command Palette(<span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">P</span>) 또는 에디터 우클릭 메뉴.</p>
+        <pre>KR Dev: 가상 사업자등록번호 삽입 (체크섬 통과, 테스트 전용)
+KR Dev: 가상 휴대폰번호(010) 삽입
+KR Dev: 가상 우편번호·도로명주소 삽입
+KR Dev: 더미 데이터 세트 삽입 (JSON / 줄 단위)
+KR Dev: 한글 자모 정규화 (NFD → NFC)
+KR Dev: 한글 → \uXXXX 이스케이프 변환
+KR Dev: \uXXXX 이스케이프 → 한글 변환
+KR Dev: 사업자등록번호 체크섬 검사</pre>
+      </div>
+      <div class="shot"><img src="images/demo-unicode.png" width="1200" height="660" alt="유니코드 이스케이프 변환과 NFD→NFC 정규화 예시"></div>
+    </div>
+  </section>
+
+  <section id="install" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <h2>설치</h2>
+      <p class="sub">VS Code 1.75 이상 · Windows, macOS, Linux</p>
+      <div class="grid g2">
+        <div class="card">
+          <h3>1. 마켓플레이스에서</h3>
+          <p>Extensions(<span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">X</span>)에서 <b>KR Dev Dummy</b>를 검색해 설치하거나,
+          <a href="https://marketplace.visualstudio.com/items?itemName=calclab-global.kr-dev-dummy-hangul-fixer" target="_blank" rel="noopener">스토어 페이지</a>의 Install 버튼을 누릅니다.</p>
+        </div>
+        <div class="card">
+          <h3>2. 명령줄에서</h3>
+          <p><code>code --install-extension calclab-global.kr-dev-dummy-hangul-fixer</code></p>
+          <p style="margin-top:10px">오프라인 설치가 필요하면 <code>.vsix</code> 파일을 내려받아 <b>Extensions → … → Install from VSIX</b>를 사용합니다.</p>
+        </div>
+      </div>
+      <div class="grid g2" style="margin-top:18px">
+        <div class="warn">
+          <b>테스트 전용 안내</b><br>
+          사업자등록번호·연락처·주소는 개발·테스트용 더미 값입니다. 체크섬을 통과하더라도 실제 등록 여부를 뜻하지 않으므로
+          결제, 세금계산서, 본인확인, 실서비스 제출에는 쓰지 마세요.
+        </div>
+        <div class="card">
+          <h3>설정</h3>
+          <table>
+            <tr><th>설정</th><th>기본값</th></tr>
+            <tr><td><code>krDevDummy.bizNoPrefix</code></td><td><code>000</code></td></tr>
+            <tr><td><code>krDevDummy.phoneMiddle</code></td><td><code>0000</code></td></tr>
+            <tr><td><code>krDevDummy.escapeAllNonAscii</code></td><td><code>true</code></td></tr>
+            <tr><td><code>krDevDummy.decodeControlChars</code></td><td><code>false</code></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>함께 쓰면 좋은 도구</h2>
+      <p class="sub">CalcLab Global은 한국 세무·정산·계산 도구를 무료로 제공합니다.</p>
+      <div class="grid g2">
+        <div class="card">
+          <h3>생활계산소 — 무료 계산기 허브</h3>
+          <p>연말정산, 퇴직금, 4대보험, 배달·판매 마진, 청약·대출까지. 설치 없이 브라우저에서.
+          <br><a href="https://meriadol83.github.io">meriadol83.github.io</a></p>
+        </div>
+        <div class="card">
+          <h3>Gumroad — 개발자·크리에이터 템플릿</h3>
+          <p>스프레드시트·노션 템플릿과 유료 툴킷. 확장프로그램 Pro 라이선스도 여기서 배포합니다.
+          <br><a href="https://meriadol.gumroad.com" target="_blank" rel="noopener">meriadol.gumroad.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 CalcLab Global (김도균) · <a href="/privacy.html">개인정보처리방침</a> · <a href="/contact.html">문의</a> · <a href="/">생활계산소 홈</a></p>
+    <p>Visual Studio Code는 Microsoft Corporation의 상표이며, 이 확장은 Microsoft와 무관한 개인 프로젝트입니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>
