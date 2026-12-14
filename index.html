@@ -35,6 +35,15 @@ gtag('config', 'G-5XJVXJ3TXB');
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/style.css">
+<style>
+  /* 방문자 카운터 (메인 홈 전용) */
+  .visit-counter{display:inline-flex;align-items:center;gap:9px;margin:22px 0 0;padding:7px 15px 7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-size:.78rem;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  .visit-counter[hidden]{display:none}
+  .visit-counter .vc-live{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent)}
+  .visit-counter b{color:var(--text-soft);font-weight:700}
+  .visit-counter .vc-dot{color:var(--line);margin:0 -2px}
+  @media print{ .visit-counter{display:none} }
+</style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@type": "WebApplication",
@@ -348,6 +357,12 @@ gtag('config', 'G-5XJVXJ3TXB');
         <a href="/contact.html">문의</a>
       </div>
     </div>
+    <div class="visit-counter" id="visitCounter" hidden>
+      <span class="vc-live" aria-hidden="true"></span>
+      <span>오늘 <b id="vcToday">–</b>명</span>
+      <span class="vc-dot" aria-hidden="true">·</span>
+      <span>누적 <b id="vcTotal">–</b>명</span>
+    </div>
     <p class="footer-note">
       생활계산소의 모든 계산은 이용자의 브라우저 안에서만 이루어지며, 입력한 금액은 서버로 전송되거나 저장되지 않습니다.
       계산 결과는 2026년 12월 7일 기준 법령·고시를 반영한 <strong>참고용 추정치</strong>입니다. 실제 세액과 보험료는 회사 연말정산, 국세청 신고, 국민건강보험공단 고지가 기준입니다.
@@ -357,6 +372,63 @@ gtag('config', 'G-5XJVXJ3TXB');
 </footer>
 <script src="/assets/calc.js"></script>
 <script src="/assets/ui.js"></script>
+<script>
+/* 방문자 카운터 — abacus.jasoncameron.dev (무료, CORS 허용) */
+(function () {
+  var box = document.getElementById('visitCounter');
+  if (!box) return;
+  var todayEl = document.getElementById('vcToday');
+  var totalEl = document.getElementById('vcTotal');
+  var NS = 'saenghwal-calc';
+  var API = 'https://abacus.jasoncameron.dev/hit/';
+
+  function seoulDayKey() {
+    var t = new Date(Date.now() + 9 * 3600 * 1000);
+    var m = t.getUTCMonth() + 1, d = t.getUTCDate();
+    return t.getUTCFullYear() + (m < 10 ? '0' + m : m) + (d < 10 ? '0' + d : d);
+  }
+  function fmt(n) {
+    try { return Number(n).toLocaleString('ko-KR'); } catch (e) { return String(n); }
+  }
+  function reveal() {
+    if (todayEl.textContent !== '–' || totalEl.textContent !== '–') box.hidden = false;
+  }
+
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 7000);
+
+  function hit(key) {
+    return fetch(API + NS + '/' + key, {
+      cache: 'no-store',
+      credentials: 'omit',
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (d) {
+      if (!d || typeof d.value !== 'number' || !isFinite(d.value)) throw new Error('bad payload');
+      return d.value;
+    });
+  }
+
+  var jobs = [];
+  function add(key, el) {
+    jobs.push(hit(key).then(function (v) {
+      el.textContent = fmt(v);
+      reveal();
+    }, function () { /* 개별 실패는 무시하고 다른 값만 표시 */ }));
+  }
+  var dayKey = seoulDayKey();
+  if (dayKey) add('day-' + dayKey, todayEl);
+  add('total', totalEl);
+
+  Promise.all(jobs).then(function () {
+    clearTimeout(timer);
+    if (todayEl.textContent === '–' && totalEl.textContent === '–') box.hidden = true;
+    else reveal();
+  });
+})();
+</script>
 
 </body>
 </html>
