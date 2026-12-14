@@ -382,10 +382,10 @@ gtag('config', 'G-5XJVXJ3TXB');
   var NS = 'saenghwal-calc';
   var API = 'https://abacus.jasoncameron.dev/hit/';
 
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function seoulDayKey() {
     var t = new Date(Date.now() + 9 * 3600 * 1000);
-    var m = t.getUTCMonth() + 1, d = t.getUTCDate();
-    return t.getUTCFullYear() + (m < 10 ? '0' + m : m) + (d < 10 ? '0' + d : d);
+    return String(t.getUTCFullYear()) + pad2(t.getUTCMonth() + 1) + pad2(t.getUTCDate());
   }
   function fmt(n) {
     try { return Number(n).toLocaleString('ko-KR'); } catch (e) { return String(n); }
