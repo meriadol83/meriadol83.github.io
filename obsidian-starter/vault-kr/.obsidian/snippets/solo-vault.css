@@ -1,0 +1,64 @@
+/* ===========================================================
+   Solo Business Vault — layout snippet
+   Enable in Settings → Appearance → CSS snippets (already on).
+   Safe to delete: the vault works without it.
+   =========================================================== */
+
+/* Wider notes for dashboards with big tables */
+.wide {
+  --file-line-width: 100%;
+  --line-width: 100%;
+}
+
+/* Dashboard notes: slightly denser tables, clearer headers */
+.dashboard table {
+  font-size: 0.92em;
+}
+.dashboard table th {
+  background: var(--background-secondary);
+  font-weight: 600;
+}
+.dashboard table tr:nth-child(even) td {
+  background: var(--background-primary-alt);
+}
+.dashboard h2 {
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 4px;
+  margin-top: 1.8em;
+}
+
+/* All notes in the vault: a touch more air between blocks */
+.solo.markdown-preview-view p,
+.solo.markdown-rendered p {
+  line-height: 1.6;
+}
+
+/* Tables that scroll instead of squashing on small screens */
+.markdown-rendered table {
+  display: table;
+  width: 100%;
+}
+
+/* Callouts: keep the "tip" one visually distinct — it is where the advice lives */
+.callout[data-callout="tip"] {
+  --callout-color: 139, 92, 246;
+}
+.callout[data-callout="warning"] {
+  --callout-color: 234, 88, 12;
+}
+.callout[data-callout="example"] {
+  --callout-color: 16, 185, 129;
+}
+
+/* Slightly larger front-matter block so pasted properties are readable */
+.frontmatter-container {
+  font-family: var(--font-monospace);
+  font-size: 0.82em;
+}
+
+/* Hide the sample-row helper line in print/PDF */
+@media print {
+  .dashboard table {
+    font-size: 0.85em;
+  }
+}

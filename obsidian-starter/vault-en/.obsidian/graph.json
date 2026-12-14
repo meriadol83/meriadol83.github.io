@@ -1,0 +1,28 @@
+{
+  "collapse-filter": false,
+  "search": "",
+  "showTags": true,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    { "query": "path:00_Dashboard", "color": { "a": 1, "rgb": 10258015 } },
+    { "query": "path:10_Projects_Clients", "color": { "a": 1, "rgb": 5425514 } },
+    { "query": "path:20_Tax_Finance", "color": { "a": 1, "rgb": 15843063 } },
+    { "query": "path:30_Grants_Bidding", "color": { "a": 1, "rgb": 2790949 } },
+    { "query": "path:40_Daily_Weekly", "color": { "a": 1, "rgb": 11369180 } }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.518713248970312,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 1,
+  "close": false
+}

@@ -1,0 +1,13 @@
+{
+  "accentColor": "#8b5cf6",
+  "theme": "obsidian",
+  "baseFontSize": 16,
+  "interfaceFontFamily": "",
+  "textFontFamily": "",
+  "monospaceFontFamily": "",
+  "showViewHeader": true,
+  "nativeMenus": false,
+  "enabledCssSnippets": [
+    "solo-vault"
+  ]
+}
