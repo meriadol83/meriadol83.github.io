@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>셀러마진 1초 계산기 — 스마트스토어·쿠팡 판매 마진 계산 확장프로그램</title>
+<meta name="description" content="스마트스토어·쿠팡·배민배달 셀러용 마진 계산기. 판매가·원가·배송비·광고비·수수료를 넣으면 순이익과 손익분기 판매가를 1초에 계산합니다. Edge·Firefox 확장프로그램, 무료.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/sellermargin/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="셀러마진 1초 계산기 — 판매 마진 계산 확장프로그램">
+<meta property="og:description" content="판매가에서 수수료·원가·배송비·광고비를 빼고 순이익·마진율·손익분기 판매가를 1초에. 100% 브라우저 로컬 계산.">
+<meta property="og:url" content="https://meriadol83.github.io/sellermargin/">
+<meta property="og:image" content="https://meriadol83.github.io/sellermargin/img/screenshot-1-1280x800.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1210">
+<link rel="icon" href="img/icon128.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon128.png">
+<style>
+  :root{
+    --bg:#0b1210; --bg2:#101a16; --card:#131e19; --line:#22322b;
+    --text:#eef4f1; --muted:#9db0a7; --green:#22c591; --green-2:#5ee3b7; --ink:#04150f;
+    --max:1080px; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  header.nav{position:sticky;top:0;z-index:20;background:rgba(11,18,16,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:12px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;letter-spacing:-.01em}
+  .brand img{width:30px;height:30px;border-radius:8px}
+  nav.links{margin-left:auto;display:flex;gap:20px;align-items:center;font-size:14px}
+  nav.links a{color:var(--muted);text-decoration:none}
+  nav.links a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;
+    padding:12px 20px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--green);color:var(--ink)}
+  .btn-primary:hover{background:var(--green-2)}
+  .btn-ghost{border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:#3a5548}
+  .btn-sm{padding:8px 14px;font-size:13.5px;border-radius:9px}
+
+  .hero{padding:70px 0 24px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:-220px 0 auto -10%;height:560px;
+    background:radial-gradient(620px 320px at 22% 32%,rgba(34,197,145,.20),transparent 65%);pointer-events:none}
+  .hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--green-2);
+    background:rgba(34,197,145,.10);border:1px solid rgba(34,197,145,.28);padding:6px 11px;border-radius:999px}
+  h1{font-size:44px;line-height:1.14;letter-spacing:-.025em;margin:18px 0 14px;font-weight:800}
+  h1 span{color:var(--green)}
+  .lede{font-size:17px;color:var(--muted);max-width:520px;margin:0 0 24px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .note{font-size:12.5px;color:var(--muted);margin-top:14px}
+  .hero-shot{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .hero-shot img{display:block;width:100%;height:auto}
+
+  section{padding:62px 0}
+  h2{font-size:28px;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+  .sub{color:var(--muted);margin:0 0 32px;max-width:640px}
+  .grid{display:grid;gap:18px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card h3{margin:0 0 8px;font-size:16.5px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .ico{width:38px;height:38px;border-radius:10px;background:rgba(34,197,145,.12);border:1px solid rgba(34,197,145,.25);
+    display:grid;place-items:center;margin-bottom:14px;color:var(--green);font-size:18px}
+  .steps{counter-reset:s}
+  .step{position:relative;padding-left:52px;margin-bottom:24px}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:10px;
+    background:var(--green);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:15px}
+  .step h3{margin:4px 0 6px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:14.5px}
+  .shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  .shot img{display:block;width:100%;height:auto}
+  .caption{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  th,td{text-align:left;padding:12px 16px;font-size:14.5px;border-bottom:1px solid var(--line)}
+  th{background:#16241e;font-size:13px;color:var(--muted);font-weight:700}
+  tr:last-child td{border-bottom:0}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(34,197,145,.14);color:var(--green-2)}
+  .tag.p{background:rgba(255,199,87,.16);color:#ffcf74}
+
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+  details summary{cursor:pointer;font-weight:700;font-size:15px}
+  details p{margin:10px 0 0;color:var(--muted);font-size:14.5px}
+
+  .banner{background:linear-gradient(120deg,rgba(34,197,145,.16),rgba(34,197,145,.04));border:1px solid rgba(34,197,145,.3);
+    border-radius:var(--radius);padding:26px 26px;display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .banner h3{margin:0 0 6px;font-size:19px}
+  .banner p{margin:0;color:var(--muted);font-size:14.5px;max-width:600px}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--muted);font-size:13.5px}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--text)}
+  .foot-in{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr}
+    .g3,.g2{grid-template-columns:1fr}
+    h1{font-size:34px}
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./"><img src="img/icon128.png" alt="">셀러마진</a>
+    <nav class="links">
+      <a href="#features">기능</a>
+      <a href="#pricing">무료 · Pro</a>
+      <a href="#install">설치</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-sm" href="https://meriadol.gumroad.com/l/sellermargin-pro" target="_blank" rel="noopener">Pro $9</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="kicker">● 스마트스토어 · 쿠팡 · 배민배달 셀러용</span>
+        <h1>판매가 넣고 1초,<br><span>순이익 확인.</span></h1>
+        <p class="lede">수수료·원가·배송비·광고비를 한 번에 빼고 마진율과 손익분기 판매가까지 바로 보여 줍니다. 엑셀 열 필요 없이 도구 모음 아이콘 한 번이면 끝.</p>
+        <div class="cta">
+          <a class="btn btn-primary" id="edge-cta" href="#install">Edge에서 설치</a>
+          <a class="btn btn-ghost" id="firefox-cta" href="#install">Firefox에서 설치</a>
+        </div>
+        <p class="note">무료 · 계정 없음 · 페이지 읽기 권한 없음 · 입력값은 브라우저에만 저장</p>
+      </div>
+      <div class="hero-shot">
+        <img src="img/screenshot-1-1280x800.png" alt="셀러마진 팝업에서 판매가·원가·배송비·광고비를 넣고 순이익 10,317원, 마진율 34.5%를 계산한 화면" width="1280" height="800">
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>계산기 하나로 정리되는 것</h2>
+      <p class="sub">정산서를 보고 나서야 남는 게 없다는 걸 알게 되는 일을 줄입니다.</p>
+      <div class="grid g3">
+        <div class="card">
+          <div class="ico">₩</div>
+          <h3>건당 순이익 · 마진율</h3>
+          <p>6칸만 입력하면 수수료를 뺀 실제 순이익과 마진율을 바로 보여 줍니다. 손해인 가격은 빨간색으로 경고합니다.</p>
+        </div>
+        <div class="card">
+          <div class="ico">↔</div>
+          <h3>손익분기 판매가</h3>
+          <p>지금 가격이 손익분기점보다 얼마나 위에 있는지 한 줄로. 할인·쿠폰을 걸기 전에 안전선을 확인하세요.</p>
+        </div>
+        <div class="card">
+          <div class="ico">%</div>
+          <h3>플랫폼 프리셋</h3>
+          <p>스마트스토어·쿠팡·배민배달 요율이 기본값으로 들어 있어 바로 계산됩니다. 실제 계약 요율로 언제든 수정.</p>
+        </div>
+        <div class="card">
+          <div class="ico">＋</div>
+          <h3>상품 비교 리스트</h3>
+          <p>계산한 값을 상품 이름으로 저장해 마진이 높은 상품부터 비교합니다. 무료 2개, Pro는 무제한.</p>
+        </div>
+        <div class="card">
+          <div class="ico">↓</div>
+          <h3>CSV · 엑셀 내보내기</h3>
+          <p>비교 리스트를 UTF-8 CSV로 내려받아 엑셀에서 바로 정리합니다. 한글이 깨지지 않습니다.</p>
+        </div>
+        <div class="card">
+          <div class="ico">✓</div>
+          <h3>부가세 · 종소세 예상</h3>
+          <p>일반과세·간이과세를 골라 건당 부가세 납부액과 연간 순이익 기준 종합소득세 예상액을 함께 봅니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <h2>실제 화면</h2>
+      <p class="sub">팝업을 열면 마지막 입력값이 그대로 남아 있어, 다음 상품도 몇 초 만에 계산합니다.</p>
+      <div class="grid g2">
+        <div>
+          <div class="shot"><img src="img/screenshot-2-1280x800.png" alt="상품 비교 리스트와 CSV 내보내기 화면" loading="lazy"></div>
+          <p class="caption">상품 비교 리스트 · CSV 내보내기</p>
+        </div>
+        <div>
+          <div class="shot"><img src="img/screenshot-3-1280x800.png" alt="부가세와 종합소득세 예상 계산 화면" loading="lazy"></div>
+          <p class="caption">부가세 · 종소세 예상 (Pro)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>무료로 충분히 쓰고, 필요할 때 Pro</h2>
+      <p class="sub">Pro는 구독이 아닌 $9 평생 라이선스입니다. 한 키로 쓰던 브라우저에서 계속 사용합니다.</p>
+      <table>
+        <thead>
+          <tr><th>기능</th><th style="width:110px">무료</th><th style="width:150px">Pro · $9 평생</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>순이익 · 마진율 · 손익분기 계산</td><td><span class="tag">포함</span></td><td><span class="tag">포함</span></td></tr>
+          <tr><td>플랫폼 프리셋</td><td>스마트스토어 · 쿠팡 · 배민배달</td><td>+ 쿠팡이츠 · 자체몰 · 직접입력</td></tr>
+          <tr><td>상품 비교 리스트 저장</td><td>2개</td><td><span class="tag p">무제한</span></td></tr>
+          <tr><td>CSV · 엑셀 내보내기</td><td>—</td><td><span class="tag p">포함</span></td></tr>
+          <tr><td>부가세 예상 납부액</td><td>—</td><td><span class="tag p">포함</span></td></tr>
+          <tr><td>종합소득세 예상액</td><td>—</td><td><span class="tag p">포함</span></td></tr>
+        </tbody>
+      </table>
+      <div class="cta" style="margin-top:20px">
+        <a class="btn btn-primary" href="https://meriadol.gumroad.com/l/sellermargin-pro" target="_blank" rel="noopener">Pro 라이선스 구매 — $9</a>
+        <a class="btn btn-ghost" href="#install">무료로 먼저 설치</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="presets">
+    <div class="wrap">
+      <h2>기본으로 들어 있는 수수료율</h2>
+      <p class="sub">공개된 통상 요율을 기본값으로 넣었습니다. 계약 조건이 다르면 팝업에서 바로 고치면 됩니다.</p>
+      <table>
+        <thead><tr><th>플랫폼</th><th>기본 요율</th><th>구성</th><th style="width:90px">구분</th></tr></thead>
+        <tbody>
+          <tr><td>스마트스토어</td><td class="num">5.63%</td><td>매출연동 수수료 2% + 카드결제 3.63%</td><td><span class="tag">무료</span></td></tr>
+          <tr><td>쿠팡</td><td class="num">10.9%</td><td>카테고리 평균 판매수수료</td><td><span class="tag">무료</span></td></tr>
+          <tr><td>배민배달</td><td class="num">7.48%</td><td>중개이용료 6.8% + 부가세</td><td><span class="tag">무료</span></td></tr>
+          <tr><td>쿠팡이츠</td><td class="num">9.8%</td><td>중개수수료 9.8%</td><td><span class="tag p">Pro</span></td></tr>
+          <tr><td>자체몰</td><td class="num">3.63%</td><td>PG 카드 수수료</td><td><span class="tag p">Pro</span></td></tr>
+        </tbody>
+      </table>
+      <p class="note">요율은 플랫폼 정책과 카테고리에 따라 달라집니다. 실제 정산서의 요율을 넣어 쓰세요.</p>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <h2>설치 방법</h2>
+      <p class="sub">Chrome 웹스토어 대신 Microsoft Edge Add-ons와 Firefox Add-ons에 올렸습니다. 두 브라우저 모두 무료입니다.</p>
+      <div class="grid g2">
+        <div>
+          <div class="step">
+            <h3>스토어에서 설치</h3>
+            <p id="install-note">아래 버튼으로 스토어 페이지를 열고 <strong>받기</strong>를 누르면 도구 모음에 아이콘이 생깁니다.</p>
+            <div class="cta" style="margin-top:10px">
+              <a class="btn btn-primary btn-sm" id="edge-link" href="#install">Edge Add-ons</a>
+              <a class="btn btn-ghost btn-sm" id="firefox-link" href="#install">Firefox Add-ons</a>
+            </div>
+          </div>
+          <div class="step">
+            <h3>도구 모음 아이콘 고정</h3>
+            <p>퍼즐 모양 확장 아이콘 목록에서 셀러마진을 골라 <strong>고정</strong>하면 한 번에 열 수 있습니다.</p>
+          </div>
+          <div class="step">
+            <h3>숫자 여섯 칸 입력</h3>
+            <p>판매가·원가·배송비·광고비·기타비용·수수료율. 플랫폼 칩을 누르면 수수료율이 자동으로 채워집니다.</p>
+          </div>
+        </div>
+        <div>
+          <div class="shot"><img src="img/screenshot-1-1280x800.png" alt="셀러마진 설치 후 첫 화면" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="banner">
+        <div>
+          <h3>엑셀로 직접 관리하는 분께</h3>
+          <p>상품 수가 많고 재고·정산까지 한 파일에서 보고 싶다면, 배달 셀러용 마진·정산 엑셀 템플릿도 크몽에 올려 두었습니다. 확장프로그램과 같은 계산식으로 맞춰져 있습니다.</p>
+        </div>
+        <a class="btn btn-ghost" href="https://kmong.com/gig/897378" target="_blank" rel="noopener">배달셀러 엑셀 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>자주 묻는 질문</h2>
+      <p class="sub">세금 계산은 참고용입니다. 신고 전에는 세무사나 홈택스 계산기를 함께 확인하세요.</p>
+      <details>
+        <summary>부가세와 종소세 계산은 얼마나 정확한가요?</summary>
+        <p>부가세는 판매가와 매입을 모두 부가세 포함으로 보고, 일반과세자 기준 순이익의 1/11을 납부액으로 계산합니다. 종합소득세는 누진세율(6~45%)에서 본인 기본공제 150만 원과 표준세액공제 7만 원을 반영하고 지방소득세 10%를 더한 추정치입니다. 장부 방식, 인적공제, 경비 처리에 따라 실제 세액은 달라지므로 참고용으로만 쓰세요.</p>
+      </details>
+      <details>
+        <summary>제 페이지나 상품 정보를 읽어 가나요?</summary>
+        <p>아니요. 이 확장프로그램은 페이지 읽기 권한(activeTab·scripting)을 아예 요청하지 않습니다. 입력한 숫자는 이 브라우저의 저장 공간에만 남고 어디로도 전송되지 않습니다. 유일한 외부 통신은 Pro 라이선스 키 확인(api.gumroad.com)입니다.</p>
+      </details>
+      <details>
+        <summary>Pro 라이선스는 어떻게 쓰나요?</summary>
+        <p>Gumroad에서 결제하면 라이선스 키가 메일로 옵니다. 팝업 아래 Pro 칸에 키를 붙여 넣고 인증을 누르면 이 브라우저에서 Pro 기능이 열립니다. 구독이 아니라 한 번 결제하는 평생 라이선스입니다.</p>
+      </details>
+      <details>
+        <summary>쿠팡·배민 실제 수수료와 다릅니다.</summary>
+        <p>기본값은 공개된 평균 요율입니다. 계약서나 정산서에 찍히는 요율을 수수료율 칸에 직접 넣으면 그 값으로 계산합니다. '직접입력' 프리셋은 Pro에서 열립니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 style="font-size:20px">English</h2>
+      <p class="sub" style="margin-bottom:0">SellerMargin KR is a Manifest V3 extension for Korean marketplace sellers. Enter price, cost, shipping, ad spend and the platform fee rate to get net profit per sale, margin and the break-even price in one click — with optional VAT and Korean income-tax estimates. Everything is computed locally; the only network request is the optional Gumroad license check.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>© 2026 셀러마진 · 만든 사람 김도균</div>
+    <div style="display:flex;gap:18px">
+      <a href="privacy.html">개인정보 처리방침</a>
+      <a href="https://kmong.com/gig/897378" target="_blank" rel="noopener">배달셀러 엑셀</a>
+      <a href="mailto:meriadol83@gmail.com">문의</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
