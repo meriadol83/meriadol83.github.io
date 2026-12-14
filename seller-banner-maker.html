@@ -47,7 +47,7 @@ gtag('config', 'G-5XJVXJ3TXB');
   .bm-tab[aria-selected="true"]{background:var(--surface);border-color:var(--brand);color:var(--brand-strong);box-shadow:var(--shadow-sm)}
   .bm-tab[aria-selected="true"] b{color:var(--brand-strong)}
 
-  .bm-grid{display:grid;grid-template-columns:396px minmax(0,1fr);gap:22px;align-items:start}
+  .bm-grid{display:grid;grid-template-columns:420px minmax(0,1fr);gap:22px;align-items:start}
   .bm-side{position:sticky;top:76px}
   @media(max-width:1000px){.bm-grid{grid-template-columns:1fr}.bm-side{position:static}}
 
@@ -60,17 +60,28 @@ gtag('config', 'G-5XJVXJ3TXB');
     font-size:.76rem;font-weight:700;cursor:pointer}
   .bm-btn-xs:hover{background:var(--surface-2);color:var(--text)}
   .bm-btn-xs.danger:hover{border-color:var(--warn);color:var(--warn)}
-  .bm-rows{display:grid;gap:7px}
+  .bm-rows{display:grid;gap:10px}
   .bm-row{display:grid;gap:6px;align-items:center}
-  .bm-row.c2{grid-template-columns:1fr 1.15fr 30px}
+  .bm-row.c2{grid-template-columns:1fr 1.2fr 30px}
   .bm-row.c3{grid-template-columns:1fr 1fr 1fr 30px}
-  .bm-row.c4{grid-template-columns:1.1fr 1fr 1fr 30px}
-  .bm-row.n4{grid-template-columns:1.35fr .7fr .6fr 30px}
-  .bm-row.i4{grid-template-columns:.9fr 1.5fr 30px}
+  .bm-row.i4{grid-template-columns:84px 1fr 30px;grid-template-areas:"ic lb dl" "vl vl vl"}
+  .bm-row.i4.row2{grid-template-areas:"lb lb dl" "vl vl vl"}
+  .bm-row.i4 .ic{grid-area:ic}
+  .bm-row.i4 .lb{grid-area:lb}
+  .bm-row.i4 .vl{grid-area:vl}
+  .bm-row.i4 .dl,.bm-row.n4 .dl,.bm-row.lv .dl{grid-area:dl;align-self:start}
+  .bm-row.n4{grid-template-columns:1fr 1fr 30px;grid-template-areas:"nm nm dl" "am pc pc"}
+  .bm-row.n4 .nm{grid-area:nm}
+  .bm-row.n4 .am{grid-area:am}
+  .bm-row.n4 .pc{grid-area:pc}
+  .bm-row.lv{grid-template-columns:1fr 1fr 30px;grid-template-areas:"lb lb dl" "vl vl vl"}
+  .bm-row.lv .lb{grid-area:lb}
+  .bm-row.lv .vl{grid-area:vl}
+  .bm-editor .input-wrap input{text-align:left}
   .bm-input,.bm-select{width:100%;border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:8px 9px;
     font:inherit;font-size:.82rem;color:var(--text);min-width:0}
   .bm-input:focus,.bm-select:focus{outline:none;border-color:var(--brand);background:var(--surface);box-shadow:0 0 0 3px var(--brand-soft)}
-  .bm-del{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;height:32px;width:30px;
+  .bm-del{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;height:34px;width:30px;
     cursor:pointer;font-size:.8rem;line-height:1;padding:0}
   .bm-del:hover{border-color:var(--warn);color:var(--warn)}
   .bm-area{width:100%;border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:9px 11px;font:inherit;
@@ -1039,13 +1050,13 @@ gtag('config', 'G-5XJVXJ3TXB');
         ctx.fillStyle = d.bg; ctx.fillRect(0, 0, W, h);
         /* 장식 */
         ctx.save();
-        ctx.globalAlpha = 0.13;
+        ctx.globalAlpha = 0.11;
         ctx.fillStyle = d.accent;
         ctx.beginPath(); ctx.arc(W - 60, 20, 190, 0, Math.PI * 2); ctx.fill();
         ctx.beginPath(); ctx.arc(W - 210, h - 10, 120, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
         ctx.save();
-        ctx.globalAlpha = 0.10;
+        ctx.globalAlpha = 0.08;
         ctx.strokeStyle = d.accent; ctx.lineWidth = 12;
         for (var s = 0; s < 4; s++) {
           var sx = W - 330 + s * 46;
@@ -1192,12 +1203,12 @@ gtag('config', 'G-5XJVXJ3TXB');
     var icons = [['truck', '택배'], ['clock', '시간'], ['map', '지역'], ['swap', '교환'], ['cash', '환불'], ['info', '안내']];
     d.items.forEach(function (it, i) {
       out += '<div class="bm-row i4">' +
-        '<select class="bm-select" data-k="shipping.items.' + i + '.icon">' +
+        '<select class="bm-select ic" data-k="shipping.items.' + i + '.icon">' +
         icons.map(function (ic) { return '<option value="' + ic[0] + '"' + (it.icon === ic[0] ? ' selected' : '') + '>' + ic[1] + '</option>'; }).join('') +
         '</select>' +
-        '<input class="bm-input" data-k="shipping.items.' + i + '.label" value="' + esc(it.label) + '" placeholder="항목명">' +
-        '<input class="bm-input" data-k="shipping.items.' + i + '.value" value="' + esc(it.value) + '" placeholder="내용">' +
-        '<button class="bm-del" type="button" data-del="shipping" data-i="' + i + '">✕</button></div>';
+        '<input class="bm-input lb" data-k="shipping.items.' + i + '.label" value="' + esc(it.label) + '" placeholder="항목명">' +
+        '<input class="bm-input vl" data-k="shipping.items.' + i + '.value" value="' + esc(it.value) + '" placeholder="내용">' +
+        '<button class="bm-del dl" type="button" data-del="shipping" data-i="' + i + '">✕</button></div>';
     });
     out += '</div></div>';
     out += areaField('하단 안내 문구', 'shipping.note', d.note);
@@ -1213,20 +1224,20 @@ gtag('config', 'G-5XJVXJ3TXB');
       '<button class="bm-btn-xs" type="button" data-add="nutrition">+ 행 추가</button></div><div class="bm-rows">';
     d.nutrition.forEach(function (r, i) {
       out += '<div class="bm-row n4">' +
-        '<input class="bm-input" data-k="nutrition.nutrition.' + i + '.name" value="' + esc(r.name) + '" placeholder="영양성분">' +
-        '<input class="bm-input" data-k="nutrition.nutrition.' + i + '.amount" value="' + esc(r.amount) + '" placeholder="함량">' +
-        '<input class="bm-input" data-k="nutrition.nutrition.' + i + '.pct" value="' + esc(r.pct) + '" placeholder="%">' +
-        '<button class="bm-del" type="button" data-del="nutrition" data-i="' + i + '">✕</button></div>';
+        '<input class="bm-input nm" data-k="nutrition.nutrition.' + i + '.name" value="' + esc(r.name) + '" placeholder="영양성분">' +
+        '<input class="bm-input am" data-k="nutrition.nutrition.' + i + '.amount" value="' + esc(r.amount) + '" placeholder="함량">' +
+        '<input class="bm-input pc" data-k="nutrition.nutrition.' + i + '.pct" value="' + esc(r.pct) + '" placeholder="% 기준치">' +
+        '<button class="bm-del dl" type="button" data-del="nutrition" data-i="' + i + '">✕</button></div>';
     });
     out += '</div></div>';
 
     out += '<div class="bm-sect"><div class="bm-sect-head"><span>원산지 · 인증 ' + d.info.length + '항목</span>' +
       '<button class="bm-btn-xs" type="button" data-add="nutritionInfo">+ 항목 추가</button></div><div class="bm-rows">';
     d.info.forEach(function (r, i) {
-      out += '<div class="bm-row i4">' +
-        '<input class="bm-input" data-k="nutrition.info.' + i + '.label" value="' + esc(r.label) + '" placeholder="항목">' +
-        '<input class="bm-input" data-k="nutrition.info.' + i + '.value" value="' + esc(r.value) + '" placeholder="내용">' +
-        '<button class="bm-del" type="button" data-del="nutritionInfo" data-i="' + i + '">✕</button></div>';
+      out += '<div class="bm-row lv">' +
+        '<input class="bm-input lb" data-k="nutrition.info.' + i + '.label" value="' + esc(r.label) + '" placeholder="항목">' +
+        '<input class="bm-input vl" data-k="nutrition.info.' + i + '.value" value="' + esc(r.value) + '" placeholder="내용">' +
+        '<button class="bm-del dl" type="button" data-del="nutritionInfo" data-i="' + i + '">✕</button></div>';
     });
     out += '</div></div>';
     out += areaField('하단 안내 문구', 'nutrition.note', d.note);
@@ -1275,6 +1286,7 @@ gtag('config', 'G-5XJVXJ3TXB');
     if (el.getAttribute('data-k') === 'spec.colCount') {
       var n = parseInt(el.value, 10) === 3 ? 3 : 2;
       var cols = state.spec.cols.slice(0, n);
+      if (n === 3 && cols.length === 2 && cols[1] === '내용') cols[1] = '기본형';
       while (cols.length < n) cols.push(n === 3 ? (cols.length === 1 ? '기본형' : '프리미엄') : '내용');
       state.spec.cols = cols;
       state.spec.rows = state.spec.rows.map(function (r) {
