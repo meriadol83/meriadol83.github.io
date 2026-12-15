@@ -1,0 +1,279 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Korea Public Data API — Grants, Bids & Payroll Rates",
+    "version": "1.0.0",
+    "description": "한국 정부·공공기관의 지원사업 공고와 나라장터 소액입찰, 그리고 근로소득 공제율·세율 기준표를 JSON 으로 제공합니다. 데이터는 매일 07:00 KST 에 갱신됩니다.\n\nKorean government grant programs, small-value public procurement bids (G2B), and statutory payroll deduction rates as clean JSON. Refreshed daily at 07:00 KST.",
+    "contact": {
+      "name": "CalcLab Global",
+      "url": "https://meriadol83.github.io/api/"
+    },
+    "license": {
+      "name": "Source attribution required (기업마당 · K-Startup · 소상공인24 · 나라장터)",
+      "url": "https://meriadol83.github.io/api/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://meriadol83.github.io/api",
+      "description": "Production (CDN, 24/7)"
+    }
+  ],
+  "tags": [
+    { "name": "Status", "description": "피드 상태·갱신 시각" },
+    { "name": "Grants", "description": "한국 정부·공공기관 지원사업 공고" },
+    { "name": "Bids", "description": "나라장터 소액입찰(추정가격 1억 원 이하)" },
+    { "name": "Payroll", "description": "근로소득 4대보험·소득세 기준표" }
+  ],
+  "paths": {
+    "/v1/meta.json": {
+      "get": {
+        "tags": ["Status"],
+        "summary": "Feed status and freshness",
+        "description": "피드 상태, 각 데이터셋의 건수, 갱신 시각(Asia/Seoul)을 반환합니다. 데이터가 비었거나 갱신이 실패하면 status 가 `stale` 입니다.",
+        "operationId": "getMeta",
+        "responses": {
+          "200": {
+            "description": "Feed metadata",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Meta" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/grants.json": {
+      "get": {
+        "tags": ["Grants"],
+        "summary": "Open Korean support programs (지원사업 공고)",
+        "description": "기업마당·K-Startup·소상공인24 에서 오늘 기준 접수 중인 지원사업 공고입니다. 마감이 지난 공고는 제외합니다. 업종(sectors)·지역(region, region_group)·마감일(deadline)·남은 일수(days_left)가 정규화되어 있습니다.",
+        "operationId": "getGrants",
+        "responses": {
+          "200": {
+            "description": "Open grant programs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/Envelope" },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": { "$ref": "#/components/schemas/Grant" }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/bids.json": {
+      "get": {
+        "tags": ["Bids"],
+        "summary": "Small-value procurement bids (나라장터 소액입찰)",
+        "description": "나라장터(g2b.go.kr)에서 아직 마감되지 않은, 추정가격 1억 원 이하 물품·용역·공사 입찰 공고입니다. 마감일시(deadline + deadline_time)와 추정가격(estimated_price_krw)을 함께 제공합니다.",
+        "operationId": "getBids",
+        "responses": {
+          "200": {
+            "description": "Open small-value bids",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/Envelope" },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": { "$ref": "#/components/schemas/Bid" }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/payroll/rates-2026.json": {
+      "get": {
+        "tags": ["Payroll"],
+        "summary": "2026 Korean payroll deduction rates",
+        "description": "2026년 근로자 4대보험료율·기준 상한, 종합소득세 구간별 세율과 누진공제, 지방소득세율, 연말정산 공제 한도, 식대 비과세 한도를 반환합니다. 확정되지 않은 값은 `status: estimated` 로 표시됩니다.",
+        "operationId": "getPayrollRates2026",
+        "responses": {
+          "200": {
+            "description": "Payroll rates for 2026",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PayrollRates" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/payroll/rates-2027.json": {
+      "get": {
+        "tags": ["Payroll"],
+        "summary": "2027 Korean payroll deduction rates",
+        "description": "2027년 기준 4대보험료율·세율표입니다. 국민연금은 10%(근로자 5.0%)로 확정, 건강보험은 동결 확정이며, 장기요양·고용보험은 2026년 값으로 추정한 상태(`status: estimated`)입니다.",
+        "operationId": "getPayrollRates2027",
+        "responses": {
+          "200": {
+            "description": "Payroll rates for 2027",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PayrollRates" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Meta": {
+        "type": "object",
+        "properties": {
+          "api": { "type": "string", "example": "Korea Public Data API" },
+          "schema_version": { "type": "string", "example": "1.0" },
+          "generated_at": { "type": "string", "example": "2026-12-15T07:12:00+09:00" },
+          "timezone": { "type": "string", "example": "Asia/Seoul" },
+          "status": { "type": "string", "enum": ["ok", "stale"] },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "grants": { "type": "integer", "example": 20 },
+              "bids": { "type": "integer", "example": 10 }
+            }
+          },
+          "refresh": { "type": "string", "example": "매일 07:00 KST" }
+        }
+      },
+      "Envelope": {
+        "type": "object",
+        "properties": {
+          "api": { "type": "string" },
+          "endpoint": { "type": "string" },
+          "schema_version": { "type": "string" },
+          "generated_at": { "type": "string" },
+          "timezone": { "type": "string", "example": "Asia/Seoul" },
+          "count": { "type": "integer" },
+          "sources": { "type": "string" },
+          "attribution": { "type": "string" },
+          "disclaimer": { "type": "string" }
+        }
+      },
+      "Grant": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "example": "PBLN_000000000128315" },
+          "type": { "type": "string", "enum": ["grant"] },
+          "source": { "type": "string", "example": "기업마당" },
+          "title": { "type": "string" },
+          "organization": { "type": "string", "example": "서울특별시" },
+          "agency": { "type": "string", "example": "서울특별시사회적경제지원센터" },
+          "category": { "type": "string", "example": "경영" },
+          "sectors": { "type": "array", "items": { "type": "string" } },
+          "region": { "type": "string", "example": "서울" },
+          "region_group": { "type": "string", "example": "수도권" },
+          "posted_at": { "type": "string", "example": "2026-12-08" },
+          "deadline": { "type": "string", "example": "2026-12-15" },
+          "days_left": { "type": "integer", "example": 0 },
+          "period_text": { "type": "string" },
+          "target": { "type": "string" },
+          "summary": { "type": "string" },
+          "amount": { "type": "string" },
+          "contact": { "type": "string" },
+          "apply_method": { "type": "string" },
+          "official_url": { "type": "string", "format": "uri" },
+          "source_url": { "type": "string", "format": "uri" },
+          "verified_at": { "type": "string", "example": "2026-12-15" }
+        }
+      },
+      "Bid": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "example": "R26BK01899854-000" },
+          "type": { "type": "string", "enum": ["bid"] },
+          "source": { "type": "string", "example": "나라장터" },
+          "title": { "type": "string" },
+          "organization": { "type": "string", "example": "인천광역시 강화군" },
+          "agency": { "type": "string" },
+          "category": { "type": "string", "example": "기술용역" },
+          "sectors": { "type": "array", "items": { "type": "string" } },
+          "region": { "type": "string" },
+          "region_group": { "type": "string" },
+          "bid_no": { "type": "string" },
+          "procurement_method": { "type": "string", "example": "소액수의견적" },
+          "status": { "type": "string", "example": "등록공고" },
+          "posted_at": { "type": "string" },
+          "deadline": { "type": "string", "example": "2026-12-17" },
+          "deadline_time": { "type": "string", "example": "10:00" },
+          "days_left": { "type": "integer" },
+          "period_text": { "type": "string" },
+          "estimated_price_krw": { "type": "integer", "example": 30806364 },
+          "estimated_price_text": { "type": "string", "example": "30,806,364원" },
+          "official_url": { "type": "string", "format": "uri" },
+          "source_url": { "type": "string", "format": "uri" },
+          "verified_at": { "type": "string" }
+        }
+      },
+      "PayrollRates": {
+        "type": "object",
+        "properties": {
+          "year": { "type": "integer", "example": 2027 },
+          "currency": { "type": "string", "example": "KRW" },
+          "employee_contribution_rates": {
+            "type": "object",
+            "properties": {
+              "national_pension": { "$ref": "#/components/schemas/Rate" },
+              "health_insurance": { "$ref": "#/components/schemas/Rate" },
+              "long_term_care_insurance": { "$ref": "#/components/schemas/Rate" },
+              "employment_insurance": { "$ref": "#/components/schemas/Rate" }
+            }
+          },
+          "income_tax_brackets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "up_to_krw": { "type": "integer", "nullable": true },
+                "rate": { "type": "number", "example": 0.15 },
+                "progressive_deduction_krw": { "type": "integer", "example": 1260000 }
+              }
+            }
+          },
+          "local_income_tax": {
+            "type": "object",
+            "properties": { "rate_of_income_tax": { "type": "number", "example": 0.1 } }
+          },
+          "year_end_settlement_limits": { "type": "object" },
+          "non_taxable_allowances": { "type": "object" }
+        }
+      },
+      "Rate": {
+        "type": "object",
+        "properties": {
+          "rate": { "type": "number", "example": 0.05 },
+          "status": { "type": "string", "enum": ["confirmed", "estimated"] },
+          "monthly_cap_krw": { "type": "integer" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}
