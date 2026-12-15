@@ -376,7 +376,8 @@
     return kpis + chart + rows + note + formula;
   }
 
-  function toolbarHtml(def) {
+  function toolbarHtml(def, theme) {
+    var activeTheme = theme || state.theme;
     var currencyOptions = CURRENCIES.map(function (c) {
       return '<option value="' + c + '"' + (c === state.currency ? ' selected' : '') + '>' + c + '</option>';
     }).join('');
@@ -388,8 +389,22 @@
       (langOptions ? '<select data-role="lang" aria-label="Language">' + langOptions + '</select>' : '') +
       '<select data-role="currency" aria-label="Currency">' + currencyOptions + '</select>' +
       '<button type="button" class="cs-icon-btn" data-role="theme" aria-label="Toggle dark mode">' +
-      (state.theme === 'dark' ? '☀' : '☾') + '</button>' +
+      (activeTheme === 'dark' ? '☀' : '☾') + '</button>' +
       '</div>';
+  }
+
+  function filterNav(app, query) {
+    var q = String(query || '').trim().toLowerCase();
+    var groups = app.querySelectorAll('.cs-group');
+    Array.prototype.forEach.call(groups, function (group) {
+      var anyVisible = false;
+      Array.prototype.forEach.call(group.querySelectorAll('.cs-nav-item'), function (item) {
+        var match = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
+        item.style.display = match ? '' : 'none';
+        if (match) anyVisible = true;
+      });
+      group.style.display = anyVisible ? '' : 'none';
+    });
   }
 
   function sidebarHtml() {
@@ -414,10 +429,10 @@
       '</aside>';
   }
 
-  function panelHtml(def, values, result) {
+  function panelHtml(def, values, result, theme) {
     return '<div class="cs-panel" data-panel="' + def.id + '">' +
       '<div class="cs-head"><div><h2 class="cs-title">' + t(def.title) + '</h2>' +
-      '<p class="cs-summary">' + t(def.summary) + '</p></div>' + toolbarHtml(def) + '</div>' +
+      '<p class="cs-summary">' + t(def.summary) + '</p></div>' + toolbarHtml(def, theme) + '</div>' +
       '<div class="cs-form"><div class="cs-field-grid">' +
       def.fields.map(function (f) { return fieldHtml(f, values); }).join('') +
       '</div></div>' +
@@ -569,7 +584,7 @@
       }
       ctx.computed = compute(def.id, ctx.values);
       var body = (isolated ? '' : sidebarHtml()) +
-        '<main class="cs-main">' + panelHtml(def, ctx.computed.values, ctx.computed.result || { kpis: [], rows: [] }) +
+        '<main class="cs-main">' + panelHtml(def, ctx.computed.values, ctx.computed.result || { kpis: [], rows: [] }, options.theme) +
         (isolated ? '' : '<div class="cs-footer-note">' +
           escapeHtml(pick({ en: 'CalcSuite Pro · all calculations run in the visitor’s browser.',
             ko: 'CalcSuite Pro · 모든 계산은 방문자 브라우저에서 실행됩니다.' }, state.lang)) + '</div>') +
@@ -603,7 +618,12 @@
 
     function onInput(event) {
       var el = event.target;
-      if (!el || !el.getAttribute || !el.getAttribute('data-key')) return;
+      if (!el || !el.getAttribute) return;
+      if (el.getAttribute('data-role') === 'search') {
+        filterNav(app, el.value);
+        return;
+      }
+      if (!el.getAttribute('data-key')) return;
       var def = get(ctx.id);
       var field = def.fields.filter(function (f) { return f.key === el.getAttribute('data-key'); })[0];
       if (!field) return;
