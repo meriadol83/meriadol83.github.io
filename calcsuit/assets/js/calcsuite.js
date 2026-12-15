@@ -591,7 +591,6 @@
         '</main>';
       app.innerHTML = body;
       app.setAttribute('data-theme', options.theme || state.theme);
-      bind();
     }
 
     function persist() {
@@ -611,6 +610,8 @@
     }
 
     function bind() {
+      if (app.getAttribute('data-cs-bound') === '1') return;
+      app.setAttribute('data-cs-bound', '1');
       app.addEventListener('input', onInput);
       app.addEventListener('change', onChange);
       app.addEventListener('click', onClick);
@@ -714,6 +715,7 @@
       }
     }
 
+    bind();
     render();
     state.mounted.push({ ctx: ctx, render: render });
     return ctx;
