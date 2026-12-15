@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CalcSuite Pro — Embed examples</title>
+<link rel="stylesheet" href="assets/css/calcsuite.css">
+<style>
+  /* Host page styles deliberately conflict with the widget styles to show
+     that each embedded calculator renders inside its own Shadow DOM. */
+  html { color-scheme: light; }
+  body {
+    margin: 0; padding: 32px 18px 64px;
+    background: #0b1020;
+    color: #eef1ff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  p.lead { color: #a9b2cf; margin: 0 0 28px; max-width: 70ch; }
+  h2 { font-size: 18px; margin: 34px 0 10px; color: #cfd6f5; letter-spacing: 0.01em; }
+  .slot {
+    border-radius: 16px; padding: 10px; margin-bottom: 14px;
+    background: #131a30; border: 1px solid #26304d;
+  }
+  .slot.dark { background: #05070d; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; color: #9fe0c0; }
+  pre {
+    background: #0f1526; border: 1px solid #26304d; border-radius: 12px;
+    padding: 14px 16px; overflow: auto; font-size: 12.5px; line-height: 1.6;
+    font-family: ui-monospace, Menlo, Consolas, monospace; color: #cdd6f4;
+  }
+  .note { color: #8f9ab8; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Embedding CalcSuite Pro</h1>
+  <p class="lead">Three calculators dropped into a page that already has its own fonts, colours and spacing. Each widget is isolated with Shadow DOM, so the host theme and the widget theme cannot leak into each other.</p>
+
+  <h2>1. Light widget on a dark page</h2>
+  <div class="slot"><div id="w1"></div></div>
+  <pre>&lt;div id="w1"&gt;&lt;/div&gt;
+&lt;script&gt;
+  CalcSuite.mount('#w1', { calc: 'freelance-hourly-rate', isolated: true, theme: 'light' });
+&lt;/script&gt;</pre>
+
+  <h2>2. Dark widget</h2>
+  <div class="slot dark"><div id="w2"></div></div>
+  <pre>&lt;script&gt;
+  CalcSuite.mount('#w2', { calc: 'saas-pricing-margin', isolated: true, theme: 'dark' });
+&lt;/script&gt;</pre>
+
+  <h2>3. Zero-JavaScript mount (data attribute)</h2>
+  <div class="slot"><div data-calcsuite="product-profit" data-isolated="true" data-theme="light"></div></div>
+  <pre>&lt;div data-calcsuite="product-profit" data-isolated="true" data-theme="light"&gt;&lt;/div&gt;
+&lt;!-- CalcSuite.autoMount() runs automatically on DOMContentLoaded --&gt;</pre>
+
+  <p class="note">Each element can set its own <code>data-theme</code>, while language and currency follow <code>CalcSuite.setLanguage()</code> / <code>setCurrency()</code> or the in-widget selectors.</p>
+</div>
+
+<script src="assets/js/calcsuite.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/calculators.js"></script>
+<script>
+  CalcSuite.init({ lang: 'en', currency: 'USD', persist: false });
+  CalcSuite.mount('#w1', { calc: 'freelance-hourly-rate', isolated: true, theme: 'light' });
+  CalcSuite.mount('#w2', { calc: 'saas-pricing-margin', isolated: true, theme: 'dark' });
+  CalcSuite.autoMount();
+</script>
+</body>
+</html>

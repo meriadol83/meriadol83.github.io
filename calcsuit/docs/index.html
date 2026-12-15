@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CalcSuite Pro — Documentation</title>
+<style>
+  :root {
+    --ink: #111827; --muted: #5b6472; --line: #e4e7ef; --accent: #4f46e5;
+    --bg: #ffffff; --soft: #f7f8fc; --code: #0f172a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .layout { display: grid; grid-template-columns: 268px minmax(0, 1fr); gap: 40px; max-width: 1180px; margin: 0 auto; padding: 32px 22px 90px; }
+  aside { position: sticky; top: 24px; align-self: start; font-size: 14px; }
+  aside .doc-title { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; margin-bottom: 2px; }
+  aside .doc-version { color: var(--muted); font-size: 12.5px; margin-bottom: 18px; }
+  aside nav a { display: block; padding: 6px 10px; border-radius: 8px; color: #374151; text-decoration: none; }
+  aside nav a:hover { background: var(--soft); color: var(--accent); }
+  aside nav .group { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; margin: 16px 0 6px; padding-left: 10px; }
+  main { min-width: 0; }
+  h1 { font-size: 32px; letter-spacing: -0.03em; margin: 0 0 10px; }
+  h2 { font-size: 23px; letter-spacing: -0.02em; margin: 46px 0 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+  h3 { font-size: 17px; margin: 26px 0 8px; }
+  p, li { color: #242a36; }
+  .lead { font-size: 17.5px; color: var(--muted); margin: 0 0 22px; }
+  code { background: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; font-size: 13.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  pre { background: var(--code); color: #e6edff; border-radius: 12px; padding: 16px 18px; overflow: auto; font-size: 13px; line-height: 1.65; }
+  pre code { background: none; border: 0; padding: 0; color: inherit; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 14px 0; }
+  th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 9px 8px; vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .note { background: #f3f5ff; border-left: 3px solid var(--accent); padding: 12px 15px; border-radius: 0 10px 10px 0; font-size: 14.5px; margin: 16px 0; }
+  .warn { background: #fff7ed; border-left: 3px solid #f59e0b; padding: 12px 15px; border-radius: 0 10px 10px 0; font-size: 14.5px; margin: 16px 0; }
+  .shot { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 16px 0; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { font-size: 12.5px; color: var(--muted); padding: 8px 12px; background: var(--soft); }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .card h4 { margin: 0 0 4px; font-size: 14.5px; }
+  .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .pill { display: inline-block; font-size: 12px; padding: 3px 9px; border-radius: 999px; background: #eef0ff; color: #3f3ac2; font-weight: 600; margin-right: 6px; }
+  footer { border-top: 1px solid var(--line); margin-top: 50px; padding-top: 18px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 880px) {
+    .layout { grid-template-columns: 1fr; gap: 18px; }
+    aside { position: static; }
+    .cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="doc-title">CalcSuite Pro</div>
+  <div class="doc-version">Documentation · v1.0.0</div>
+  <nav>
+    <div class="group">Getting started</div>
+    <a href="#intro">Introduction</a>
+    <a href="#features">What you get</a>
+    <a href="#files">File structure</a>
+    <a href="#install">Installation</a>
+    <a href="#quickstart">Quick start</a>
+    <div class="group">Using it</div>
+    <a href="#calculators">The 12 calculators</a>
+    <a href="#embed">Embedding</a>
+    <a href="#config">Configuration</a>
+    <a href="#api">JavaScript API</a>
+    <a href="#share">Share links & saved state</a>
+    <a href="#events">Events & analytics</a>
+    <div class="group">Customising</div>
+    <a href="#theme">Colours & theme</a>
+    <a href="#add">Add your own calculator</a>
+    <a href="#i18n">Languages & currency</a>
+    <a href="#numbers">Number formats</a>
+    <div class="group">Reference</div>
+    <a href="#browsers">Browser support</a>
+    <a href="#faq">FAQ</a>
+    <a href="#support">Support & license</a>
+    <a href="#changelog">Changelog</a>
+  </nav>
+</aside>
+
+<main>
+  <h1>CalcSuite Pro</h1>
+  <p class="lead">An embeddable calculator engine for business websites: 12 ready-made calculators, one small vanilla-JavaScript library, no build step and no third-party dependencies.</p>
+
+  <p><span class="pill">v1.0.0</span><span class="pill">Vanilla JS · 0 dependencies</span><span class="pill">Shadow DOM embeds</span><span class="pill">EN + 한국어</span></p>
+
+  <h2 id="intro">Introduction</h2>
+  <p>CalcSuite Pro is a self-contained suite of business calculators that you host on your own site. It runs entirely in the visitor's browser: no server code, no database, no external API, no cookie banner requirement.</p>
+  <p>Typical uses:</p>
+  <ul>
+    <li><strong>Agencies and freelancers</strong> — put a rate or quote calculator on a services page and capture better-qualified leads.</li>
+    <li><strong>SaaS and e-commerce teams</strong> — show margin, MRR, ROAS or break-even maths next to pricing.</li>
+    <li><strong>Bloggers and affiliates</strong> — add an interactive tool to a review page instead of a static table.</li>
+    <li><strong>Client work</strong> — rebrand the calculators and deliver them as part of a site build.</li>
+  </ul>
+
+  <h2 id="features">What you get</h2>
+  <div class="cards">
+    <div class="card"><h4>12 business calculators</h4><p>Freelance rate, project quote, invoice late fees, salary ↔ hourly, contractor vs employee, SaaS price/margin, MRR forecast, product profit, ROAS, loans, break-even, markup/margin.</p></div>
+    <div class="card"><h4>One engine, any page</h4><p>Mount the full app with a sidebar, or drop a single calculator into any element. Styles can be isolated with Shadow DOM so your site theme is never touched.</p></div>
+    <div class="card"><h4>Editable without a developer</h4><p>Colours, currencies and labels are plain JavaScript objects and CSS variables. Adding a new calculator is one object with a <code>compute()</code> function.</p></div>
+    <div class="card"><h4>Built-in outputs</h4><p>Live results, KPI cards, a breakdown table, optional charts, CSV download, print/PDF, copyable summary and shareable URLs.</p></div>
+    <div class="card"><h4>Bilingual out of the box</h4><p>English and Korean label sets are included; the language selector appears automatically when more than one language is loaded.</p></div>
+    <div class="card"><h4>No dependencies</h4><p>No jQuery, no Bootstrap, no icon font, no CDN call, no build pipeline, no server. Three files and a stylesheet.</p></div>
+  </div>
+
+  <figure class="shot">
+    <img src="screenshots/01-app-light.png" alt="CalcSuite Pro application with sidebar and results">
+    <figcaption>The full application layout (light theme) with the calculator list, inputs, KPI cards and breakdown table.</figcaption>
+  </figure>
+
+  <h2 id="files">File structure</h2>
+  <pre><code>CalcSuite-Pro-v1.0/
+├── Documentation/
+│   ├── index.html              ← this guide (open in any browser)
+│   └── screenshots/
+├── Source/
+│   ├── index.html              ← full demo application
+│   ├── embed-demo.html         ← three embedded examples
+│   └── assets/
+│       ├── css/calcsuite.css   ← all styles (CSS variables on top)
+│       └── js/
+│           ├── calcsuite.js    ← the engine
+│           ├── i18n.js         ← language packs (en, ko)
+│           └── calculators.js  ← the 12 calculator definitions
+├── Sample-Data/
+│   └── presets.json            ← example values for every calculator
+├── CHANGELOG.md
+├── LICENSE.txt
+└── README.txt</code></pre>
+  <div class="note">Keep the folder layout when you upload. Only the files inside <code>Source/</code> are needed on your website; <code>Documentation/</code> can live next to them or be opened straight from disk.</div>
+
+  <h2 id="install">Installation</h2>
+  <p>CalcSuite Pro is a static package. Anything that can serve HTML can host it: shared hosting, Netlify, Vercel, GitHub Pages, S3, or an existing PHP/WordPress site.</p>
+
+  <h3>Option A — as its own page</h3>
+  <ol>
+    <li>Upload the contents of <code>Source/</code> to a folder on your site, for example <code>/tools/</code>.</li>
+    <li>Open <code>https://your-site.com/tools/index.html</code>. It works as-is.</li>
+    <li>Edit <code>assets/js/calculators.js</code> or the page heading to match your brand.</li>
+  </ol>
+
+  <h3>Option B — inside an existing page (WordPress, Webflow, any CMS)</h3>
+  <ol>
+    <li>Upload <code>assets/</code> somewhere in your site, for example <code>/calcsuit/assets/</code>.</li>
+    <li>Add the stylesheet and the three scripts to that page's <code>&lt;head&gt;</code>, or in an HTML embed block.</li>
+    <li>Add a container element where the calculator should appear, then mount it (see <a href="#embed">Embedding</a>).</li>
+  </ol>
+  <pre><code>&lt;link rel="stylesheet" href="/calcsuit/assets/css/calcsuite.css"&gt;
+&lt;script src="/calcsuit/assets/js/calcsuite.js"&gt;&lt;/script&gt;
+&lt;script src="/calcsuit/assets/js/i18n.js"&gt;&lt;/script&gt;
+&lt;script src="/calcsuit/assets/js/calculators.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  CalcSuite.init({ lang: 'en', currency: 'USD' });
+  CalcSuite.mount('#my-calculator', { calc: 'product-profit' });
+&lt;/script&gt;</code></pre>
+
+  <div class="warn"><strong>Order matters.</strong> Load <code>calcsuite.js</code> first, then <code>i18n.js</code>, then <code>calculators.js</code>. The engine defines the global <code>CalcSuite</code> object that the other two files attach to.</div>
+
+  <h2 id="quickstart">Quick start</h2>
+  <p>The shortest possible integration — no build, no configuration:</p>
+  <pre><code>&lt;div data-calcsuite="roas-profit" data-theme="light"&gt;&lt;/div&gt;
+
+&lt;script src="assets/js/calcsuite.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/i18n.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/calculators.js"&gt;&lt;/script&gt;</code></pre>
+  <p>On <code>DOMContentLoaded</code> the engine finds every element with a <code>data-calcsuite</code> attribute and mounts that calculator inside it. If the element is inside an iframe, Shadow DOM or a CMS block, nothing else is required.</p>
+
+  <h2 id="calculators">The 12 calculators</h2>
+  <p>Every calculator shows its own formula under the result ("How it is calculated"), so buyers and visitors can check the maths. The identifiers below are the values you pass to <code>calc</code>.</p>
+
+  <table>
+    <thead><tr><th>ID</th><th>Calculator</th><th>What it solves</th></tr></thead>
+    <tbody>
+      <tr><td><code>freelance-hourly-rate</code></td><td>Freelance Hourly Rate</td><td>Target income → required hourly, day and weekly rate after overhead and profit buffer.</td></tr>
+      <tr><td><code>project-quote</code></td><td>Project Quote Builder</td><td>Fixed-price quote from hours, risk buffer, revisions, discount and tax, with the real effective hourly rate.</td></tr>
+      <tr><td><code>invoice-late-fee</code></td><td>Invoice Tax &amp; Late Fee</td><td>Invoice total with discount/tax plus a late fee for overdue payment.</td></tr>
+      <tr><td><code>salary-hourly</code></td><td>Salary ↔ Hourly Converter</td><td>Annual salary → hourly/day rate, including the effect of paid leave.</td></tr>
+      <tr><td><code>contractor-vs-employee</code></td><td>Contractor vs Employee</td><td>True employer cost vs contractor cost and the break-even contractor rate.</td></tr>
+      <tr><td><code>saas-pricing-margin</code></td><td>SaaS Price &amp; Gross Margin</td><td>Gross profit per subscriber after infrastructure, support and payment fees; price required for a target margin.</td></tr>
+      <tr><td><code>saas-mrr-forecast</code></td><td>MRR Growth Forecast</td><td>MRR projection from new MRR, churn and expansion; ARR, net revenue retention, LTV.</td></tr>
+      <tr><td><code>product-profit</code></td><td>Product Profit &amp; Break-even Price</td><td>Per-order profit after COGS, shipping, marketplace fees, payment fees, ads and returns; lowest viable price.</td></tr>
+      <tr><td><code>roas-profit</code></td><td>ROAS &amp; Ad Profit</td><td>ROAS, ACOS, profit and the break-even ROAS for an ad account.</td></tr>
+      <tr><td><code>loan-amortization</code></td><td>Loan Payment &amp; Early Payoff</td><td>Monthly payment, total interest, payoff time, and the saving from an extra monthly payment.</td></tr>
+      <tr><td><code>break-even</code></td><td>Break-even Calculator</td><td>Units and revenue needed to cover fixed costs, with contribution margin.</td></tr>
+      <tr><td><code>markup-margin</code></td><td>Markup vs Margin</td><td>Cost + markup → price and margin, and the real margin after a discount.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">All formulas are documented inside the app and in <code>calculators.js</code> in plain JavaScript. Currency conversion is not applied — the currency selector changes formatting only, so that no exchange rate can become stale.</div>
+
+  <h2 id="embed">Embedding</h2>
+
+  <h3>1. One calculator, normal styles</h3>
+  <pre><code>&lt;div id="calc"&gt;&lt;/div&gt;
+&lt;script&gt;
+  CalcSuite.mount('#calc', { calc: 'break-even', theme: 'light' });
+&lt;/script&gt;</code></pre>
+
+  <h3>2. Isolated widget (Shadow DOM)</h3>
+  <p>Recommended when the host page has aggressive CSS. The widget renders inside a shadow root, so host styles cannot break it and widget styles cannot leak out.</p>
+  <pre><code>&lt;script&gt;
+  CalcSuite.mount('#calc', { calc: 'loan-amortization', isolated: true, theme: 'dark' });
+&lt;/script&gt;</code></pre>
+  <p>In isolated mode the sidebar is hidden and the calculator takes the full width of its container, which suits sidebars, blog posts and landing-page sections.</p>
+
+  <h3>3. Data attributes only</h3>
+  <pre><code>&lt;div data-calcsuite="saas-mrr-forecast"
+     data-isolated="true"
+     data-theme="dark"
+     data-css="/calcsuit/assets/css/calcsuite.css"&gt;&lt;/div&gt;</code></pre>
+  <p><code>data-css</code> is only needed when the stylesheet is not at the default path relative to <code>calcsuite.js</code>.</p>
+
+  <h3>4. Several calculators on one page</h3>
+  <p>Call <code>mount()</code> once per element. Each mount keeps its own inputs and results; language and currency are global.</p>
+
+  <h3>5. iframe (maximum isolation)</h3>
+  <p>If you need to embed the tool on a site you do not control, point an iframe at <code>index.html#product-profit</code>. The hash selects the calculator, so the iframe opens straight to it.</p>
+
+  <h2 id="config">Configuration</h2>
+  <table>
+    <thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>lang</code></td><td>string</td><td><code>'en'</code></td><td>Active language code. Must exist in <code>i18n.js</code>.</td></tr>
+      <tr><td><code>currency</code></td><td>string</td><td><code>'USD'</code></td><td>ISO code used for formatting (<code>USD</code>, <code>EUR</code>, <code>GBP</code>, <code>KRW</code>, <code>JPY</code>, <code>INR</code>, …).</td></tr>
+      <tr><td><code>theme</code></td><td>string</td><td><code>'light'</code></td><td><code>'light'</code> or <code>'dark'</code>; visitors can toggle it in the toolbar.</td></tr>
+      <tr><td><code>persist</code></td><td>boolean</td><td><code>true</code></td><td>Remember the last inputs per calculator in <code>localStorage</code>.</td></tr>
+      <tr><td><code>calc</code></td><td>string</td><td>first calculator</td><td>Calculator ID to open on mount.</td></tr>
+      <tr><td><code>isolated</code></td><td>boolean</td><td><code>false</code></td><td>Render in a Shadow DOM with no sidebar.</td></tr>
+      <tr><td><code>cssHref</code></td><td>string</td><td>auto-detected</td><td>Stylesheet URL used inside the shadow root.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="api">JavaScript API</h2>
+  <pre><code>CalcSuite.init({ lang, currency, theme, persist })
+CalcSuite.mount(elementOrSelector, options)   // returns a context object
+CalcSuite.autoMount()                          // mounts every [data-calcsuite]
+CalcSuite.register(definition)
+CalcSuite.registerAll([definition, …])
+CalcSuite.get(id) / CalcSuite.list() / CalcSuite.categories()
+CalcSuite.compute(id, values)                  // { ok, values, result } — no DOM
+CalcSuite.defaultsFor(id)
+CalcSuite.setLanguage('ko') / setCurrency('EUR') / setTheme('dark')
+CalcSuite.addLanguage('de', { label: 'Deutsch', categories: {…} })
+CalcSuite.on('change', fn)                     // fires on every recalculation
+CalcSuite.formatMoney(1234.5) / formatNumber() / formatPercent()
+CalcSuite.version</code></pre>
+
+  <h3>Computing without the UI</h3>
+  <p>Useful if you want to feed results into your own form, chart or pricing table:</p>
+  <pre><code>var out = CalcSuite.compute('product-profit', {
+  price: 39.99, cogs: 9, shipping: 4.5,
+  marketFee: 6.5, payFee: 3, payFixed: 0.3,
+  adCost: 6, returns: 3
+});
+
+if (out.ok) {
+  console.log(out.result.kpis[0].value);   // profit per order
+  console.log(out.result.rows);            // full breakdown
+}</code></pre>
+
+  <h2 id="share">Share links &amp; saved state</h2>
+  <p>The application keeps the active calculator and its inputs in the URL hash, for example:</p>
+  <pre><code>index.html#product-profit?price=39.99&amp;cogs=9&amp;adCost=6</code></pre>
+  <p>The <em>Copy link</em> button builds that URL for you. Opening it restores the calculator and every value, which makes it easy to answer a customer with their own numbers.</p>
+  <p>When <code>persist</code> is on, inputs are also stored in <code>localStorage</code> under <code>calcsuite:v1</code>. Nothing leaves the visitor's browser; there is no analytics or tracking code in the package.</p>
+
+  <h2 id="events">Events &amp; analytics</h2>
+  <p>Every recalculation emits a <code>calcsuite:change</code> DOM event and calls listeners registered with <code>CalcSuite.on()</code>:</p>
+  <pre><code>window.addEventListener('calcsuite:change', function (e) {
+  // e.detail = { id, values, result }
+  if (window.gtag) {
+    gtag('event', 'calculator_used', { calculator: e.detail.id });
+  }
+});</code></pre>
+  <p>Wire this to Google Analytics, Plausible, Matomo or your CRM to see which calculators people actually use.</p>
+
+  <h2 id="theme">Colours &amp; theme</h2>
+  <p>All colours come from CSS variables declared on <code>.cs-app</code>. Override them in your own stylesheet — no preprocessor needed:</p>
+  <pre><code>/* your-brand.css, loaded after calcsuite.css */
+.cs-app {
+  --cs-accent: #0f766e;       /* buttons, active items, highlights */
+  --cs-accent-soft: rgba(15,118,110,.10);
+  --cs-radius: 8px;           /* corner rounding */
+  --cs-font: "Inter", system-ui, sans-serif;
+  --cs-bg-soft: #f4f7f7;      /* page background behind cards */
+}</code></pre>
+  <table>
+    <thead><tr><th>Variable</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><code>--cs-accent</code> / <code>--cs-accent-soft</code></td><td>Primary button, active navigation item, focus rings, primary KPI card</td></tr>
+      <tr><td><code>--cs-bg</code> / <code>--cs-bg-soft</code> / <code>--cs-surface</code></td><td>App background, cards, form fields</td></tr>
+      <tr><td><code>--cs-text</code> / <code>--cs-muted</code> / <code>--cs-border</code></td><td>Text, secondary text, borders</td></tr>
+      <tr><td><code>--cs-pos</code> / <code>--cs-neg</code></td><td>Positive and negative result colours</td></tr>
+      <tr><td><code>--cs-radius</code> / <code>--cs-font</code></td><td>Corner rounding and font stack</td></tr>
+    </tbody>
+  </table>
+  <p>The <code>[data-theme="dark"]</code> block re-declares the same variables, so a custom brand palette only needs the light values.</p>
+
+  <h2 id="add">Add your own calculator</h2>
+  <p>Append one object to <code>calculators.js</code> (or register it from your own script after the three files load). This example adds a "Customer acquisition cost" calculator:</p>
+  <pre><code>CalcSuite.register({
+  id: 'cac',
+  cat: 'saas',
+  icon: '🎯',
+  title: { en: 'Customer Acquisition Cost', ko: '고객획득비용' },
+  summary: {
+    en: 'Marketing and sales spend divided by new customers won.',
+    ko: '마케팅·영업비를 신규 고객 수로 나눈 값입니다.'
+  },
+  fields: [
+    { key: 'spend', type: 'money', def: 12000, label: { en: 'Sales &amp; marketing spend', ko: '마케팅·영업비' } },
+    { key: 'customers', type: 'number', def: 60, min: 1, label: { en: 'New customers', ko: '신규 고객' } },
+    { key: 'ltv', type: 'money', def: 900, label: { en: 'Lifetime value', ko: '고객생애가치' } }
+  ],
+  compute: function (v) {
+    var cac = v.spend / v.customers;
+    return {
+      kpis: [
+        { label: { en: 'CAC', ko: 'CAC' }, value: cac, format: 'money', primary: true },
+        { label: { en: 'LTV : CAC', ko: 'LTV : CAC' }, value: v.ltv / cac, format: 'number' }
+      ],
+      rows: [
+        { label: { en: 'Spend', ko: '지출' }, value: v.spend, format: 'money' },
+        { label: { en: 'New customers', ko: '신규 고객' }, value: v.customers, format: 'digits' },
+        { label: { en: 'CAC', ko: 'CAC' }, value: cac, format: 'money', total: true }
+      ],
+      note: {
+        en: 'A healthy LTV:CAC ratio is usually 3:1 or higher.',
+        ko: '건전한 LTV:CAC 비율은 보통 3:1 이상입니다.'
+      },
+      formula: {
+        en: 'CAC = spend ÷ newCustomers',
+        ko: 'CAC = 지출 ÷ 신규고객'
+      }
+    };
+  }
+});</code></pre>
+  <p>The navigation list, search, share links, CSV export and print view pick the new calculator up automatically.</p>
+
+  <h3>Field types</h3>
+  <table>
+    <thead><tr><th>type</th><th>Renders</th><th>Extra keys</th></tr></thead>
+    <tbody>
+      <tr><td><code>money</code></td><td>Number input with the active currency symbol</td><td><code>min</code>, <code>max</code>, <code>step</code></td></tr>
+      <tr><td><code>percent</code></td><td>Number input with a <code>%</code> suffix</td><td><code>min</code>, <code>max</code>, <code>step</code></td></tr>
+      <tr><td><code>number</code></td><td>Plain number input</td><td><code>min</code>, <code>max</code>, <code>step</code>, <code>affix</code></td></tr>
+      <tr><td><code>select</code></td><td>Dropdown</td><td><code>options: [{ v, label }]</code></td></tr>
+      <tr><td><code>check</code></td><td>Checkbox</td><td><code>def: true|false</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="i18n">Languages &amp; currency</h2>
+  <p>Two language packs ship with the item: English (<code>en</code>) and Korean (<code>ko</code>). Labels are simple objects — add a key and the pack is ready:</p>
+  <pre><code>CalcSuite.addLanguage('de', {
+  label: 'Deutsch',
+  categories: {
+    freelance: 'Freelance &amp; Arbeit',
+    saas: 'SaaS &amp; Abos',
+    ecommerce: 'E-Commerce &amp; Werbung',
+    finance: 'Finanzen &amp; Preise'
+  }
+});</code></pre>
+  <p>Then translate the labels you care about inside <code>calculators.js</code>. Any missing key falls back to English, so a partial translation never breaks the page. The language selector only appears when more than one pack is loaded.</p>
+  <p>The currency selector lists 19 common ISO codes and only changes formatting. To add a currency, extend <code>CURRENCIES</code> at the top of <code>calcsuite.js</code> (and its symbol in <code>currencySymbol()</code>).</p>
+
+  <h2 id="numbers">Number formats</h2>
+  <p>Formatting uses the browser's <code>Intl.NumberFormat</code>, so thousands separators follow the visitor's language: <code>1,234.56</code> in English, <code>1.234,56</code> in German, <code>₩1,234</code> in Korean. Currencies without minor units (KRW, JPY) are shown without decimals automatically.</p>
+
+  <h2 id="browsers">Browser support</h2>
+  <p>Chrome, Edge, Firefox and Safari — current and previous two versions — on desktop and mobile. The code uses ES5 syntax plus <code>Intl</code> and, for isolated embeds, Shadow DOM v1. Shadow DOM is supported by every browser released since 2018; without it the widget simply mounts inline.</p>
+
+  <h2 id="faq">FAQ</h2>
+  <h3>Does it need a server or database?</h3>
+  <p>No. Everything is static files. There is no PHP, no API key and no build step.</p>
+  <h3>Can I remove the sidebar and show one calculator?</h3>
+  <p>Yes — use <code>isolated: true</code>, or link straight to a calculator with the URL hash, for example <code>index.html#break-even</code>.</p>
+  <h3>Can I use it on a client's site?</h3>
+  <p>One licence covers one end product. See <code>LICENSE.txt</code>; extended licences are available from the marketplace where you purchased the item.</p>
+  <h3>Where are the results saved?</h3>
+  <p>In the visitor's own <code>localStorage</code>. Nothing is transmitted anywhere.</p>
+
+  <h2 id="support">Support &amp; license</h2>
+  <p>Support covers installation questions and defects in the included files. It does not cover custom calculators or third-party theme conflicts — the "Add your own calculator" section above covers most extension needs.</p>
+  <p>Licensing terms are in <code>LICENSE.txt</code>. No third-party libraries, fonts or images are bundled: all icons are Unicode characters, all styling is hand-written CSS, so nothing needs attribution.</p>
+
+  <h2 id="changelog">Changelog</h2>
+  <p><strong>1.0.0</strong> — first release: 12 calculators, Shadow DOM embeds, EN/KO language packs, currency selector, CSV/print/copy/share actions, MRR and loan charts, full documentation.</p>
+
+  <footer>
+    CalcSuite Pro v1.0.0 · Documentation last updated 2026-12 · Questions: use the item's support tab on the marketplace.
+  </footer>
+</main>
+</div>
+</body>
+</html>
