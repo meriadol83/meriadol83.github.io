@@ -211,6 +211,11 @@
 &lt;/script&gt;</code></pre>
   <p>In isolated mode the sidebar is hidden and the calculator takes the full width of its container, which suits sidebars, blog posts and landing-page sections.</p>
 
+  <figure class="shot">
+    <img src="screenshots/03-embed.png" alt="Two isolated calculators embedded in a dark page">
+    <figcaption>A light widget and a dark widget on a host page with conflicting typography — each renders inside its own shadow root.</figcaption>
+  </figure>
+
   <h3>3. Data attributes only</h3>
   <pre><code>&lt;div data-calcsuite="saas-mrr-forecast"
      data-isolated="true"
@@ -303,6 +308,11 @@ if (out.ok) {
     </tbody>
   </table>
   <p>The <code>[data-theme="dark"]</code> block re-declares the same variables, so a custom brand palette only needs the light values.</p>
+
+  <figure class="shot">
+    <img src="screenshots/02-app-dark-ko.png" alt="Dark theme with the Korean language pack">
+    <figcaption>Dark theme with the Korean pack and the MRR projection chart.</figcaption>
+  </figure>
 
   <h2 id="add">Add your own calculator</h2>
   <p>Append one object to <code>calculators.js</code> (or register it from your own script after the three files load). This example adds a "Customer acquisition cost" calculator:</p>
