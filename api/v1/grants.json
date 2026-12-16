@@ -2,9 +2,9 @@
   "api": "Korea Public Data API",
   "endpoint": "grant",
   "schema_version": "1.0",
-  "generated_at": "2026-12-16T07:10:08+09:00",
+  "generated_at": "2026-12-17T07:14:13+09:00",
   "timezone": "Asia/Seoul",
-  "count": 19,
+  "count": 18,
   "sources": "기업마당 · K-Startup · 소상공인24 (접수 중인 지원사업)",
   "attribution": "출처: 기업마당(bizinfo.go.kr), K-Startup(k-startup.go.kr), 소상공인24(sbiz24.kr), 나라장터(g2b.go.kr)",
   "disclaimer": "공고 원문·마감일·금액은 official_url 에서 다시 확인해야 합니다. 이 피드는 참고용이며 법적 효력이 없습니다.",
@@ -24,7 +24,7 @@
       "region_group": "수도권",
       "posted_at": "2026-12-09",
       "deadline": "2026-12-18",
-      "days_left": 2,
+      "days_left": 1,
       "period_text": "2026-12-09 ~ 2026-12-18",
       "target": "글로컬 미래도시 혁신 프로그램 창업 역량강화 특강에 참여한 선발 기업 또는 관내 맞춤형 창업 멘토링 참여 희망 기업",
       "summary": "서울창업허브 창동에서 서울시립대학교 창업지원단과의 협력 프로그램 기반의 스타트업 역량 강화 1:1 전문가 멘토링을 진행하오니 많은 관심과 참여 바랍니다.",
@@ -33,7 +33,7 @@
       "apply_method": "",
       "official_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179978",
       "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179978",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-17"
     },
     {
       "id": "179818",
@@ -50,7 +50,7 @@
       "region_group": "수도권",
       "posted_at": "2026-11-16",
       "deadline": "2026-12-18",
-      "days_left": 2,
+      "days_left": 1,
       "period_text": "2026-11-16 ~ 2026-12-18",
       "target": "□ 모집대상 : 혁신성장산업*을 영위하는 창업 7년 이내 유망 스타트업(부산6기, 광주 2기, 대구 1기, 전북 1기 중복지원 불가) *「혁신성장 공동기준」에서 정하는 품목 (‘별첨 2’ 참조)",
       "summary": "한국산업은행이 대한민국의 미래성장 및 혁신기술을 선도할 유망 스타트업 발굴 및 육성을 위해 2027년 상반기 「KDB NextONE 14기」 모집을 다음과 같이 공고합니다.",
@@ -59,7 +59,7 @@
       "apply_method": "",
       "official_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179818",
       "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179818",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-17"
     },
     {
       "id": "179939",
@@ -77,7 +77,7 @@
       "region_group": "수도권",
       "posted_at": "2026-12-01",
       "deadline": "2026-12-21",
-      "days_left": 5,
+      "days_left": 4,
       "period_text": "2026-12-01 ~ 2026-12-21",
       "target": "○ 글로벌 진출역량과 의사가 있고, 상용화 가능한 제품이나 서비스를 보유하고 있는 4차산업·바이오융합 분야의 스타트업 ※ 출장자 중 최소 1인 이상 영어 능통자를 보유하여야 함",
       "summary": "MWC 2027 참가를 희망하는 인천 스타트업을 모집합니다. 현지 투자자 및 글로벌 파트너와의 비즈니스 기회를 희망하는 인천 소재 스타트업의 많은 관심과 적극적인 신청 바랍니다.",
@@ -86,7 +86,7 @@
       "apply_method": "",
       "official_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179939",
       "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179939",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-17"
     },
     {
       "id": "PBLN_000000000128365",
@@ -103,7 +103,7 @@
       "region_group": "전국",
       "posted_at": "2026-12-09",
       "deadline": "2026-12-23",
-      "days_left": 7,
+      "days_left": 6,
       "period_text": "2026-12-09 ~ 2026-12-23",
       "target": "소상공인이 보유한 온라인 판매가 가능한 B2C 상품",
       "summary": "소상공인의 온라인시장 진출 및 판로개척 지원을 위한 「2026년 상세페이지 제작지원사업」을 다음과 같이 공고하오니, 많은 참여를 바랍니다. ☞ 소상공인이 보유한 온라인 판매가 가능한 B2C 상품 ☞ 진단 및 컨설팅, 사진 촬영, 소상공인 제품의 특장점을 반영한 상세페이지 제작 등 지원(기업당 최대 6백만원) - 진단 및 컨설팅, 상세페이지 제작, A/S, AI 활용 지원",
@@ -111,8 +111,8 @@
       "contact": "온판상담소 1899-0309 ※ 본 지원사업에 대한 문의˙신청 등의 모든 절차는 수행기관에서 전담하고 있음을 안내드립니다.",
       "apply_method": "온라인 접수 (판판대로)",
       "official_url": "https://fanfandaero.kr/portal/v2/preSprtBizPbancDetail.do?sprtBizCd=202603041100&sprtBizTrgtYn=Y&groupNo=",
-      "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128365",
-      "verified_at": "2026-12-16"
+      "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=5&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128365",
+      "verified_at": "2026-12-17"
     },
     {
       "id": "PBLN_000000000128364",
@@ -130,7 +130,7 @@
       "region_group": "전국",
       "posted_at": "2026-12-09",
       "deadline": "2026-12-23",
-      "days_left": 7,
+      "days_left": 6,
       "period_text": "2026-12-09 ~ 2026-12-23",
       "target": "온라인으로 상품 판매 또는 서비스 예약을 제공하는 소상공인",
       "summary": "소상공인의 온라인시장 진출 및 판로개척 지원을 위한 「2026 콘텐츠 제작 지원사업」을 다음과 같이 공고하오니, 소상공인의 많은 참여를 바랍니다. ☞ 온라인으로 상품 판매 또는 서비스 예약을 제공하는 소상공인 ☞ 제품 소개 및 홍보 등을 위한 영상 등 콘텐츠 제작지원 - 소구조사, 콘텐즈 제작, 패키지 제공, A/S지원, AI구독권, 실습프로그램 지원",
@@ -138,8 +138,8 @@
       "contact": "온판상담소 1899-0309 ※ 본 지원사업에 대한 문의˙신청 등의 모든 절차는 수행기관에서 전담하고 있음을 안내드립니다.",
       "apply_method": "온라인 접수 (판판대로)",
       "official_url": "https://fanfandaero.kr/portal/v2/preSprtBizPbancDetail.do?sprtBizCd=202603041000&sprtBizTrgtYn=Y&groupNo=",
-      "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128364",
-      "verified_at": "2026-12-16"
+      "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=5&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128364",
+      "verified_at": "2026-12-17"
     },
     {
       "id": "PBLN_000000000128336",
@@ -157,7 +157,7 @@
       "region_group": "전국",
       "posted_at": "2026-12-09",
       "deadline": "2026-12-23",
-      "days_left": 7,
+      "days_left": 6,
       "period_text": "2026-12-09 ~ 2026-12-23",
       "target": "홈플러스 기업회생절차 개시(‘25.3.4.) 이후 폐업한 홈플러스 입점 소상공인",
       "summary": "홈플러스 입점 소상공인의 안정적 재기를 지원하기 위한 2027년「희망리턴패키지 재기사업화(재창업)」홈플러스 입점 소상공인 지원 사업을 다음과 같이 공고합니다. ☞ 홈플러스 기업회생절차 개시(‘25.3.4.) 이후 폐업한 홈플러스 입점 소상공인 - 재창업(폐업 후 신규) : 홈플러스 기업회생절차 개시(‘25.3.4.) 후 폐업하고 공고마감일까지 사업자등록이 되지 않은 소상공인 - 창업도약 : 홈플러스 기업회생절차 개시(‘25.3.4.) 후 폐업하고 재창업한 소상공인 ※ 자세한 지원대상 공고문 참조 ☞ 사전교육ㆍ재창업진단, 실전교육ㆍ사…",
@@ -165,8 +165,8 @@
       "contact": "(사업관련 문의) 소진공 통합콜센터 1533-0100 / (시스템 관련 오류 문의) 소상공인24 1644-5302 ※ 본 지원사업에 대한 문의˙신청 등의 모든 절…",
       "apply_method": "온라인 접수 (소상공인24)",
       "official_url": "https://www.sbiz24.kr/#/pbanc/872",
-      "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=5&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128336",
-      "verified_at": "2026-12-16"
+      "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=6&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128336",
+      "verified_at": "2026-12-17"
     },
     {
       "id": "PBLN_000000000128403",
@@ -183,42 +183,16 @@
       "region_group": "수도권",
       "posted_at": "2026-12-11",
       "deadline": "2026-12-24",
-      "days_left": 8,
+      "days_left": 7,
       "period_text": "2026-12-11 ~ 2026-12-24",
       "target": "포천시에 영업등록을 한 식품제조가공업소 중 2026. 11. 1. ~ 2026. 12. 10. 기간에 HACCP 신규 인증 또는 재인증을 받은 업소",
       "summary": "「식품위생법」 제48조에 따른 식품안전관리인증(HACCP) 업소 중 식품제조가공업소를 대상으로 하는 「2026년 하반기 2차 식품제조가공업소 HACCP 인증 수수료 지원사업」대상업소를 아래와 같이 모집하오니, 참여하여 주시기 바랍니다. ☞ 포천시에 영업등록을 한 식품제조가공업소 중 2026. 11. 1. ~ 2026. 12. 10.",
       "amount": "",
       "contact": "포천시 보건소 식품위생과 031-538-3608 ※ 본 지원사업에 대한 문의˙신청 등의 모든 절차는 수행기관에서 전담하고 있음을 안내드립니다.",
       "apply_method": "방문, 우편 접수 - 접수처 : 포천시 포천로 1612, 포천시보건소 1층 식품위생과 위생정책팀",
-      "official_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128403",
-      "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128403",
-      "verified_at": "2026-12-16"
-    },
-    {
-      "id": "PBLN_000000000128311",
-      "type": "grant",
-      "source": "기업마당",
-      "title": "[인천] 2027년 인천시ㆍ한국생산기술연구원 반도체 R&D 협력지원사업 모집 공고",
-      "organization": "인천광역시",
-      "agency": "한국생산기술연구원",
-      "category": "기술",
-      "sectors": [
-        "제조"
-      ],
-      "region": "인천",
-      "region_group": "수도권",
-      "posted_at": "2026-12-08",
-      "deadline": "2026-12-24",
-      "days_left": 8,
-      "period_text": "2026-12-08 ~ 2026-12-24",
-      "target": "아래 조건을 모두 충족하는 기업",
-      "summary": "인천광역시와 한국생산기술연구원에서는 관내 반도체 분야 중소ㆍ중견기업을 대상으로 맞춤형 연구개발(R&D) 및 기술사업화 지원을 통해 반도체 후공정 소부장 산업의 경쟁력을 강화하고, 글로벌 공급망 진출 및 혁신ㆍ성장 생태계 조성을 도모하고자 「2027년 인천시ㆍ한국생산기술연구원 반도체 R&D 협력지원사업」을 추진하오니 관심 있는 기업의 많은 참여 바랍니다.",
-      "amount": "",
-      "contact": "(사업 내용 관련 문의) 한국생산기술연구원 지능화뿌리기술연구소 032-8500-217, nova75@kitech.re.kr / (사업 행정 및 신청 관련 문의)…",
-      "apply_method": "이메일 접수 (bk1004@kitech.re.kr)",
-      "official_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=6&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128311",
-      "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=6&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128311",
-      "verified_at": "2026-12-16"
+      "official_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128403",
+      "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128403",
+      "verified_at": "2026-12-17"
     },
     {
       "id": "176563",
@@ -235,7 +209,7 @@
       "region_group": "지방",
       "posted_at": "2026-03-06",
       "deadline": "2026-12-31",
-      "days_left": 15,
+      "days_left": 14,
       "period_text": "2026-03-06 ~ 2026-12-31",
       "target": "부산 소재 AI솔루션 보유 기업, 스타트업, AI개발사(자), 대학원생 등",
       "summary": "부산AI실증지원센터는 AI 기술 실증 인프라 지원을 위해 고성능 컴퓨터 확보가 어려운 부산 AI 기업·개발자 등을 대상으로 본 지원사업을 추진하오니 많은 관심과 참여 바랍니다.",
@@ -244,7 +218,7 @@
       "apply_method": "",
       "official_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176563",
       "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176563",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-17"
     },
     {
       "id": "178445",
@@ -261,7 +235,7 @@
       "region_group": "수도권",
       "posted_at": "2026-07-07",
       "deadline": "2026-12-31",
-      "days_left": 15,
+      "days_left": 14,
       "period_text": "2026-07-07 ~ 2026-12-31",
       "target": "서울시 소재 녹색분야 중소기업 및 예비창업자 ① 「중소기업기본법」 제2조의 중소기업으로서, 본사 또는 지사 (예비창업자의 경우 주소지) 의 서울시 소재",
       "summary": "국가녹색기술연구소 서울기후테크산업지원센터는 서울시 내 중소기업 및 예비창업자를 위하여 다음과 같이 다양한 전문가 풀을 활용한 맞춤형 멘토링을 무료로 진행하고자 합니다. 많은 참여 부탁드립니다.",
@@ -270,7 +244,7 @@
       "apply_method": "",
       "official_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178445",
       "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178445",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-17"
     },
     {
       "id": "SBIZ-679",
@@ -287,7 +261,7 @@
       "region_group": "전국",
       "posted_at": "2026-04-20",
       "deadline": "2026-12-31",
-      "days_left": 15,
+      "days_left": 14,
       "period_text": "2026-04-20 ~ 2026-12-31",
       "target": "소상공인(정책자금 융자 신청 자격 충족 사업체)",
       "summary": "2026년도 소상공인 정책자금 융자계획 변경(2차) 공고. 제1차 추가경정예산(+3,200억원)을 반영해 긴급경영안정자금 중 일시적경영애로자금 700억원, 신용취약소상공인자금 1,000억원, 청년고용연계자금 1,500억원을 늘렸습니다. 세부 자금별 금리·한도는 변경 공고문 참고.",
@@ -296,7 +270,7 @@
       "apply_method": "",
       "official_url": "https://www.sbiz24.kr/#/pbanc/679",
       "source_url": "https://www.sbiz24.kr/#/pbanc/679",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-17"
     },
     {
       "id": "SBIZ-664",
@@ -314,7 +288,7 @@
       "region_group": "전국",
       "posted_at": "2026-04-01",
       "deadline": "2026-12-31",
-      "days_left": 15,
+      "days_left": 14,
       "period_text": "2026-04-01 ~ 2026-12-31",
       "target": "소상공인기본법 제2조 소상공인(증권형은 법인 주식회사만)",
       "summary": "창의·혁신적인 비기술 기반 아이템을 가진 소상공인의 크라우드펀딩을 통한 자금조달을 지원합니다. 대출형·증권형·리워드형 3가지 유형, 지원규모 1,333개사(예산 소진 시까지). 펀딩플랫폼사를 통해 신청·평가가 진행되며 당해연도 동일유형 중복지원은 불가합니다.",
@@ -323,7 +297,7 @@
       "apply_method": "",
       "official_url": "https://www.sbiz24.kr/#/pbanc/664",
       "source_url": "https://www.sbiz24.kr/#/pbanc/664",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-17"
     },
     {
       "id": "SBIZ-662",
@@ -340,7 +314,7 @@
       "region_group": "전국",
       "posted_at": "2026-04-01",
       "deadline": "2026-12-31",
-      "days_left": 15,
+      "days_left": 14,
       "period_text": "2026-04-01 ~ 2026-12-31",
       "target": "소상공인기본법 제2조 소상공인(운영사 투자 유치·투자제안서 제출 기업)",
       "summary": "민간투자와 연계해 생활기반(비기술)의 창의적 아이템을 가진 소상공인을 선도기업으로 키우는 사업입니다. LIPSⅠ은 민간투자금의 최대 5배·최대 5억원 한도 매칭융자(정책자금)를, LIPSⅡ는 투자금의 최대 3배(최대 2억원, 자부담 30%) 사업화 자금을 지원합니다.",
@@ -349,7 +323,7 @@
       "apply_method": "",
       "official_url": "https://www.sbiz24.kr/#/pbanc/662",
       "source_url": "https://www.sbiz24.kr/#/pbanc/662",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-17"
     },
     {
       "id": "176497",
@@ -367,7 +341,7 @@
       "region_group": "지방",
       "posted_at": "2026-07-15",
       "deadline": "2026-12-31",
-      "days_left": 15,
+      "days_left": 14,
       "period_text": "2026-07-15 ~ 2026-12-31",
       "target": "- 부산시 소재(본사 기준), 공고일 기준 업력 7년 이내(신산업분야는 10년 이내) 기술창업기업 - 해외 프로그램(전시회, 상담회, 컨퍼런스 등) 참가 예정인 기업",
       "summary": "- 부산시 소재(본사 기준), 공고일 기준 업력 7년 이내(신산업분야는 10년 이내) 기술창업기업 - 해외 프로그램(전시회, 상담회, 컨퍼런스 등) 참가 예정인 기업",
@@ -376,7 +350,7 @@
       "apply_method": "",
       "official_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176497",
       "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176497",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-17"
     },
     {
       "id": "176953",
@@ -393,7 +367,7 @@
       "region_group": "지방",
       "posted_at": "2026-03-17",
       "deadline": "2026-12-31",
-      "days_left": 15,
+      "days_left": 14,
       "period_text": "2026-03-17 ~ 2026-12-31",
       "target": "사업자등록증상 부산 소재 관광ㆍ마이스 유관 기업",
       "summary": "부산 관광·마이스 산업 분야 지원사업을 다음과 같이 공고하오니, 참여를 희망하는 기업은 안내에 따라 신청하시기 바랍니다.",
@@ -402,7 +376,7 @@
       "apply_method": "",
       "official_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176953",
       "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176953",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-17"
     },
     {
       "id": "PBLN_000000000128383",
@@ -419,7 +393,7 @@
       "region_group": "전국",
       "posted_at": "2026-12-14",
       "deadline": "2027-01-08",
-      "days_left": 23,
+      "days_left": 22,
       "period_text": "2026-12-14 ~ 2027-01-08",
       "target": "식품 관련 기업(국가식품클러스터 입주(분양ㆍ벤처)기업, 청년기업, 디지털식품정보플랫폼 가입기업 등)",
       "summary": "한국식품산업클러스터진흥원은 「식품산업진흥법」 제12조의2에 따라 국가식품클러스터의 육성ㆍ관리와 참여기업 및 기관들의 활동을 효율적으로 지원하기 위하여 설립된 농림축산식품부 산하 공공기관입니다. 우리 식품진흥원은 국내 식품기업의 기술 경쟁력 강화를 지원하고자 「2027년도 공동기술개발(기술사업화지원) 사업」을 아래와 같이 공고하오니 관심 있는 기업의 많은 참여 바랍니다.",
@@ -427,8 +401,8 @@
       "contact": "한국식품산업클러스터진흥원 기업지원센터 063-720-0500, helpdesk@foodpolis.kr 및 기술지원관련 등 문의처 공고문 참조 ※ 본 지원사업에 대…",
       "apply_method": "온라인 접수 (디지털식품정보플랫폼) ※ BASA (www.basadata.com) 기업회원 가입 및 경영진단 신청을 선행 이후 디지털식품정보플랫폼을 통한 온라인…",
       "official_url": "https://www.foodpolis.kr/dfip/fo/bss/bns/usr/viewNoti2.do?sprtPbancNo=SPPB_2026_00033&prgrmId=PRGM202412123325",
-      "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128383",
-      "verified_at": "2026-12-16"
+      "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128383",
+      "verified_at": "2026-12-17"
     },
     {
       "id": "PBLN_000000000128387",
@@ -445,7 +419,7 @@
       "region_group": "전국",
       "posted_at": "2026-12-14",
       "deadline": "2027-01-08",
-      "days_left": 23,
+      "days_left": 22,
       "period_text": "2026-12-14 ~ 2027-01-08",
       "target": "식품 관련 기업, 국가식품클러스터 입주(분양ㆍ벤처)기업, 청년기업, 디지털식품정보플랫폼 가입기업 등",
       "summary": "한국식품산업클러스터진흥원은「식품산업진흥법」제12조의2에 따라 국가식품클러스터의 육성ㆍ관리와 참여기업 및 기관들의 활동을 효율적으로 지원하기 위하여 설립된 농림축산식품부 산하 공공기관입니다. 우리 진흥원은 국내 식품기업의 기술 경쟁력 강화를 지원하고자「2027년도 기능성표시식품 개발 기술지원사업」을 아래와 같이 공고하오니 관심있는 기업의 많은 참여 바랍니다.",
@@ -453,8 +427,8 @@
       "contact": "한국식품산업클러스터진흥원 (온라인 신청방법 등 시스템활용 문의) 기업지원센터 063-720-0500, helpdesk@foodpolis.kr (기술지원 문의) 기…",
       "apply_method": "온라인 접수 (디지털식품정보플랫폼) ※ BASA (www.basadata.com) 기업회원 가입 및 경영진단 신청을 선행 이후 디지털식품정보플랫폼을 통한 온라인…",
       "official_url": "https://www.foodpolis.kr/dfip/fo/bss/bns/usr/viewNoti2.do?sprtPbancNo=SPPB_2026_00035&prgrmId=PRGM202412123325",
-      "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128387",
-      "verified_at": "2026-12-16"
+      "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128387",
+      "verified_at": "2026-12-17"
     },
     {
       "id": "PBLN_000000000128359",
@@ -471,7 +445,7 @@
       "region_group": "전국",
       "posted_at": "2026-12-14",
       "deadline": "2027-01-21",
-      "days_left": 36,
+      "days_left": 35,
       "period_text": "2026-12-14 ~ 2027-01-21",
       "target": "도입기업-공급기업 컨소시엄",
       "summary": "「2027년도 제조기반기업 공정자동화 구축 지원사업」의 지원계획을 다음과 같이 수정 공고하오니, 동 사업 참여를 희망하는 기업은 다음 안내에 따라 신청하시기 바랍니다. ☞ 도입기업-공급기업 컨소시엄 - (도입기업) 국내 제조기업 중 「중소기업기본법」 제2조에 따른 중소기업자 범위에 포함되는 기업 - (공급기업) 제조현장 공정효율화 및 자동화솔루션을 제공하는 기업 ☞ 과제당 총 사업비의 50% 이내(최대 9.5천만원) 지원 - 중소제조기업의 생산설비 디지털화 및 제조데이터 확보를 위한 신규 자동화 설비 구축과 기존 설비 고도화 지원(…",
@@ -479,8 +453,8 @@
       "contact": "국가뿌리산업진흥센터 뿌리산업기반실 사업담당자 02-2183-1624, 1625 ※ 본 지원사업에 대한 문의˙신청 등의 모든 절차는 수행기관에서 전담하고 있음을 안…",
       "apply_method": "온라인 접수 (스마트공장 사업관리 시스템)",
       "official_url": "https://www.smart-factory.kr/",
-      "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128359",
-      "verified_at": "2026-12-16"
+      "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=5&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128359",
+      "verified_at": "2026-12-17"
     },
     {
       "id": "179656",
@@ -497,7 +471,7 @@
       "region_group": "지방",
       "posted_at": "2026-10-28",
       "deadline": "2027-02-28",
-      "days_left": 74,
+      "days_left": 73,
       "period_text": "2026-10-28 ~ 2027-02-28",
       "target": "공고일(2026.10.28.) 기준, 신청기업이 아래 ①~③이 모두 해당되어야 함 ① 2025년~2026년(1월~12월) 내 대전광역시로 이전(완료 또는 예정)이거나 2026년 내 대전광역시에서 창업한 기업이면서,",
       "summary": "(재)대전창조경제혁신센터는 창업도시 대전으로 유입(정착)하는 스타트업의 조기 안착을 지원하고 참여 확대를 위해 「2026년 웰컴 스테이 지원사업」참가기업 모집을 재공고하오니 대전 이전(예정) 및 대전 창업기업의 많은 참여를 바랍니다.",
@@ -506,7 +480,7 @@
       "apply_method": "",
       "official_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179656",
       "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179656",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-17"
     }
   ]
 }
