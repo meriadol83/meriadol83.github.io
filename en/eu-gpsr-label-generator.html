@@ -51,9 +51,9 @@ textarea.gp-in{min-height:56px;resize:vertical}
 /* ---------- label ---------- */
 .lbl{background:#fff;color:#111;font-family:Arial,Helvetica,"Helvetica Neue",sans-serif;line-height:1.28;overflow:hidden;position:relative;box-sizing:border-box}
 .lbl-in{padding:1.9em 2em;display:flex;flex-direction:column;gap:.5em;height:100%;box-sizing:border-box;overflow:hidden}
-.lbl.sz-100x60{width:100mm;height:60mm;font-size:9.3px}
-.lbl.sz-70x40{width:70mm;height:40mm;font-size:7.6px}
-.lbl.sz-50x30{width:50mm;height:30mm;font-size:6.4px}
+.lbl.sz-100x60{width:100mm;height:60mm;font-size:11.2px}
+.lbl.sz-70x40{width:70mm;height:40mm;font-size:8.8px}
+.lbl.sz-50x30{width:50mm;height:30mm;font-size:7.2px}
 .lbl-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1em;border-bottom:1px solid #111;padding-bottom:.45em}
 .lbl-name{font-size:1.55em;font-weight:800;letter-spacing:-.01em;line-height:1.15}
 .lbl-model{font-size:1em;color:#333}
@@ -562,7 +562,7 @@ Incheon, 23296, South Korea</textarea></label>
     Array.prototype.forEach.call(nodes, function(n){
       var inner = n.querySelector('.lbl-in');
       if (!inner) return;
-      var base = { 'sz-100x60': 9.3, 'sz-70x40': 7.6, 'sz-50x30': 6.4 }[n.className.split(' ').filter(function(c){ return c.indexOf('sz-') === 0; })[0]] || 9.3;
+      var base = { 'sz-100x60': 11.2, 'sz-70x40': 8.8, 'sz-50x30': 7.2 }[n.className.split(' ').filter(function(c){ return c.indexOf('sz-') === 0; })[0]] || 9.3;
       var s = 1;
       n.style.fontSize = base + 'px';
       var guard = 0;
