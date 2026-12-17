@@ -66,7 +66,8 @@ textarea.gp-in{min-height:56px;resize:vertical}
 .lbl-block.rp .v{font-weight:700}
 .lbl-ids{display:flex;flex-wrap:wrap;gap:.4em 1.1em;font-size:1em;border-top:1px dashed #999;padding-top:.4em}
 .lbl-ids span b{font-weight:700}
-.lbl-warn{flex:1 1 auto;overflow:hidden}
+.lbl-warn{flex:0 1 auto;overflow:hidden;min-height:0}
+.lbl-spacer{flex:1 1 auto;min-height:0}
 .lbl-warn .w{font-size:.98em;margin:.18em 0;display:flex;gap:.35em}
 .lbl-warn .w b{font-weight:800;flex:0 0 auto}
 .lbl-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1em;font-size:.85em;color:#444;border-top:1px solid #ccc;padding-top:.3em}
@@ -530,6 +531,7 @@ Incheon, 23296, South Korea</textarea></label>
       '<div class="lbl-mid' + (d.euMfr ? ' one' : '') + '">' + mfr + rp + '</div>' +
       (ids.length ? '<div class="lbl-ids">' + ids.join('') + '</div>' : '') +
       (warnHTML ? '<div class="lbl-warn">' + warnHTML + '</div>' : '') +
+      '<div class="lbl-spacer"></div>' +
       '<div class="lbl-foot"><span>' + esc(d.product.origin || '') + '</span>' +
         '<span class="xp-brandfooter">Generated with CalcLab Export</span></div>' +
     '</div>';
