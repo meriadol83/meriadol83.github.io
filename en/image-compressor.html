@@ -505,6 +505,7 @@ table.ix-guide th{font-size:.76rem;color:var(--muted,#6b7280);text-transform:upp
   document.addEventListener('drop', function(e){ e.preventDefault(); });
 
   $('quality').addEventListener('input', function(){ $('qLabel').textContent = this.value + '%'; });
+  $('quality').addEventListener('change', reprocess);
   ['fmt','maxW','target','suffix'].forEach(function(id){
     $(id).addEventListener('input', reprocess);
     $(id).addEventListener('change', reprocess);

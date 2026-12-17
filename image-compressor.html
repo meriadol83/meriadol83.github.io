@@ -514,6 +514,11 @@ table.ic-guide th{font-size:.76rem;color:var(--muted);letter-spacing:.03em}
         warn.className = 'bad';
         warn.textContent = ' · 목표 초과';
         it.statEl.appendChild(warn);
+      } else if (targetKB && type === 'image/png'){
+        var pn = document.createElement('span');
+        pn.className = 'bad';
+        pn.textContent = ' · PNG는 목표 용량 미적용';
+        it.statEl.appendChild(pn);
       }
       it.btn.disabled = false;
     } catch (err) {
@@ -568,6 +573,7 @@ table.ic-guide th{font-size:.76rem;color:var(--muted);letter-spacing:.03em}
   $('quality').addEventListener('input', function(){
     $('qLabel').textContent = this.value + '%';
   });
+  $('quality').addEventListener('change', reprocess);
   ['fmt','maxW','target','suffix'].forEach(function(id){
     $(id).addEventListener('input', reprocess);
     $(id).addEventListener('change', reprocess);
