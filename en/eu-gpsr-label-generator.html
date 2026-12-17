@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XJVXJ3TXB"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-5XJVXJ3TXB');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EU GPSR Label &amp; Safety Sheet Generator — Free Printable PDF | CalcLab Global</title>
+<meta name="description" content="Make a compliant EU GPSR product label and safety information sheet in your browser: manufacturer, EU responsible person, product identifiers, EN/DE/FR warnings, 100×60 mm labels or an A4 sticker sheet. Print to PDF, nothing uploaded.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/en/eu-gpsr-label-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CalcLab Global">
+<meta property="og:title" content="EU GPSR Label &amp; Safety Sheet Generator — Printable PDF">
+<meta property="og:description" content="GPSR manufacturer and EU responsible person block, product identifiers and EN/DE/FR warnings on a 100×60 mm label or A4 sticker sheet, plus an A4 safety information sheet.">
+<meta property="og:url" content="https://meriadol83.github.io/en/eu-gpsr-label-generator.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://meriadol83.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.gp-wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;margin:22px 0}
+@media(max-width:1080px){.gp-wrap{grid-template-columns:1fr}}
+.gp-in{width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:.85rem;background:var(--surface);color:var(--text)}
+textarea.gp-in{min-height:56px;resize:vertical}
+.gp-lbl{display:block;font-size:.72rem;font-weight:700;color:var(--muted);margin:9px 0 3px;letter-spacing:.02em}
+.gp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.gp-grid{grid-template-columns:1fr}}
+.gp-sub{font-size:.76rem;font-weight:800;color:var(--brand-strong);margin:16px 0 2px;letter-spacing:.05em;text-transform:uppercase}
+.gp-sub:first-child{margin-top:0}
+.chk{display:flex;gap:7px;align-items:flex-start;font-size:.8rem;line-height:1.45;margin:5px 0;cursor:pointer}
+.chk input{margin-top:2px;flex:0 0 auto}
+.gp-hint{font-size:.74rem;color:var(--muted);line-height:1.6;margin:6px 0 0}
+.gp-tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.gp-tab{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.gp-tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.gp-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.gp-quota{font-size:.75rem;color:var(--muted)}
+.gp-stage{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto}
+.doc{display:none}
+.doc.active{display:block}
+
+/* ---------- label ---------- */
+.lbl{background:#fff;color:#111;font-family:Arial,Helvetica,"Helvetica Neue",sans-serif;line-height:1.28;overflow:hidden;position:relative;box-sizing:border-box}
+.lbl-in{padding:1.9em 2em;display:flex;flex-direction:column;gap:.5em;height:100%;box-sizing:border-box;overflow:hidden}
+.lbl.sz-100x60{width:100mm;height:60mm;font-size:9.3px}
+.lbl.sz-70x40{width:70mm;height:40mm;font-size:7.6px}
+.lbl.sz-50x30{width:50mm;height:30mm;font-size:6.4px}
+.lbl-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1em;border-bottom:1px solid #111;padding-bottom:.45em}
+.lbl-name{font-size:1.55em;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.lbl-model{font-size:1em;color:#333}
+.lbl-ce{font-size:2.5em;font-weight:800;line-height:1;letter-spacing:-.06em;border:0;padding:0 .05em;white-space:nowrap}
+.lbl-mid{display:grid;grid-template-columns:1fr 1fr;gap:1.2em}
+.lbl-mid.one{grid-template-columns:1fr}
+.lbl-block .k{display:block;font-size:.82em;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#555;margin-bottom:.15em}
+.lbl-block .v{font-size:1.04em}
+.lbl-block.rp .v{font-weight:700}
+.lbl-ids{display:flex;flex-wrap:wrap;gap:.4em 1.1em;font-size:1em;border-top:1px dashed #999;padding-top:.4em}
+.lbl-ids span b{font-weight:700}
+.lbl-warn{flex:1 1 auto;overflow:hidden}
+.lbl-warn .w{font-size:.98em;margin:.18em 0;display:flex;gap:.35em}
+.lbl-warn .w b{font-weight:800;flex:0 0 auto}
+.lbl-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1em;font-size:.85em;color:#444;border-top:1px solid #ccc;padding-top:.3em}
+.lbl-foot .xp-brandfooter{border:0;margin:0;padding:0;font-size:1em;color:#8a90a0;text-align:right}
+.hidden{display:none!important}
+
+/* A4 sticker sheet */
+.a4sheet{background:#fff;width:210mm;min-height:297mm;padding:4mm;box-sizing:border-box;display:flex;flex-wrap:wrap;align-content:flex-start;gap:1.5mm}
+.a4sheet .cell{position:relative;outline:.2mm dashed #c9c9c9;outline-offset:0;flex:0 0 auto}
+@media screen{.a4sheet{zoom:.62}.a4sheet.zoom-50{zoom:.5}.a4sheet.zoom-42{zoom:.42}}
+
+/* safety sheet */
+.ss{background:#fff;color:#111;width:210mm;min-height:297mm;padding:16mm 16mm 12mm;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;font-size:10.4px;line-height:1.5}
+.ss h1{font-size:20px;margin:0 0 2px;letter-spacing:-.01em}
+.ss .ss-sub{font-size:11px;color:#555;margin:0 0 12px}
+.ss h2{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#333;margin:16px 0 5px;border-bottom:1px solid #111;padding-bottom:3px}
+.ss table{width:100%;border-collapse:collapse;font-size:10.2px}
+.ss td{padding:3px 6px 3px 0;vertical-align:top;border-bottom:1px solid #e6e6e6}
+.ss td.k{width:30%;color:#555;font-weight:700}
+.ss ol,.ss ul{margin:4px 0 0 16px;padding:0}
+.ss li{margin:3px 0}
+.ss .ss-bold{font-weight:700}
+.ss .ss-free{color:#8a90a0}
+.ss .ss-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ss .ss-box{border:1px solid #bbb;padding:8px 10px}
+.ss .ss-box .k{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#555;margin-bottom:2px}
+.ss .ss-box .nm{font-weight:800;font-size:11.5px}
+.ss .ss-sign{margin-top:22px;border-top:1px solid #bbb;padding-top:8px;font-size:9.4px;color:#444;display:flex;justify-content:space-between;gap:12px}
+.ss .xp-brandfooter{border:0;margin:6px 0 0;padding:0;font-size:8pt;text-align:left;color:#8a90a0}
+
+/* guide + faq */
+table.gp-guide{width:100%;border-collapse:collapse;font-size:.88rem;margin:14px 0}
+table.gp-guide th,table.gp-guide td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.gp-guide th{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.rec-tools{margin-top:20px;padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:14px}
+.gp-upsell{margin-top:16px;padding:18px;border-radius:12px;border:1px solid #2563eb;background:rgba(37,99,235,.05)}
+.gp-upsell h3{margin:0 0 6px;font-size:16px}
+.gp-upsell p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+
+@media print{
+  .site-header,.site-footer,.hero,.no-print{display:none!important}
+  body{background:#fff!important;margin:0}
+  main>.section{padding:0!important;margin:0!important}
+  main,.container{max-width:none!important;padding:0!important;margin:0!important;width:auto!important}
+  .gp-wrap{display:block!important;gap:0!important;margin:0!important}
+  .gp-stage{background:none!important;border:0!important;border-radius:0!important;padding:0!important;overflow:visible!important}
+  .gp-preview{max-width:none!important}
+  .doc{display:none!important}
+  body.p-label .doc#docLabel{display:block!important}
+  body.p-sheet .doc#docSheet{display:block!important}
+  .lbl{box-shadow:none!important;border:0!important}
+  .a4sheet{zoom:1!important}
+  .a4sheet .cell{outline:.2mm dashed #ddd}
+  .ss{padding:0}
+}
+</style>
+<script type="application/ld+json">{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"EU GPSR Label & Safety Sheet Generator",
+  "url":"https://meriadol83.github.io/en/eu-gpsr-label-generator.html",
+  "description":"Build an EU GPSR product label and safety information sheet with manufacturer, EU responsible person, product identifiers and EN/DE/FR warnings, then print to PDF.",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"All",
+  "inLanguage":"en-US",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "publisher":{"@type":"Organization","name":"CalcLab Global","url":"https://meriadol83.github.io/en/"}
+}</script>
+<script type="application/ld+json">{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"What must an EU GPSR label show?","acceptedAnswer":{"@type":"Answer","text":"For products sold to consumers in the EU, the General Product Safety Regulation (EU) 2023/988 requires the manufacturer's name, registered trade name or trade mark, postal address and email address; the type, batch or serial number or other element allowing identification of the product; and warnings or safety information in a language easily understood by consumers. Where the manufacturer is established outside the EU, an EU responsible person's name, postal address and email address must also appear on the product or its packaging."}},
+    {"@type":"Question","name":"Does GPSR require a CE mark?","acceptedAnswer":{"@type":"Answer","text":"No. CE marking comes from separate product legislation such as toys, electrical equipment, machinery or PPE. GPSR adds general safety duties on top of that. Only switch the CE mark on here if your product is covered by a directive that requires it."}},
+    {"@type":"Question","name":"Which label size should I print?","acceptedAnswer":{"@type":"Answer","text":"100 x 60 mm fits the full block including one or two warnings and is the usual size for a carton or pouch. 70 x 40 mm and 50 x 30 mm are for small retail packaging; they shrink the type automatically and are best for short warnings. The A4 sticker sheet prints 8, 12 or 24 copies with cut guides."}},
+    {"@type":"Question","name":"How do I get the PDF?","acceptedAnswer":{"@type":"Answer","text":"Press Print and choose Save as PDF as the destination. The page size follows the label you picked, so a 100 x 60 mm label prints at exactly 100 x 60 mm. Keep scale at 100% and margins at none."}},
+    {"@type":"Question","name":"Is this legal advice?","acceptedAnswer":{"@type":"Answer","text":"No. It is a document tool: it lays out the fields you enter in the order the regulation expects. The manufacturer or importer remains responsible for the accuracy of the details and for meeting any product-specific rules that apply to their goods."}}
+  ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/en/"><span class="brand-mark">C</span>CalcLab Global</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/en/">All Tools</a>
+      <a href="/en/commercial-invoice-generator.html">Export Invoice</a>
+      <a href="/en/invoice-generator.html">Invoice</a>
+      <a href="/">한국어 (KR)</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">EU GPSR (EU) 2023/988 · Amazon &amp; Etsy EU sellers · Importers</span>
+    <h1>EU GPSR label &amp; safety sheet generator</h1>
+    <p class="lead">Every product sold to consumers in the EU since 13 December 2024 needs the manufacturer's contact details, product identifiers and a safety warning in the buyer's language — and an EU responsible person when you ship from outside the bloc. Fill the blocks once, print a 100×60 mm label, an A4 sticker sheet and an A4 safety information sheet. Everything is rendered in your browser.</p>
+    <div class="hero-meta">
+      <span>Manufacturer + EU RP block</span>
+      <span>EN / DE / FR warnings</span>
+      <span>100×60 mm &amp; A4 sheet</span>
+      <span>Print / Save PDF</span>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="gp-wrap">
+      <div class="panel gp-form no-print">
+        <div class="panel-head"><h2>Product details</h2><span class="badge neutral">Live preview</span></div>
+
+        <p class="gp-sub">Product</p>
+        <label><span class="gp-lbl">Product name *</span><input class="gp-in" id="pName" value="Organic Cotton Baby Bib" placeholder="Shown on the label"></label>
+        <div class="gp-grid">
+          <label><span class="gp-lbl">Model / type</span><input class="gp-in" id="pModel" value="BIB-01"></label>
+          <label><span class="gp-lbl">SKU</span><input class="gp-in" id="pSku" value="SKU-4471"></label>
+          <label><span class="gp-lbl">Batch / lot</span><input class="gp-in" id="pBatch" value="LOT-2026-04"></label>
+          <label><span class="gp-lbl">Serial no.</span><input class="gp-in" id="pSerial" placeholder="optional"></label>
+          <label><span class="gp-lbl">Net quantity</span><input class="gp-in" id="pQty" value="1 pc"></label>
+          <label><span class="gp-lbl">Country of origin</span><input class="gp-in" id="pOrigin" value="Made in China"></label>
+        </div>
+        <label><span class="gp-lbl">Material / colour</span><input class="gp-in" id="pMaterial" value="100% organic cotton"></label>
+        <div class="gp-grid">
+          <label><span class="gp-lbl">Age grading</span>
+            <select class="gp-in" id="pAge">
+              <option value="">— none —</option>
+              <option value="All ages">All ages</option>
+              <option value="0+ (from birth)">0+ (from birth)</option>
+              <option value="3+ years">3+ years</option>
+              <option value="14+ years">14+ years</option>
+              <option value="Adult">Adult</option>
+              <option value="Not a toy">Not a toy</option>
+            </select>
+          </label>
+          <label><span class="gp-lbl">CE marking</span>
+            <select class="gp-in" id="pCe">
+              <option value="no">Not required / not printed</option>
+              <option value="yes">Print CE mark</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="gp-sub">Manufacturer</p>
+        <label><span class="gp-lbl">Name *</span><input class="gp-in" id="mName" value="Miren Textiles Co., Ltd."></label>
+        <label><span class="gp-lbl">Postal address *</span><textarea class="gp-in" id="mAddr" rows="2">1881-1 Jungsan-dong, 821-3005
+Incheon, 23296, South Korea</textarea></label>
+        <div class="gp-grid">
+          <label><span class="gp-lbl">Email *</span><input class="gp-in" id="mEmail" value="support@example.com"></label>
+          <label><span class="gp-lbl">Website (optional)</span><input class="gp-in" id="mWeb" placeholder="www.example.com"></label>
+        </div>
+
+        <p class="gp-sub">EU responsible person</p>
+        <label class="chk"><input type="checkbox" id="euMfr"> <span>My company is established in the EU — no responsible person needed</span></label>
+        <div id="rpFields">
+          <label><span class="gp-lbl">Name *</span><input class="gp-in" id="rName" value="Example EU Compliance GmbH"></label>
+          <label><span class="gp-lbl">Postal address *</span><textarea class="gp-in" id="rAddr" rows="2">Hauptstraße 12, 10115 Berlin, Germany</textarea></label>
+          <div class="gp-grid">
+            <label><span class="gp-lbl">Email *</span><input class="gp-in" id="rEmail" value="eu.rep@example.eu"></label>
+            <label><span class="gp-lbl">Phone</span><input class="gp-in" id="rPhone" placeholder="optional"></label>
+          </div>
+          <p class="gp-hint">A person established in the EU who keeps the technical documentation and answers market-surveillance authorities. Their details must be on the product or its packaging.</p>
+        </div>
+
+        <p class="gp-sub">Warnings</p>
+        <label class="chk"><input type="checkbox" id="wChoking"> <span>Small parts — choking hazard, under 3 years</span></label>
+        <label class="chk"><input type="checkbox" id="wBag"> <span>Plastic bag — suffocation hazard</span></label>
+        <label class="chk"><input type="checkbox" id="wBattery"> <span>Button cell battery — chemical burns</span></label>
+        <label class="chk"><input type="checkbox" id="wToy"> <span>Not a toy — adult supervision</span></label>
+        <label class="chk"><input type="checkbox" id="wHot"> <span>Hot surface — do not touch</span></label>
+        <label class="chk"><input type="checkbox" id="wMagnet"> <span>Strong magnets — medical implants</span></label>
+        <label><span class="gp-lbl">Custom warning (shown as typed)</span><textarea class="gp-in" id="wCustom" rows="2" placeholder="e.g. Wash before first use. Do not bleach."></textarea></label>
+        <div class="gp-grid">
+          <label><span class="gp-lbl">Custom warning language</span>
+            <select class="gp-in" id="wCustomLang">
+              <option value="">— no tag —</option>
+              <option value="EN">EN</option>
+              <option value="DE">DE</option>
+              <option value="FR">FR</option>
+            </select>
+          </label>
+          <div>
+            <span class="gp-lbl">Warning languages</span>
+            <label class="chk"><input type="checkbox" id="wEN" checked> English</label>
+            <label class="chk"><input type="checkbox" id="wDE" checked> Deutsch</label>
+            <label class="chk"><input type="checkbox" id="wFR"> Français</label>
+          </div>
+        </div>
+
+        <p class="gp-sub">Safety sheet</p>
+        <label><span class="gp-lbl">Intended use &amp; age group</span><textarea class="gp-in" id="sUse" rows="2">Bib for feeding babies and toddlers. Adult supervision required.</textarea></label>
+        <label><span class="gp-lbl">Instructions / care</span><textarea class="gp-in" id="sInstr" rows="2">Machine wash at 40 °C. Do not tumble dry. Check the bib before each use and discard at the first sign of wear.</textarea></label>
+        <div class="gp-grid">
+          <label><span class="gp-lbl">Document reference</span><input class="gp-in" id="sDoc" value="GPSR-TD-2026-04"></label>
+          <label><span class="gp-lbl">Label date</span><input class="gp-in" id="sDate" type="date"></label>
+        </div>
+
+        <p class="gp-sub">Output</p>
+        <div class="gp-grid">
+          <label><span class="gp-lbl">Label size</span>
+            <select class="gp-in" id="size">
+              <option value="100x60" selected>Single label 100 × 60 mm</option>
+              <option value="70x40">Single label 70 × 40 mm</option>
+              <option value="50x30">Single label 50 × 30 mm</option>
+              <option value="a4-100x60">A4 sheet · 8 × 100 × 60 mm</option>
+              <option value="a4-70x40">A4 sheet · 12 × 70 × 40 mm</option>
+              <option value="a4-50x30">A4 sheet · 24 × 50 × 30 mm</option>
+            </select>
+          </label>
+          <label><span class="gp-lbl">Copies on the A4 sheet</span><input class="gp-in" id="copies" type="number" min="1" max="40" value="8"></label>
+        </div>
+
+        <div class="gp-actions">
+          <button type="button" class="btn" id="sampleBtn">Reset to sample</button>
+          <button type="button" class="btn" id="saveBtn">Save template (JSON)</button>
+          <button type="button" class="btn" id="loadBtn">Load template</button>
+          <input type="file" id="loadFile" accept="application/json,.json" hidden>
+        </div>
+        <p class="gp-hint" id="formMsg" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="gp-preview">
+        <div class="gp-tabs no-print" role="tablist" aria-label="Document to preview">
+          <button type="button" class="gp-tab" role="tab" id="tabLabel" aria-selected="true" data-doc="label">Label</button>
+          <button type="button" class="gp-tab" role="tab" id="tabSheet" aria-selected="false" data-doc="sheet">Safety information sheet</button>
+        </div>
+        <div class="gp-stage">
+          <div class="doc active" id="docLabel">
+            <div id="labelHost"></div>
+            <div class="a4sheet hidden" id="a4Host"></div>
+          </div>
+          <div class="doc" id="docSheet">
+            <div class="ss" id="ssHost"></div>
+          </div>
+        </div>
+        <div class="gp-actions no-print">
+          <button type="button" class="btn btn-primary" id="printBtn">Print / Save PDF</button>
+          <button type="button" class="btn" id="proBtn">Unlock Pro</button>
+          <span class="gp-quota" data-quota="gpsr"></span>
+        </div>
+        <p class="gp-hint no-print" id="printHint">The print button prints whichever document is open in the tab above, at its exact millimetre size.</p>
+
+        <div class="gp-upsell no-print">
+          <h3>Export Pro — $19, one time</h3>
+          <p>Free: 2 PDF exports, with a small “Generated with CalcLab Export” footer. Pro: unlimited exports across this label sheet and the <a href="/en/commercial-invoice-generator.html">commercial invoice generator</a>, no footer, and JSON templates for repeat SKUs.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" id="proBtn2">Enter licence key</button>
+            <a class="btn" href="https://meriadol.gumroad.com/l/export-compliance-pro" target="_blank" rel="noopener">Get a key — $19</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight no-print">
+  <div class="container">
+    <div class="section-head"><h2>What has to be on the label</h2><p>GPSR Article 9 and 11, in the order a market-surveillance officer looks for it.</p></div>
+    <table class="gp-guide">
+      <thead><tr><th>Element</th><th>What it means in practice</th></tr></thead>
+      <tbody>
+        <tr><td>Manufacturer's name, trade name and postal address</td><td>The legal entity, not a brand name. A PO box is not enough in most member states.</td></tr>
+        <tr><td>Email address of the manufacturer</td><td>Or another electronic contact that works. This is new under GPSR and is the field sellers most often miss.</td></tr>
+        <tr><td>EU responsible person</td><td>Required when the manufacturer is outside the EU: name, postal address and email of a person established in the EU.</td></tr>
+        <tr><td>Product identification</td><td>Type, batch or serial number, or anything that lets the product be traced. If it will not fit on the product, put it on the packaging.</td></tr>
+        <tr><td>Warnings and safety information</td><td>In a language consumers understand in the country of sale — German for Germany, French for France, and so on.</td></tr>
+        <tr><td>CE marking</td><td>Only for products covered by a directive that requires it (toys, electronics, machinery, PPE). GPSR itself does not create a CE duty.</td></tr>
+      </tbody>
+    </table>
+    <p class="gp-hint">This tool arranges the details you enter. It is not legal advice, and the seller or importer stays responsible for the accuracy and for product-specific rules.</p>
+  </div>
+</section>
+
+<section class="section tight no-print">
+  <div class="container">
+    <div class="section-head"><h2>How sellers use it</h2><p>Three cases that come up every week.</p></div>
+    <div class="cards">
+      <div class="card" style="cursor:default"><span class="kicker">Amazon FBA · Pan-EU</span><h3>Carton labels for FBA inbound</h3><p>Print the 100×60 mm label on a thermal or inkjet label printer and stick it on the polybag. Keep the batch number identical to the one in your FBA shipment plan.</p></div>
+      <div class="card" style="cursor:default"><span class="kicker">Etsy · DTC</span><h3>Small retail packaging</h3><p>50×30 mm with one warning line, plus the A4 safety sheet tucked in the parcel. Buyers in Germany ask for the safety sheet more often than any other country.</p></div>
+      <div class="card" style="cursor:default"><span class="kicker">Importer</span><h3>Your details as the EU RP</h3><p>If you import for a non-EU brand, you are the responsible person. Enter your own company in the RP block and keep the technical file for ten years.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight no-print">
+  <div class="container">
+    <div class="section-head"><h2>FAQ</h2><p>Before you print.</p></div>
+    <div class="faq">
+      <details open>
+        <summary>When does GPSR apply to my product?</summary>
+        <div class="faq-body"><p>Since 13 December 2024 it covers consumer products placed on the EU market, with narrow exceptions such as medicinal products, food and antiques. If you sell physical goods to consumers in the EU — including through Amazon, Etsy, eBay or your own store — the information duties apply.</p></div>
+      </details>
+      <details>
+        <summary>Can the label be a sticker inside the packaging?</summary>
+        <div class="faq-body"><p>The information has to be accessible to the consumer. Most sellers put it on the product or its packaging; a leaflet inside the box is accepted where the packaging is too small, but it is the weaker option in a check. The safety sheet from this tool is meant as that accompanying document.</p></div>
+      </details>
+      <details>
+        <summary>Do I need a different label for every member state?</summary>
+        <div class="faq-body"><p>The address block stays the same; the warnings change language. Tick English, German and French above and the same label carries all three, or print separate runs per market.</p></div>
+      </details>
+      <details>
+        <summary>Will it fit on a 50×30 mm label?</summary>
+        <div class="faq-body"><p>The type shrinks automatically and very long warnings are clipped, so on a small label keep one short warning and put the rest on the safety sheet. If your text disappears, move up a size.</p></div>
+      </details>
+      <details>
+        <summary>Where is my data stored?</summary>
+        <div class="faq-body"><p>In this browser tab only. Nothing is uploaded. A saved template is a JSON file on your own disk, and the Pro licence key is kept in this browser's localStorage.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section tight no-print">
+  <div class="container">
+    <div class="rec-tools">
+      <strong>Recommended stack:</strong> ship with <a href="https://shopify.pxf.io/gR34WX" target="_blank" rel="sponsored noopener noreferrer">Shopify</a> for EU tax-inclusive pricing, handle declarations with <a href="https://wise.com/business/" target="_blank" rel="noopener noreferrer">Wise Business</a>, and keep the books with <a href="https://www.freshbooks.com/" target="_blank" rel="noopener noreferrer">FreshBooks</a>.
+      <span style="display:block;margin-top:10px;font-size:12px;color:var(--muted)">Disclosure: Some links are affiliate links — if you sign up or buy through them, we may earn a commission at no extra cost to you.</span>
+    </div>
+    <div class="section-head" style="margin-top:28px"><h2>Related tools</h2><p>The paperwork that travels with the parcel.</p></div>
+    <div class="cards">
+      <a class="card" href="/en/commercial-invoice-generator.html"><span class="kicker">Customs</span><h3>Commercial Invoice &amp; Packing List</h3><p>HS codes, Incoterms and weights for the same shipment, on one A4 page.</p><span class="go">Open →</span></a>
+      <a class="card" href="/en/invoice-generator.html"><span class="kicker">Billing</span><h3>Invoice &amp; Quote Generator</h3><p>Charge the customer with tax and totals worked out for you.</p><span class="go">Open →</span></a>
+      <a class="card" href="/en/amazon-fba-profit.html"><span class="kicker">Margin</span><h3>Amazon FBA Fees &amp; ROI</h3><p>Check what the label and the compliance work leave you per unit.</p><span class="go">Open →</span></a>
+      <a class="card" href="/en/etsy-profit-calculator.html"><span class="kicker">Etsy</span><h3>Etsy Fee &amp; Break-Even</h3><p>Etsy's fees and Offsite Ads against your landed cost.</p><span class="go">Open →</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/en/"><span class="brand-mark">C</span>CalcLab Global</a>
+        <p style="margin:0">Free export-compliance and profit tools for sellers.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/en/">All Tools</a>
+        <a href="/en/eu-gpsr-label-generator.html">GPSR Label</a>
+        <a href="/en/commercial-invoice-generator.html">Commercial Invoice</a>
+        <a href="/en/invoice-generator.html">Invoice Generator</a>
+        <a href="/">생활계산소 (KR)</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <p class="footer-note">Everything is generated in your browser; nothing is uploaded. Documents are templates, not legal advice. © 2026 CalcLab Global · gsaver123@naver.com</p>
+  </div>
+</footer>
+<script src="/assets/ui.js"></script>
+<script src="/assets/export-pro.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  function val(id){ var n = $(id); return n ? String(n.value || '').trim() : ''; }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c];
+    });
+  }
+  function nl(s){ return esc(s).replace(/\n/g, '<br>'); }
+  function today(){
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function fmtDate(v){
+    if (!v) return '';
+    var p = v.split('-');
+    if (p.length !== 3) return v;
+    return new Date(+p[0], +p[1]-1, +p[2]).toLocaleDateString('en-GB', { year:'numeric', month:'short', day:'numeric' });
+  }
+
+  var PRESETS = [
+    { box:'wChoking', en:'WARNING: Choking hazard — small parts. Not suitable for children under 3 years.',
+      de:'WARNUNG: Erstickungsgefahr durch verschluckbare Kleinteile. Nicht für Kinder unter 3 Jahren geeignet.',
+      fr:'ATTENTION : Danger d\'étouffement — petites pièces. Ne convient pas aux enfants de moins de 3 ans.' },
+    { box:'wBag', en:'WARNING: To avoid suffocation, keep this plastic bag away from babies and children.',
+      de:'WARNUNG: Um Erstickungsgefahr zu vermeiden, diesen Plastikbeutel von Babys und Kindern fernhalten.',
+      fr:'ATTENTION : Pour éviter tout risque d\'étouffement, tenir ce sac plastique hors de portée des bébés et des enfants.' },
+    { box:'wBattery', en:'WARNING: Contains a button cell battery. Keep batteries out of reach of children. Risk of chemical burns.',
+      de:'WARNUNG: Enthält eine Knopfzellbatterie. Batterien von Kindern fernhalten. Gefahr chemischer Verbrennungen.',
+      fr:'ATTENTION : Contient une pile bouton. Tenir les piles hors de portée des enfants. Risque de brûlures chimiques.' },
+    { box:'wToy', en:'This is not a toy. Adult supervision recommended.',
+      de:'Dies ist kein Spielzeug. Aufsicht durch Erwachsene empfohlen.',
+      fr:'Ceci n\'est pas un jouet. Surveillance d\'un adulte recommandée.' },
+    { box:'wHot', en:'WARNING: Hot surface. Do not touch.',
+      de:'WARNUNG: Heiße Oberfläche. Nicht berühren.',
+      fr:'ATTENTION : Surface chaude. Ne pas toucher.' },
+    { box:'wMagnet', en:'WARNING: Contains strong magnets. Keep away from pacemakers and medical implants.',
+      de:'WARNUNG: Enthält starke Magnete. Von Herzschrittmachern und Implantaten fernhalten.',
+      fr:'ATTENTION : Contient des aimants puissants. Tenir à l\'écart des stimulateurs cardiaques et implants médicaux.' }
+  ];
+
+  function langs(){
+    var out = [];
+    if ($('wEN').checked) out.push('EN');
+    if ($('wDE').checked) out.push('DE');
+    if ($('wFR').checked) out.push('FR');
+    return out;
+  }
+  function warnings(){
+    var L = langs(), out = [];
+    PRESETS.forEach(function(p){
+      if (!$(p.box).checked) return;
+      L.forEach(function(l){ out.push({ lang: l, text: p[l.toLowerCase()] }); });
+    });
+    var c = val('wCustom');
+    if (c) out.push({ lang: val('wCustomLang'), text: c });
+    return out;
+  }
+
+  function data(){
+    return {
+      product: { name: val('pName'), model: val('pModel'), sku: val('pSku'), batch: val('pBatch'), serial: val('pSerial'),
+                 qty: val('pQty'), origin: val('pOrigin'), material: val('pMaterial'), age: val('pAge'), ce: val('pCe') },
+      mfr: { name: val('mName'), addr: val('mAddr'), email: val('mEmail'), web: val('mWeb') },
+      euMfr: $('euMfr').checked,
+      rp: { name: val('rName'), addr: val('rAddr'), email: val('rEmail'), phone: val('rPhone') },
+      sheet: { use: val('sUse'), instr: val('sInstr'), doc: val('sDoc'), date: val('sDate') },
+      size: $('size').value,
+      copies: Math.max(1, Math.min(40, parseInt(val('copies'), 10) || 8))
+    };
+  }
+
+  function labelInner(d){
+    var w = warnings();
+    var warnHTML = w.length
+      ? w.map(function(x){ return '<div class="w"><b>' + (x.lang ? esc(x.lang) + ':' : '') + '</b><span>' + esc(x.text) + '</span></div>'; }).join('')
+      : '';
+    var ids = [];
+    if (d.product.model) ids.push('<span><b>Model</b> ' + esc(d.product.model) + '</span>');
+    if (d.product.sku) ids.push('<span><b>SKU</b> ' + esc(d.product.sku) + '</span>');
+    if (d.product.batch) ids.push('<span><b>Batch</b> ' + esc(d.product.batch) + '</span>');
+    if (d.product.serial) ids.push('<span><b>SN</b> ' + esc(d.product.serial) + '</span>');
+    if (d.product.qty) ids.push('<span><b>Net</b> ' + esc(d.product.qty) + '</span>');
+    if (d.product.age) ids.push('<span><b>Age</b> ' + esc(d.product.age) + '</span>');
+
+    var mfr = '<div class="lbl-block"><span class="k">Manufacturer</span><div class="v">' + esc(d.mfr.name) +
+      (d.mfr.addr ? '<br>' + nl(d.mfr.addr) : '') +
+      (d.mfr.email ? '<br>' + esc(d.mfr.email) : '') +
+      (d.mfr.web ? ' · ' + esc(d.mfr.web) : '') + '</div></div>';
+    var rp = '';
+    if (!d.euMfr) {
+      rp = '<div class="lbl-block rp"><span class="k">EU responsible person</span><div class="v">' + esc(d.rp.name) +
+        (d.rp.addr ? '<br>' + nl(d.rp.addr) : '') +
+        (d.rp.email ? '<br>' + esc(d.rp.email) : '') +
+        (d.rp.phone ? ' · ' + esc(d.rp.phone) : '') + '</div></div>';
+    }
+
+    return '<div class="lbl-in">' +
+      '<div class="lbl-top"><div>' +
+        '<div class="lbl-name">' + esc(d.product.name || 'Product name') + '</div>' +
+        (d.product.material ? '<div class="lbl-model">' + esc(d.product.material) + '</div>' : '') +
+      '</div>' + (d.product.ce === 'yes' ? '<div class="lbl-ce">CE</div>' : '') + '</div>' +
+      '<div class="lbl-mid' + (d.euMfr ? ' one' : '') + '">' + mfr + rp + '</div>' +
+      (ids.length ? '<div class="lbl-ids">' + ids.join('') + '</div>' : '') +
+      (warnHTML ? '<div class="lbl-warn">' + warnHTML + '</div>' : '') +
+      '<div class="lbl-foot"><span>' + esc(d.product.origin || '') + '</span>' +
+        '<span class="xp-brandfooter">Generated with CalcLab Export</span></div>' +
+    '</div>';
+  }
+
+  function isSheet(size){ return size.indexOf('a4-') === 0; }
+  function paperOf(size){ return isSheet(size) ? size.slice(3) : size; }
+
+  function renderLabel(){
+    var d = data();
+    var host = $('labelHost'), a4 = $('a4Host');
+    if (isSheet(d.size)) {
+      var paper = paperOf(d.size);
+      host.classList.add('hidden');
+      a4.classList.remove('hidden');
+      var cells = '';
+      for (var i = 0; i < d.copies; i++) {
+        cells += '<div class="cell lbl sz-' + paper + '">' + labelInner(d) + '</div>';
+      }
+      a4.className = 'a4sheet' + (paper === '70x40' ? ' zoom-50' : paper === '50x30' ? ' zoom-42' : '');
+      a4.innerHTML = cells;
+    } else {
+      a4.classList.add('hidden');
+      host.classList.remove('hidden');
+      host.innerHTML = '<div class="lbl sz-' + d.size + '">' + labelInner(d) + '</div>';
+    }
+    fit();
+  }
+
+  function fit(){
+    var nodes = document.querySelectorAll('.lbl');
+    Array.prototype.forEach.call(nodes, function(n){
+      var inner = n.querySelector('.lbl-in');
+      if (!inner) return;
+      var base = { 'sz-100x60': 9.3, 'sz-70x40': 7.6, 'sz-50x30': 6.4 }[n.className.split(' ').filter(function(c){ return c.indexOf('sz-') === 0; })[0]] || 9.3;
+      var s = 1;
+      n.style.fontSize = base + 'px';
+      var guard = 0;
+      while (inner.scrollHeight > inner.clientHeight + 1 && s > 0.62 && guard < 14) {
+        s -= 0.04; guard++;
+        n.style.fontSize = (base * s).toFixed(2) + 'px';
+      }
+    });
+  }
+
+  function renderSheet(){
+    var d = data();
+    var w = warnings();
+    var warnList = w.length
+      ? '<ol>' + w.map(function(x){ return '<li>' + (x.lang ? '<span class="ss-bold">' + esc(x.lang) + '</span> — ' : '') + esc(x.text) + '</li>'; }).join('') + '</ol>'
+      : '<p class="ss-free">No warnings selected.</p>';
+    var rows = [
+      ['Product name', d.product.name],
+      ['Model / type', d.product.model],
+      ['SKU', d.product.sku],
+      ['Batch / lot', d.product.batch],
+      ['Serial number', d.product.serial],
+      ['Net quantity', d.product.qty],
+      ['Material / colour', d.product.material],
+      ['Age grading', d.product.age],
+      ['Country of origin', d.product.origin],
+      ['CE marking', d.product.ce === 'yes' ? 'Applied — product covered by the relevant EU directive' : 'Not applied']
+    ].filter(function(r){ return r[1]; })
+     .map(function(r){ return '<tr><td class="k">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+
+    var rpBox = d.euMfr ? '' :
+      '<div class="ss-box"><div class="k">EU responsible person</div>' +
+        '<div class="nm">' + esc(d.rp.name) + '</div>' +
+        '<div>' + nl(d.rp.addr) + '</div>' +
+        '<div>' + esc(d.rp.email) + (d.rp.phone ? ' · ' + esc(d.rp.phone) : '') + '</div></div>';
+
+    $('ssHost').innerHTML =
+      '<h1>Product safety information</h1>' +
+      '<p class="ss-sub">' + esc(d.product.name) + (d.product.model ? ' · ' + esc(d.product.model) : '') +
+        (d.sheet.doc ? ' · Ref. ' + esc(d.sheet.doc) : '') + (d.sheet.date ? ' · ' + esc(fmtDate(d.sheet.date)) : '') + '</p>' +
+      '<h2>1. Product identification</h2><table>' + rows + '</table>' +
+      '<h2>2. Manufacturer and EU responsible person</h2><div class="ss-cols">' +
+        '<div class="ss-box"><div class="k">Manufacturer</div>' +
+          '<div class="nm">' + esc(d.mfr.name) + '</div>' +
+          '<div>' + nl(d.mfr.addr) + '</div>' +
+          '<div>' + esc(d.mfr.email) + (d.mfr.web ? ' · ' + esc(d.mfr.web) : '') + '</div></div>' +
+        rpBox + '</div>' +
+      '<h2>3. Intended use and age group</h2><p>' + (d.sheet.use ? nl(d.sheet.use) : '—') + '</p>' +
+      '<h2>4. Warnings and safety information</h2>' + warnList +
+      '<h2>5. Instructions and care</h2><p>' + (d.sheet.instr ? nl(d.sheet.instr) : '—') + '</p>' +
+      '<h2>6. Traceability</h2><p>Keep this sheet with the technical documentation for ten years. Reference: ' +
+        esc(d.sheet.doc || '—') + (d.product.batch ? ' · batch ' + esc(d.product.batch) : '') + '.</p>' +
+      '<div class="ss-sign"><span>Prepared by the manufacturer or importer. The accuracy of these details remains the responsibility of the seller.</span>' +
+        '<span>The EU General Product Safety Regulation (EU) 2023/988</span></div>' +
+      '<div class="xp-brandfooter">Generated with CalcLab Export · meriadol83.github.io/en/eu-gpsr-label-generator.html</div>';
+  }
+
+  function setPaper(){
+    var d = data();
+    var st = document.getElementById('pageStyle');
+    if (!st) { st = document.createElement('style'); st.id = 'pageStyle'; document.head.appendChild(st); }
+    if (isSheet(d.size)) {
+      st.textContent = '@page{size:A4;margin:0}';
+    } else {
+      var wh = paperOf(d.size).split('x');
+      st.textContent = '@page{size:' + wh[0] + 'mm ' + wh[1] + 'mm;margin:0}';
+    }
+  }
+
+  function renderAll(){ renderLabel(); renderSheet(); }
+
+  function printActive(){
+    var which = $('docSheet').classList.contains('active') ? 'sheet' : 'label';
+    var d = data();
+    if (!d.product.name) { msg('Add a product name before printing.'); return; }
+    if (!d.mfr.name || !d.mfr.email) { msg('The manufacturer name and email are required on a GPSR label.'); return; }
+    if (!d.euMfr && (!d.rp.name || !d.rp.email)) { msg('Add the EU responsible person, or tick “my company is established in the EU”.'); return; }
+    msg('');
+    ExportPro.print('gpsr', function(){
+      document.body.classList.remove('p-label','p-sheet');
+      document.body.classList.add(which === 'sheet' ? 'p-sheet' : 'p-label');
+      setPaper();
+      renderAll();
+      setTimeout(function(){ window.print(); }, 60);
+    });
+  }
+
+  function msg(t){
+    var n = $('formMsg');
+    if (n) n.textContent = t || '';
+  }
+
+  function switchTab(which){
+    var isLabel = which === 'label';
+    $('docLabel').classList.toggle('active', isLabel);
+    $('docSheet').classList.toggle('active', !isLabel);
+    $('tabLabel').setAttribute('aria-selected', isLabel ? 'true' : 'false');
+    $('tabSheet').setAttribute('aria-selected', isLabel ? 'false' : 'true');
+    $('printHint').textContent = isLabel
+      ? 'Printing the label at its exact millimetre size. In the print dialog set margins to none and scale to 100%.'
+      : 'Printing the A4 safety information sheet. Keep margins at default so nothing is clipped.';
+    renderAll();
+  }
+
+  var FIELDS = ['pName','pModel','pSku','pBatch','pSerial','pQty','pOrigin','pMaterial','pAge','pCe',
+    'mName','mAddr','mEmail','mWeb','rName','rAddr','rEmail','rPhone','wCustom','wCustomLang','wEN','wDE','wFR',
+    'wChoking','wBag','wBattery','wToy','wHot','wMagnet','sUse','sInstr','sDoc','sDate','size','copies','euMfr'];
+
+  function collect(){
+    var o = {};
+    FIELDS.forEach(function(id){
+      var n = $(id);
+      if (!n) return;
+      o[id] = n.type === 'checkbox' ? n.checked : n.value;
+    });
+    return o;
+  }
+  function apply(o){
+    FIELDS.forEach(function(id){
+      var n = $(id);
+      if (!n || o[id] === undefined) return;
+      if (n.type === 'checkbox') n.checked = !!o[id]; else n.value = o[id];
+    });
+    $('rpFields').style.display = $('euMfr').checked ? 'none' : 'block';
+    renderAll();
+  }
+
+  var SAMPLE = null;
+  function snapshotSample(){ SAMPLE = collect(); }
+
+  document.addEventListener('input', function(e){
+    if (e.target && e.target.closest && e.target.closest('.gp-form')) renderAll();
+  });
+  document.addEventListener('change', function(e){
+    if (e.target && e.target.closest && e.target.closest('.gp-form')) renderAll();
+  });
+
+  $('euMfr').addEventListener('change', function(){
+    $('rpFields').style.display = this.checked ? 'none' : 'block';
+    renderAll();
+  });
+  $('tabLabel').addEventListener('click', function(){ switchTab('label'); });
+  $('tabSheet').addEventListener('click', function(){ switchTab('sheet'); });
+  $('printBtn').addEventListener('click', printActive);
+  $('proBtn').addEventListener('click', function(){ ExportPro.open('manual'); });
+  $('proBtn2').addEventListener('click', function(){ ExportPro.open('manual'); });
+
+  $('saveBtn').addEventListener('click', function(){
+    ExportPro.gate(function(){
+      var blob = new Blob([JSON.stringify(collect(), null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'gpsr-label-' + (val('pSku') || 'template') + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+    });
+  });
+  $('loadBtn').addEventListener('click', function(){
+    ExportPro.gate(function(){ $('loadFile').click(); });
+  });
+  $('loadFile').addEventListener('change', function(){
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try { apply(JSON.parse(r.result)); msg('Template loaded.'); }
+      catch (err) { msg('That file could not be read as a template.'); }
+    };
+    r.readAsText(f);
+    this.value = '';
+  });
+  $('sampleBtn').addEventListener('click', function(){
+    if (SAMPLE) apply(SAMPLE);
+    msg('Sample details restored.');
+    renderAll();
+  });
+
+  $('sDate').value = today();
+  snapshotSample();
+  renderAll();
+  setTimeout(fit, 120);
+  window.addEventListener('beforeprint', function(){ renderAll(); });
+  window.addEventListener('afterprint', function(){ document.body.classList.remove('p-label','p-sheet'); });
+})();
+</script>
+</body>
+</html>

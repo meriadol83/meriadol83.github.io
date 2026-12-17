@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XJVXJ3TXB"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-5XJVXJ3TXB');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commercial Invoice &amp; Packing List Generator — HS Codes, Incoterms, PDF | CalcLab Global</title>
+<meta name="description" content="Fill in exporter, consignee, Incoterms, HS codes and weights once and print a customs-ready commercial invoice and packing list on A4. Totals and weights are calculated as you type. Free, browser-only, no sign-up.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/en/commercial-invoice-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CalcLab Global">
+<meta property="og:title" content="Commercial Invoice &amp; Packing List Generator — Print to PDF">
+<meta property="og:description" content="Exporter and importer blocks, Incoterms, HS codes, country of origin, net and gross weights, auto totals — a clean A4 commercial invoice plus a matching packing list.">
+<meta property="og:url" content="https://meriadol83.github.io/en/commercial-invoice-generator.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://meriadol83.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.gp-wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;margin:22px 0}
+@media(max-width:1080px){.gp-wrap{grid-template-columns:1fr}}
+.gp-in{width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:.85rem;background:var(--surface);color:var(--text)}
+textarea.gp-in{min-height:52px;resize:vertical}
+.gp-lbl{display:block;font-size:.72rem;font-weight:700;color:var(--muted);margin:9px 0 3px;letter-spacing:.02em}
+.gp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gp-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:560px){.gp-grid,.gp-grid3{grid-template-columns:1fr}}
+.gp-sub{font-size:.76rem;font-weight:800;color:var(--brand-strong);margin:16px 0 2px;letter-spacing:.05em;text-transform:uppercase}
+.chk{display:flex;gap:7px;align-items:flex-start;font-size:.8rem;line-height:1.45;margin:5px 0;cursor:pointer}
+.gp-hint{font-size:.74rem;color:var(--muted);line-height:1.6;margin:6px 0 0}
+.gp-tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.gp-tab{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.gp-tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.gp-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.gp-quota{font-size:.75rem;color:var(--muted)}
+.gp-stage{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto}
+.doc{display:none}
+.doc.active{display:block}
+.ci-items{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:8px}
+.ci-items th{font-size:.7rem;color:var(--muted);text-align:left;padding:3px;font-weight:700}
+.ci-items td{padding:2px 1px}
+.ci-items input{width:100%;padding:5px 6px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:.78rem;background:var(--surface);color:var(--text)}
+.ci-del{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px;width:24px;height:24px;cursor:pointer;line-height:1}
+.ci-amt{text-align:right;font-variant-numeric:tabular-nums;font-size:.78rem;padding-right:4px!important}
+
+/* ---------- documents ---------- */
+.ci-doc,.pl-doc{background:#fff;color:#111;width:210mm;min-height:296mm;padding:14mm;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;font-size:10.2px;line-height:1.45;display:flex;flex-direction:column;gap:0}
+@media screen{.ci-doc,.pl-doc{zoom:.64}}
+.ci-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:2px solid #111;padding-bottom:9px}
+.ci-head h1{margin:0;font-size:21px;letter-spacing:.16em;text-transform:uppercase}
+.ci-head .co{font-size:11px;font-weight:700;margin-top:3px}
+.ci-meta{text-align:right;font-size:10px;line-height:1.6}
+.ci-meta div b{display:inline-block;min-width:64px;text-align:right;font-weight:700}
+.ci-parties{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 0}
+.ci-box .k{font-size:8.6px;letter-spacing:.12em;text-transform:uppercase;color:#555;font-weight:700;margin-bottom:2px}
+.ci-box .nm{font-size:11.5px;font-weight:800}
+.ci-box p{margin:1px 0;font-size:9.8px}
+.ci-box p:empty{display:none}
+.ci-strip{margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px 12px;border-top:1px solid #ccc;border-bottom:1px solid #ccc;padding:6px 0;font-size:9.6px}
+.ci-strip .k{display:block;font-size:8.2px;letter-spacing:.08em;text-transform:uppercase;color:#666}
+.ci-tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:9.7px}
+.ci-tbl th{background:#eef0f5;border:1px solid #aab2c2;padding:5px 4px;text-align:left;font-size:8.8px;text-transform:uppercase;letter-spacing:.03em}
+.ci-tbl td{border:1px solid #c6ccd8;padding:5px 4px;vertical-align:top}
+.ci-tbl .r{text-align:right;font-variant-numeric:tabular-nums}
+.ci-tbl .c{text-align:center}
+.ci-tbl tfoot td{font-weight:700;background:#f7f8fb}
+.ci-tot{display:flex;justify-content:flex-end;margin-top:8px}
+.ci-tot table{width:52%;min-width:210px;border-collapse:collapse;font-size:10px}
+.ci-tot td{padding:4px 6px;border-bottom:1px solid #ddd}
+.ci-tot td.r{text-align:right;font-variant-numeric:tabular-nums}
+.ci-tot tr.grand td{font-weight:800;font-size:12px;border-top:2px solid #111;border-bottom:2px solid #111;background:#fffbe8}
+.ci-note{margin-top:10px;font-size:9.4px;white-space:pre-wrap;color:#222}
+.ci-decl{margin-top:auto;font-size:9.2px;border-top:1px solid #ccc;padding-top:7px;color:#333}
+.ci-sign{display:flex;justify-content:space-between;gap:20px;margin-top:16px;font-size:9.4px}
+.ci-sign .line{border-top:1px solid #555;padding-top:3px;width:45%;color:#444}
+.xp-brandfooter{margin-top:6px;border-top:0;padding-top:0;text-align:left;font-size:8pt;color:#8a90a0}
+.hidden{display:none!important}
+
+table.gp-guide{width:100%;border-collapse:collapse;font-size:.88rem;margin:14px 0}
+table.gp-guide th,table.gp-guide td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.gp-guide th{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.rec-tools{margin-top:20px;padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:14px}
+.gp-upsell{margin-top:16px;padding:18px;border-radius:12px;border:1px solid #2563eb;background:rgba(37,99,235,.05)}
+.gp-upsell h3{margin:0 0 6px;font-size:16px}
+.gp-upsell p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+
+@media print{
+  .site-header,.site-footer,.hero,.no-print{display:none!important}
+  body{background:#fff!important;margin:0}
+  main>.section{padding:0!important;margin:0!important}
+  main,.container{max-width:none!important;padding:0!important;margin:0!important;width:auto!important}
+  .gp-wrap{display:block!important;gap:0!important;margin:0!important}
+  .gp-stage{background:none!important;border:0!important;border-radius:0!important;padding:0!important;overflow:visible!important}
+  .doc{display:none!important}
+  body.p-ci .doc#docCI{display:block!important}
+  body.p-pl .doc#docPL{display:block!important}
+  .ci-doc,.pl-doc{zoom:1!important;min-height:auto!important;padding:0!important;width:auto!important}
+  @page{size:A4;margin:12mm}
+}
+</style>
+<script type="application/ld+json">{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Commercial Invoice & Packing List Generator",
+  "url":"https://meriadol83.github.io/en/commercial-invoice-generator.html",
+  "description":"Build a customs-ready commercial invoice and packing list with HS codes, Incoterms, country of origin and net/gross weights, then print to A4 PDF.",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"All",
+  "inLanguage":"en-US",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "publisher":{"@type":"Organization","name":"CalcLab Global","url":"https://meriadol83.github.io/en/"}
+}</script>
+<script type="application/ld+json">{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"What must a commercial invoice show for customs?","acceptedAnswer":{"@type":"Answer","text":"At minimum: exporter and consignee names and addresses, the invoice number and date, terms of sale (Incoterms plus named place), a description of the goods, the HS code, the country of origin, quantity, unit value, total value and the currency, plus the net and gross weight. Destination customs may also ask for EORI or VAT numbers, the reason for export and the transport details."}},
+    {"@type":"Question","name":"Where do I find the HS code?","acceptedAnswer":{"@type":"Answer","text":"Six digits are harmonised worldwide and are enough for most small parcels. Look the product up in your own country's tariff database or ask your carrier — couriers such as DHL and FedEx publish searchable HS look-ups. You are the one declaring the code, so it is your responsibility to state it correctly."}},
+    {"@type":"Question","name":"Which Incoterm should I use?","acceptedAnswer":{"@type":"Answer","text":"DDP means the seller pays duties and handles delivery to the buyer's door; DAP leaves duties to the buyer; CIF and CFR are for sea freight where the seller pays freight; FOB puts the goods on board at the origin port; EXW leaves everything to the buyer. Small e-commerce parcels are most often DDP, DAP or FOB."}},
+    {"@type":"Question","name":"Do I need both a commercial invoice and a packing list?","acceptedAnswer":{"@type":"Answer","text":"A packing list is not always mandatory, but customs and carriers use it to reconcile boxes to items, and many brokers ask for it. This tool prints both from the same line items, so the values on the invoice and the weights on the packing list always match."}},
+    {"@type":"Question","name":"How do I save it as a PDF?","acceptedAnswer":{"@type":"Answer","text":"Press Print and choose Save as PDF. The page is laid out for A4 with a 12 mm margin; keep scale at 100%. Each document prints on its own, so print the invoice and the packing list separately."}}
+  ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/en/"><span class="brand-mark">C</span>CalcLab Global</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/en/">All Tools</a>
+      <a href="/en/eu-gpsr-label-generator.html">GPSR Label</a>
+      <a href="/en/invoice-generator.html">Invoice</a>
+      <a href="/">한국어 (KR)</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">Customs paperwork · DHL / FedEx / UPS shippers · Etsy &amp; Shopify exporters</span>
+    <h1>Commercial invoice &amp; packing list generator</h1>
+    <p class="lead">Type the shipment once — exporter, consignee, Incoterms, HS codes, country of origin, quantities and weights — and print a customs-ready A4 commercial invoice plus a matching packing list. Values, totals and weights are calculated as you type, and nothing leaves the browser.</p>
+    <div class="hero-meta">
+      <span>HS codes &amp; Incoterms</span>
+      <span>Net / gross weights</span>
+      <span>Invoice + packing list</span>
+      <span>Print / Save PDF</span>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="gp-wrap">
+      <div class="panel gp-form no-print">
+        <div class="panel-head"><h2>Shipment details</h2><span class="badge neutral">Live preview</span></div>
+
+        <p class="gp-sub">Document</p>
+        <div class="gp-grid">
+          <label><span class="gp-lbl">Invoice number</span><input class="gp-in" id="ciNo" value="CI-2026-0042"></label>
+          <label><span class="gp-lbl">Invoice date</span><input class="gp-in" id="ciDate" type="date"></label>
+          <label><span class="gp-lbl">Incoterm</span>
+            <select class="gp-in" id="ciTerm">
+              <option>EXW</option><option>FCA</option><option>FAS</option>
+              <option selected>FOB</option><option>CFR</option><option>CIF</option>
+              <option>CPT</option><option>CIP</option><option>DAP</option>
+              <option>DPU</option><option>DDP</option>
+            </select>
+          </label>
+          <label><span class="gp-lbl">Named place</span><input class="gp-in" id="ciPlace" value="Incheon, KR"></label>
+          <label><span class="gp-lbl">Currency</span>
+            <select class="gp-in" id="ciCur">
+              <option selected>USD</option><option>EUR</option><option>GBP</option><option>CAD</option>
+              <option>AUD</option><option>JPY</option><option>KRW</option><option>CNY</option>
+            </select>
+          </label>
+          <label><span class="gp-lbl">Payment terms</span><input class="gp-in" id="ciPay" value="Paid by card"></label>
+        </div>
+        <label><span class="gp-lbl">Reason for export</span><input class="gp-in" id="ciReason" value="Sale of goods — commercial order"></label>
+
+        <p class="gp-sub">Exporter / shipper</p>
+        <label><span class="gp-lbl">Company</span><input class="gp-in" id="exName" value="Miren Studio"></label>
+        <label><span class="gp-lbl">Address</span><textarea class="gp-in" id="exAddr" rows="2">1881-1 Jungsan-dong, 821-3005
+Incheon 23296, South Korea</textarea></label>
+        <div class="gp-grid3">
+          <label><span class="gp-lbl">Contact</span><input class="gp-in" id="exContact" value="Dogyun Kim"></label>
+          <label><span class="gp-lbl">Phone / email</span><input class="gp-in" id="exPhone" value="gsaver123@naver.com"></label>
+          <label><span class="gp-lbl">VAT / EORI</span><input class="gp-in" id="exVat" placeholder="optional"></label>
+        </div>
+
+        <p class="gp-sub">Consignee</p>
+        <label><span class="gp-lbl">Company / name</span><input class="gp-in" id="coName" value="Anna Müller"></label>
+        <label><span class="gp-lbl">Address</span><textarea class="gp-in" id="coAddr" rows="2">Hauptstraße 12
+10115 Berlin, Germany</textarea></label>
+        <div class="gp-grid">
+          <label><span class="gp-lbl">Phone / email</span><input class="gp-in" id="coPhone" value="anna@example.de"></label>
+          <label><span class="gp-lbl">VAT / EORI</span><input class="gp-in" id="coVat" placeholder="optional"></label>
+        </div>
+
+        <p class="gp-sub">Importer (if different)</p>
+        <label class="chk"><input type="checkbox" id="useImporter"> <span>Add a separate importer of record</span></label>
+        <div id="impFields" class="hidden">
+          <label><span class="gp-lbl">Company</span><input class="gp-in" id="imName"></label>
+          <label><span class="gp-lbl">Address</span><textarea class="gp-in" id="imAddr" rows="2"></textarea></label>
+          <label><span class="gp-lbl">VAT / EORI</span><input class="gp-in" id="imVat"></label>
+        </div>
+
+        <p class="gp-sub">Transport</p>
+        <div class="gp-grid3">
+          <label><span class="gp-lbl">Mode</span>
+            <select class="gp-in" id="trMode">
+              <option>Air freight</option><option selected>Courier</option><option>Sea freight</option>
+              <option>Road</option><option>Rail</option>
+            </select>
+          </label>
+          <label><span class="gp-lbl">Country of export</span><input class="gp-in" id="trFrom" value="South Korea"></label>
+          <label><span class="gp-lbl">Country of destination</span><input class="gp-in" id="trTo" value="Germany"></label>
+          <label><span class="gp-lbl">Port / airport of loading</span><input class="gp-in" id="trPol" value="Incheon (ICN)"></label>
+          <label><span class="gp-lbl">Port / airport of discharge</span><input class="gp-in" id="trPod" value="Frankfurt (FRA)"></label>
+          <label><span class="gp-lbl">Vessel / flight</span><input class="gp-in" id="trVessel" placeholder="optional"></label>
+        </div>
+        <div class="gp-grid3">
+          <label><span class="gp-lbl">Packages</span><input class="gp-in" id="ciPkgs" type="number" min="0" value="1"></label>
+          <label><span class="gp-lbl">Package size (cm)</span><input class="gp-in" id="ciDim" value="30 × 22 × 8"></label>
+          <label><span class="gp-lbl">Marks &amp; numbers</span><input class="gp-in" id="ciMarks" value="BOX 1/1"></label>
+        </div>
+
+        <p class="gp-sub">Line items</p>
+        <table class="ci-items">
+          <thead><tr><th style="width:33%">Description</th><th style="width:14%">HS code</th><th style="width:11%">Origin</th><th style="width:7%">Qty</th><th style="width:12%">Unit</th><th style="width:9%">Net kg</th><th style="width:9%">Gross kg</th><th></th></tr></thead>
+          <tbody id="itemsBody"></tbody>
+        </table>
+        <div class="gp-actions">
+          <button type="button" class="btn" id="addRow">+ Add line</button>
+          <button type="button" class="btn" id="sampleBtn">Reset to sample</button>
+        </div>
+
+        <p class="gp-sub">Charges</p>
+        <div class="gp-grid3">
+          <label><span class="gp-lbl">Freight</span><input class="gp-in" id="ciFreight" type="number" min="0" step="0.01" value="0"></label>
+          <label><span class="gp-lbl">Insurance</span><input class="gp-in" id="ciIns" type="number" min="0" step="0.01" value="0"></label>
+          <label><span class="gp-lbl">Other charges</span><input class="gp-in" id="ciOther" type="number" min="0" step="0.01" value="0"></label>
+        </div>
+        <label class="chk"><input type="checkbox" id="ciAddFreight"> <span>Add freight and insurance to the invoice total (CIF / CFR style)</span></label>
+
+        <p class="gp-sub">Notes &amp; signature</p>
+        <label><span class="gp-lbl">Remarks (printed on both documents)</span><textarea class="gp-in" id="ciNotes" rows="2">Gift wrap not included. Return address on the parcel.</textarea></label>
+        <label><span class="gp-lbl">Declaration</span><textarea class="gp-in" id="ciDecl" rows="2">I hereby certify that the information on this invoice is true and correct and that the contents of this shipment are as stated above.</textarea></label>
+        <div class="gp-grid">
+          <label><span class="gp-lbl">Signed by</span><input class="gp-in" id="ciSigner" value="Dogyun Kim"></label>
+          <label><span class="gp-lbl">Title</span><input class="gp-in" id="ciTitle" value="Director"></label>
+        </div>
+
+        <div class="gp-actions">
+          <button type="button" class="btn" id="saveBtn">Save template (JSON)</button>
+          <button type="button" class="btn" id="loadBtn">Load template</button>
+          <input type="file" id="loadFile" accept="application/json,.json" hidden>
+        </div>
+        <p class="gp-hint" id="formMsg" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="gp-preview">
+        <div class="gp-tabs no-print" role="tablist" aria-label="Document to preview">
+          <button type="button" class="gp-tab" role="tab" id="tabCI" aria-selected="true" data-doc="ci">Commercial invoice</button>
+          <button type="button" class="gp-tab" role="tab" id="tabPL" aria-selected="false" data-doc="pl">Packing list</button>
+        </div>
+        <div class="gp-stage">
+          <div class="doc active" id="docCI"><div class="ci-doc" id="ciHost"></div></div>
+          <div class="doc" id="docPL"><div class="pl-doc" id="plHost"></div></div>
+        </div>
+        <div class="gp-actions no-print">
+          <button type="button" class="btn btn-primary" id="printBtn">Print / Save PDF</button>
+          <button type="button" class="btn" id="proBtn">Unlock Pro</button>
+          <span class="gp-quota" data-quota="cinvoice"></span>
+        </div>
+        <p class="gp-hint no-print" id="printHint">The print button prints the document open in the tab above, on A4 with a 12 mm margin.</p>
+
+        <div class="gp-upsell no-print">
+          <h3>Export Pro — $19, one time</h3>
+          <p>Free: 2 PDF exports, with a small “Generated with CalcLab Export” footer. Pro: unlimited exports for this generator and the <a href="/en/eu-gpsr-label-generator.html">EU GPSR label generator</a>, no footer, and saved JSON templates for repeat shipments.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" id="proBtn2">Enter licence key</button>
+            <a class="btn" href="https://meriadol.gumroad.com/l/export-compliance-pro" target="_blank" rel="noopener">Get a key — $19</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight no-print">
+  <div class="container">
+    <div class="section-head"><h2>What customs checks on the invoice</h2><p>The fields that get parcels held, and why they matter.</p></div>
+    <table class="gp-guide">
+      <thead><tr><th>Field</th><th>Why it decides whether the parcel moves</th></tr></thead>
+      <tbody>
+        <tr><td>HS code per line</td><td>Sets the duty rate. A vague code or “sample” description is the single most common reason a parcel is stopped for valuation.</td></tr>
+        <tr><td>Country of origin</td><td>Different from the country you ship from. It decides preferential duty under trade agreements, so it belongs on every line, not once per invoice.</td></tr>
+        <tr><td>Incoterms + named place</td><td>Tells customs who pays freight and duty. “FOB” alone is incomplete — write “FOB Incheon” or “DDP Berlin”.</td></tr>
+        <tr><td>Unit value × quantity = total</td><td>Must reconcile. A total that does not equal the lines is treated as an under-declaration risk.</td></tr>
+        <tr><td>Net and gross weight</td><td>Used for freight and for checking the declared goods against the parcel. Gross includes packaging.</td></tr>
+        <tr><td>Exporter and consignee addresses</td><td>Full postal addresses, not just a city. The consignee's phone number saves days when a broker needs to reach them.</td></tr>
+        <tr><td>Currency</td><td>State it once and use it in every amount; mixed currencies void the total.</td></tr>
+      </tbody>
+    </table>
+    <p class="gp-hint">This tool produces the document, not the declaration. The exporter remains responsible for the codes and values entered.</p>
+  </div>
+</section>
+
+<section class="section tight no-print">
+  <div class="container">
+    <div class="section-head"><h2>Incoterms at a glance</h2><p>Who books the freight, who pays the duty.</p></div>
+    <div class="cards">
+      <div class="card" style="cursor:default"><span class="kicker">EXW / FCA</span><h3>Buyer does almost everything</h3><p>Goods are ready at your premises (EXW) or handed to the carrier (FCA). The buyer pays freight, insurance and duty. Cheapest for you, most work for them.</p></div>
+      <div class="card" style="cursor:default"><span class="kicker">FOB / CFR / CIF</span><h3>Sea freight terms</h3><p>FOB: you deliver on board at the origin port. CFR and CIF: you also pay the ocean freight, and CIF adds insurance. Duty stays with the buyer.</p></div>
+      <div class="card" style="cursor:default"><span class="kicker">DAP / DPU / DDP</span><h3>Delivered to the door</h3><p>DAP delivers to the address with duty unpaid; DDP includes duty and import VAT. EU buyers on marketplaces usually expect DDP because the platform collects VAT.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight no-print">
+  <div class="container">
+    <div class="section-head"><h2>FAQ</h2><p>Before the courier arrives.</p></div>
+    <div class="faq">
+      <details open>
+        <summary>Is a pro forma invoice enough?</summary>
+        <div class="faq-body"><p>For samples and goods with no commercial value, some carriers accept a pro forma invoice. For a real sale, customs wants a commercial invoice with values. Change the document title in the invoice generator on this site if you need a pro forma for a prepayment.</p></div>
+      </details>
+      <details>
+        <summary>What if I do not know the HS code?</summary>
+        <div class="faq-body"><p>Start with six digits from your national tariff or a courier's HS look-up. If the code is genuinely unclear, ask the buyer's broker — an incorrect code is the exporter's liability, and “not sure” on the invoice guarantees a delay.</p></div>
+      </details>
+      <details>
+        <summary>How is gross weight different from net weight?</summary>
+        <div class="faq-body"><p>Net weight is the product alone; gross includes the box, filler and label. Carriers charge on gross or volumetric weight, whichever is greater, so both numbers matter.</p></div>
+      </details>
+      <details>
+        <summary>Can I put several shipments on one invoice?</summary>
+        <div class="faq-body"><p>Use one invoice per consignment. If two boxes go to the same buyer on the same day, one invoice with two packing lines and “BOX 1/2 · BOX 2/2” marks is fine.</p></div>
+      </details>
+      <details>
+        <summary>Is my data uploaded anywhere?</summary>
+        <div class="faq-body"><p>No. The document is built in your browser; nothing is sent to a server. Templates are JSON files you save yourself, and the Pro licence key stays in this browser.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section tight no-print">
+  <div class="container">
+    <div class="rec-tools">
+      <strong>Recommended stack:</strong> book the shipment through <a href="https://shopify.pxf.io/gR34WX" target="_blank" rel="sponsored noopener noreferrer">Shopify</a> shipping rates, get paid in the buyer's currency with <a href="https://wise.com/business/" target="_blank" rel="noopener noreferrer">Wise Business</a>, and keep the export books in <a href="https://www.freshbooks.com/" target="_blank" rel="noopener noreferrer">FreshBooks</a>.
+      <span style="display:block;margin-top:10px;font-size:12px;color:var(--muted)">Disclosure: Some links are affiliate links — if you sign up or buy through them, we may earn a commission at no extra cost to you.</span>
+    </div>
+    <div class="section-head" style="margin-top:28px"><h2>Related tools</h2><p>Before and after the shipment.</p></div>
+    <div class="cards">
+      <a class="card" href="/en/eu-gpsr-label-generator.html"><span class="kicker">Compliance</span><h3>EU GPSR Label &amp; Safety Sheet</h3><p>The manufacturer, EU responsible person and warnings the same parcel needs.</p><span class="go">Open →</span></a>
+      <a class="card" href="/en/ecommerce-roas-profit.html"><span class="kicker">Margin</span><h3>Ecommerce Net Profit &amp; ROAS</h3><p>Check what shipping and duty leave you on the order.</p><span class="go">Open →</span></a>
+      <a class="card" href="/en/stripe-paypal-fee.html"><span class="kicker">Payments</span><h3>Stripe &amp; PayPal Fees</h3><p>The card fee on the same invoice, and what to charge to hit your net.</p><span class="go">Open →</span></a>
+      <a class="card" href="/en/invoice-generator.html"><span class="kicker">Billing</span><h3>Invoice &amp; Quote Generator</h3><p>For domestic billing with tax and discounts.</p><span class="go">Open →</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/en/"><span class="brand-mark">C</span>CalcLab Global</a>
+        <p style="margin:0">Free export-compliance and profit tools for sellers.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/en/">All Tools</a>
+        <a href="/en/commercial-invoice-generator.html">Commercial Invoice</a>
+        <a href="/en/eu-gpsr-label-generator.html">GPSR Label</a>
+        <a href="/en/invoice-generator.html">Invoice Generator</a>
+        <a href="/">생활계산소 (KR)</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <p class="footer-note">Everything is generated in your browser; nothing is uploaded. Documents are templates, not customs or legal advice. © 2026 CalcLab Global · gsaver123@naver.com</p>
+  </div>
+</footer>
+<script src="/assets/ui.js"></script>
+<script src="/assets/export-pro.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  function val(id){ var n = $(id); return n ? String(n.value || '').trim() : ''; }
+  function num(id){ var v = parseFloat(val(id)); return isNaN(v) ? 0 : v; }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c];
+    });
+  }
+  function nl(s){ return esc(s).replace(/\n/g, '<br>'); }
+  function cur(){ return val('ciCur') || 'USD'; }
+  function money(n){
+    try {
+      return new Intl.NumberFormat('en-US', { style:'currency', currency: cur(), maximumFractionDigits: 2 }).format(n || 0);
+    } catch (e) { return '$' + (Math.round((n||0)*100)/100).toFixed(2); }
+  }
+  function plain(n, d){
+    var v = n || 0;
+    return v.toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  }
+  function kg(n){ return (Math.round((n||0)*1000)/1000).toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 }); }
+  function fmtDate(v){
+    if (!v) return '';
+    var p = v.split('-');
+    if (p.length !== 3) return v;
+    return new Date(+p[0], +p[1]-1, +p[2]).toLocaleDateString('en-GB', { year:'numeric', month:'short', day:'numeric' });
+  }
+  function today(){
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+
+  /* ---------- line items ---------- */
+  var itemsBody = $('itemsBody');
+  function addRow(data){
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><input class="i-desc" placeholder="Product description" value="' + esc(data && data.desc || '') + '"></td>' +
+      '<td><input class="i-hs" placeholder="6109.10" value="' + esc(data && data.hs || '') + '"></td>' +
+      '<td><input class="i-origin" placeholder="CN" value="' + esc(data && data.origin || '') + '"></td>' +
+      '<td><input class="i-qty" type="number" min="0" step="1" value="' + esc(data && data.qty !== undefined ? data.qty : 1) + '"></td>' +
+      '<td><input class="i-unit" type="number" min="0" step="0.01" value="' + esc(data && data.unit !== undefined ? data.unit : '') + '"></td>' +
+      '<td><input class="i-net" type="number" min="0" step="0.001" value="' + esc(data && data.net !== undefined ? data.net : '') + '"></td>' +
+      '<td><input class="i-gross" type="number" min="0" step="0.001" value="' + esc(data && data.gross !== undefined ? data.gross : '') + '"></td>' +
+      '<td><button type="button" class="ci-del" aria-label="Remove line">×</button></td>';
+    itemsBody.appendChild(tr);
+    Array.prototype.forEach.call(tr.querySelectorAll('input'), function(inp){
+      inp.addEventListener('input', render);
+    });
+    tr.querySelector('.ci-del').addEventListener('click', function(){
+      tr.remove();
+      if (!itemsBody.children.length) addRow();
+      render();
+    });
+    return tr;
+  }
+  function rows(){
+    return Array.prototype.map.call(itemsBody.querySelectorAll('tr'), function(tr){
+      return {
+        desc: tr.querySelector('.i-desc').value.trim(),
+        hs: tr.querySelector('.i-hs').value.trim(),
+        origin: tr.querySelector('.i-origin').value.trim(),
+        qty: parseFloat(tr.querySelector('.i-qty').value) || 0,
+        unit: parseFloat(tr.querySelector('.i-unit').value) || 0,
+        net: parseFloat(tr.querySelector('.i-net').value) || 0,
+        gross: parseFloat(tr.querySelector('.i-gross').value) || 0
+      };
+    });
+  }
+
+  /* ---------- totals ---------- */
+  function totals(r){
+    var goods = 0, net = 0, gross = 0, qty = 0;
+    r.forEach(function(x){ goods += x.qty * x.unit; net += x.net; gross += x.gross; qty += x.qty; });
+    var freight = num('ciFreight'), ins = num('ciIns'), other = num('ciOther');
+    var extras = freight + ins + other;
+    var total = $('ciAddFreight').checked ? goods + extras : goods;
+    return { goods: goods, net: net, gross: gross, qty: qty, freight: freight, ins: ins, other: other, extras: extras, total: total };
+  }
+
+  /* ---------- documents ---------- */
+  function head(doc){
+    var t = doc === 'ci' ? 'COMMERCIAL INVOICE' : 'PACKING LIST';
+    return '<div class="ci-head"><div><h1>' + t + '</h1><div class="co">' + esc(val('exName')) + '</div></div>' +
+      '<div class="ci-meta">' +
+        '<div><b>Number</b> ' + esc(val('ciNo')) + '</div>' +
+        '<div><b>Date</b> ' + esc(fmtDate(val('ciDate'))) + '</div>' +
+        (doc === 'ci' ? '<div><b>Currency</b> ' + esc(cur()) + '</div>' : '') +
+        '<div><b>Terms</b> ' + esc(val('ciTerm') + (val('ciPlace') ? ' ' + val('ciPlace') : '')) + '</div>' +
+        '<div><b>Page</b> 1</div>' +
+      '</div></div>';
+  }
+
+  function parties(){
+    var imp = $('useImporter').checked && val('imName')
+      ? '<div class="ci-box"><div class="k">Importer of record</div><div class="nm">' + esc(val('imName')) + '</div>' +
+        '<p>' + nl(val('imAddr')) + '</p>' + (val('imVat') ? '<p>VAT / EORI: ' + esc(val('imVat')) + '</p>' : '') + '</div>'
+      : '';
+    return '<div class="ci-parties">' +
+      '<div class="ci-box"><div class="k">Exporter / shipper</div><div class="nm">' + esc(val('exName')) + '</div>' +
+        '<p>' + nl(val('exAddr')) + '</p>' +
+        (val('exContact') ? '<p>Attn. ' + esc(val('exContact')) + '</p>' : '') +
+        (val('exPhone') ? '<p>' + esc(val('exPhone')) + '</p>' : '') +
+        (val('exVat') ? '<p>VAT / EORI: ' + esc(val('exVat')) + '</p>' : '') + '</div>' +
+      '<div class="ci-box"><div class="k">Consignee</div><div class="nm">' + esc(val('coName')) + '</div>' +
+        '<p>' + nl(val('coAddr')) + '</p>' +
+        (val('coPhone') ? '<p>' + esc(val('coPhone')) + '</p>' : '') +
+        (val('coVat') ? '<p>VAT / EORI: ' + esc(val('coVat')) + '</p>' : '') + '</div>' +
+      imp + '</div>';
+  }
+
+  function strip(){
+    return '<div class="ci-strip">' +
+      '<div><span class="k">Mode</span>' + esc(val('trMode')) + '</div>' +
+      '<div><span class="k">From → To</span>' + esc(val('trFrom')) + ' → ' + esc(val('trTo')) + '</div>' +
+      '<div><span class="k">Loading</span>' + esc(val('trPol')) + '</div>' +
+      '<div><span class="k">Discharge</span>' + esc(val('trPod')) + '</div>' +
+      '<div><span class="k">Vessel / flight</span>' + esc(val('trVessel') || '—') + '</div>' +
+      '<div><span class="k">Reason for export</span>' + esc(val('ciReason')) + '</div>' +
+      '<div><span class="k">Payment</span>' + esc(val('ciPay')) + '</div>' +
+      '<div><span class="k">Packages</span>' + esc(val('ciPkgs') || '0') + ' · ' + esc(val('ciDim') || '—') + '</div>' +
+    '</div>';
+  }
+
+  function renderCI(){
+    var r = rows(), t = totals(r);
+    var body = r.filter(function(x){ return x.desc || x.qty || x.unit; }).map(function(x){
+      return '<tr><td>' + esc(x.desc) + '</td><td class="c">' + esc(x.hs) + '</td><td class="c">' + esc(x.origin) +
+        '</td><td class="r">' + plain(x.qty) + '</td><td class="r">' + money(x.unit) + '</td><td class="r">' + money(x.qty * x.unit) +
+        '</td><td class="r">' + kg(x.net) + '</td><td class="r">' + kg(x.gross) + '</td></tr>';
+    }).join('') || '<tr><td colspan="8" style="text-align:center;color:#999;padding:14px">Add line items on the left.</td></tr>';
+
+    var extraRows = '';
+    if (t.freight) extraRows += '<tr><td>Freight</td><td class="r">' + money(t.freight) + '</td></tr>';
+    if (t.ins) extraRows += '<tr><td>Insurance</td><td class="r">' + money(t.ins) + '</td></tr>';
+    if (t.other) extraRows += '<tr><td>Other charges</td><td class="r">' + money(t.other) + '</td></tr>';
+
+    $('ciHost').innerHTML =
+      head('ci') + parties() + strip() +
+      '<table class="ci-tbl"><thead><tr>' +
+        '<th style="width:34%">Description of goods</th><th class="c" style="width:12%">HS code</th><th class="c" style="width:9%">Origin</th>' +
+        '<th class="r" style="width:7%">Qty</th><th class="r" style="width:12%">Unit value</th><th class="r" style="width:13%">Amount</th>' +
+        '<th class="r" style="width:6.5%">Net kg</th><th class="r" style="width:6.5%">Gross kg</th></tr></thead>' +
+      '<tbody>' + body + '</tbody>' +
+      '<tfoot><tr><td colspan="3">Totals</td><td class="r">' + plain(t.qty) + '</td><td></td><td class="r">' + money(t.goods) +
+        '</td><td class="r">' + kg(t.net) + '</td><td class="r">' + kg(t.gross) + '</td></tr></tfoot></table>' +
+      '<div class="ci-tot"><table><tbody>' +
+        '<tr><td>Goods total</td><td class="r">' + money(t.goods) + '</td></tr>' +
+        extraRows +
+        '<tr class="grand"><td>' + ($('ciAddFreight').checked ? 'Invoice total' : 'Invoice total (goods)') + '</td><td class="r">' + money(t.total) + '</td></tr>' +
+        '<tr><td>Total net / gross weight</td><td class="r">' + kg(t.net) + ' / ' + kg(t.gross) + ' kg</td></tr>' +
+      '</tbody></table></div>' +
+      (val('ciNotes') ? '<div class="ci-note"><b>Remarks:</b> ' + nl(val('ciNotes')) + '</div>' : '') +
+      '<div class="ci-decl">' + nl(val('ciDecl')) +
+        '<div class="ci-sign"><div class="line">' + esc(val('ciSigner')) + (val('ciTitle') ? ' · ' + esc(val('ciTitle')) : '') + '<br>Signature &amp; date</div>' +
+        '<div class="line">' + esc(val('exName')) + '</div></div></div>' +
+      '<div class="xp-brandfooter">Generated with CalcLab Export · meriadol83.github.io/en/commercial-invoice-generator.html</div>';
+  }
+
+  function renderPL(){
+    var r = rows(), t = totals(r);
+    var body = r.filter(function(x){ return x.desc || x.qty; }).map(function(x){
+      return '<tr><td>' + esc(x.desc) + '</td><td class="c">' + esc(x.hs) + '</td><td class="c">' + esc(x.origin) +
+        '</td><td class="r">' + plain(x.qty) + '</td><td class="r">' + kg(x.net) + '</td><td class="r">' + kg(x.gross) + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" style="text-align:center;color:#999;padding:14px">Add line items on the left.</td></tr>';
+
+    $('plHost').innerHTML =
+      head('pl') + parties() + strip() +
+      '<table class="ci-tbl"><thead><tr>' +
+        '<th style="width:46%">Description of goods</th><th class="c" style="width:14%">HS code</th><th class="c" style="width:10%">Origin</th>' +
+        '<th class="r" style="width:10%">Qty</th><th class="r" style="width:10%">Net kg</th><th class="r" style="width:10%">Gross kg</th></tr></thead>' +
+      '<tbody>' + body + '</tbody>' +
+      '<tfoot><tr><td colspan="3">Totals</td><td class="r">' + plain(t.qty) + '</td><td class="r">' + kg(t.net) + '</td><td class="r">' + kg(t.gross) + '</td></tr></tfoot></table>' +
+      '<div class="ci-tot"><table><tbody>' +
+        '<tr><td>Packages</td><td class="r">' + esc(val('ciPkgs') || '0') + '</td></tr>' +
+        '<tr><td>Package size (cm)</td><td class="r">' + esc(val('ciDim') || '—') + '</td></tr>' +
+        '<tr><td>Marks &amp; numbers</td><td class="r">' + esc(val('ciMarks') || '—') + '</td></tr>' +
+        '<tr class="grand"><td>Total gross weight</td><td class="r">' + kg(t.gross) + ' kg</td></tr>' +
+      '</tbody></table></div>' +
+      (val('ciNotes') ? '<div class="ci-note"><b>Remarks:</b> ' + nl(val('ciNotes')) + '</div>' : '') +
+      '<div class="ci-decl">Packed by ' + esc(val('exName')) + '. This packing list accompanies invoice ' + esc(val('ciNo')) + ' and does not replace it.' +
+        '<div class="ci-sign"><div class="line">' + esc(val('ciSigner')) + (val('ciTitle') ? ' · ' + esc(val('ciTitle')) : '') + '<br>Signature &amp; date</div>' +
+        '<div class="line">' + esc(val('ciPkgs') || '0') + ' package(s)</div></div></div>' +
+      '<div class="xp-brandfooter">Generated with CalcLab Export · meriadol83.github.io/en/commercial-invoice-generator.html</div>';
+  }
+
+  function render(){ renderCI(); renderPL(); }
+
+  function switchTab(which){
+    var isCI = which === 'ci';
+    $('docCI').classList.toggle('active', isCI);
+    $('docPL').classList.toggle('active', !isCI);
+    $('tabCI').setAttribute('aria-selected', isCI ? 'true' : 'false');
+    $('tabPL').setAttribute('aria-selected', isCI ? 'false' : 'true');
+    $('printHint').textContent = isCI
+      ? 'Printing the commercial invoice on A4 with a 12 mm margin. Set scale to 100% in the print dialog.'
+      : 'Printing the packing list on A4. It carries the same lines and weights as the invoice, without values.';
+  }
+
+  function msg(t){ var n = $('formMsg'); if (n) n.textContent = t || ''; }
+
+  function printActive(){
+    var which = $('docPL').classList.contains('active') ? 'pl' : 'ci';
+    if (!val('exName') || !val('coName')) { msg('Add the exporter and consignee names before printing.'); return; }
+    if (!rows().some(function(x){ return x.desc; })) { msg('Add at least one line item with a description.'); return; }
+    msg('');
+    ExportPro.print('cinvoice', function(){
+      document.body.classList.remove('p-ci','p-pl');
+      document.body.classList.add(which === 'pl' ? 'p-pl' : 'p-ci');
+      render();
+      setTimeout(function(){ window.print(); }, 60);
+    });
+  }
+
+  /* ---------- persistence ---------- */
+  var FIELDS = ['ciNo','ciDate','ciTerm','ciPlace','ciCur','ciPay','ciReason','exName','exAddr','exContact','exPhone','exVat',
+    'coName','coAddr','coPhone','coVat','useImporter','imName','imAddr','imVat','trMode','trFrom','trTo','trPol','trPod','trVessel',
+    'ciPkgs','ciDim','ciMarks','ciFreight','ciIns','ciOther','ciAddFreight','ciNotes','ciDecl','ciSigner','ciTitle'];
+
+  function collect(){
+    var o = { fields:{}, items: rows() };
+    FIELDS.forEach(function(id){
+      var n = $(id); if (!n) return;
+      o.fields[id] = n.type === 'checkbox' ? n.checked : n.value;
+    });
+    return o;
+  }
+  function apply(o){
+    if (o.fields) FIELDS.forEach(function(id){
+      var n = $(id); if (!n || o.fields[id] === undefined) return;
+      if (n.type === 'checkbox') n.checked = !!o.fields[id]; else n.value = o.fields[id];
+    });
+    if (Array.isArray(o.items)) {
+      itemsBody.innerHTML = '';
+      o.items.forEach(function(it){ addRow(it); });
+      if (!o.items.length) addRow();
+    }
+    $('impFields').classList.toggle('hidden', !$('useImporter').checked);
+    render();
+  }
+
+  var SAMPLE = null;
+
+  document.addEventListener('input', function(e){
+    if (e.target && e.target.closest && e.target.closest('.gp-form')) render();
+  });
+  document.addEventListener('change', function(e){
+    if (e.target && e.target.closest && e.target.closest('.gp-form')) render();
+  });
+  $('useImporter').addEventListener('change', function(){
+    $('impFields').classList.toggle('hidden', !this.checked);
+    render();
+  });
+  $('tabCI').addEventListener('click', function(){ switchTab('ci'); });
+  $('tabPL').addEventListener('click', function(){ switchTab('pl'); });
+  $('printBtn').addEventListener('click', printActive);
+  $('proBtn').addEventListener('click', function(){ ExportPro.open('manual'); });
+  $('proBtn2').addEventListener('click', function(){ ExportPro.open('manual'); });
+  $('addRow').addEventListener('click', function(){ addRow(); render(); });
+  $('sampleBtn').addEventListener('click', function(){ if (SAMPLE) apply(JSON.parse(JSON.stringify(SAMPLE))); msg('Sample shipment restored.'); });
+  $('saveBtn').addEventListener('click', function(){
+    ExportPro.gate(function(){
+      var blob = new Blob([JSON.stringify(collect(), null, 2)], { type:'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'commercial-invoice-' + (val('ciNo') || 'template') + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+    });
+  });
+  $('loadBtn').addEventListener('click', function(){ ExportPro.gate(function(){ $('loadFile').click(); }); });
+  $('loadFile').addEventListener('change', function(){
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try { apply(JSON.parse(r.result)); msg('Template loaded.'); }
+      catch (err) { msg('That file could not be read as a template.'); }
+    };
+    r.readAsText(f);
+    this.value = '';
+  });
+
+  /* ---------- boot ---------- */
+  $('ciDate').value = today();
+  addRow({ desc:'Organic cotton baby bib', hs:'6111.20', origin:'CN', qty:2, unit:14.5, net:0.09, gross:0.18 });
+  addRow({ desc:'Muslin wash cloth, 3-pack', hs:'6302.60', origin:'CN', qty:1, unit:9.0, net:0.12, gross:0.22 });
+  SAMPLE = collect();
+  render();
+  window.addEventListener('beforeprint', function(){ render(); });
+  window.addEventListener('afterprint', function(){ document.body.classList.remove('p-ci','p-pl'); });
+})();
+</script>
+</body>
+</html>

@@ -7,12 +7,12 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-5XJVXJ3TXB');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>무료 웹툴 — PDF 합치기·이미지 압축·QR 생성·JSON 정리 (업로드 없음) | 생활계산소 Tools</title>
-<meta name="description" content="PDF 합치기·분할, 이미지 일괄 압축·변환, QR·Wi-Fi 코드, JSON·Markdown 정리까지. 파일이 서버로 전송되지 않고 브라우저 안에서만 처리되는 무료 도구 4종. Free browser-only tools: merge PDFs, compress images, make QR codes, format JSON.">
+<meta name="description" content="PDF 합치기·분할, 이미지 일괄 압축·변환, QR·Wi-Fi 코드, JSON·Markdown 정리, EU GPSR 라벨과 수출 상업송장까지. 파일이 서버로 전송되지 않고 브라우저 안에서만 처리되는 무료 도구 6종. Free browser-only tools: merge PDFs, compress images, make QR codes, format JSON, print EU GPSR labels and commercial invoices.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://meriadol83.github.io/tools/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="생활계산소 Tools">
-<meta property="og:title" content="무료 웹툴 4종 — PDF·이미지·QR·JSON을 브라우저에서 바로">
+<meta property="og:title" content="무료 웹툴 6종 — PDF·이미지·QR·JSON·GPSR 라벨·상업송장을 브라우저에서 바로">
 <meta property="og:description" content="업로드 없는 무료 도구: PDF 합치기·분할, 이미지 일괄 압축·변환, QR·Wi-Fi 코드, JSON·Markdown·Diff.">
 <meta property="og:url" content="https://meriadol83.github.io/tools/">
 <meta property="og:locale" content="ko_KR">
@@ -37,7 +37,9 @@
   { "@type": "WebApplication", "name": "PDF Merge & Split", "url": "https://meriadol83.github.io/tools/pdf-tools.html", "applicationCategory": "UtilitiesApplication" },
   { "@type": "WebApplication", "name": "Bulk Image Compressor & Converter", "url": "https://meriadol83.github.io/tools/image-converter.html", "applicationCategory": "MultimediaApplication" },
   { "@type": "WebApplication", "name": "QR & Wi-Fi Card Generator", "url": "https://meriadol83.github.io/tools/qr-generator.html", "applicationCategory": "UtilitiesApplication" },
-  { "@type": "WebApplication", "name": "JSON Formatter & Diff", "url": "https://meriadol83.github.io/tools/dev-formatter.html", "applicationCategory": "DeveloperApplication" }
+  { "@type": "WebApplication", "name": "JSON Formatter & Diff", "url": "https://meriadol83.github.io/tools/dev-formatter.html", "applicationCategory": "DeveloperApplication" },
+  { "@type": "WebApplication", "name": "EU GPSR Label & Safety Sheet Generator", "url": "https://meriadol83.github.io/en/eu-gpsr-label-generator.html", "applicationCategory": "BusinessApplication" },
+  { "@type": "WebApplication", "name": "Commercial Invoice & Packing List Generator", "url": "https://meriadol83.github.io/en/commercial-invoice-generator.html", "applicationCategory": "BusinessApplication" }
  ]
 }</script>
 </head>
@@ -66,7 +68,7 @@
 
 <section class="tool-hero">
   <div class="container">
-    <span class="eyebrow"><span class="ko">파일 업로드 없는 무료 도구 4종</span><span class="en">Four free tools that never upload your files</span></span>
+    <span class="eyebrow"><span class="ko">파일 업로드 없는 무료 도구 6종</span><span class="en">Six free tools that never upload your files</span></span>
     <h1>
       <span class="ko">브라우저에서 끝내는 <em>문서·이미지·코드</em> 작업</span>
       <span class="en">Everyday <em>file &amp; code</em> chores, finished in the browser</span>
@@ -131,12 +133,33 @@
         <span class="go"><span class="ko">도구 열기</span><span class="en">Open tool</span> →</span>
       </a>
 
-    </div>
+      <a class="hub-card" href="/en/eu-gpsr-label-generator.html">
+        <span class="ico" aria-hidden="true">GPSR</span>
+        <h3><span class="ko">EU GPSR 라벨 · 안전정보 시트</span><span class="en">EU GPSR label &amp; safety sheet</span></h3>
+        <p><span class="ko">2024년 12월부터 유럽에 파는 제품에 필요한 제조사·EU 책임자 정보와 제품 식별번호, EN/DE/FR 경고문을 100×60mm 라벨과 A4 스티커 시트로 인쇄합니다.</span>
+          <span class="en">Manufacturer and EU responsible person block, product identifiers and EN/DE/FR warnings on a 100×60 mm label, an A4 sticker sheet and a printable safety information sheet.</span></p>
+        <span class="tags">
+          <span>GPSR</span><span class="ko">라벨</span><span class="en">label</span><span class="ko">안전정보</span><span class="en">safety sheet</span>
+        </span>
+        <span class="go"><span class="ko">도구 열기</span><span class="en">Open tool</span> →</span>
+      </a>
+
+      <a class="hub-card" href="/en/commercial-invoice-generator.html">
+        <span class="ico" aria-hidden="true">C/I</span>
+        <h3><span class="ko">상업송장 · 패킹리스트</span><span class="en">Commercial invoice &amp; packing list</span></h3>
+        <p><span class="ko">수출 통관에 필요한 HS코드·인코텀즈·원산지·순중량·총중량을 한 번 입력하면 A4 상업송장과 패킹리스트가 함께 나옵니다. 금액과 중량은 자동 계산입니다.</span>
+          <span class="en">Enter HS codes, Incoterms, country of origin and net/gross weights once and print a customs-ready A4 commercial invoice plus a matching packing list.</span></p>
+        <span class="tags">
+          <span>HS code</span><span>Incoterms</span><span class="ko">통관</span><span class="en">customs</span>
+        </span>
+        <span class="go"><span class="ko">도구 열기</span><span class="en">Open tool</span> →</span>
+      </a>
+
 
     <div style="margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:.88rem;line-height:1.9">
       <strong><span class="ko">한 가지 일만 하는 전용 도구</span><span class="en">Single-purpose tools</span></strong><br>
       <span class="ko">사진 용량 → <a href="/image-compressor.html">이미지 압축·WebP 변환</a> · 글자수 → <a href="/text-counter.html">공백 제외·바이트·원고지</a> · 견적 → <a href="/quote-maker.html">견적서·거래명세서</a> · QR → <a href="/qr-generator.html">링크·Wi-Fi·명함 QR</a></span>
-      <span class="en">Photos → <a href="/en/image-compressor.html">Image compressor &amp; WebP</a> · Invoices → <a href="/en/invoice-generator.html">Invoice &amp; quote generator</a></span>
+      <span class="en">Photos → <a href="/en/image-compressor.html">Image compressor &amp; WebP</a> · Invoices → <a href="/en/invoice-generator.html">Invoice &amp; quote generator</a> · EU labels → <a href="/en/eu-gpsr-label-generator.html">GPSR label</a> · Shipping → <a href="/en/commercial-invoice-generator.html">Commercial invoice</a></span>
     </div>
 
     <div style="margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:.88rem;line-height:1.9">
