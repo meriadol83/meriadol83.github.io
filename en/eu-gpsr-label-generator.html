@@ -27,7 +27,8 @@ gtag('config', 'G-5XJVXJ3TXB');
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 <style>
-.gp-wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;margin:22px 0}
+.gp-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin:22px 0}
+.gp-wrap>*{min-width:0}
 @media(max-width:1080px){.gp-wrap{grid-template-columns:1fr}}
 .gp-in{width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:.85rem;background:var(--surface);color:var(--text)}
 textarea.gp-in{min-height:56px;resize:vertical}
@@ -78,6 +79,7 @@ textarea.gp-in{min-height:56px;resize:vertical}
 @media screen{.a4sheet{zoom:.62}.a4sheet.zoom-50{zoom:.5}.a4sheet.zoom-42{zoom:.42}}
 
 /* safety sheet */
+@media screen{.ss{zoom:.62}}
 .ss{background:#fff;color:#111;width:210mm;min-height:297mm;padding:16mm 16mm 12mm;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;font-size:10.4px;line-height:1.5}
 .ss h1{font-size:20px;margin:0 0 2px;letter-spacing:-.01em}
 .ss .ss-sub{font-size:11px;color:#555;margin:0 0 12px}
@@ -119,7 +121,7 @@ table.gp-guide th{font-size:.76rem;color:var(--muted);text-transform:uppercase;l
   .lbl{box-shadow:none!important;border:0!important}
   .a4sheet{zoom:1!important}
   .a4sheet .cell{outline:.2mm dashed #ddd}
-  .ss{padding:0}
+  .ss{padding:0;zoom:1!important}
 }
 </style>
 <script type="application/ld+json">{

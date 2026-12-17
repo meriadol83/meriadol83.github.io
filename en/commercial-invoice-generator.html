@@ -27,7 +27,8 @@ gtag('config', 'G-5XJVXJ3TXB');
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 <style>
-.gp-wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;margin:22px 0}
+.gp-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin:22px 0}
+.gp-wrap>*{min-width:0}
 @media(max-width:1080px){.gp-wrap{grid-template-columns:1fr}}
 .gp-in{width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:.85rem;background:var(--surface);color:var(--text)}
 textarea.gp-in{min-height:52px;resize:vertical}
@@ -69,7 +70,7 @@ textarea.gp-in{min-height:52px;resize:vertical}
 .ci-strip{margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px 12px;border-top:1px solid #ccc;border-bottom:1px solid #ccc;padding:6px 0;font-size:9.6px}
 .ci-strip .k{display:block;font-size:8.2px;letter-spacing:.08em;text-transform:uppercase;color:#666}
 .ci-tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:9.7px}
-.ci-tbl th{background:#eef0f5;border:1px solid #aab2c2;padding:5px 4px;text-align:left;font-size:8.8px;text-transform:uppercase;letter-spacing:.03em}
+.ci-tbl th{background:#eef0f5;border:1px solid #aab2c2;padding:5px 4px;text-align:left;font-size:8.6px;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
 .ci-tbl td{border:1px solid #c6ccd8;padding:5px 4px;vertical-align:top}
 .ci-tbl .r{text-align:right;font-variant-numeric:tabular-nums}
 .ci-tbl .c{text-align:center}
@@ -540,7 +541,7 @@ Incheon 23296, South Korea</textarea></label>
     $('ciHost').innerHTML =
       head('ci') + parties() + strip() +
       '<table class="ci-tbl"><thead><tr>' +
-        '<th style="width:34%">Description of goods</th><th class="c" style="width:12%">HS code</th><th class="c" style="width:9%">Origin</th>' +
+        '<th style="width:32%">Description of goods</th><th class="c" style="width:12%">HS code</th><th class="c" style="width:9%">Origin</th>' +
         '<th class="r" style="width:7%">Qty</th><th class="r" style="width:12%">Unit value</th><th class="r" style="width:13%">Amount</th>' +
         '<th class="r" style="width:6.5%">Net kg</th><th class="r" style="width:6.5%">Gross kg</th></tr></thead>' +
       '<tbody>' + body + '</tbody>' +
