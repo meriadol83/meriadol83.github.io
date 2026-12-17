@@ -1,0 +1,83 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Korea Business Calendar API",
+    "version": "1.0.0",
+    "description": "Korean public holidays (substitute holidays included), statutory tax and social-insurance deadlines and business-day counts, normalised as JSON. Holiday data follows the current 「공휴일에 관한 법률」 — including 노동절 (May 1) and 제헌절 (July 17) as public holidays from 2026 — and every deadline that lands on a weekend or holiday is moved to the next business day (국세기본법 §5, 지방세법 §30④). Coverage: 2026-2031.",
+    "contact": {"name": "CalcLab Global", "email": "gsaver123@naver.com", "url": "https://meriadol83.github.io/"}
+  },
+  "servers": [{"url": "https://korea-business-calendar.p.rapidapi.com"}],
+  "tags": [
+    {"name": "Status"},
+    {"name": "Holidays"},
+    {"name": "Deadlines"},
+    {"name": "Working days"}
+  ],
+  "paths": {
+    "/v1/meta.json": {
+      "get": {
+        "tags": ["Status"],
+        "summary": "API status and coverage",
+        "description": "Returns the data source, the years covered and the record counts, so a client can check freshness before relying on the calendar.",
+        "responses": {"200": {"description": "Status document", "content": {"application/json": {"schema": {"type": "object"}}}}}
+      }
+    },
+    "/v1/holidays.json": {
+      "get": {
+        "tags": ["Holidays"],
+        "summary": "Public holidays of a year",
+        "description": "Every Korean public holiday of the requested year, in date order, with Korean and English names, the holiday type and whether it is a 대체공휴일 (substitute holiday).",
+        "parameters": [
+          {"name": "year", "in": "query", "required": false, "schema": {"type": "integer", "default": 2027, "minimum": 2026, "maximum": 2031}, "description": "Year to return. Defaults to the current year in Korea."}
+        ],
+        "responses": {"200": {"description": "Holiday list", "content": {"application/json": {"schema": {"type": "object", "properties": {"year": {"type": "integer"}, "count": {"type": "integer"}, "items": {"type": "array", "items": {"type": "object", "properties": {"date": {"type": "string", "example": "2027-10-11"}, "nameKo": {"type": "string", "example": "한글날 대체 휴일"}, "nameEn": {"type": "string", "example": "Hangul Day (substitute holiday)"}, "category": {"type": "string"}, "isSubstitute": {"type": "boolean"}, "dayOfWeek": {"type": "string", "example": "Mon"}}}}}}}}}
+      }
+    },
+    "/v1/deadlines.json": {
+      "get": {
+        "tags": ["Deadlines"],
+        "summary": "Statutory filing and payment deadlines of a year",
+        "description": "Monthly withholding tax and the four social insurances, VAT final returns and preliminary notices, comprehensive income tax, corporate tax and interim payment, payroll statements, and the main local taxes. Each item carries the law it comes from, the filing window and both the raw due date and the business-day adjusted date.",
+        "parameters": [
+          {"name": "year", "in": "query", "required": false, "schema": {"type": "integer", "default": 2027, "minimum": 2026, "maximum": 2031}},
+          {"name": "category", "in": "query", "required": false, "schema": {"type": "string", "enum": ["withholding", "vat", "income", "corporate", "insurance", "local", "payroll"]}, "description": "Return only one category of obligation."}
+        ],
+        "responses": {"200": {"description": "Deadline list", "content": {"application/json": {"schema": {"type": "object", "properties": {"year": {"type": "integer"}, "count": {"type": "integer"}, "items": {"type": "array", "items": {"type": "object", "properties": {"date": {"type": "string", "description": "Effective due date (moved off weekends and holidays)"}, "dueDate": {"type": "string", "description": "Raw legal due date"}, "adjusted": {"type": "boolean"}, "nameKo": {"type": "string"}, "nameEn": {"type": "string"}, "category": {"type": "string"}, "frequency": {"type": "string"}, "legalBasis": {"type": "string"}, "appliesTo": {"type": "string"}, "periodStart": {"type": "string"}, "note": {"type": "string"}}}}}}}}}
+      }
+    },
+    "/v1/calendar.json": {
+      "get": {
+        "tags": ["Working days"],
+        "summary": "Business days per month of a year",
+        "description": "For each month: total days, weekend days, public holidays and business days, plus the first and last business day — the numbers a scheduling, payroll or SLA calculation needs.",
+        "parameters": [
+          {"name": "year", "in": "query", "required": false, "schema": {"type": "integer", "default": 2027, "minimum": 2026, "maximum": 2031}}
+        ],
+        "responses": {"200": {"description": "Monthly summary", "content": {"application/json": {"schema": {"type": "object", "properties": {"year": {"type": "integer"}, "businessDays": {"type": "integer"}, "months": {"type": "array", "items": {"type": "object", "properties": {"month": {"type": "integer"}, "totalDays": {"type": "integer"}, "businessDays": {"type": "integer"}, "weekendDays": {"type": "integer"}, "holidaysInMonth": {"type": "integer"}, "firstBusinessDay": {"type": "string"}, "lastBusinessDay": {"type": "string"}}}}}}}}}
+      }
+    },
+    "/v1/day.json": {
+      "get": {
+        "tags": ["Working days"],
+        "summary": "One date: is it a business day, and what is due",
+        "description": "Answers the single question most often asked of a Korean business calendar: is this date a working day, which holiday is it, what tax deadlines fall on it, and if it is not a working day, when is the next one.",
+        "parameters": [
+          {"name": "date", "in": "query", "required": true, "schema": {"type": "string", "format": "date", "example": "2027-10-11"}}
+        ],
+        "responses": {"200": {"description": "Day detail", "content": {"application/json": {"schema": {"type": "object", "properties": {"date": {"type": "string"}, "isBusinessDay": {"type": "boolean"}, "isWeekend": {"type": "boolean"}, "isPublicHoliday": {"type": "boolean"}, "holiday": {"type": "object", "nullable": true}, "deadlines": {"type": "array", "items": {"type": "object"}}, "nextBusinessDay": {"type": "string"}}}}}}}
+      }
+    },
+    "/v1/business-days.json": {
+      "get": {
+        "tags": ["Working days"],
+        "summary": "Business days between two dates",
+        "description": "Counts the working days in an inclusive range, excluding weekends and Korean public holidays.",
+        "parameters": [
+          {"name": "from", "in": "query", "required": true, "schema": {"type": "string", "format": "date", "example": "2027-01-01"}},
+          {"name": "to", "in": "query", "required": true, "schema": {"type": "string", "format": "date", "example": "2027-12-31"}}
+        ],
+        "responses": {"200": {"description": "Business-day count", "content": {"application/json": {"schema": {"type": "object", "properties": {"from": {"type": "string"}, "to": {"type": "string"}, "businessDays": {"type": "integer"}}}}}}}
+      }
+    }
+  }
+}
