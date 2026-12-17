@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XJVXJ3TXB"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-5XJVXJ3TXB');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Invoice &amp; Quote Generator — Print or Save PDF | CalcLab Global</title>
+<meta name="description" content="Build a professional invoice or quote in your browser: line items, tax rate, discount and totals calculated automatically, then print to PDF. No sign-up, no watermark, nothing uploaded.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/en/invoice-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CalcLab Global">
+<meta property="og:title" content="Free Invoice &amp; Quote Generator — Print or Save PDF">
+<meta property="og:description" content="Line items, tax and discount computed for you, then a clean A4/Letter PDF. Free, browser-only, no account needed.">
+<meta property="og:url" content="https://meriadol83.github.io/en/invoice-generator.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.ig-wrap{display:grid;grid-template-columns:0.92fr 1.08fr;gap:22px;align-items:start;margin:22px 0}
+@media(max-width:1020px){.ig-wrap{grid-template-columns:1fr}}
+.ig-in{width:100%;padding:9px 10px;border:1px solid var(--line,#e5e7eb);border-radius:9px;font:inherit;font-size:.88rem;background:var(--surface,#fff);color:var(--text,#111827)}
+.ig-lbl{display:block;font-size:.76rem;font-weight:700;color:var(--muted,#6b7280);margin:10px 0 4px}
+.ig-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.ig-grid{grid-template-columns:1fr}}
+.ig-sub{font-size:.8rem;font-weight:800;color:var(--brand-strong,#2b45d6);margin:16px 0 2px;letter-spacing:.02em;text-transform:uppercase}
+.ig-items{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px}
+.ig-items th{font-size:.72rem;color:var(--muted,#6b7280);text-align:left;padding:4px;font-weight:700}
+.ig-items td{padding:3px 2px}
+.ig-items input{width:100%;padding:6px;border:1px solid var(--line,#e5e7eb);border-radius:7px;font:inherit;font-size:.8rem;background:var(--surface,#fff);color:var(--text,#111827)}
+.ig-del{border:1px solid var(--line,#e5e7eb);background:var(--surface,#fff);color:var(--muted,#6b7280);border-radius:7px;width:26px;height:26px;cursor:pointer;line-height:1}
+.ig-sheet{background:#fff;color:#111;border:1px solid #d6dae4;border-radius:10px;padding:28px 28px 32px;box-shadow:var(--shadow);font-size:12px;line-height:1.5}
+.ig-sheet h2{margin:0;font-size:24px;letter-spacing:.22em;font-weight:800;color:#111;text-transform:uppercase}
+.ig-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:2px solid #111;padding-bottom:12px}
+.ig-meta{text-align:right;font-size:11px;color:#333}
+.ig-meta b{color:#111}
+.ig-parties{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}
+.ig-party h4{margin:0 0 4px;font-size:10px;letter-spacing:.16em;color:#666;text-transform:uppercase}
+.ig-party .nm{font-size:14px;font-weight:800;margin-bottom:3px}
+.ig-party p{margin:1px 0;font-size:11px;color:#333}
+.ig-tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:11px}
+.ig-tbl th{background:#f1f3f8;border:1px solid #b9c0cf;padding:6px 5px;font-weight:700;text-align:left}
+.ig-tbl th.r,.ig-tbl td.r{text-align:right}
+.ig-tbl td{border:1px solid #ccd2de;padding:7px 5px;vertical-align:top}
+.ig-tbl .empty{color:#999;text-align:center;padding:16px}
+.ig-tot{display:flex;justify-content:flex-end;margin-top:10px}
+.ig-tot table{width:58%;border-collapse:collapse;font-size:11.5px;min-width:220px}
+.ig-tot td{padding:6px 9px;border-bottom:1px solid #d8dce5}
+.ig-tot td.r{text-align:right;font-variant-numeric:tabular-nums}
+.ig-tot tr.grand td{font-weight:800;font-size:13.5px;border-top:2px solid #111;border-bottom:2px solid #111;background:#fffbe8}
+.ig-note{margin-top:14px;font-size:10.5px;color:#333;white-space:pre-wrap;line-height:1.55;min-height:1em}
+.ig-terms{margin-top:10px;font-size:10.5px;color:#333}
+.ig-sign{margin-top:26px;display:flex;justify-content:space-between;font-size:10.5px;color:#444;border-top:1px solid #d8dce5;padding-top:10px}
+.ig-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ig-hint{font-size:.78rem;color:var(--muted,#6b7280);margin-top:10px;line-height:1.6}
+.ig-upsell{margin-top:16px;padding:18px;border-radius:12px;border:1px solid #2563eb;background:rgba(37,99,235,.05)}
+.ig-upsell h3{margin:0 0 6px;font-size:16px}
+.ig-upsell p{margin:0 0 12px;font-size:14px;color:var(--muted,#4b5563)}
+.rec-tools{margin-top:20px;padding:16px;border-radius:12px;border:1px solid var(--line,#e5e7eb);background:var(--surface-2,#f8fafc);font-size:14px}
+table.ig-guide{width:100%;border-collapse:collapse;font-size:.88rem;margin:14px 0}
+table.ig-guide th,table.ig-guide td{padding:9px 8px;border-bottom:1px solid var(--line,#e5e7eb);text-align:left;vertical-align:top}
+table.ig-guide th{font-size:.76rem;color:var(--muted,#6b7280);text-transform:uppercase;letter-spacing:.04em}
+@media print{
+  .site-header,.site-footer,.hero,.no-print,.theme-toggle,.ig-actions,.ig-form{display:none!important}
+  body{background:#fff!important}
+  main,.section,.section.tight{padding:0!important;margin:0!important}
+  .ig-wrap{display:block!important;margin:0!important;gap:0!important}
+  .ig-sheet{box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;width:auto!important}
+  @page{size:A4;margin:14mm}
+}
+</style>
+<script type="application/ld+json">{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Free Invoice & Quote Generator",
+  "url":"https://meriadol83.github.io/en/invoice-generator.html",
+  "description":"Create an invoice or quote in the browser with automatic totals and tax, then print or save as PDF.",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"All",
+  "inLanguage":"en-US",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "publisher":{"@type":"Organization","name":"CalcLab Global","url":"https://meriadol83.github.io/en/"}
+}</script>
+<script type="application/ld+json">{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Does this invoice have legal or tax validity?","acceptedAnswer":{"@type":"Answer","text":"It is a clean commercial document, not a tax filing. Depending on your country you may still need to issue a VAT/GST invoice, a 1099-NEC, or report the income. The generator covers the layout and the arithmetic, not your local tax obligations."}},
+    {"@type":"Question","name":"How do I save it as a PDF?","acceptedAnswer":{"@type":"Answer","text":"Press Print and choose Save as PDF as the destination. In Chrome and Edge this is built in; in Safari use the PDF button in the print dialog. Keep scale at 100% and margins at default so nothing is clipped."}},
+    {"@type":"Question","name":"Should I use a quote or an invoice?","acceptedAnswer":{"@type":"Answer","text":"A quote goes out before the work to agree scope and price; an invoice goes out after delivery to request payment. Many freelancers send both with the same line items, changing only the document title and adding a due date to the invoice."}},
+    {"@type":"Question","name":"Where does my data go?","acceptedAnswer":{"@type":"Answer","text":"Nowhere. Everything is calculated and rendered in your browser, and nothing is uploaded or stored on a server. Use Save JSON to keep a copy on your own machine if you want to reuse it."}},
+    {"@type":"Question","name":"Can I invoice in another currency?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick the currency symbol in the settings; the amounts are formatted with that currency. If you are paid through a platform, check the processing fee in the Stripe/PayPal fee calculator before you set the rate."}}
+  ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/en/"><span class="brand-mark">C</span>CalcLab Global</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/en/">All Tools (13)</a>
+      <a href="/en/freelance-tax-invoice.html">1099 Tax</a>
+      <a href="/en/ecommerce-roas-profit.html">ROAS</a>
+      <a href="/">한국어 (KR)</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">Freelancers · Consultants · Small studios</span>
+    <h1>Free invoice &amp; quote generator</h1>
+    <p class="lead">Fill in your details, add line items, and the subtotal, discount, tax and amount due are calculated for you. Print it straight to PDF and email it — no template hunting, no watermark, no account. Your client names and rates never leave the browser.</p>
+    <div class="hero-meta">
+      <span>Auto totals &amp; tax</span>
+      <span>Quote or invoice</span>
+      <span>Print / Save PDF</span>
+      <span>Any currency</span>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="ig-wrap">
+      <div class="panel ig-form">
+        <div class="panel-head"><h2>Details</h2><span class="badge neutral">Live preview</span></div>
+
+        <div class="ig-grid">
+          <label><span class="ig-lbl">Document type</span>
+            <select class="ig-in" id="docType">
+              <option value="INVOICE" selected>Invoice</option>
+              <option value="QUOTE">Quote / Estimate</option>
+              <option value="PRO FORMA INVOICE">Pro forma invoice</option>
+            </select>
+          </label>
+          <label><span class="ig-lbl">Number</span><input class="ig-in" id="docNo" value="INV-2026-001"></label>
+          <label><span class="ig-lbl">Issue date</span><input class="ig-in" id="docDate" type="date"></label>
+          <label><span class="ig-lbl">Due date</span><input class="ig-in" id="docDue" type="date"></label>
+          <label><span class="ig-lbl">Currency</span>
+            <select class="ig-in" id="currency">
+              <option value="USD" selected>USD $</option>
+              <option value="EUR">EUR €</option>
+              <option value="GBP">GBP £</option>
+              <option value="CAD">CAD $</option>
+              <option value="AUD">AUD $</option>
+              <option value="JPY">JPY ¥</option>
+              <option value="KRW">KRW ₩</option>
+            </select>
+          </label>
+          <label><span class="ig-lbl">Tax / VAT rate</span><input class="ig-in" id="taxRate" type="number" min="0" max="40" step="0.5" value="0"></label>
+        </div>
+
+        <p class="ig-sub">From (you)</p>
+        <div class="ig-grid">
+          <label><span class="ig-lbl">Business name</span><input class="ig-in" id="fName" value="Miren Studio"></label>
+          <label><span class="ig-lbl">Contact name</span><input class="ig-in" id="fContact" value="Dogyun Kim"></label>
+          <label><span class="ig-lbl">Email</span><input class="ig-in" id="fEmail" placeholder="you@example.com"></label>
+          <label><span class="ig-lbl">Phone</span><input class="ig-in" id="fPhone" placeholder="+1 555 000 0000"></label>
+          <label style="grid-column:1/-1"><span class="ig-lbl">Address</span><input class="ig-in" id="fAddr" placeholder="Street, City, Country"></label>
+          <label><span class="ig-lbl">Tax / VAT ID</span><input class="ig-in" id="fTax" placeholder="optional"></label>
+          <label><span class="ig-lbl">Payment details</span><input class="ig-in" id="fPay" placeholder="Bank / IBAN / PayPal"></label>
+        </div>
+
+        <p class="ig-sub">Bill to (client)</p>
+        <div class="ig-grid">
+          <label><span class="ig-lbl">Client / company</span><input class="ig-in" id="bName" placeholder="Client Ltd"></label>
+          <label><span class="ig-lbl">Attn.</span><input class="ig-in" id="bContact" placeholder="Contact person"></label>
+          <label style="grid-column:1/-1"><span class="ig-lbl">Address</span><input class="ig-in" id="bAddr" placeholder="Street, City, Country"></label>
+          <label><span class="ig-lbl">Email</span><input class="ig-in" id="bEmail" placeholder="billing@client.com"></label>
+          <label><span class="ig-lbl">Tax / VAT ID</span><input class="ig-in" id="bTax" placeholder="optional"></label>
+        </div>
+
+        <p class="ig-sub">Line items</p>
+        <table class="ig-items">
+          <thead><tr><th style="width:44%">Description</th><th style="width:11%">Qty</th><th style="width:19%">Rate</th><th style="width:20%">Amount</th><th></th></tr></thead>
+          <tbody id="itemsBody"></tbody>
+        </table>
+        <div class="ig-actions">
+          <button type="button" class="btn" id="addRow">+ Add line</button>
+          <button type="button" class="btn" id="sample">Fill sample</button>
+        </div>
+
+        <div class="ig-grid" style="margin-top:14px">
+          <label><span class="ig-lbl">Discount</span><input class="ig-in" id="discount" type="number" min="0" step="10" value="0"></label>
+          <label><span class="ig-lbl">Payment terms</span><input class="ig-in" id="terms" value="Net 14"></label>
+        </div>
+        <label><span class="ig-lbl">Notes</span><textarea class="ig-in" id="note" rows="3">Thanks for your business. Please reference the invoice number with your payment.</textarea></label>
+
+        <div class="ig-actions">
+          <button type="button" class="btn btn-primary" id="print">Print / Save PDF</button>
+          <button type="button" class="btn" id="saveJson">Save details (JSON)</button>
+          <button type="button" class="btn" id="loadBtn">Load</button>
+          <input type="file" id="loadFile" accept="application/json,.json" hidden>
+        </div>
+        <p class="ig-hint">Number every document sequentially (INV-2026-001, 002 …) so the same invoice never goes out twice. In the print dialog set scale to 100% and margins to default.</p>
+
+        <div class="ig-upsell">
+          <h3>Want the offline version with a payment ledger?</h3>
+          <p>CalcSuite Pro ($24) includes 12 business calculators as offline HTML files, and the Invoice &amp; Ledger pack ($29) adds a 9-sheet Excel ledger for tracking what has been paid. The free generator here stays free either way.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-primary" href="https://meriadol.gumroad.com/l/calcsuit-pro" target="_blank" rel="noopener">Get CalcSuite Pro ($24)</a>
+            <a class="btn" href="https://meriadol.gumroad.com/l/quote-invoice-ledger" target="_blank" rel="noopener">Invoice &amp; Ledger ($29)</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="ig-sheet" id="sheet">
+          <div class="ig-head">
+            <div>
+              <h2 id="sheetTitle">Invoice</h2>
+              <div style="font-size:11px;color:#444;margin-top:4px" id="vFrom">Miren Studio</div>
+            </div>
+            <div class="ig-meta">
+              <div>Number <b id="vNo">INV-2026-001</b></div>
+              <div>Issued <b id="vDate">—</b></div>
+              <div id="vDueWrap">Due <b id="vDue">—</b></div>
+              <div id="vTermsWrap">Terms <b id="vTerms">Net 14</b></div>
+            </div>
+          </div>
+
+          <div class="ig-parties">
+            <div class="ig-party">
+              <h4>From</h4>
+              <div class="nm" id="vFName">—</div>
+              <p id="vFContact">—</p>
+              <p id="vFAddr">—</p>
+              <p id="vFEmail">—</p>
+              <p id="vFPhone">—</p>
+              <p id="vFTax">—</p>
+            </div>
+            <div class="ig-party">
+              <h4>Bill to</h4>
+              <div class="nm" id="vBName">—</div>
+              <p id="vBContact">—</p>
+              <p id="vBAddr">—</p>
+              <p id="vBEmail">—</p>
+              <p id="vBTax">—</p>
+            </div>
+          </div>
+
+          <table class="ig-tbl">
+            <thead><tr><th style="width:52%">Description</th><th class="r" style="width:10%">Qty</th><th class="r" style="width:18%">Rate</th><th class="r" style="width:20%">Amount</th></tr></thead>
+            <tbody id="sheetItems"></tbody>
+          </table>
+
+          <div class="ig-tot">
+            <table><tbody>
+              <tr><td>Subtotal</td><td class="r" id="vSub">0.00</td></tr>
+              <tr id="vDiscRow" style="display:none"><td>Discount</td><td class="r" id="vDisc">0.00</td></tr>
+              <tr id="vTaxRow"><td id="vTaxLabel">Tax</td><td class="r" id="vTax">0.00</td></tr>
+              <tr class="grand"><td>Total due</td><td class="r" id="vTotal">0.00</td></tr>
+            </tbody></table>
+          </div>
+
+          <div class="ig-note" id="vNote"></div>
+          <div class="ig-terms" id="vPayWrap">Payment details · <span id="vPay">—</span></div>
+          <div class="ig-sign">
+            <span id="vFromSign">Miren Studio</span>
+            <span>Thank you for your business.</span>
+          </div>
+        </div>
+        <p class="ig-hint no-print">The preview matches the printed page. For a PDF, use Print → Save as PDF; the header, form and buttons are excluded automatically.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight no-print">
+  <div class="container">
+    <div class="section-head"><h2>What a clean invoice must contain</h2><p>Missing any of these is the usual reason a payment gets delayed.</p></div>
+    <table class="ig-guide">
+      <thead><tr><th>Field</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Sequential invoice number</td><td>Lets both sides match the payment to the document and satisfies most record-keeping rules.</td></tr>
+        <tr><td>Issue date and due date</td><td>Starts the payment clock. “Net 14” without a date is a common cause of late payment.</td></tr>
+        <tr><td>Legal names and addresses</td><td>Needed for VAT/GST and for the client's accounts payable system.</td></tr>
+        <tr><td>Itemised description, quantity, rate</td><td>Turns a disputed lump sum into verifiable work.</td></tr>
+        <tr><td>Tax rate and tax amount</td><td>Required on VAT/GST invoices; also shows whether the rate is inclusive or added.</td></tr>
+        <tr><td>Total due and currency</td><td>Prevents cross-currency shortfalls, especially when paid by card or platform.</td></tr>
+        <tr><td>Payment instructions</td><td>Bank details, IBAN or a payment link — the shorter the path to paying, the faster it arrives.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section tight no-print">
+  <div class="container">
+    <div class="section-head"><h2>Quote vs invoice vs pro forma</h2><p>Same layout, different job in the deal.</p></div>
+    <div class="cards">
+      <div class="card" style="cursor:default"><span class="kicker">Quote</span><h3>Before the work</h3><p>Proposes scope, price and validity. Once the client accepts it in writing, it becomes the reference for what is in scope.</p></div>
+      <div class="card" style="cursor:default"><span class="kicker">Invoice</span><h3>After delivery</h3><p>Requests payment with a due date. Issued when the work is done or at milestone dates agreed in the contract.</p></div>
+      <div class="card" style="cursor:default"><span class="kicker">Pro forma</span><h3>Before shipping</h3><p>Not a demand for tax — used for customs, prepayment or internal approval. A real invoice follows once goods or work are supplied.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight no-print">
+  <div class="container">
+    <div class="section-head"><h2>FAQ</h2><p>Before you hit print.</p></div>
+    <div class="faq">
+      <details open>
+        <summary>Does this invoice have legal or tax validity?</summary>
+        <div class="faq-body"><p>It is a clean commercial document, not a tax filing. Depending on where you live you may still need to issue a VAT/GST invoice, file a 1099-NEC, or report the income. This tool handles the layout and arithmetic, not your local obligations — check with an accountant for anything unusual.</p></div>
+      </details>
+      <details>
+        <summary>How do I get a PDF?</summary>
+        <div class="faq-body"><p>Press <b>Print / Save PDF</b> and pick <b>Save as PDF</b> as the destination. Chrome and Edge include it natively; Safari has a PDF button in the print dialog. Keep scale at 100% and margins at default.</p></div>
+      </details>
+      <details>
+        <summary>The client pays by card — should I add the fee?</summary>
+        <div class="faq-body"><p>Decide before you quote. Processing fees (typically around 3% for cards, plus platform fees) come out of what you receive, so either price the work with that in mind or state that card payments add the fee. The <a href="/en/stripe-paypal-fee.html">Stripe/PayPal fee calculator</a> shows the exact deduction.</p></div>
+      </details>
+      <details>
+        <summary>Inclusive or exclusive tax?</summary>
+        <div class="faq-body"><p>Enter the rate and this generator adds it on top of the subtotal. If your price already includes tax, divide the total by (1 + rate) to get the net, or quote with the rate set to 0 and state “tax included” in the notes.</p></div>
+      </details>
+      <details>
+        <summary>Can I reuse this for the next client?</summary>
+        <div class="faq-body"><p>Yes. Use <b>Save details (JSON)</b> to keep your business block, then <b>Load</b> it next time and only change the client, number and line items.</p></div>
+      </details>
+      <details>
+        <summary>Is my client data stored?</summary>
+        <div class="faq-body"><p>No. Everything stays in the browser tab and disappears when you close it; the JSON file is saved to your own disk only when you ask for it.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section tight no-print">
+  <div class="container">
+    <div class="rec-tools">
+      <strong>Recommended stack:</strong> run your books with <a href="https://www.freshbooks.com/" target="_blank" rel="noopener noreferrer">FreshBooks</a>, get paid in multiple currencies via <a href="https://wise.com/business/" target="_blank" rel="noopener noreferrer">Wise Business</a>, or build your storefront on <a href="https://shopify.pxf.io/gR34WX" target="_blank" rel="sponsored noopener noreferrer">Shopify</a>.
+    </div>
+    <div class="section-head" style="margin-top:28px"><h2>Related tools</h2><p>Work out the numbers before you invoice them.</p></div>
+    <div class="cards">
+      <a class="card" href="/en/freelance-tax-invoice.html"><span class="kicker">Freelance</span><h3>1099 Tax, Hourly Rate &amp; Invoice</h3><p>Work backward from take-home pay to the rate you should quote.</p><span class="go">Open →</span></a>
+      <a class="card" href="/en/stripe-paypal-fee.html"><span class="kicker">Payments</span><h3>Stripe, PayPal &amp; Gumroad Fees</h3><p>See what the processor keeps and what to invoice to hit your target net.</p><span class="go">Open →</span></a>
+      <a class="card" href="/en/image-compressor.html"><span class="kicker">Files</span><h3>Image Compressor &amp; WebP</h3><p>Shrink the attachments you send with the invoice.</p><span class="go">Open →</span></a>
+      <a class="card" href="/quote-maker.html"><span class="kicker">한국어</span><h3>견적서·거래명세서 작성기</h3><p>부가세 포함·별도와 금액 한글 표기까지 되는 한국어 버전.</p><span class="go">열기 →</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/en/"><span class="brand-mark">C</span>CalcLab Global</a>
+        <p style="margin:0">Free freelance, ecommerce, and creator profit calculators.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/en/">All Calculators</a>
+        <a href="/en/freelance-tax-invoice.html">1099 Tax &amp; Rate</a>
+        <a href="/en/stripe-paypal-fee.html">Payment Fees</a>
+        <a href="/en/invoice-generator.html">Invoice Generator</a>
+        <a href="/en/image-compressor.html">Image Compressor</a>
+        <a href="/">생활계산소 (KR)</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <p class="footer-note">Everything is calculated in your browser; nothing is uploaded. Estimates only; not financial or tax advice. © 2026 CalcLab Global · gsaver123@naver.com</p>
+  </div>
+</footer>
+<script src="/assets/ui.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var itemsBody = $('itemsBody');
+
+  function today(){
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c];
+    });
+  }
+  function money(n){
+    var cur = $('currency').value;
+    try {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: cur, maximumFractionDigits: cur === 'KRW' || cur === 'JPY' ? 0 : 2 }).format(n || 0);
+    } catch (e){
+      return '$' + (Math.round(n*100)/100).toFixed(2);
+    }
+  }
+  function plain(n){
+    var cur = $('currency').value;
+    try {
+      return new Intl.NumberFormat('en-US', { maximumFractionDigits: cur === 'KRW' || cur === 'JPY' ? 0 : 2 }).format(n || 0);
+    } catch (e){ return String(n); }
+  }
+  function fmtDate(v){
+    if (!v) return '—';
+    var p = v.split('-');
+    if (p.length !== 3) return v;
+    var d = new Date(+p[0], (+p[1]) - 1, +p[2]);
+    return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  }
+
+  function addRow(data){
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><input class="i-desc" placeholder="Service or product" value="' + esc(data && data.desc || '') + '"></td>' +
+      '<td><input class="i-qty" type="number" min="0" step="1" value="' + esc(data && data.qty !== undefined ? data.qty : 1) + '"></td>' +
+      '<td><input class="i-rate" type="number" min="0" step="10" value="' + esc(data && data.rate !== undefined ? data.rate : '') + '"></td>' +
+      '<td style="padding:8px 6px;font-size:.8rem;text-align:right;font-variant-numeric:tabular-nums" class="i-amt">—</td>' +
+      '<td><button type="button" class="ig-del" aria-label="Remove line">×</button></td>';
+    itemsBody.appendChild(tr);
+    Array.prototype.forEach.call(tr.querySelectorAll('input'), function(inp){
+      inp.addEventListener('input', render);
+    });
+    tr.querySelector('.ig-del').addEventListener('click', function(){
+      tr.remove();
+      if (!itemsBody.children.length) addRow();
+      render();
+    });
+    return tr;
+  }
+
+  function readRows(){
+    return Array.prototype.map.call(itemsBody.querySelectorAll('tr'), function(tr){
+      return {
+        desc: tr.querySelector('.i-desc').value.trim(),
+        qty: parseFloat(tr.querySelector('.i-qty').value) || 0,
+        rate: parseFloat(tr.querySelector('.i-rate').value) || 0
+      };
+    });
+  }
+
+  function render(){
+    var d = {
+      docType: $('docType').value,
+      docNo: $('docNo').value.trim(),
+      date: $('docDate').value,
+      due: $('docDue').value,
+      terms: $('terms').value.trim(),
+      from: {
+        name: $('fName').value.trim(), contact: $('fContact').value.trim(),
+        email: $('fEmail').value.trim(), phone: $('fPhone').value.trim(),
+        addr: $('fAddr').value.trim(), tax: $('fTax').value.trim(), pay: $('fPay').value.trim()
+      },
+      to: {
+        name: $('bName').value.trim(), contact: $('bContact').value.trim(),
+        addr: $('bAddr').value.trim(), email: $('bEmail').value.trim(), tax: $('bTax').value.trim()
+      },
+      taxRate: parseFloat($('taxRate').value) || 0,
+      discount: parseFloat($('discount').value) || 0,
+      note: $('note').value,
+      items: readRows()
+    };
+
+    $('sheetTitle').textContent = d.docType;
+    $('vNo').textContent = d.docNo || '—';
+    $('vDate').textContent = fmtDate(d.date);
+    $('vDue').textContent = fmtDate(d.due);
+    $('vDueWrap').style.display = d.due ? '' : 'none';
+    $('vTerms').textContent = d.terms || '—';
+    $('vTermsWrap').style.display = d.terms ? '' : 'none';
+
+    $('vFName').textContent = d.from.name || 'Your business';
+    $('vFrom').textContent = d.from.name || '';
+    $('vFromSign').textContent = d.from.name || '';
+    $('vFContact').textContent = d.from.contact;
+    $('vFAddr').textContent = d.from.addr;
+    $('vFEmail').textContent = d.from.email;
+    $('vFPhone').textContent = d.from.phone;
+    $('vFTax').textContent = d.from.tax ? 'Tax ID ' + d.from.tax : '';
+    $('vBName').textContent = d.to.name || 'Client';
+    $('vBContact').textContent = d.to.contact ? 'Attn. ' + d.to.contact : '';
+    $('vBAddr').textContent = d.to.addr;
+    $('vBEmail').textContent = d.to.email;
+    $('vBTax').textContent = d.to.tax ? 'Tax ID ' + d.to.tax : '';
+
+    var sub = 0, body = '';
+    d.items.forEach(function(it){
+      var amt = (it.qty || 0) * (it.rate || 0);
+      sub += amt;
+      body += '<tr>' +
+        '<td>' + esc(it.desc || '') + '</td>' +
+        '<td class="r">' + (it.qty ? plain(it.qty) : '') + '</td>' +
+        '<td class="r">' + (it.rate ? plain(it.rate) : '') + '</td>' +
+        '<td class="r">' + (amt ? plain(amt) : '') + '</td>' +
+        '</tr>';
+    });
+    if (!d.items.some(function(it){ return it.desc || it.rate; })){
+      body = '<tr><td colspan="4" class="empty">Add a line item to see it here.</td></tr>';
+    }
+    $('sheetItems').innerHTML = body;
+
+    Array.prototype.forEach.call(itemsBody.querySelectorAll('tr'), function(tr, i){
+      var it = d.items[i];
+      var cell = tr.querySelector('.i-amt');
+      if (cell) cell.textContent = (it && it.qty && it.rate) ? plain(it.qty * it.rate) : '—';
+    });
+
+    var disc = Math.min(d.discount, sub);
+    var taxable = Math.max(0, sub - disc);
+    var tax = d.taxRate > 0 ? taxable * d.taxRate / 100 : 0;
+    var total = taxable + tax;
+
+    $('vSub').textContent = money(sub);
+    $('vDiscRow').style.display = disc > 0 ? '' : 'none';
+    $('vDisc').textContent = '-' + money(disc);
+    $('vTaxRow').style.display = d.taxRate > 0 ? '' : 'none';
+    $('vTaxLabel').textContent = 'Tax (' + d.taxRate + '%)';
+    $('vTax').textContent = money(tax);
+    $('vTotal').textContent = money(total);
+
+    $('vNote').textContent = d.note || '';
+    $('vPayWrap').style.display = d.from.pay ? '' : 'none';
+    $('vPay').textContent = d.from.pay || '—';
+  }
+
+  function init(){
+    $('docDate').value = today();
+    var due = new Date();
+    due.setDate(due.getDate() + 14);
+    $('docDue').value = due.getFullYear() + '-' + String(due.getMonth()+1).padStart(2,'0') + '-' + String(due.getDate()).padStart(2,'0');
+    addRow({ desc: 'Landing page design', qty: 1, rate: 1200 });
+    addRow({ desc: 'Monthly maintenance', qty: 3, rate: 150 });
+    render();
+  }
+
+  ['docType','docNo','docDate','docDue','currency','taxRate','terms','discount','note',
+   'fName','fContact','fEmail','fPhone','fAddr','fTax','fPay',
+   'bName','bContact','bAddr','bEmail','bTax'].forEach(function(id){
+    var el = $(id);
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  });
+
+  $('addRow').addEventListener('click', function(){ addRow(); render(); });
+
+  $('sample').addEventListener('click', function(){
+    $('docType').value = 'INVOICE';
+    $('docNo').value = 'INV-2026-002';
+    $('currency').value = 'USD';
+    $('taxRate').value = 0;
+    $('fName').value = 'Miren Studio';
+    $('fContact').value = 'Dogyun Kim';
+    $('fEmail').value = 'gsaver123@naver.com';
+    $('fPhone').value = '+82 10 8455 2083';
+    $('fAddr').value = '351 Eunhasu-ro, Yeongjong-gu, Incheon, KR';
+    $('fTax').value = '';
+    $('fPay').value = 'Wise USD account · reference the invoice number';
+    $('bName').value = 'Hanbit Commerce LLC';
+    $('bContact').value = 'Seojun Lee';
+    $('bAddr').value = '100 World Cup buk-ro, Mapo-gu, Seoul, KR';
+    $('bEmail').value = 'billing@example.com';
+    $('discount').value = 0;
+    $('terms').value = 'Net 14';
+    itemsBody.innerHTML = '';
+    addRow({ desc: 'Product detail page design (10 cuts)', qty: 1, rate: 1800 });
+    addRow({ desc: 'Banner images 860px', qty: 3, rate: 80 });
+    addRow({ desc: 'Monthly maintenance', qty: 2, rate: 150 });
+    render();
+  });
+
+  $('print').addEventListener('click', function(){ window.print(); });
+
+  $('saveJson').addEventListener('click', function(){
+    var data = { version: 1, savedAt: new Date().toISOString(), fields: {}, items: readRows() };
+    ['docType','docNo','docDate','docDue','currency','taxRate','terms','discount','note',
+     'fName','fContact','fEmail','fPhone','fAddr','fTax','fPay',
+     'bName','bContact','bAddr','bEmail','bTax'].forEach(function(id){ data.fields[id] = $(id).value; });
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = (data.fields.docNo || 'invoice') + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+  });
+
+  $('loadBtn').addEventListener('click', function(){ $('loadFile').click(); });
+  $('loadFile').addEventListener('change', function(){
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try {
+        var data = JSON.parse(String(reader.result));
+        if (!data || !data.fields) throw new Error('bad');
+        Object.keys(data.fields).forEach(function(k){ if ($(k)) $(k).value = data.fields[k]; });
+        itemsBody.innerHTML = '';
+        (data.items || []).forEach(function(it){ addRow(it); });
+        if (!itemsBody.children.length) addRow();
+        render();
+        alert('Details loaded.');
+      } catch (e){
+        alert('That file was not saved by this generator.');
+      }
+    };
+    reader.readAsText(f);
+    this.value = '';
+  });
+
+  init();
+})();
+</script>
+</body>
+</html>

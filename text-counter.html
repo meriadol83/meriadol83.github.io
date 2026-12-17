@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XJVXJ3TXB"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-5XJVXJ3TXB');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글자수 세기 · 공백 제외 · 바이트 · 원고지 계산기 (무료) | 생활계산소</title>
+<meta name="description" content="붙여넣기만 하면 공백 포함·제외 글자수, 단어 수, UTF-8/EUC-KR 바이트, 200자 원고지 매수, 읽는 시간을 실시간으로 계산합니다. 자소서·블로그·SNS 글자수 제한 확인용 무료 도구.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/text-counter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활계산소">
+<meta property="og:title" content="글자수 세기 — 공백 제외·바이트·원고지 매수까지 한 번에">
+<meta property="og:description" content="자소서 1,000자, SNS 제한, 블로그 분량을 붙여넣기로 바로 확인. 공백 포함·제외, 바이트, 원고지 매수, 읽는 시간 실시간 계산.">
+<meta property="og:url" content="https://meriadol83.github.io/text-counter.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://meriadol83.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.tc-wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:start;margin:24px 0}
+@media(max-width:940px){.tc-wrap{grid-template-columns:1fr}}
+.tc-area{width:100%;min-height:300px;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.95rem;line-height:1.7;background:var(--surface);color:var(--text);resize:vertical;font-family:inherit}
+.tc-area:focus{outline:2px solid var(--brand);outline-offset:1px}
+.tc-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tc-stat{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface)}
+.tc-stat b{display:block;font-size:1.3rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.2}
+.tc-stat span{font-size:.76rem;color:var(--muted)}
+.tc-stat.primary{border-color:var(--brand);background:var(--brand-soft)}
+.tc-stat.primary b{color:var(--brand-strong)}
+.tc-bar-wrap{margin:4px 0 16px}
+.tc-bar-head{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:6px}
+.tc-bar{height:10px;border-radius:999px;background:var(--surface-3);overflow:hidden}
+.tc-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s ease}
+.tc-bar.over i{background:var(--warn)}
+.tc-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tc-presets button{font:inherit;font-size:.78rem;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--text-soft);border-radius:999px;padding:6px 11px;cursor:pointer}
+.tc-presets button:hover{border-color:var(--brand);color:var(--brand-strong)}
+.tc-presets button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.tc-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;font-size:.84rem}
+.tc-sub div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:6px 0}
+.tc-sub span{color:var(--muted)}
+.tc-sub b{font-variant-numeric:tabular-nums}
+.tc-mini{font-size:.78rem;color:var(--muted);margin-top:12px;line-height:1.6}
+table.tc-table{width:100%;border-collapse:collapse;font-size:.86rem;margin:14px 0}
+table.tc-table th,table.tc-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tc-table th{font-size:.76rem;color:var(--muted);letter-spacing:.03em}
+.tc-cta{margin-top:16px;padding:16px;border-radius:12px;border:1px solid var(--brand);background:var(--accent-soft)}
+.tc-cta h3{margin:0 0 6px;font-size:1rem}
+.tc-cta p{margin:0 0 10px;font-size:.86rem;color:var(--muted)}
+@media print{.site-header,.site-footer,.tc-presets,.btn-row,.theme-toggle{display:none!important}}
+</style>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "글자수 세기 · 공백 제외 · 바이트 · 원고지 계산기",
+ "url": "https://meriadol83.github.io/text-counter.html",
+ "description": "공백 포함·제외 글자수, 단어 수, UTF-8/EUC-KR 바이트, 200자 원고지 매수, 읽는 시간을 실시간으로 계산합니다.",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "All",
+ "inLanguage": "ko-KR",
+ "isAccessibleForFree": true,
+ "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+ "publisher": {"@type": "Organization", "name": "생활계산소", "url": "https://meriadol83.github.io/"}
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type": "Question", "name": "공백 포함과 공백 제외, 어느 쪽이 실제 기준인가요?", "acceptedAnswer": {"@type": "Answer", "text": "채용 사이트마다 다릅니다. 대부분 자기소개서 입력창에 '공백 포함 1,000자'처럼 표기하고, 초과하면 입력이 막힙니다. 지원하는 곳의 안내 문구를 먼저 확인하고, 애매하면 공백 포함 글자수를 기준으로 맞추세요."}},
+  {"@type": "Question", "name": "바이트는 왜 두 가지로 표시하나요?", "acceptedAnswer": {"@type": "Answer", "text": "UTF-8은 웹·API에서 쓰는 국제 표준이고 한글 1자에 3바이트를 씁니다. EUC-KR(CP949)은 오래된 학교·관공서 시스템에서 쓰며 한글 1자에 2바이트입니다. 문자 종류에 따라 근사치이므로 제출 시스템이 있으면 그쪽에서 최종 확인하세요."}},
+  {"@type": "Question", "name": "원고지 매수는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "200자 원고지 기준으로 글자수를 200으로 나눠 올림합니다. 띄어쓰기와 문단 나누기 때문에 실제 원고지를 쓸 때보다 매수가 조금 늘어날 수 있습니다."}},
+  {"@type": "Question", "name": "붙여넣은 글이 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 모든 계산은 브라우저 안에서만 이루어지며 입력한 글은 서버로 전송되지 않고 브라우저를 닫으면 사라집니다."}},
+  {"@type": "Question", "name": "블로그 글은 몇 자가 좋나요?", "acceptedAnswer": {"@type": "Answer", "text": "검색 유입을 노리는 글이면 공백 제외 1,500~3,000자가 흔한 기준입니다. 분량보다 질문에 끝까지 답하는 구성이 중요하며, 짧아도 결론이 분명하면 상위에 노출된 사례가 많습니다."}}
+ ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/"><span class="brand-mark">계</span>생활계산소</a>
+    <nav class="main-nav" aria-label="주 메뉴">
+      <a href="/yearend.html">연말정산</a>
+      <a href="/salary.html">월급 실수령액</a>
+      <a href="/freelancer.html">3.3% 계산기</a>
+      <a href="/delivery-margin.html">배달 마진</a>
+      <a href="/savings-interest.html">예·적금 이자</a>
+      <a href="/tools/">무료 도구</a>
+      <a href="/en/">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" title="다크 모드">☾</button>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">자소서 · 블로그 · SNS · 원고지</span>
+    <h1>글자수 <em>세기</em> — 공백 제외 · 바이트 · 원고지</h1>
+    <p class="lead">자기소개서 입력창에 1,000자 제한이 걸려 있는데 지금 몇 자인지 모르겠다면, 글을 붙여넣기만 하세요. 공백 포함·제외 글자수, 단어 수, UTF-8·EUC-KR 바이트, 200자 원고지 매수, 읽는 시간을 동시에 보여 줍니다. 입력한 글은 어디로도 전송되지 않습니다.</p>
+    <div class="hero-meta">
+      <span>공백 포함·제외</span>
+      <span>바이트 2종</span>
+      <span>200자 원고지</span>
+      <span>실시간 계산</span>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="tc-wrap">
+      <div class="panel">
+        <div class="panel-head"><h2>글 붙여넣기</h2><span class="badge neutral" id="savedBadge">서버 전송 없음</span></div>
+        <textarea id="text" class="tc-area" placeholder="여기에 글을 붙여넣거나 입력하세요.&#10;&#10;예) 저는 물류 운영 업무에서 재고 정확도를 98%까지 끌어올린 경험이 있습니다..."></textarea>
+        <div class="tc-presets" role="group" aria-label="글자수 목표 빠른 선택">
+          <button type="button" data-limit="500">500자</button>
+          <button type="button" data-limit="800">800자</button>
+          <button type="button" data-limit="1000">1,000자</button>
+          <button type="button" data-limit="1500">1,500자</button>
+          <button type="button" data-limit="2000">2,000자</button>
+          <button type="button" data-limit="3000">3,000자</button>
+          <button type="button" data-limit="0">제한 없음</button>
+        </div>
+        <div class="field" style="margin-top:12px">
+          <span class="label">목표 글자수<span class="hint">공백 포함 기준 · 직접 입력 가능</span></span>
+          <span class="input-wrap"><input id="limit" type="number" min="0" step="50" value="1000"><span class="unit">자</span></span>
+        </div>
+        <div class="btn-row" style="margin-top:14px">
+          <button type="button" class="btn btn-primary" id="copy">숫자 복사</button>
+          <button type="button" class="btn" id="tidy">공백·빈 줄 정리</button>
+          <button type="button" class="btn" id="clear">지우기</button>
+        </div>
+        <p class="tc-mini" id="tidyMsg">‘공백·빈 줄 정리’는 문단 사이 빈 줄을 한 줄로, 연속된 띄어쓰기를 하나로 줄입니다. 블로그·이메일 원고 다듬을 때 유용합니다.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>계산 결과</h2><span class="badge" id="statusBadge">0자</span></div>
+
+        <div class="tc-stats">
+          <div class="tc-stat primary"><b id="oAll">0</b><span>공백 포함 글자수</span></div>
+          <div class="tc-stat primary"><b id="oNoSpace">0</b><span>공백 제외 글자수</span></div>
+          <div class="tc-stat"><b id="oWords">0</b><span>단어 수</span></div>
+          <div class="tc-stat"><b id="oLines">0</b><span>줄 수</span></div>
+        </div>
+
+        <div class="tc-bar-wrap">
+          <div class="tc-bar-head"><span id="barLabel">목표 1,000자</span><span id="barValue">0%</span></div>
+          <div class="tc-bar" id="bar"><i id="barFill"></i></div>
+        </div>
+
+        <div class="tc-sub">
+          <div><span>UTF-8 바이트</span><b id="oUtf8">0</b></div>
+          <div><span>EUC-KR 바이트(근사)</span><b id="oEuckr">0</b></div>
+          <div><span>원고지 200자(공백 포함)</span><b id="oPaper">0매</b></div>
+          <div><span>원고지 200자(공백 제외)</span><b id="oPaperNo">0매</b></div>
+          <div><span>한글</span><b id="oHan">0</b></div>
+          <div><span>영문·숫자</span><b id="oLatin">0</b></div>
+          <div><span>공백</span><b id="oSpace">0</b></div>
+          <div><span>기타(문장부호·기호)</span><b id="oOther">0</b></div>
+          <div><span>읽는 시간</span><b id="oRead">0초</b></div>
+          <div><span>X(트위터) 가중치</span><b id="oTweet">0 / 280</b></div>
+        </div>
+
+        <div class="tc-cta">
+          <h3>원고 쓰고 사진까지 정리했다면</h3>
+          <p>블로그·상세페이지 사진 용량을 목표 KB에 맞춰 줄이는 무료 도구입니다.</p>
+          <a class="btn btn-primary" href="/image-compressor.html">이미지 용량 줄이기</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="section-head">
+      <h2>어디에 몇 자까지 쓸 수 있나요</h2>
+      <p>자주 막히는 입력창의 제한을 한 표로 정리했습니다. 정책은 바뀌므로 제출 전 화면 안내를 다시 확인하세요.</p>
+    </div>
+    <table class="tc-table">
+      <thead><tr><th>입력창</th><th>제한</th><th>기준</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td>자기소개서 문항</td><td>500~1,500자</td><td>보통 공백 포함</td><td>입력창 아래 실시간 카운터가 있으면 그 숫자가 기준</td></tr>
+        <tr><td>이력서 자기소개</td><td>500~1,000자</td><td>사이트마다 다름</td><td>공백 포함으로 맞추면 안전</td></tr>
+        <tr><td>블로그 검색 유입 글</td><td>1,500~3,000자 권장</td><td>공백 제외</td><td>분량보다 질문·결론 구조가 중요</td></tr>
+        <tr><td>인스타그램 캡션</td><td>2,200자</td><td>공백 포함</td><td>해시태그 30개 제한</td></tr>
+        <tr><td>X(트위터) 게시물</td><td>280 가중치</td><td>한글 1자 = 2</td><td>아래 가중치 카운터 참고</td></tr>
+        <tr><td>유튜브 제목</td><td>100자</td><td>공백 포함</td><td>모바일에서는 40자 전후에서 잘림</td></tr>
+        <tr><td>유튜브 설명</td><td>5,000자</td><td>공백 포함</td><td>첫 2줄이 검색 결과에 노출</td></tr>
+        <tr><td>문자(SMS)</td><td>90바이트</td><td>EUC-KR</td><td>한글 45자, 초과 시 LMS로 전환</td></tr>
+        <tr><td>제안서·보고서</td><td>200자 원고지 30~50매</td><td>공백 포함</td><td>기관 양식에 매수 표기가 있는 경우</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.84rem;color:var(--muted)">X(트위터)는 한글·한자·이모지를 2로, 영문·숫자를 1로 세는 가중치 방식입니다. 이 도구의 값은 근사치이며, 정확한 값은 X 작성창의 카운터를 확인하세요.</p>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="section-head"><h2>글자수를 줄이는 요령</h2><p>제한에 걸렸을 때 문장을 살리면서 자수를 빼는 순서입니다.</p></div>
+    <div class="cards">
+      <div class="card" style="cursor:default"><span class="kicker">1단계</span><h3>중복 표현 지우기</h3><p>“생각합니다”, “것 같습니다” 같은 완충 표현과 같은 말 반복을 먼저 뺍니다. 의미 손실이 가장 적습니다.</p></div>
+      <div class="card" style="cursor:default"><span class="kicker">2단계</span><h3>수식어·부사 줄이기</h3><p>“매우, 정말, 조금”은 대부분 없어도 뜻이 유지됩니다. 형용사보다 숫자와 사실로 바꾸면 자수도 줄고 설득력은 올라갑니다.</p></div>
+      <div class="card" style="cursor:default"><span class="kicker">3단계</span><h3>문장 합치기</h3><p>짧은 문장 두 개를 한 문장으로 잇습니다. 접속어를 하나로 정리하면 문단이 10~15% 짧아집니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="section-head"><h2>자주 묻는 질문</h2><p>제출 직전에 가장 많이 헷갈리는 부분입니다.</p></div>
+    <div class="faq">
+      <details open>
+        <summary>공백 포함과 공백 제외, 어느 쪽이 기준인가요?</summary>
+        <div class="faq-body"><p>채용 사이트마다 다릅니다. 대부분 입력창 라벨에 <b>“공백 포함 1,000자”</b>처럼 표기하고, 넘으면 입력 자체가 막힙니다. 애매하면 공백 포함 글자수로 맞춰 두면 어느 기준에서도 초과하지 않습니다.</p></div>
+      </details>
+      <details>
+        <summary>바이트를 두 가지로 보여 주는 이유는?</summary>
+        <div class="faq-body"><p>UTF-8은 웹·앱에서 쓰는 표준으로 한글 1자에 3바이트, EUC-KR(CP949)은 학교·관공서의 오래된 시스템에서 쓰며 한글 1자에 2바이트입니다. 같은 글이 시스템에 따라 1.5배 차이 나므로 두 값을 함께 봐야 합니다. 표시값은 문자 종류에 따른 근사치입니다.</p></div>
+      </details>
+      <details>
+        <summary>원고지 매수는 정확한가요?</summary>
+        <div class="faq-body"><p>글자수를 200으로 나눠 올림한 값입니다. 실제 원고지는 문단을 새 줄에서 시작하고 문장부호 뒤에 한 칸을 비우므로 손으로 쓸 때 매수가 조금 더 늘어납니다. 제출용이라면 여유를 5~10% 두세요.</p></div>
+      </details>
+      <details>
+        <summary>이모지나 특수문자는 어떻게 세나요?</summary>
+        <div class="faq-body"><p>화면에 보이는 글자 단위로 셉니다. 이모지는 내부적으로 여러 코드로 저장되지만 이 도구는 1자로 계산합니다. 다만 X 가중치와 바이트 계산에서는 이모지가 2 이상으로 잡힐 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>글이 저장되거나 전송되나요?</summary>
+        <div class="faq-body"><p>아니요. 계산은 전부 브라우저 안에서 이루어지고 입력값은 서버로 가지 않습니다. 새로고침하거나 창을 닫으면 내용은 사라집니다. 오래 쓸 글이라면 메모장에 원본을 두고 붙여넣기용으로만 쓰세요.</p></div>
+      </details>
+      <details>
+        <summary>블로그 글은 몇 자가 좋나요?</summary>
+        <div class="faq-body"><p>검색 유입을 노린다면 공백 제외 1,500~3,000자가 흔한 기준입니다. 다만 분량을 채우려고 같은 말을 늘리는 것은 역효과입니다. <b>제목의 질문에 본문이 끝까지 답하는지</b>가 순위에 더 크게 작용합니다.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="section-head"><h2>함께 쓰면 좋은 무료 도구</h2><p>원고를 쓰고 정리하는 흐름에서 이어지는 도구들입니다.</p></div>
+    <div class="cards">
+      <a class="card" href="/image-compressor.html"><span class="kicker">이미지</span><h3>이미지 용량 줄이기</h3><p>블로그·상세페이지 사진을 목표 KB에 맞춰 압축하고 WebP로 변환합니다.</p><span class="go">압축하기 →</span></a>
+      <a class="card" href="/quote-maker.html"><span class="kicker">사업</span><h3>견적서·거래명세서</h3><p>프리랜서·소상공인용 견적서를 입력하고 PDF로 저장합니다.</p><span class="go">작성 →</span></a>
+      <a class="card" href="/qr-generator.html"><span class="kicker">도구</span><h3>QR 코드 생성기</h3><p>명함·매장 Wi-Fi·링크를 PNG로 만들어 인쇄합니다.</p><span class="go">만들기 →</span></a>
+      <a class="card" href="/freelancer.html"><span class="kicker">세금</span><h3>3.3% 원천징수 계산기</h3><p>프리랜서 수입에서 세금을 뺀 실수령액을 계산합니다.</p><span class="go">계산 →</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark">계</span>생활계산소</a>
+        <p style="margin:0">연말정산·월급·프리랜서 세금을 3분 안에 확인하는 무료 계산기.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/yearend.html">연말정산 계산기</a>
+        <a href="/salary.html">월급 실수령액</a>
+        <a href="/freelancer.html">3.3% 계산기</a>
+        <a href="/delivery-margin.html">배달·셀러 마진</a>
+        <a href="/savings-interest.html">예·적금 이자</a>
+        <a href="/loan.html">대출 이자·대환</a>
+        <a href="/housing.html">전월세 전환율</a>
+        <a href="/image-compressor.html">이미지 압축</a>
+        <a href="/text-counter.html">글자수 세기</a>
+        <a href="/quote-maker.html">견적서 작성</a>
+        <a href="/qr-generator.html">QR 코드</a>
+        <a href="/tools/">무료 도구</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+    <p class="footer-note">생활계산소의 모든 계산은 이용자의 브라우저 안에서만 이루어지며, 입력한 글은 서버로 전송되거나 저장되지 않습니다. © 2026 생활계산소 · 문의 gsaver123@naver.com</p>
+  </div>
+</footer>
+<script src="/assets/ui.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var area = $('text'), limitEl = $('limit');
+  var RE_HAN = /[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7A3]/;
+  var RE_LATIN = /[A-Za-z0-9]/;
+  var RE_SPACE = /\s/;
+
+  function chars(s){ return Array.from(s); }
+  function nf(n){ return n.toLocaleString('ko-KR'); }
+
+  function utf8Bytes(s){
+    if (window.TextEncoder) return new TextEncoder().encode(s).length;
+    var n = 0;
+    for (var i=0;i<s.length;i++){
+      var c = s.charCodeAt(i);
+      if (c < 0x80) n += 1;
+      else if (c < 0x800) n += 2;
+      else if (c >= 0xD800 && c <= 0xDBFF) { n += 4; i++; }
+      else n += 3;
+    }
+    return n;
+  }
+  function euckrBytes(s){
+    var n = 0;
+    for (var i=0;i<s.length;i++){
+      var c = s.charCodeAt(i);
+      n += (c < 0x80) ? 1 : 2;
+    }
+    return n;
+  }
+  function tweetWeight(s){
+    var n = 0;
+    chars(s).forEach(function(ch){
+      var cp = ch.codePointAt(0);
+      if (cp >= 0x1F000) n += 2;
+      else if (cp >= 0x1100 && (cp <= 0x115F || cp === 0x2329 || cp === 0x232A ||
+        (cp >= 0x2E80 && cp <= 0xA4CF) || (cp >= 0xAC00 && cp <= 0xD7A3) ||
+        (cp >= 0xF900 && cp <= 0xFAFF) || (cp >= 0xFE30 && cp <= 0xFE6F) ||
+        (cp >= 0xFF00 && cp <= 0xFF60) || (cp >= 0xFFE0 && cp <= 0xFFE6))) n += 2;
+      else n += 1;
+    });
+    return n;
+  }
+  function readTime(noSpace){
+    var sec = Math.round(noSpace / 500 * 60);
+    if (sec < 60) return sec + '초';
+    return Math.floor(sec/60) + '분 ' + (sec%60) + '초';
+  }
+
+  function updateBar(all){
+    var lim = parseInt(limitEl.value, 10) || 0;
+    var bar = $('bar'), fill = $('barFill');
+    if (!lim){
+      $('barLabel').textContent = '제한 없음';
+      $('barValue').textContent = nf(all) + '자';
+      fill.style.width = '0%';
+      bar.classList.remove('over');
+      return;
+    }
+    var pct = all / lim * 100;
+    $('barLabel').textContent = '목표 ' + nf(lim) + '자';
+    $('barValue').textContent = Math.round(pct) + '% · ' + (all > lim ? nf(all-lim) + '자 초과' : nf(lim-all) + '자 남음');
+    fill.style.width = Math.min(100, pct) + '%';
+    bar.classList.toggle('over', all > lim);
+  }
+
+  function render(){
+    var text = area.value || '';
+    var arr = chars(text);
+    var all = arr.length;
+    var noSpace = arr.filter(function(c){ return !RE_SPACE.test(c); }).length;
+    var words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    var lines = text.length ? text.split(/\r\n|\r|\n/).length : 0;
+    var han = 0, latin = 0, space = 0, other = 0;
+    arr.forEach(function(c){
+      if (RE_HAN.test(c)) han++;
+      else if (RE_LATIN.test(c)) latin++;
+      else if (RE_SPACE.test(c)) space++;
+      else other++;
+    });
+
+    $('oAll').textContent = nf(all);
+    $('oNoSpace').textContent = nf(noSpace);
+    $('oWords').textContent = nf(words);
+    $('oLines').textContent = nf(lines);
+    $('oUtf8').textContent = nf(utf8Bytes(text)) + ' B';
+    $('oEuckr').textContent = nf(euckrBytes(text)) + ' B';
+    $('oPaper').textContent = Math.ceil(all/200) + '매';
+    $('oPaperNo').textContent = Math.ceil(noSpace/200) + '매';
+    $('oHan').textContent = nf(han);
+    $('oLatin').textContent = nf(latin);
+    $('oSpace').textContent = nf(space);
+    $('oOther').textContent = nf(other);
+    $('oRead').textContent = readTime(noSpace);
+    $('oTweet').textContent = nf(tweetWeight(text)) + ' / 280';
+    $('statusBadge').textContent = nf(all) + '자';
+    updateBar(all);
+  }
+
+  area.addEventListener('input', render);
+  limitEl.addEventListener('input', render);
+  limitEl.addEventListener('change', render);
+
+  Array.prototype.forEach.call(document.querySelectorAll('.tc-presets button'), function(btn){
+    btn.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.tc-presets button'), function(b){ b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      var lim = parseInt(btn.getAttribute('data-limit'), 10);
+      limitEl.value = lim;
+      render();
+    });
+  });
+
+  $('copy').addEventListener('click', function(){
+    var lim = parseInt(limitEl.value, 10) || 0;
+    var noSpace = chars(area.value).filter(function(c){ return !RE_SPACE.test(c); }).length;
+    var all = chars(area.value).length;
+    var summary = '공백 포함 ' + nf(all) + '자 · 공백 제외 ' + nf(noSpace) + '자' +
+      (lim ? (all > lim ? ' (목표 ' + nf(lim) + '자 초과)' : ' (목표 ' + nf(lim) + '자까지 ' + nf(lim-all) + '자)') : '');
+    function done(ok){
+      var msg = ok ? '숫자를 복사했습니다.' : '복사가 막혔습니다. 값을 직접 선택해 복사해 주세요.';
+      var el = $('tidyMsg');
+      var prev = el.textContent;
+      el.textContent = msg;
+      setTimeout(function(){ el.textContent = prev; }, 2500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(summary).then(function(){ done(true); }, function(){ done(false); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = summary; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(true); } catch(e){ done(false); }
+      ta.remove();
+    }
+  });
+
+  $('tidy').addEventListener('click', function(){
+    var t = area.value.replace(/\r\n/g, '\n');
+    t = t.split('\n').map(function(line){
+      return line.replace(/[ \t]+/g, ' ').replace(/^\s+|\s+$/g, '');
+    }).join('\n');
+    t = t.replace(/\n{3,}/g, '\n\n');
+    area.value = t;
+    render();
+    var el = $('tidyMsg');
+    el.textContent = '공백과 빈 줄을 정리했습니다. 내용은 그대로입니다.';
+    setTimeout(function(){ el.textContent = '‘공백·빈 줄 정리’는 문단 사이 빈 줄을 한 줄로, 연속된 띄어쓰기를 하나로 줄입니다. 블로그·이메일 원고 다듬을 때 유용합니다.'; }, 2600);
+  });
+
+  $('clear').addEventListener('click', function(){
+    area.value = '';
+    render();
+    area.focus();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

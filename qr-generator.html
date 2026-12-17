@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XJVXJ3TXB"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-5XJVXJ3TXB');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 QR코드 생성기 — 명함·Wi-Fi·링크 PNG 다운로드 | 생활계산소</title>
+<meta name="description" content="링크·명함(vCard)·매장 Wi-Fi 접속 정보를 QR코드로 만들어 고해상도 PNG·SVG로 내려받습니다. 광고·워터마크·유효기간 없이 브라우저에서만 생성되는 무료 QR 생성기.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/qr-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활계산소">
+<meta property="og:title" content="무료 QR코드 생성기 — 링크·명함·Wi-Fi를 PNG로">
+<meta property="og:description" content="주소를 넣으면 바로 QR이 만들어집니다. 만료 없는 고해상도 PNG·SVG, 매장 Wi-Fi 접속 코드까지 무료.">
+<meta property="og:url" content="https://meriadol83.github.io/qr-generator.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://meriadol83.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.qr-wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:start;margin:24px 0}
+@media(max-width:940px){.qr-wrap{grid-template-columns:1fr}}
+.qr-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:16px;flex-wrap:wrap}
+.qr-tabs button{font:inherit;font-size:.86rem;font-weight:700;border:0;background:none;color:var(--muted);padding:9px 12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.qr-tabs button[aria-selected="true"]{color:var(--brand-strong);border-bottom-color:var(--brand)}
+.qr-pane{display:none}
+.qr-pane.on{display:block}
+.qr-stage{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface-2)}
+canvas#qrCanvas{width:100%;max-width:320px;height:auto;image-rendering:pixelated;border-radius:6px;background:#fff}
+.qr-cap{font-size:.78rem;color:var(--muted);text-align:center;word-break:break-all;max-width:320px}
+.qr-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:560px){.qr-opts{grid-template-columns:1fr}}
+.qr-color{display:flex;align-items:center;gap:8px}
+.qr-color input[type=color]{width:38px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:2px;cursor:pointer}
+.qr-color input[type=number]{flex:1;min-width:0}
+.qr-btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.qr-warn{font-size:.8rem;color:var(--warn);margin-top:10px;min-height:1.2em;line-height:1.5}
+.qr-help{font-size:.78rem;color:var(--muted);margin-top:8px;line-height:1.6}
+.qr-cta{margin-top:16px;padding:16px;border-radius:12px;border:1px solid var(--brand);background:var(--accent-soft)}
+.qr-cta h3{margin:0 0 6px;font-size:1rem}
+.qr-cta p{margin:0 0 10px;font-size:.86rem;color:var(--muted)}
+table.qr-table{width:100%;border-collapse:collapse;font-size:.86rem;margin:14px 0}
+table.qr-table th,table.qr-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.qr-table th{font-size:.76rem;color:var(--muted)}
+.qr-check{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
+.qr-check li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface);font-size:.88rem}
+.qr-check b{display:block;margin-bottom:3px}
+.qr-check span{color:var(--muted);font-size:.84rem}
+@media print{.site-header,.site-footer,.qr-tabs,.qr-btn-row,.qr-cta,.theme-toggle{display:none!important}}
+</style>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "무료 QR코드 생성기 (링크·명함·Wi-Fi)",
+ "url": "https://meriadol83.github.io/qr-generator.html",
+ "description": "링크, 명함(vCard), 매장 Wi-Fi 접속 정보를 QR코드로 만들어 고해상도 PNG와 SVG로 저장합니다.",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "All",
+ "inLanguage": "ko-KR",
+ "isAccessibleForFree": true,
+ "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+ "publisher": {"@type": "Organization", "name": "생활계산소", "url": "https://meriadol83.github.io/"}
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type": "Question", "name": "만든 QR코드에 유효기간이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "없습니다. 주소나 글자 자체를 QR에 직접 담기 때문입니다. 유료 QR 서비스가 중간 링크를 거쳐 만료되는 것과 달리, 이 도구의 결과물은 인쇄한 뒤에도 계속 열립니다."}},
+  {"@type": "Question", "name": "인쇄할 때 QR은 몇 cm가 적당한가요?", "acceptedAnswer": {"@type": "Answer", "text": "명함은 1.5cm 이상, 전단·포스터는 2~3cm, 매장 테이블 POP는 5cm 이상을 권합니다. 주변에 최소 4모듈의 흰 여백(quiet zone)을 반드시 남기고, 배경과 대비를 충분히 주세요."}},
+  {"@type": "Question", "name": "매장 Wi-Fi QR은 안전한가요?", "acceptedAnswer": {"@type": "Answer", "text": "QR에는 Wi-Fi 이름과 비밀번호가 그대로 들어 있습니다. 손님이 접속만 하면 되지만 QR을 찍어 내용을 읽으면 비밀번호를 볼 수 있으므로, 손님이 만질 수 있는 곳에는 두지 말고 카운터처럼 직원이 보는 위치에 붙이세요."}},
+  {"@type": "Question", "name": "스캔이 안 될 때 무엇을 확인하나요?", "acceptedAnswer": {"@type": "Answer", "text": "여백을 4모듈 이상으로 늘리고, 색 대비를 높이고(밝은 배경에 어두운 코드), 너무 작게 인쇄하지 않았는지 확인하세요. 휴대폰 화면에 띄워 스캔할 때는 화면 밝기를 최대로 올립니다."}},
+  {"@type": "Question", "name": "넣을 수 있는 글자 수에 제한이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "내용이 길수록 QR이 촘촘해져 인쇄 후 인식률이 떨어집니다. 링크는 짧을수록 좋고, 300자 넘는 긴 글은 링크로 대체하는 편이 안전합니다."}}
+ ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/"><span class="brand-mark">계</span>생활계산소</a>
+    <nav class="main-nav" aria-label="주 메뉴">
+      <a href="/yearend.html">연말정산</a>
+      <a href="/salary.html">월급 실수령액</a>
+      <a href="/freelancer.html">3.3% 계산기</a>
+      <a href="/delivery-margin.html">배달 마진</a>
+      <a href="/savings-interest.html">예·적금 이자</a>
+      <a href="/tools/">무료 도구</a>
+      <a href="/en/">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" title="다크 모드">☾</button>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">만료 없음 · 워터마크 없음 · 무료</span>
+    <h1>무료 <em>QR코드</em> 생성기 — 링크 · 명함 · Wi-Fi</h1>
+    <p class="lead">가게 링크, 명함 정보, 매장 Wi-Fi까지 QR 하나로 정리합니다. 주소를 넣으면 즉시 만들어지고, 인쇄에 바로 쓰는 고해상도 PNG나 확대해도 깨지지 않는 SVG로 내려받으세요. 중간 링크를 거치지 않아 만료되거나 광고 페이지로 튕기지 않습니다.</p>
+    <div class="hero-meta">
+      <span>PNG · SVG</span>
+      <span>최대 2048px</span>
+      <span>Wi-Fi 접속 코드</span>
+      <span>명함(vCard)</span>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="qr-wrap">
+      <div class="panel">
+        <div class="panel-head"><h2>내용 넣기</h2><span class="badge neutral">실시간 생성</span></div>
+
+        <div class="qr-tabs" role="tablist" aria-label="QR 종류">
+          <button type="button" role="tab" id="tab-link" aria-selected="true" aria-controls="pane-link">링크 · 텍스트</button>
+          <button type="button" role="tab" id="tab-wifi" aria-selected="false" aria-controls="pane-wifi">매장 Wi-Fi</button>
+          <button type="button" role="tab" id="tab-card" aria-selected="false" aria-controls="pane-card">명함(vCard)</button>
+        </div>
+
+        <div class="qr-pane on" id="pane-link" role="tabpanel" aria-labelledby="tab-link">
+          <label class="field"><span class="label">주소 또는 글자<span class="hint">https:// 를 붙이면 링크로 인식</span></span>
+            <span class="input-wrap"><input id="content" type="text" value="https://meriadol83.github.io/" placeholder="https://example.com"></span>
+          </label>
+          <label class="field"><span class="label">QR 아래에 넣을 설명<span class="hint">이미지 파일에는 들어가지 않습니다</span></span>
+            <span class="input-wrap"><input id="caption" type="text" placeholder="예) 스캔해서 메뉴 보기"></span>
+          </label>
+        </div>
+
+        <div class="qr-pane" id="pane-wifi" role="tabpanel" aria-labelledby="tab-wifi">
+          <label class="field"><span class="label">Wi-Fi 이름(SSID)</span><span class="input-wrap"><input id="ssid" type="text" placeholder="예) MIREN_CAFE"></span></label>
+          <label class="field"><span class="label">비밀번호<span class="hint">없으면 비워 두세요</span></span><span class="input-wrap"><input id="wpass" type="text" placeholder="비밀번호"></span></label>
+          <div class="qr-opts">
+            <label class="field"><span class="label">보안 방식</span><span class="input-wrap"><select id="wsec">
+              <option value="WPA" selected>WPA/WPA2/WPA3</option>
+              <option value="WEP">WEP</option>
+              <option value="nopass">없음(개방)</option>
+            </select></span></label>
+            <label class="field"><span class="label">숨은 네트워크</span><span class="input-wrap"><select id="whidden">
+              <option value="false" selected>아니오</option>
+              <option value="true">예</option>
+            </select></span></label>
+          </div>
+        </div>
+
+        <div class="qr-pane" id="pane-card" role="tabpanel" aria-labelledby="tab-card">
+          <div class="qr-opts">
+            <label class="field"><span class="label">이름</span><span class="input-wrap"><input id="cName" type="text" placeholder="홍길동"></span></label>
+            <label class="field"><span class="label">회사·상호</span><span class="input-wrap"><input id="cOrg" type="text" placeholder="미렌 스튜디오"></span></label>
+            <label class="field"><span class="label">직함</span><span class="input-wrap"><input id="cTitle" type="text" placeholder="대표"></span></label>
+            <label class="field"><span class="label">휴대폰</span><span class="input-wrap"><input id="cTel" type="text" placeholder="010-0000-0000"></span></label>
+            <label class="field"><span class="label">이메일</span><span class="input-wrap"><input id="cMail" type="text" placeholder="name@example.com"></span></label>
+            <label class="field"><span class="label">웹사이트</span><span class="input-wrap"><input id="cUrl" type="text" placeholder="https://"></span></label>
+            <label class="field" style="grid-column:1/-1"><span class="label">주소</span><span class="input-wrap"><input id="cAddr" type="text" placeholder="주소"></span></label>
+          </div>
+        </div>
+
+        <div class="qr-opts" style="margin-top:6px">
+          <label class="field"><span class="label">크기</span><span class="input-wrap"><select id="size">
+            <option value="256">256px (화면용)</option>
+            <option value="512" selected>512px (명함·전단)</option>
+            <option value="1024">1024px (포스터)</option>
+            <option value="2048">2048px (대형 인쇄)</option>
+          </select></span></label>
+          <label class="field"><span class="label">여백(quiet zone)</span><span class="input-wrap"><input id="margin" type="number" min="0" max="12" step="1" value="4"><span class="unit">모듈</span></span></label>
+          <label class="field"><span class="label">오류 복원</span><span class="input-wrap"><select id="ec">
+            <option value="L">L (7%) — 가장 단순</option>
+            <option value="M" selected>M (15%) — 일반</option>
+            <option value="Q">Q (25%)</option>
+            <option value="H">H (30%) — 훼손에 강함</option>
+          </select></span></label>
+          <label class="field"><span class="label">색상</span>
+            <span class="qr-color"><input id="fg" type="color" value="#111111" aria-label="코드 색">
+              <input type="color" id="bg" value="#ffffff" aria-label="배경 색"></span>
+          </label>
+        </div>
+
+        <div class="qr-btn-row">
+          <button type="button" class="btn btn-primary" id="dlPng">PNG 다운로드</button>
+          <button type="button" class="btn" id="dlSvg">SVG 다운로드</button>
+          <button type="button" class="btn" id="copyPayload">내용 복사</button>
+        </div>
+        <p class="qr-warn" id="warn"></p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>미리보기</h2><span class="badge" id="versionBadge">—</span></div>
+        <div class="qr-stage">
+          <canvas id="qrCanvas" width="512" height="512" aria-label="생성된 QR코드"></canvas>
+          <p class="qr-cap" id="payloadView">내용을 입력하면 QR이 만들어집니다.</p>
+        </div>
+        <p class="qr-help">주변에 흰 여백이 4모듈 이상 있어야 인식률이 좋습니다. 배경을 어둡게 하고 코드를 밝게 하면 일부 리더기에서 인식되지 않으니, 밝은 배경 + 어두운 코드 조합을 권합니다.</p>
+
+        <div class="qr-cta">
+          <h3>가게 안내문·배너도 무료로</h3>
+          <p>영업시간·배송 안내·할인 문구를 860px 고해상도 PNG로 만드는 생성기입니다. 여기에 QR을 붙이면 바로 안내판이 됩니다.</p>
+          <a class="btn btn-primary" href="/seller-banner-maker.html">860px 배너 생성기</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="section-head"><h2>인쇄 크기 가이드</h2><p>같은 QR이라도 붙이는 곳에 따라 최소 크기가 다릅니다.</p></div>
+    <table class="qr-table">
+      <thead><tr><th>쓰는 곳</th><th>QR 최소 크기</th><th>권장 파일</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td>명함 뒷면</td><td>1.5cm</td><td>512px 이상 PNG</td><td>여백 4모듈, 여백까지 합쳐 2cm 확보</td></tr>
+        <tr><td>전단·리플렛</td><td>2cm</td><td>1024px PNG</td><td>접히는 위치는 피하기</td></tr>
+        <tr><td>매장 테이블 POP</td><td>5cm</td><td>1024~2048px 또는 SVG</td><td>손님이 앉은 자리에서 30~60cm 거리</td></tr>
+        <tr><td>포스터·현수막</td><td>10cm 이상</td><td>SVG 권장</td><td>확대해도 깨지지 않는 벡터</td></tr>
+        <tr><td>화면·모니터</td><td>4cm</td><td>512px PNG</td><td>화면 밝기를 최대로</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.84rem;color:var(--muted)">인쇄 해상도 300dpi 기준으로 1024px 이미지는 약 8.6cm까지 선명합니다. 그보다 크게 인쇄한다면 SVG를 쓰세요.</p>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="section-head"><h2>스캔이 안 될 때 확인할 4가지</h2><p>대부분은 크기나 여백 문제입니다.</p></div>
+    <ul class="qr-check">
+      <li><b>① 흰 여백을 잘라내지 않았나요</b><span>QR 주변에 4모듈 이상의 빈 공간이 필요합니다. 이미지를 배경에 얹을 때 코드에 딱 맞춰 자르면 인식률이 급격히 떨어집니다.</span></li>
+      <li><b>② 대비가 충분한가요</b><span>밝은 배경에 어두운 코드가 기본입니다. 브랜드 색을 쓰더라도 명도 차이를 크게 두고, 반투명 배경 위에는 올리지 마세요.</span></li>
+      <li><b>③ 너무 작게 인쇄하지 않았나요</b><span>1cm 이하로 줄이면 카메라가 모듈을 구분하지 못합니다. 위 표의 최소 크기를 지키세요.</span></li>
+      <li><b>④ 내용이 너무 길지 않나요</b><span>긴 링크는 모듈 수를 늘려 촘촘해집니다. 짧은 주소로 바꾸면 같은 크기에서도 훨씬 잘 읽힙니다.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="section-head"><h2>자주 묻는 질문</h2><p>QR을 처음 만들 때 가장 많이 묻는 것들입니다.</p></div>
+    <div class="faq">
+      <details open>
+        <summary>만든 QR에 유효기간이 있나요?</summary>
+        <div class="faq-body"><p>없습니다. 주소나 글자 자체를 QR 안에 직접 담기 때문에, 인쇄물을 몇 년 뒤에 찍어도 그대로 열립니다. 유료 서비스가 중간 링크를 거쳐 만료되는 방식과 다릅니다.</p></div>
+      </details>
+      <details>
+        <summary>나중에 링크를 바꾸고 싶습니다</summary>
+        <div class="faq-body"><p>QR에 직접 담은 주소는 바꿀 수 없습니다. 그래서 인쇄 후 주소가 바뀔 가능성이 있다면, 내가 관리하는 짧은 주소(리다이렉트 페이지)를 먼저 만들고 그 주소로 QR을 만드는 편이 안전합니다.</p></div>
+      </details>
+      <details>
+        <summary>매장 Wi-Fi QR은 안전한가요?</summary>
+        <div class="faq-body"><p>QR에는 Wi-Fi 이름과 비밀번호가 그대로 들어 있습니다. 손님은 찍기만 하면 접속되지만, QR 내용을 읽으면 비밀번호가 보입니다. <b>손님이 만질 수 있는 곳에는 붙이지 말고</b> 카운터처럼 직원이 보는 위치에 두세요. 정기적으로 비밀번호를 바꾸는 매장이라면 QR도 함께 새로 만들어야 합니다.</p></div>
+      </details>
+      <details>
+        <summary>스캔이 안 됩니다</summary>
+        <div class="faq-body"><p>여백을 4모듈 이상으로 늘리고, 크기를 키우고, 대비를 높여 다시 만드세요. 휴대폰 화면에 띄워 테스트할 때는 화면 밝기를 최대로, 카메라를 20~30cm 거리에 두고 천천히 맞춥니다.</p></div>
+      </details>
+      <details>
+        <summary>색을 넣어도 되나요?</summary>
+        <div class="faq-body"><p>가능하지만 인식률이 떨어질 수 있습니다. 진한 남색·검정 계열 코드에 흰 배경이 가장 안전합니다. 브랜드 색을 꼭 써야 한다면 오류 복원을 <b>Q 이상</b>으로 올리고 실제 기기로 꼭 테스트하세요.</p></div>
+      </details>
+      <details>
+        <summary>QR을 만든 내용이 저장되나요?</summary>
+        <div class="faq-body"><p>아니요. 생성은 브라우저 안에서만 이루어지고, 입력한 주소·Wi-Fi 정보는 서버로 전송되지 않습니다. 다만 Wi-Fi 비밀번호를 이 페이지에 입력한 기록이 남지 않도록 공용 PC에서는 사용 후 창을 닫아 주세요.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="section-head"><h2>함께 쓰면 좋은 무료 도구</h2><p>안내물·명함을 만들 때 이어지는 도구들입니다.</p></div>
+    <div class="cards">
+      <a class="card" href="/seller-banner-maker.html"><span class="kicker">디자인</span><h3>860px 배너 생성기</h3><p>배송·교환 안내, 할인 띠배너를 PNG로 만듭니다.</p><span class="go">만들기 →</span></a>
+      <a class="card" href="/image-compressor.html"><span class="kicker">이미지</span><h3>이미지 용량 줄이기</h3><p>인쇄용 이미지를 목표 용량에 맞춰 압축합니다.</p><span class="go">압축 →</span></a>
+      <a class="card" href="/quote-maker.html"><span class="kicker">사업</span><h3>견적서·거래명세서</h3><p>거래처에 보낼 견적서를 바로 인쇄·PDF로 저장합니다.</p><span class="go">작성 →</span></a>
+      <a class="card" href="/tools/qr-generator.html"><span class="kicker">도구</span><h3>QR 카드 생성기</h3><p>로고·Wi-Fi·연락처를 카드 형태로 묶는 심화 버전.</p><span class="go">열기 →</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark">계</span>생활계산소</a>
+        <p style="margin:0">연말정산·월급·프리랜서 세금을 3분 안에 확인하는 무료 계산기.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/yearend.html">연말정산 계산기</a>
+        <a href="/salary.html">월급 실수령액</a>
+        <a href="/freelancer.html">3.3% 계산기</a>
+        <a href="/delivery-margin.html">배달·셀러 마진</a>
+        <a href="/savings-interest.html">예·적금 이자</a>
+        <a href="/loan.html">대출 이자·대환</a>
+        <a href="/housing.html">전월세 전환율</a>
+        <a href="/image-compressor.html">이미지 압축</a>
+        <a href="/text-counter.html">글자수 세기</a>
+        <a href="/quote-maker.html">견적서 작성</a>
+        <a href="/qr-generator.html">QR 코드</a>
+        <a href="/tools/">무료 도구</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+    <p class="footer-note">생활계산소의 모든 처리는 이용자의 브라우저 안에서만 이루어지며, 입력한 내용은 서버로 전송되거나 저장되지 않습니다. © 2026 생활계산소 · 문의 gsaver123@naver.com</p>
+  </div>
+</footer>
+<script src="/assets/ui.js"></script>
+<script src="/tools/vendor/qrcode.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var canvas = $('qrCanvas');
+  var current = null;   // { qr, payload }
+  var timer = null;
+
+  function escWifi(v){
+    return String(v).replace(/([\\;,:,"])/g, '\\$1');
+  }
+  function escVcard(v){
+    return String(v).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');
+  }
+  function activeTab(){
+    var b = document.querySelector('.qr-tabs button[aria-selected="true"]');
+    return b ? b.id : 'tab-link';
+  }
+  function payload(){
+    var tab = activeTab();
+    if (tab === 'tab-wifi'){
+      var ssid = $('ssid').value.trim();
+      if (!ssid) return '';
+      var sec = $('wsec').value;
+      var p = 'WIFI:T:' + sec + ';S:' + escWifi(ssid) + ';';
+      if (sec !== 'nopass' && $('wpass').value) p += 'P:' + escWifi($('wpass').value) + ';';
+      if ($('whidden').value === 'true') p += 'H:true;';
+      return p + ';';
+    }
+    if (tab === 'tab-card'){
+      var name = $('cName').value.trim();
+      if (!name && !$('cOrg').value.trim() && !$('cTel').value.trim()) return '';
+      var lines = ['BEGIN:VCARD', 'VERSION:3.0', 'N:' + escVcard(name) + ';;;;', 'FN:' + escVcard(name)];
+      if ($('cOrg').value.trim()) lines.push('ORG:' + escVcard($('cOrg').value.trim()));
+      if ($('cTitle').value.trim()) lines.push('TITLE:' + escVcard($('cTitle').value.trim()));
+      if ($('cTel').value.trim()) lines.push('TEL;TYPE=CELL:' + escVcard($('cTel').value.trim()));
+      if ($('cMail').value.trim()) lines.push('EMAIL:' + escVcard($('cMail').value.trim()));
+      if ($('cUrl').value.trim()) lines.push('URL:' + escVcard($('cUrl').value.trim()));
+      if ($('cAddr').value.trim()) lines.push('ADR;TYPE=WORK:;;' + escVcard($('cAddr').value.trim()) + ';;;;');
+      lines.push('END:VCARD');
+      return lines.join('\n');
+    }
+    return $('content').value.trim();
+  }
+
+  function clipText(t){
+    if (t.indexOf('BEGIN:VCARD') === 0) return '명함(vCard) · ' + ($('cName').value.trim() || $('cOrg').value.trim() || '연락처');
+    if (t.indexOf('WIFI:') === 0) return 'Wi-Fi 접속 코드 · ' + ($('ssid').value.trim() || '(이름 없음)');
+    return t.length > 120 ? t.slice(0, 120) + '…' : t;
+  }
+
+  function draw(qr, px){
+    var count = qr.getModuleCount();
+    var margin = Math.max(0, Math.min(12, parseInt($('margin').value, 10)));
+    if (isNaN(margin)) margin = 4;
+    var total = count + margin * 2;
+    var cell = Math.max(2, Math.floor(px / total));
+    var edge = cell * total;
+
+    canvas.width = edge; canvas.height = edge;
+    canvas.style.width = '100%';
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = $('bg').value;
+    ctx.fillRect(0, 0, edge, edge);
+    ctx.fillStyle = $('fg').value;
+    for (var r = 0; r < count; r++){
+      for (var c = 0; c < count; c++){
+        if (qr.isDark(r, c)) ctx.fillRect((c + margin) * cell, (r + margin) * cell, cell, cell);
+      }
+    }
+    return { count: count, edge: edge, margin: margin };
+  }
+
+  function render(){
+    var text = payload();
+    var warn = $('warn');
+    warn.textContent = '';
+    if (!text){
+      $('payloadView').textContent = activeTab() === 'tab-wifi' ? 'Wi-Fi 이름을 입력하면 QR이 만들어집니다.' :
+        (activeTab() === 'tab-card' ? '이름이나 회사명을 입력하면 명함 QR이 만들어집니다.' : '내용을 입력하면 QR이 만들어집니다.');
+      $('versionBadge').textContent = '—';
+      current = null;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+
+    var qr;
+    try {
+      if (window.qrcode && window.qrcode.stringToBytesFuncs && window.qrcode.stringToBytesFuncs['UTF-8']){
+        window.qrcode.stringToBytes = window.qrcode.stringToBytesFuncs['UTF-8'];
+      }
+      qr = window.qrcode(0, $('ec').value || 'M');
+      qr.addData(text);
+      qr.make();
+    } catch (e){
+      warn.textContent = '내용이 너무 길어 QR로 만들 수 없습니다. 링크를 짧게 줄이거나 문장을 나눠 주세요.';
+      return;
+    }
+
+    // 색 대비 경고
+    var fg = $('fg').value, bg = $('bg').value;
+    function lum(hex){
+      var r = parseInt(hex.slice(1,3),16)/255, g = parseInt(hex.slice(3,5),16)/255, b = parseInt(hex.slice(5,7),16)/255;
+      return 0.2126*r + 0.7152*g + 0.0722*b;
+    }
+    if (lum(fg) > lum(bg)) warn.textContent = '코드가 배경보다 밝습니다. 일부 카메라에서 인식되지 않으니 색을 바꾸는 것을 권합니다.';
+
+    var px = parseInt($('size').value, 10) || 512;
+    var info = draw(qr, px);
+    current = { qr: qr, payload: text, px: px, edge: info.edge, count: info.count, margin: info.margin };
+    $('payloadView').textContent = clipText(text);
+    $('versionBadge').textContent = info.count + '×' + info.count + ' 모듈';
+  }
+
+  function schedule(){
+    clearTimeout(timer);
+    timer = setTimeout(render, 120);
+  }
+
+  // 탭
+  Array.prototype.forEach.call(document.querySelectorAll('.qr-tabs button'), function(btn){
+    btn.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.qr-tabs button'), function(b){
+        b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('.qr-pane'), function(p){
+        p.classList.toggle('on', p.id === btn.getAttribute('aria-controls'));
+      });
+      render();
+    });
+  });
+
+  ['content','caption','ssid','wpass','wsec','whidden','cName','cOrg','cTitle','cTel','cMail','cUrl','cAddr',
+   'size','margin','ec','fg','bg'].forEach(function(id){
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', schedule);
+    el.addEventListener('change', schedule);
+  });
+
+  $('dlPng').addEventListener('click', function(){
+    if (!current){ $('warn').textContent = '먼저 내용을 입력해 QR을 만들어 주세요.'; return; }
+    canvas.toBlob(function(blob){
+      if (!blob){ $('warn').textContent = '이미지 저장에 실패했습니다. SVG로 저장해 보세요.'; return; }
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'qrcode-' + current.edge + 'px.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+    }, 'image/png');
+  });
+
+  $('dlSvg').addEventListener('click', function(){
+    if (!current){ $('warn').textContent = '먼저 내용을 입력해 QR을 만들어 주세요.'; return; }
+    var qr = current.qr, count = qr.getModuleCount(), m = current.margin;
+    var total = count + m * 2;
+    var parts = ['<?xml version="1.0" encoding="UTF-8"?>',
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" shape-rendering="crispEdges">',
+      '<rect width="' + total + '" height="' + total + '" fill="' + $('bg').value + '"/>',
+      '<path fill="' + $('fg').value + '" d="'];
+    for (var r = 0; r < count; r++){
+      for (var c = 0; c < count; c++){
+        if (qr.isDark(r, c)) parts.push('M' + (c+m) + ' ' + (r+m) + 'h1v1h-1z');
+      }
+    }
+    parts.push('"/></svg>');
+    var blob = new Blob([parts.join('')], { type: 'image/svg+xml' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'qrcode.svg';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+  });
+
+  $('copyPayload').addEventListener('click', function(){
+    if (!current){ $('warn').textContent = '먼저 내용을 입력해 QR을 만들어 주세요.'; return; }
+    var done = function(ok){ $('warn').style.color = ok ? 'var(--accent)' : 'var(--warn)';
+      $('warn').textContent = ok ? 'QR에 담긴 내용을 복사했습니다.' : '복사가 막혔습니다.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(current.payload).then(function(){ done(true); }, function(){ done(false); });
+    } else { done(false); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

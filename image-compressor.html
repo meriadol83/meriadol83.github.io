@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XJVXJ3TXB"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-5XJVXJ3TXB');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 이미지 용량 줄이기 · WebP/JPG 변환기 (업로드 없음) | 생활계산소</title>
+<meta name="description" content="사진 용량을 원하는 KB까지 줄이고 WebP·JPG·PNG로 바꾸는 무료 도구. 가입·워터마크·업로드 없이 브라우저 안에서만 압축되어 스마트스토어·블로그·이력서 사진에 바로 씁니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/image-compressor.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활계산소">
+<meta property="og:title" content="무료 이미지 용량 줄이기 &amp; WebP/JPG 변환기 — 업로드 없는 로컬 압축">
+<meta property="og:description" content="목표 용량(KB)을 정하면 품질을 자동으로 맞춰 압축합니다. WebP·JPG·PNG 변환, 최대 너비 조절, ZIP 일괄 다운로드까지 무료.">
+<meta property="og:url" content="https://meriadol83.github.io/image-compressor.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://meriadol83.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.ic-wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:24px;align-items:start;margin:24px 0}
+@media(max-width:900px){.ic-wrap{grid-template-columns:1fr}}
+.ic-drop{border:2px dashed var(--line);border-radius:16px;padding:26px 18px;text-align:center;background:var(--surface-2);transition:border-color .15s ease,background .15s ease;cursor:pointer}
+.ic-drop.hot{border-color:var(--brand);background:var(--brand-soft)}
+.ic-drop strong{display:block;font-size:1rem;margin-bottom:4px}
+.ic-drop span{font-size:.84rem;color:var(--muted)}
+.ic-drop .ic-icon{font-size:1.8rem;line-height:1;margin-bottom:8px;display:block}
+.ic-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:560px){.ic-opts{grid-template-columns:1fr}}
+.ic-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;font-size:.86rem;color:var(--muted)}
+.ic-row b{color:var(--text);font-variant-numeric:tabular-nums}
+.ic-qwrap{display:flex;align-items:center;gap:10px;margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--brand)}
+.ic-list{display:grid;gap:10px;margin-top:14px}
+.ic-item{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px;background:var(--surface)}
+.ic-thumb{width:52px;height:52px;border-radius:8px;object-fit:cover;background:var(--surface-3);display:block}
+.ic-meta{min-width:0}
+.ic-name{font-size:.84rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic-stat{font-size:.76rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:2px}
+.ic-stat .good{color:var(--accent);font-weight:700}
+.ic-stat .bad{color:var(--warn);font-weight:700}
+.ic-dl{font-size:.78rem;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:9px;padding:7px 10px;cursor:pointer;white-space:nowrap}
+.ic-dl:hover{border-color:var(--brand);color:var(--brand-strong)}
+.ic-dl[disabled]{opacity:.45;cursor:not-allowed}
+.ic-total{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.ic-total div{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface)}
+.ic-total b{display:block;font-size:1.02rem;font-variant-numeric:tabular-nums}
+.ic-total span{font-size:.74rem;color:var(--muted)}
+.ic-empty{font-size:.84rem;color:var(--muted);text-align:center;padding:18px 8px}
+.ic-note{font-size:.8rem;color:var(--muted);margin-top:12px;line-height:1.6}
+.ic-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+@media(max-width:760px){.ic-steps{grid-template-columns:1fr}}
+.ic-step{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface)}
+.ic-step b{display:block;font-size:.9rem;margin-bottom:6px}
+.ic-step p{margin:0;font-size:.84rem;color:var(--muted)}
+.ic-step .n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-strong);font-size:.78rem;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+table.ic-guide{width:100%;border-collapse:collapse;font-size:.86rem;margin:14px 0}
+table.ic-guide th,table.ic-guide td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.ic-guide th{font-size:.76rem;color:var(--muted);letter-spacing:.03em}
+.ic-cta{margin-top:18px;padding:16px;border-radius:12px;border:1px solid var(--brand);background:var(--accent-soft)}
+.ic-cta h3{margin:0 0 6px;font-size:1rem}
+.ic-cta p{margin:0 0 10px;font-size:.86rem;color:var(--muted)}
+@media print{.site-header,.site-footer,.ic-drop,.ic-dl,.theme-toggle,.btn-row{display:none!important}}
+</style>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "무료 이미지 용량 줄이기 · WebP/JPG 변환기",
+ "url": "https://meriadol83.github.io/image-compressor.html",
+ "description": "목표 용량을 정하면 품질을 자동 조절해 이미지를 압축하고 WebP·JPG·PNG로 변환합니다. 모든 처리는 브라우저 안에서만 이루어집니다.",
+ "applicationCategory": "MultimediaApplication",
+ "operatingSystem": "All",
+ "inLanguage": "ko-KR",
+ "isAccessibleForFree": true,
+ "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+ "featureList": ["이미지 용량 압축", "WebP 변환", "JPG 변환", "최대 너비 조절", "ZIP 일괄 다운로드"],
+ "publisher": {"@type": "Organization", "name": "생활계산소", "url": "https://meriadol83.github.io/"}
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type": "Question", "name": "사진이 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이미지 압축·변환은 브라우저의 Canvas API로 처리되며 파일은 서버로 전송되지 않습니다. 네트워크를 끊어도 압축이 됩니다."}},
+  {"@type": "Question", "name": "WebP로 바꾸면 무조건 용량이 줄어드나요?", "acceptedAnswer": {"@type": "Answer", "text": "보통 같은 화질에서 JPG보다 20~30% 작지만, 이미 압축된 작은 이미지나 투명 PNG는 결과가 더 커질 수 있습니다. 결과 목록에 전후 용량이 같이 표시되니 더 큰 경우 JPG나 원본 유지를 고르세요."}},
+  {"@type": "Question", "name": "목표 용량(KB)은 어떻게 맞춰지나요?", "acceptedAnswer": {"@type": "Answer", "text": "품질 값을 5~92% 사이에서 자동으로 여러 번 시험해 목표 이하로 들어오는 가장 높은 품질을 고릅니다. 최저 품질에서도 목표를 넘으면 '목표 초과'로 표시하며, 최대 너비를 줄이면 대부분 해결됩니다."}},
+  {"@type": "Question", "name": "아이폰 HEIC 사진도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "브라우저가 HEIC를 읽을 수 있는 환경(사파리 일부 버전)에서는 가능하지만, 크롬·엣지에서는 대부분 읽지 못합니다. 이 경우 아이폰 사진 설정에서 '높은 호환성'으로 바꿔 JPG로 저장한 뒤 사용하세요."}},
+  {"@type": "Question", "name": "한 번에 몇 장까지 압축할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "파일 수 제한은 없지만 기기 메모리에 따라 다릅니다. 휴대폰에서는 10~20장, PC에서는 50장 이상도 가능합니다. 너무 많으면 나눠서 처리하는 편이 안전합니다."}},
+  {"@type": "Question", "name": "인쇄용으로도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 도구는 웹·상세페이지용 압축 도구입니다. 고해상도 인쇄물은 최대 너비를 원본으로 두고 품질 90% 이상으로 저장하세요. 인쇄 최소 해상도는 보통 300dpi 기준입니다."}}
+ ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/"><span class="brand-mark">계</span>생활계산소</a>
+    <nav class="main-nav" aria-label="주 메뉴">
+      <a href="/yearend.html">연말정산</a>
+      <a href="/salary.html">월급 실수령액</a>
+      <a href="/freelancer.html">3.3% 계산기</a>
+      <a href="/delivery-margin.html">배달 마진</a>
+      <a href="/savings-interest.html">예·적금 이자</a>
+      <a href="/tools/">무료 도구</a>
+      <a href="/en/">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" title="다크 모드">☾</button>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">가입 없음 · 워터마크 없음 · 서버 전송 없음</span>
+    <h1>무료 이미지 <em>용량 줄이기</em> &amp; WebP/JPG 변환기</h1>
+    <p class="lead">스마트스토어 상세컷, 블로그 사진, 이력서 증명사진은 용량이 크면 업로드가 거부되거나 페이지가 느려집니다. 사진을 끌어다 놓고 목표 용량을 정하면, 브라우저가 품질을 자동으로 맞춰 압축하고 필요하면 WebP·JPG로 바꿔 줍니다. 사진은 내 컴퓨터를 벗어나지 않습니다.</p>
+    <div class="hero-meta">
+      <span>목표 KB 자동 맞춤</span>
+      <span>WebP · JPG · PNG</span>
+      <span>최대 너비 조절</span>
+      <span>ZIP 일괄 다운로드</span>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="ic-wrap">
+      <div class="panel">
+        <div class="panel-head"><h2>사진 넣고 설정 고르기</h2><span class="badge neutral">최대 50장 권장</span></div>
+
+        <div class="ic-drop" id="drop" role="button" tabindex="0" aria-label="이미지 선택 또는 끌어다 놓기">
+          <span class="ic-icon" aria-hidden="true">🖼️</span>
+          <strong>사진을 여기에 끌어다 놓으세요</strong>
+          <span>또는 눌러서 파일 선택 · JPG · PNG · WebP · GIF</span>
+        </div>
+        <input id="file" type="file" accept="image/*" multiple hidden>
+
+        <div class="ic-opts">
+          <label class="field"><span class="label">출력 형식</span><span class="input-wrap"><select id="fmt">
+            <option value="auto" selected>원본 유지 (JPG→JPG)</option>
+            <option value="webp">WebP (가장 작음)</option>
+            <option value="jpeg">JPG (호환성 좋음)</option>
+            <option value="png">PNG (투명 유지)</option>
+          </select></span></label>
+          <label class="field"><span class="label">최대 너비<span class="hint">0 = 원본 크기</span></span><span class="input-wrap"><input id="maxW" type="number" min="0" max="6000" step="10" value="1600"><span class="unit">px</span></span></label>
+          <label class="field"><span class="label">목표 용량<span class="hint">비우면 품질 기준</span></span><span class="input-wrap"><input id="target" type="number" min="5" max="10000" step="10" value="500"><span class="unit">KB</span></span></label>
+          <label class="field"><span class="label">파일 이름</span><span class="input-wrap"><select id="suffix">
+            <option value="-min" selected>원본이름-min</option>
+            <option value="-small">원본이름-small</option>
+            <option value="">원본이름 그대로</option>
+          </select></span></label>
+        </div>
+
+        <div class="field" style="margin-top:14px">
+          <span class="label">품질 <b id="qLabel" style="color:var(--text)">82%</b><span class="hint">목표 용량을 비우면 이 값으로 저장</span></span>
+          <div class="ic-qwrap"><input id="quality" type="range" min="10" max="100" step="1" value="82" aria-label="품질"></div>
+        </div>
+
+        <div class="btn-row" style="margin-top:16px">
+          <button type="button" class="btn btn-primary" id="zipAll" disabled>ZIP으로 전체 다운로드</button>
+          <button type="button" class="btn" id="reset" disabled>목록 비우기</button>
+        </div>
+        <p class="ic-note">압축은 사진마다 순서대로 진행됩니다. 큰 사진 10장이면 몇 초 걸릴 수 있고, 처리 중에는 이 탭을 닫지 마세요.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>결과</h2><span class="badge" id="statusBadge">대기 중</span></div>
+        <div id="list" class="ic-list"><p class="ic-empty">아직 사진이 없습니다. 왼쪽에 사진을 넣으면 전후 용량이 여기에 표시됩니다.</p></div>
+        <div class="ic-total">
+          <div><b id="tOrig">0 KB</b><span>원본 합계</span></div>
+          <div><b id="tNew">0 KB</b><span>결과 합계</span></div>
+          <div><b id="tSave">—</b><span>절약</span></div>
+        </div>
+        <div class="ic-note" id="hintBox">TIP · 스마트스토어·쿠팡 상세페이지는 최대 너비 1000~1600px, 500KB 이하가 실무에서 무난합니다. 인쇄용은 너비를 원본으로 두세요.</div>
+
+        <div class="ic-cta">
+          <h3>상세페이지 표·배너도 바로 만들 수 있습니다</h3>
+          <p>860px 고해상도 PNG로 스펙 비교표·배송 안내·할인 띠배너를 만드는 무료 생성기입니다.</p>
+          <a class="btn btn-primary" href="/seller-banner-maker.html">860px 배너 생성기 열기</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="section-head">
+      <h2>3단계면 끝납니다</h2>
+      <p>설치도, 회원가입도, 워터마크도 없습니다.</p>
+    </div>
+    <div class="ic-steps">
+      <div class="ic-step"><span class="n">1</span><b>사진 넣기</b><p>여러 장을 한 번에 끌어다 놓습니다. 파일 선택 버튼으로도 됩니다.</p></div>
+      <div class="ic-step"><span class="n">2</span><b>형식·용량 고르기</b><p>WebP로 바꾸면 가장 작아지고, JPG는 어디서나 열립니다. 목표 KB를 적으면 자동으로 맞춥니다.</p></div>
+      <div class="ic-step"><span class="n">3</span><b>내려받기</b><p>한 장씩 저장하거나 ZIP으로 한꺼번에 받습니다. 원본 파일은 그대로 남습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="section-head">
+      <h2>스마트스토어·블로그, 어디까지 줄여도 될까요</h2>
+      <p>용량과 화질은 정확히 반비례합니다. 쓰는 곳에 맞춰 기준을 잡으세요.</p>
+    </div>
+    <table class="ic-guide">
+      <thead><tr><th>쓰는 곳</th><th>권장 너비</th><th>권장 용량</th><th>형식</th></tr></thead>
+      <tbody>
+        <tr><td>스마트스토어 대표 이미지</td><td>1000~2000px (정사각 권장)</td><td>200~500KB</td><td>JPG</td></tr>
+        <tr><td>상세페이지 컷</td><td>860~1200px</td><td>150~400KB</td><td>JPG · WebP</td></tr>
+        <tr><td>블로그 본문 사진</td><td>1000~1400px</td><td>100~300KB</td><td>WebP · JPG</td></tr>
+        <tr><td>이력서·증명사진</td><td>반명함 413×531px</td><td>50KB 이하인 곳이 많음</td><td>JPG</td></tr>
+        <tr><td>썸네일·아이콘</td><td>256~512px</td><td>30~80KB</td><td>PNG(투명) · WebP</td></tr>
+        <tr><td>인쇄물(전단·명함)</td><td>300dpi 기준 실물 크기</td><td>제한 없음</td><td>JPG 90% ↑</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.84rem;color:var(--muted)">플랫폼마다 규격이 바뀝니다. 업로드가 거부되면 해당 판매 채널의 최신 가이드를 먼저 확인하고, 위 표는 출발점으로 쓰세요.</p>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="section-head">
+      <h2>왜 서버 없이 브라우저에서 압축하나요</h2>
+      <p>압축 사이트를 고를 때 가장 먼저 볼 것은 속도가 아니라 사진이 어디로 가는지입니다.</p>
+    </div>
+    <div class="cards">
+      <div class="card" style="cursor:default">
+        <span class="kicker">개인정보</span>
+        <h3>사진이 업로드되지 않습니다</h3>
+        <p>브라우저의 Canvas API로 기기 안에서만 다시 그려 저장합니다. 신분증·계약서·가족사진을 넣어도 외부 서버에 사본이 남지 않습니다.</p>
+      </div>
+      <div class="card" style="cursor:default">
+        <span class="kicker">속도</span>
+        <h3>업로드·다운로드 대기가 없습니다</h3>
+        <p>10MB 사진을 올리고 내려받는 시간이 사라집니다. 인터넷이 느리거나 비행기 안에서도 똑같이 동작합니다.</p>
+      </div>
+      <div class="card" style="cursor:default">
+        <span class="kicker">비용</span>
+        <h3>장당 과금·워터마크가 없습니다</h3>
+        <p>파일 수 제한, 하루 제한, 유료 결제 유도가 없습니다. 서버 비용이 들지 않는 구조라 무료로 계속 운영됩니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="section-head"><h2>자주 묻는 질문</h2><p>압축 결과가 이상할 때 먼저 확인할 것들입니다.</p></div>
+    <div class="faq">
+      <details open>
+        <summary>사진이 서버로 올라가나요?</summary>
+        <div class="faq-body"><p>아니요. 압축과 변환은 브라우저 안에서만 처리되고 파일은 어디로도 전송되지 않습니다. 개발자 도구의 네트워크 탭을 열어 두고 눌러 봐도 이미지 업로드 요청은 생기지 않습니다.</p></div>
+      </details>
+      <details>
+        <summary>WebP로 바꾸면 무조건 작아지나요?</summary>
+        <div class="faq-body"><p>대체로 같은 화질에서 JPG보다 20~30% 작습니다. 다만 이미 작게 압축된 이미지나 단순한 투명 PNG는 결과가 오히려 커질 수 있습니다. 표에 전후 용량이 같이 나오니 <b>더 커진 파일은 JPG나 원본 유지</b>로 다시 저장하세요.</p></div>
+      </details>
+      <details>
+        <summary>목표 용량(KB)은 어떻게 맞추나요?</summary>
+        <div class="faq-body"><p>품질을 5~92% 사이에서 여러 번 시험해 목표 이하로 들어오는 가장 높은 품질을 고릅니다. 최저 품질에서도 목표를 넘으면 <span class="badge warn">목표 초과</span>로 표시합니다. 이때는 <b>최대 너비를 1200px 이하로</b> 줄이면 대부분 해결됩니다.</p></div>
+      </details>
+      <details>
+        <summary>아이폰 HEIC 사진이 안 열립니다</summary>
+        <div class="faq-body"><p>크롬·엣지는 HEIC를 읽지 못합니다. 아이폰 <b>설정 → 카메라 → 포맷 → 높은 호환성</b>으로 바꾸면 앞으로 JPG로 저장됩니다. 이미 찍은 사진은 공유할 때 '호환성 우선'을 고르면 JPG로 변환됩니다.</p></div>
+      </details>
+      <details>
+        <summary>화질이 뭉개지지 않게 하려면?</summary>
+        <div class="faq-body"><p>목표 용량을 너무 낮게 잡지 말고, 먼저 <b>너비를 줄인 뒤</b> 품질을 조금씩 낮추는 순서가 좋습니다. 같은 용량이라면 1600px·품질 70%가 3000px·품질 40%보다 훨씬 선명합니다.</p></div>
+      </details>
+      <details>
+        <summary>원본이 덮어써지나요?</summary>
+        <div class="faq-body"><p>아니요. 원본 파일은 그대로 있고, 결과는 <b>원본이름-min</b> 같은 새 이름으로 저장됩니다. 같은 폴더에 저장하면 나란히 비교할 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>상업적으로 써도 되나요?</summary>
+        <div class="faq-body"><p>도구 사용에는 제한이 없습니다. 다만 사진 자체의 저작권·초상권은 별개이므로, 판매 상세페이지에 쓰는 사진은 직접 찍었거나 사용 허락을 받은 것이어야 합니다.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="section-head"><h2>함께 쓰면 좋은 무료 도구</h2><p>상세페이지·블로그 작업 흐름에서 바로 이어지는 도구들입니다.</p></div>
+    <div class="cards">
+      <a class="card" href="/seller-banner-maker.html"><span class="kicker">셀러</span><h3>860px 표·배너 생성기</h3><p>스펙 비교표·배송 안내·할인 띠배너를 고해상도 PNG로 만듭니다.</p><span class="go">만들기 →</span></a>
+      <a class="card" href="/text-counter.html"><span class="kicker">글쓰기</span><h3>글자수·바이트 계산기</h3><p>공백 제외 글자수와 바이트, 원고지 매수를 실시간으로 확인합니다.</p><span class="go">세기 →</span></a>
+      <a class="card" href="/quote-maker.html"><span class="kicker">사업</span><h3>견적서·거래명세서</h3><p>입력하고 바로 인쇄하거나 PDF로 저장하는 무료 작성기.</p><span class="go">작성 →</span></a>
+      <a class="card" href="/tools/image-converter.html"><span class="kicker">도구</span><h3>일괄 이미지 변환기</h3><p>더 많은 형식과 PDF 합치기까지 한 화면에서 처리하는 심화 버전.</p><span class="go">열기 →</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark">계</span>생활계산소</a>
+        <p style="margin:0">연말정산·월급·프리랜서 세금을 3분 안에 확인하는 무료 계산기.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/yearend.html">연말정산 계산기</a>
+        <a href="/salary.html">월급 실수령액</a>
+        <a href="/freelancer.html">3.3% 계산기</a>
+        <a href="/delivery-margin.html">배달·셀러 마진</a>
+        <a href="/savings-interest.html">예·적금 이자</a>
+        <a href="/loan.html">대출 이자·대환</a>
+        <a href="/housing.html">전월세 전환율</a>
+        <a href="/image-compressor.html">이미지 압축</a>
+        <a href="/text-counter.html">글자수 세기</a>
+        <a href="/quote-maker.html">견적서 작성</a>
+        <a href="/qr-generator.html">QR 코드</a>
+        <a href="/tools/">무료 도구</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+    <p class="footer-note">생활계산소의 모든 처리는 이용자의 브라우저 안에서만 이루어지며, 넣은 사진과 입력값은 서버로 전송되거나 저장되지 않습니다. © 2026 생활계산소 · 문의 gsaver123@naver.com</p>
+  </div>
+</footer>
+<script src="/assets/ui.js"></script>
+<script src="/tools/vendor/jszip.min.js" defer></script>
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var drop = $('drop'), fileInput = $('file'), listEl = $('list');
+  var items = [], seq = 0, busy = false;
+
+  function fmtBytes(b){
+    if (b === null || b === undefined) return '—';
+    if (b < 1024) return b + ' B';
+    if (b < 1048576) return (b/1024).toFixed(0) + ' KB';
+    return (b/1048576).toFixed(2) + ' MB';
+  }
+  function nf(n){ return n.toLocaleString('ko-KR'); }
+
+  function extFor(type, name){
+    if (type === 'image/jpeg') return 'jpg';
+    if (type === 'image/webp') return 'webp';
+    if (type === 'image/png') return 'png';
+    if (type === 'image/gif') return 'gif';
+    var m = /\.([a-z0-9]+)$/i.exec(name || '');
+    return m ? m[1].toLowerCase() : 'jpg';
+  }
+  function baseName(name){
+    return String(name || 'image').replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]+/g, '_').slice(0, 60) || 'image';
+  }
+  function outTypeFor(file){
+    var fmt = $('fmt').value;
+    if (fmt === 'webp') return 'image/webp';
+    if (fmt === 'jpeg') return 'image/jpeg';
+    if (fmt === 'png') return 'image/png';
+    if (file.type === 'image/png') return 'image/png';
+    if (file.type === 'image/webp') return 'image/webp';
+    if (file.type === 'image/jpeg') return 'image/jpeg';
+    return 'image/jpeg';
+  }
+
+  function loadBitmap(file){
+    if (window.createImageBitmap){
+      return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function(){
+        return createImageBitmap(file);
+      }).catch(function(){ return loadViaImg(file); });
+    }
+    return loadViaImg(file);
+  }
+  function loadViaImg(file){
+    return new Promise(function(resolve, reject){
+      var img = new Image();
+      var url = URL.createObjectURL(file);
+      img.onload = function(){ resolve(img); setTimeout(function(){ URL.revokeObjectURL(url); }, 500); };
+      img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('decode')); };
+      img.src = url;
+    });
+  }
+  function toBlob(canvas, type, q){
+    return new Promise(function(resolve){
+      if (canvas.toBlob) canvas.toBlob(function(b){ resolve(b); }, type, q);
+      else { var d = canvas.toDataURL(type, q); resolve(dataURLtoBlob(d)); }
+    });
+  }
+  function dataURLtoBlob(d){
+    var parts = d.split(','), mime = /:(.*?);/.exec(parts[0])[1];
+    var bin = atob(parts[1]), len = bin.length, arr = new Uint8Array(len);
+    for (var i=0;i<len;i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  }
+
+  function makeRow(it){
+    var row = document.createElement('div');
+    row.className = 'ic-item';
+    row.innerHTML =
+      '<img class="ic-thumb" alt="" src="">' +
+      '<div class="ic-meta"><div class="ic-name"></div><div class="ic-stat"></div></div>' +
+      '<button type="button" class="ic-dl" disabled>저장</button>';
+    it.el = row;
+    it.thumb = row.querySelector('.ic-thumb');
+    it.nameEl = row.querySelector('.ic-name');
+    it.statEl = row.querySelector('.ic-stat');
+    it.btn = row.querySelector('.ic-dl');
+    it.nameEl.textContent = it.file.name;
+    it.btn.addEventListener('click', function(){
+      if (!it.blob) return;
+      var a = document.createElement('a');
+      a.href = it.outUrl || (it.outUrl = URL.createObjectURL(it.blob));
+      a.download = it.outName;
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+    return row;
+  }
+
+  function updateTotals(){
+    var o = 0, n = 0, done = 0;
+    items.forEach(function(it){ o += it.origSize || 0; if (it.blob) { n += it.blob.size; done++; } });
+    $('tOrig').textContent = fmtBytes(o);
+    $('tNew').textContent = fmtBytes(n);
+    if (done && o) {
+      var save = Math.round((1 - n / o) * 100);
+      $('tSave').textContent = (save >= 0 ? save + '% 감소' : Math.abs(save) + '% 증가');
+    } else { $('tSave').textContent = '—'; }
+    $('zipAll').disabled = !items.some(function(it){ return it.blob; });
+    $('reset').disabled = items.length === 0;
+    $('statusBadge').textContent = busy ? '처리 중…' : (done ? done + '장 완료' : '대기 중');
+  }
+
+  function setStat(it, text, cls){
+    it.statEl.innerHTML = '';
+    var s = document.createElement('span');
+    if (cls) s.className = cls;
+    s.textContent = text;
+    it.statEl.appendChild(s);
+  }
+
+  async function encodeWithTarget(canvas, type, targetBytes, baseQ){
+    var first = await toBlob(canvas, type, baseQ);
+    if (!targetBytes || type === 'image/png' || !first) return { blob: first, q: baseQ, ok: true };
+    if (first.size <= targetBytes) return { blob: first, q: baseQ, ok: true };
+    var lo = 0.05, hi = Math.min(0.95, baseQ), best = null, bestQ = 0;
+    for (var i = 0; i < 7; i++){
+      var mid = (lo + hi) / 2;
+      var b = await toBlob(canvas, type, mid);
+      if (!b) break;
+      if (b.size <= targetBytes) { best = b; bestQ = mid; lo = mid; }
+      else { hi = mid; }
+    }
+    if (best) return { blob: best, q: bestQ, ok: true };
+    var small = await toBlob(canvas, type, 0.05);
+    return { blob: small || first, q: 0.05, ok: false };
+  }
+
+  async function processItem(it){
+    setStat(it, '처리 중…');
+    try {
+      var src = await loadBitmap(it.file);
+      var sw = src.width, sh = src.height;
+      var maxW = parseInt($('maxW').value, 10) || 0;
+      var tw = sw, th = sh;
+      if (maxW > 0 && sw > maxW){ th = Math.max(1, Math.round(sh * maxW / sw)); tw = maxW; }
+      if (tw > 6000 || th > 6000){ var k = Math.min(6000/tw, 6000/th); tw = Math.round(tw*k); th = Math.round(th*k); }
+
+      var canvas = document.createElement('canvas');
+      canvas.width = tw; canvas.height = th;
+      var ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      if (outTypeFor(it.file) === 'image/jpeg'){
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, tw, th);
+      }
+      ctx.drawImage(src, 0, 0, tw, th);
+      if (src.close) src.close();
+
+      var type = outTypeFor(it.file);
+      var quality = (parseInt($('quality').value, 10) || 82) / 100;
+      var targetKB = parseInt($('target').value, 10) || 0;
+      var res = await encodeWithTarget(canvas, type, targetKB ? targetKB * 1024 : 0, quality);
+      if (!res.blob){ throw new Error('encode'); }
+
+      var actualType = res.blob.type || type;
+      if (type === 'image/webp' && actualType !== 'image/webp') {
+        setStat(it, '이 브라우저는 WebP 저장을 지원하지 않아 PNG로 저장됩니다. JPG를 선택하세요.', 'bad');
+      }
+
+      it.blob = res.blob;
+      it.outUrl = URL.createObjectURL(res.blob);
+      it.thumb.src = it.outUrl;
+      var suffix = $('suffix').value;
+      it.outName = baseName(it.file.name) + suffix + '.' + extFor(actualType, it.file.name);
+
+      var diff = it.origSize ? (1 - res.blob.size / it.origSize) * 100 : 0;
+      var line = fmtBytes(it.origSize) + ' → ' + fmtBytes(res.blob.size) + ' · ' + tw + '×' + th + 'px';
+      setStat(it, line);
+      var badge = document.createElement('span');
+      badge.className = diff >= 0 ? 'good' : 'bad';
+      badge.textContent = (diff >= 0 ? ' ▼' + Math.round(diff) + '%' : ' ▲' + Math.round(Math.abs(diff)) + '%');
+      it.statEl.appendChild(badge);
+      if (targetKB && !res.ok && type !== 'image/png'){
+        var warn = document.createElement('span');
+        warn.className = 'bad';
+        warn.textContent = ' · 목표 초과';
+        it.statEl.appendChild(warn);
+      }
+      it.btn.disabled = false;
+    } catch (err) {
+      it.blob = null;
+      setStat(it, '이 형식은 브라우저에서 열 수 없습니다. JPG·PNG로 바꿔 주세요.', 'bad');
+    }
+  }
+
+  async function runQueue(){
+    if (busy) return;
+    busy = true; updateTotals();
+    for (var i = 0; i < items.length; i++){
+      if (!items[i].done){ await processItem(items[i]); items[i].done = true; updateTotals(); }
+    }
+    busy = false; updateTotals();
+  }
+
+  function addFiles(files){
+    var arr = Array.prototype.slice.call(files).filter(function(f){
+      return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name);
+    });
+    if (!arr.length){ $('hintBox').textContent = '이미지 파일이 아닙니다. JPG·PNG·WebP·GIF 파일을 넣어 주세요.'; return; }
+    if (items.length === 0) listEl.innerHTML = '';
+    arr.forEach(function(f){
+      var it = { id: ++seq, file: f, origSize: f.size, done: false };
+      items.push(it);
+      listEl.appendChild(makeRow(it));
+      it.thumb.src = URL.createObjectURL(f);
+      setStat(it, fmtBytes(f.size) + ' · 대기 중');
+    });
+    updateTotals();
+    runQueue();
+  }
+
+  drop.addEventListener('click', function(){ fileInput.click(); });
+  drop.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fileInput.click(); }
+  });
+  fileInput.addEventListener('change', function(){ addFiles(fileInput.files); fileInput.value = ''; });
+  ['dragenter','dragover'].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('hot'); });
+  });
+  ['dragleave','drop'].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('hot'); });
+  });
+  drop.addEventListener('drop', function(e){
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+  });
+  document.addEventListener('dragover', function(e){ e.preventDefault(); });
+  document.addEventListener('drop', function(e){ e.preventDefault(); });
+
+  $('quality').addEventListener('input', function(){
+    $('qLabel').textContent = this.value + '%';
+  });
+  ['fmt','maxW','target','suffix'].forEach(function(id){
+    $(id).addEventListener('input', reprocess);
+    $(id).addEventListener('change', reprocess);
+  });
+  function reprocess(){
+    if (busy || !items.length) return;
+    items.forEach(function(it){ it.done = false; });
+    runQueue();
+  }
+
+  $('reset').addEventListener('click', function(){
+    items.forEach(function(it){
+      if (it.outUrl) URL.revokeObjectURL(it.outUrl);
+      if (it.thumb && it.thumb.src && it.thumb.src.indexOf('blob:') === 0) URL.revokeObjectURL(it.thumb.src);
+    });
+    items = [];
+    listEl.innerHTML = '<p class="ic-empty">아직 사진이 없습니다. 왼쪽에 사진을 넣으면 전후 용량이 여기에 표시됩니다.</p>';
+    updateTotals();
+    $('hintBox').textContent = 'TIP · 스마트스토어·쿠팡 상세페이지는 최대 너비 1000~1600px, 500KB 이하가 실무에서 무난합니다. 인쇄용은 너비를 원본으로 두세요.';
+  });
+
+  $('zipAll').addEventListener('click', function(){
+    var ready = items.filter(function(it){ return it.blob; });
+    if (!ready.length) return;
+    if (!window.JSZip){
+      $('hintBox').textContent = 'ZIP 모듈을 불러오지 못했습니다. 각 항목의 [저장] 버튼으로 하나씩 저장해 주세요.';
+      return;
+    }
+    var zip = new JSZip(), used = {};
+    ready.forEach(function(it){
+      var name = it.outName;
+      if (used[name]) { used[name]++; name = baseName(it.outName) + '(' + used[it.outName] + ').' + extFor(it.blob.type, it.outName); }
+      else { used[name] = 1; }
+      zip.file(name, it.blob);
+    });
+    var btn = this;
+    btn.disabled = true; btn.textContent = '압축 파일 만드는 중…';
+    zip.generateAsync({ type: 'blob' }).then(function(content){
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(content);
+      a.download = 'compressed-images.zip';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      btn.disabled = false; btn.textContent = 'ZIP으로 전체 다운로드';
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = 'ZIP으로 전체 다운로드';
+      $('hintBox').textContent = 'ZIP 생성에 실패했습니다. 개별 [저장] 버튼을 이용해 주세요.';
+    });
+  });
+
+  updateTotals();
+})();
+</script>
+</body>
+</html>
