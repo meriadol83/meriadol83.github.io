@@ -8,6 +8,7 @@
 
   var PRODUCT_ID = 'GhhJMiVKMEjXvHJrqUjVhA==';
   var PRODUCT_URL = 'https://meriadol.gumroad.com/l/export-compliance-pro';
+  var WHOP_URL = 'https://whop.com/miren-studio/export-pro-eu-gpsr-commercial-invoice-toolkit/';
   var STORE_KEY = 'calclabExportPro.v1';
   var COUNT_PREFIX = 'calclabExportCount.v1.';
   var FREE_LIMIT = 2;
@@ -204,16 +205,17 @@
       + '<div class="xp-modal" role="dialog" aria-modal="true" aria-labelledby="xp-title">'
       + '  <button type="button" class="xp-close" id="xp-close" aria-label="Close">&times;</button>'
       + '  <div class="xp-free" id="xp-free">'
-      + '    <h2 id="xp-title">Unlock Export Pro — $19, one time</h2>'
+      + '    <h2 id="xp-title">Unlock Export Pro — $19 one time, or $9/month</h2>'
       + '    <p id="xp-lead">Enter the licence key from your Gumroad receipt. One key unlocks both the EU GPSR label generator and the commercial invoice generator on this browser: unlimited PDF exports, no footer branding, and JSON template save/load.</p>'
       + '    <label class="xp-lbl" for="xp-key">Licence key</label>'
       + '    <input class="xp-in" id="xp-key" type="text" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX">'
       + '    <div class="xp-row">'
       + '      <button type="button" class="btn btn-primary" id="xp-unlock">Unlock</button>'
-      + '      <a class="btn" id="xp-buy" href="' + PRODUCT_URL + '" target="_blank" rel="noopener">Get a key — $19</a>'
+      + '      <a class="btn" id="xp-buy" href="' + PRODUCT_URL + '" target="_blank" rel="noopener">Get a key — $19 one time</a>'
+      + '      <a class="btn" id="xp-whop" href="' + WHOP_URL + '" target="_blank" rel="noopener">Subscribe — $9/mo · 3-day free trial</a>'
       + '    </div>'
       + '    <div class="xp-status" id="xp-status" role="status" aria-live="polite"></div>'
-      + '    <div class="xp-buy"><b>What $19 buys:</b> unlimited label and invoice PDFs, the safety information sheet, and saved templates for repeat SKUs. Free use stays free — 2 PDF exports per tool, with a small footer.</div>'
+      + '    <div class="xp-buy"><b>What $19 buys:</b> unlimited label and invoice PDFs, the safety information sheet, and saved templates for repeat SKUs. Free use stays free — 2 PDF exports per tool, with a small footer.<br><b>Or on Whop — $9/month, 3-day free trial:</b> the same two generators as unlocked offline HTML files plus a quick-start PDF, downloaded from the membership. <a href="' + WHOP_URL + '" target="_blank" rel="noopener">Open the Whop plan</a></div>'
       + '  </div>'
       + '  <div class="xp-pro" id="xp-probox">'
       + '    <h2>Export Pro is active</h2>'
@@ -370,6 +372,7 @@
     relock: relock,
     remaining: remaining,
     refresh: refresh,
-    productUrl: PRODUCT_URL
+    productUrl: PRODUCT_URL,
+    whopUrl: WHOP_URL
   };
 })();
