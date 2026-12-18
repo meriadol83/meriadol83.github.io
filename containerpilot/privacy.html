@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy — ContainerPilot (Firefox Add-on)</title>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://meriadol83.github.io/containerpilot/privacy.html">
+<meta name="description" content="ContainerPilot privacy policy: no data collection, local storage only, and the optional Gumroad licence check as the single network request.">
+<link rel="icon" href="img/icon128.png" type="image/png">
+<style>
+  :root{--bg:#0b0d17;--card:#151a2d;--line:#262d47;--text:#eef1f8;--muted:#9aa3bb;--accent:#7c8cff;--accent2:#b0a6ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  .wrap{max-width:800px;margin:0 auto;padding:56px 22px 80px}
+  a{color:var(--accent2)}
+  h1{font-size:30px;letter-spacing:-.02em;margin:0 0 6px}
+  .upd{color:var(--muted);font-size:14px;margin:0 0 30px}
+  h2{font-size:18px;margin:34px 0 10px}
+  p,li{color:#d3d8ea;font-size:15px}
+  code{background:#10152a;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px}
+  ul{padding-left:20px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:#161b33;color:var(--muted);font-size:13px}
+  .back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--muted);font-size:14px;margin-bottom:22px}
+  .back:hover{color:var(--text)}
+  .ko{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← ContainerPilot home</a>
+  <h1>Privacy Policy</h1>
+  <p class="upd">Effective 2026-12-18 · Applies to the ContainerPilot Firefox Add-on (v1.0.0) and this website</p>
+
+  <h2>1. Data we collect</h2>
+  <p><strong>None.</strong> ContainerPilot has no account system, no analytics, no advertising, no telemetry and no developer-run server. It does not collect, transmit or sell personal information. It never asks for your name, phone number, email address, location or payment details.</p>
+
+  <h2>2. What is stored in your browser</h2>
+  <table>
+    <tr><th>Item</th><th>Where</th><th>Why</th></tr>
+    <tr><td>Rules and profiles</td><td><code>storage.local</code> (and <code>storage.sync</code> only if you turn on Pro Sync)</td><td>Your container rules</td></tr>
+    <tr><td>Settings (keep old tab, smart exit)</td><td><code>storage.local</code></td><td>Your preferences</td></tr>
+    <tr><td>Pro licence key, verification time and the email Gumroad returns</td><td><code>storage.local</code></td><td>To remember that Pro is unlocked on this browser</td></tr>
+    <tr><td>Activity log (last 200 moves: time, URL, rule, from/to container)</td><td><code>storage.local</code></td><td>To show the Activity tab and allow CSV/JSON export (Pro)</td></tr>
+  </table>
+  <p>Everything stays on your device inside Firefox’s extension storage; when Firefox Sync is enabled by you, Firefox encrypts and syncs <code>storage.sync</code> data through your Mozilla account. Uninstalling the extension removes its local data.</p>
+
+  <h2>3. The only network request</h2>
+  <p>If you enter a licence key in the Pro tab, the extension sends that key, your product identifier (<code>product_id</code> or <code>product_permalink</code> = <code>containerpilot-pro</code>) and <code>increment_uses_count=false</code> to <strong>https://api.gumroad.com/v2/licenses/verify</strong> to check whether the purchase is valid. Gumroad’s handling of data is described in <a href="https://gumroad.com/privacy" target="_blank" rel="noopener">Gumroad’s privacy policy</a>. The request is made again at most about once a week while Pro is active.</p>
+  <p>Nothing else is sent anywhere. There is no remote code, no CDN, no font or script loaded from the internet, and no content script reads page content.</p>
+
+  <h2>4. Permissions and what they are used for</h2>
+  <ul>
+    <li><strong>Access your data for all websites</strong> (<code>&lt;all_urls&gt;</code>) — so <code>webRequest</code> can see the address of a main-frame navigation before it loads and compare it with your local rules. Request and response bodies, page text and browsing history are not read or stored. Addresses are only matched against your rules; the URL and matched rule are written to the local activity log described above.</li>
+    <li><strong>Contextual identities</strong> — to list your Firefox containers and to create one if you ask.</li>
+    <li><strong>Cookies</strong> — Firefox requires this permission to open a tab in a specific container (<code>tabs.create</code> with <code>cookieStoreId</code>). ContainerPilot does not read the contents of your cookies.</li>
+    <li><strong>Tabs</strong> — read the current tab’s URL, position and pinned state to reopen it in the right container, and to record log entries.</li>
+    <li><strong>webRequest / webRequestBlocking</strong> — to check a destination before the request is sent, so a page never loads with another container’s cookies first.</li>
+    <li><strong>Storage</strong> — to save rules, settings, the licence key and the activity log.</li>
+  </ul>
+
+  <h2>5. Children</h2>
+  <p>ContainerPilot is a browser utility not directed at children and collects no data from anyone.</p>
+
+  <h2>6. Changes</h2>
+  <p>If a future version changes any of the above (for example adds a feature that needs a network request), this page will be updated before the release, with a new effective date.</p>
+
+  <h2>7. Contact</h2>
+  <p>김도균 (Kim Dogyun) · <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a></p>
+
+  <div class="ko" lang="ko">
+    <h2 style="margin-top:0">개인정보 처리방침 (한국어 요약)</h2>
+    <p><strong>수집하는 개인정보: 없음.</strong> ContainerPilot은 회원가입·로그인·분석 도구·광고·서버를 사용하지 않으며 어떤 개인정보도 수집하거나 외부로 보내지 않습니다.</p>
+    <ul>
+      <li><strong>브라우저에만 저장</strong>: 규칙·프로필, 설정, Pro 라이선스 키(및 Gumroad가 반환한 이메일), 최근 200건의 활동 로그. Pro 동기화를 켠 경우에만 Firefox Sync 저장소에 규칙이 추가로 보관됩니다.</li>
+      <li><strong>유일한 외부 통신</strong>: Pro 탭에 라이선스 키를 입력했을 때 <code>api.gumroad.com/v2/licenses/verify</code>로 키·상품 식별자만 전송해 유효성을 확인합니다. 약 7일에 한 번 재확인합니다.</li>
+      <li><strong>권한 쓰임</strong>: <code>&lt;all_urls&gt;</code>는 페이지가 열리기 전 주소를 로컬 규칙과 비교하기 위해서만 쓰며 페이지 내용이나 기록을 읽지 않습니다. 쿠키 권한은 Firefox가 컨테이너 탭을 열 때 요구하기 때문이며 쿠키 내용은 읽지 않습니다. 나머지는 컨테이너 목록·생성, 탭 정보, webRequest, 저장소 용도입니다.</li>
+      <li>확장프로그램을 삭제하면 로컬 데이터도 함께 사라집니다.</li>
+      <li>문의: <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a></li>
+    </ul>
+  </div>
+
+  <footer>© 2026 ContainerPilot · 김도균 (meriadol83) · <a href="./">meriadol83.github.io/containerpilot/</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContainerPilot — Auto Container Rules for Firefox</title>
+<meta name="description" content="Open every site in the right Firefox container automatically. Domain, subdomain, path & regex rules with exceptions, a URL tester, profiles, activity log. Free on Firefox Add-ons, Pro $14 lifetime.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/containerpilot/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ContainerPilot — Auto Container Rules for Firefox">
+<meta property="og:description" content="Every work account in its own container. Path & regex rules, exceptions and a URL tester for Firefox containers. Free on AMO, Pro $14 lifetime.">
+<meta property="og:url" content="https://meriadol83.github.io/containerpilot/">
+<meta property="og:image" content="https://meriadol83.github.io/containerpilot/img/screenshot-1-1280x800.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1017">
+<link rel="icon" href="img/icon128.png" type="image/png">
+<style>
+  :root{
+    --bg:#0b0d17; --bg2:#11152a; --card:#151a2d; --line:#262d47; --line2:#333c5c;
+    --text:#eef1f8; --muted:#9aa3bb; --accent:#7c8cff; --accent2:#b0a6ff; --green:#4bd6a1; --amber:#f6b545;
+    --max:1080px; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  header.nav{position:sticky;top:0;z-index:20;background:rgba(11,13,23,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:12px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;letter-spacing:-.01em}
+  .brand img{width:30px;height:30px;border-radius:8px}
+  nav.links{margin-left:auto;display:flex;gap:20px;align-items:center;font-size:14px}
+  nav.links a{color:var(--muted);text-decoration:none}
+  nav.links a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;
+    padding:12px 20px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:linear-gradient(135deg,#7c8cff,#6a78f2);color:#fff}
+  .btn-primary:hover{filter:brightness(1.08)}
+  .btn-ghost{border-color:var(--line2);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent)}
+  .btn-sm{padding:8px 14px;font-size:13.5px;border-radius:9px}
+  .btn-lg{padding:14px 24px;font-size:16px}
+
+  .hero{padding:64px 0 28px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:-240px 0 auto -10%;height:600px;
+    background:radial-gradient(620px 320px at 22% 30%,rgba(124,140,255,.22),transparent 65%);pointer-events:none}
+  .hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--accent2);
+    background:rgba(124,140,255,.10);border:1px solid rgba(124,140,255,.30);padding:6px 11px;border-radius:999px}
+  h1{font-size:44px;line-height:1.13;letter-spacing:-.025em;margin:18px 0 14px;font-weight:800}
+  h1 span{color:var(--accent2)}
+  .lede{font-size:17px;color:var(--muted);max-width:540px;margin:0 0 24px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .note{font-size:12.5px;color:var(--muted);margin-top:14px}
+  .hero-shot{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .hero-shot img{display:block;width:100%;height:auto}
+
+  section{padding:44px 0}
+  h2{font-size:30px;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+  .sub{color:var(--muted);margin:0 0 26px;max-width:720px;font-size:15.5px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{font-size:17px;margin:0 0 8px}
+  .card p{color:var(--muted);font-size:14.5px;margin:0}
+  .card .num{display:inline-flex;width:28px;height:28px;border-radius:8px;align-items:center;justify-content:center;
+    background:rgba(124,140,255,.16);color:var(--accent2);font-weight:800;font-size:14px;margin-bottom:10px}
+  .shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .shot img{display:block;width:100%;height:auto}
+
+  table.cmp{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+  table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+  table.cmp th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+  table.cmp td:first-child{font-weight:600}
+  .yes{color:var(--green);font-weight:700}
+  .no{color:#6b7490}
+
+  .price{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .plan.pro{border-color:rgba(124,140,255,.55);background:linear-gradient(180deg,#191d3b 0%,#141830 100%)}
+  .plan .pt{font-weight:800;font-size:19px}
+  .plan .pp{font-size:34px;font-weight:800;margin:6px 0 2px}
+  .plan .pp small{font-size:14px;color:var(--muted);font-weight:600}
+  .plan ul{list-style:none;padding:0;margin:14px 0 20px}
+  .plan li{padding:5px 0 5px 24px;position:relative;font-size:14.5px;color:#d6dbee}
+  .plan li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+  .plan li.off{color:#7c86a3}
+  .plan li.off:before{content:"–";color:#7c86a3}
+  .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;background:linear-gradient(135deg,#9fb0ff,#c09cff);color:#0b0e1a;padding:2px 8px;border-radius:6px;vertical-align:2px;margin-left:6px}
+
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+  details summary{cursor:pointer;font-weight:700}
+  details p{color:var(--muted);margin:10px 0 0;font-size:14.5px}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13.5px}
+  .foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .foot-in a{margin-left:18px;color:var(--muted);text-decoration:none}
+  .foot-in a:hover{color:var(--text)}
+  .ko{border-top:1px solid var(--line);margin-top:30px}
+  @media (max-width:860px){
+    .hero-in,.price,.grid3,.grid2{grid-template-columns:1fr}
+    h1{font-size:34px}
+    nav.links a.hide-m{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./"><img src="img/icon128.png" alt="" width="30" height="30">ContainerPilot</a>
+    <nav class="links">
+      <a class="hide-m" href="#how">How it works</a>
+      <a class="hide-m" href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="btn btn-primary btn-sm" href="https://addons.mozilla.org/en-US/firefox/addon/containerpilot/" target="_blank" rel="noopener">Add to Firefox</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="kicker">🦊 Firefox Add-on · Free + Pro</span>
+        <h1>Every work account,<br>in its <span>own container.</span></h1>
+        <p class="lede">ContainerPilot opens each site in the right Firefox container <strong>before the page loads</strong>. Domain, subdomain, path &amp; regex rules, exceptions, a URL tester — and it never sends your data anywhere.</p>
+        <div class="cta">
+          <a class="btn btn-primary btn-lg" href="https://addons.mozilla.org/en-US/firefox/addon/containerpilot/" target="_blank" rel="noopener">Add to Firefox — free</a>
+          <a class="btn btn-ghost btn-lg" href="https://meriadol.gumroad.com/l/containerpilot-pro" target="_blank" rel="noopener">Get Pro — $14 lifetime</a>
+        </div>
+        <div class="note">Works with the containers Firefox ships with (Personal, Work, …) and with Multi-Account Containers. Requires Firefox 142+. No account, no telemetry.</div>
+      </div>
+      <div class="hero-shot"><img src="img/screenshot-1-1280x800.png" alt="ContainerPilot rules list in the Firefox popup" width="1280" height="800"></div>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="wrap">
+      <h2>Multi-Account Containers only does whole hostnames.</h2>
+      <p class="sub">If you juggle a work Google account, a personal one and two clients on the same Azure or Atlassian tenant, hostname-only assignment is not enough. The long-standing alternative, Containerise, hasn’t been updated since 2021 and can’t sync rules or test them.</p>
+      <div class="grid3">
+        <div class="card"><div class="num">1</div><h3>Same host, different accounts</h3><p><code>dev.azure.com/client-a/*</code> and <code>dev.azure.com/client-b/*</code> are the same host. Only path or regex rules can split them into different containers.</p></div>
+        <div class="card"><div class="num">2</div><h3>Sign-in flows break in containers</h3><p>Route <code>google.com</code> into Work but keep <code>oauth.google.com</code> where login started — exceptions keep OAuth and callback pages working.</p></div>
+        <div class="card"><div class="num">3</div><h3>Debugging regex blind is painful</h3><p>Paste any URL in the Test tab: ContainerPilot shows every rule that matches, which one wins, and where it would open.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>Three steps. Then it just works.</h2>
+      <p class="sub">The routing decision is made in <code>webRequest.onBeforeRequest</code> (blocking): the original request is cancelled and the URL is opened in the target container, so a site never receives cookies from the wrong container first.</p>
+      <div class="grid3">
+        <div class="card"><div class="num">1</div><h3>Install &amp; allow site access</h3><p>Firefox asks once for permission so ContainerPilot can check a link before it loads. Nothing is uploaded.</p></div>
+        <div class="card"><div class="num">2</div><h3>Add a rule from any tab</h3><p>Open a site, click “＋ Rule for this site”, pick a container (or create one) and a match type: Domain, Subdomains, Path or Regex.</p></div>
+        <div class="card"><div class="num">3</div><h3>Browse normally</h3><p>Links and bookmarks open in the right container automatically. Every move is recorded in the Activity log.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>What’s inside</h2>
+      <p class="sub">Built for people who really use Firefox containers — freelancers, developers, agencies and privacy-minded power users.</p>
+      <div class="grid2">
+        <div class="shot"><img src="img/screenshot-2-1280x800.png" alt="Path and regex rule editor with exceptions" width="1280" height="800" loading="lazy"></div>
+        <div class="shot"><img src="img/screenshot-3-1280x800.png" alt="URL tester showing conflicting rules" width="1280" height="800" loading="lazy"></div>
+      </div>
+      <table class="cmp" aria-label="Free and Pro comparison">
+        <thead><tr><th>Feature</th><th>Free</th><th>Pro · $14 one-time</th></tr></thead>
+        <tbody>
+          <tr><td>Automatic container routing</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Rules</td><td>Up to 10</td><td class="yes">Unlimited</td></tr>
+          <tr><td>Domain &amp; subdomain patterns</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Path wildcard &amp; regex rules</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>Per-rule exceptions (OAuth, logout…)</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>URL tester &amp; conflict view</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Multiple profiles (rule sets)</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>Firefox Sync across devices</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>JSON backup / restore &amp; Containerise CSV import</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>Activity log + CSV / JSON export</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>Smart exit (leave a container on unmatched sites)</td><td class="no">—</td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Simple pricing</h2>
+      <p class="sub">Free is genuinely useful — most people never hit the 10-rule limit. Pro is a one-time purchase, not a subscription. Your licence key arrives by email from Gumroad and unlocks Pro on each Firefox you use.</p>
+      <div class="price">
+        <div class="plan">
+          <div class="pt">Free</div>
+          <div class="pp">$0</div>
+          <ul>
+            <li>Up to 10 active rules</li>
+            <li>Domain &amp; subdomain patterns</li>
+            <li>Any Firefox container, or No container</li>
+            <li>One-click rule from the current tab</li>
+            <li>URL tester &amp; conflict view</li>
+            <li>Create containers from the popup</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://addons.mozilla.org/en-US/firefox/addon/containerpilot/" target="_blank" rel="noopener">Add to Firefox</a>
+        </div>
+        <div class="plan pro">
+          <div class="pt">Pro <span class="tag">LIFETIME</span></div>
+          <div class="pp">$14 <small>one-time</small></div>
+          <ul>
+            <li>Everything in Free, plus:</li>
+            <li>Unlimited rules</li>
+            <li>Path wildcard &amp; regex rules</li>
+            <li>Per-rule exceptions</li>
+            <li>Multiple profiles — switch rule sets</li>
+            <li>Firefox Sync + JSON backup / import</li>
+            <li>Containerise CSV import (auto-creates containers)</li>
+            <li>Activity log with CSV / JSON export</li>
+            <li>Smart exit option</li>
+          </ul>
+          <a class="btn btn-primary" href="https://meriadol.gumroad.com/l/containerpilot-pro" target="_blank" rel="noopener">Get Pro — $14</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details>
+        <summary>Does it collect any data?</summary>
+        <p>No. Rules, settings, licence key and the activity log stay in your browser’s local extension storage. The only network request the extension ever makes is the optional Pro licence check to <code>api.gumroad.com</code> (your licence key and product id). No analytics, no remote code, no page content is read.</p>
+      </details>
+      <details>
+        <summary>How does it decide before the page loads?</summary>
+        <p>ContainerPilot listens to <code>webRequest.onBeforeRequest</code> (blocking). When a main-frame URL matches a rule and the tab is in another container, the request is cancelled and the same URL is opened in the rule’s container. The destination never sees cookies from the wrong container.</p>
+      </details>
+      <details>
+        <summary>Do I need Multi-Account Containers installed?</summary>
+        <p>No. Current Firefox builds ship with containers (Personal, Work, Banking, Shopping) and ContainerPilot lists whatever containers you have. It also lets you create a new container right from the rule editor. If you use Multi-Account Containers as well, just leave its site list empty for the hosts you route with ContainerPilot.</p>
+      </details>
+      <details>
+        <summary>How does the licence key work?</summary>
+        <p>Buy on Gumroad, and the key is on your receipt/email. Open the popup → Pro tab → paste the key → Activate. The key is verified against Gumroad and stored on this browser; it is re-checked about once a week. Use the same key on your other Firefox installs (with Sync on you can sync rules, not the key). Refunded licences stop working.</p>
+      </details>
+      <details>
+        <summary>Can I import my Containerise rules?</summary>
+        <p>Yes (Pro). Paste or upload your Containerise CSV (<code>amazon.co.uk, Shopping</code>, <code>!*.amazon.com, Amazon</code>, <code>@regex, Container</code>). ContainerPilot creates containers that don’t exist yet and skips unsupported full-URL globs, telling you how many were skipped. Full-URL patterns work as <code>@regex</code> rules.</p>
+      </details>
+      <details>
+        <summary>What happens to my rules if I uninstall?</summary>
+        <p>They are stored locally and are removed with the extension. When Pro Sync is on, the rules are also kept in your Firefox Sync storage, so reinstalling on another Firefox device brings them back.</p>
+      </details>
+      <details>
+        <summary>Which Firefox versions are supported?</summary>
+        <p>Firefox 142 and newer (desktop and Android builds that support containers). Manifest V3 with the Firefox-specific container and blocking webRequest APIs.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="ko" id="ko">
+    <div class="wrap">
+      <h2 style="font-size:24px">한국어 안내</h2>
+      <p class="sub" style="margin-bottom:14px"><strong>ContainerPilot</strong>는 Firefox 컨테이너 규칙을 자동화하는 확장프로그램입니다. 주소의 도메인·하위도메인은 물론 <strong>경로·정규식</strong>까지 규칙으로 지정해, 사이트가 열리기 전에 알맞은 컨테이너로 보냅니다. 업무용·개인용·고객사(A·B) 계정을 같은 사이트에서 나눠 쓰는 프리랜서·개발자·대행사에 맞췄습니다.</p>
+      <p class="sub" style="margin-bottom:14px"><strong>무료</strong>: 규칙 10개, 도메인·하위도메인 패턴, 컨테이너 지정, 현재 탭에서 규칙 추가, URL 테스터.<br><strong>Pro ($14 1회 결제·평생)</strong>: 규칙 무제한, 경로·정규식 규칙, 규칙별 예외(OAuth·로그아웃 유지), 프로필(규칙 세트) 전환, Firefox Sync·JSON 백업, Containerise CSV 가져오기, 활동 로그 CSV/JSON 내보내기, 스마트 종료.</p>
+      <p class="sub" style="margin-bottom:0">모든 규칙과 기록은 브라우저 안에만 저장되며 개인정보를 수집하지 않습니다. 외부 통신은 Pro 라이선스 확인(api.gumroad.com)뿐입니다. <a href="privacy.html" style="color:var(--accent2)">개인정보 처리방침</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>© 2026 ContainerPilot · made by 김도균 (meriadol83)</div>
+    <div>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://addons.mozilla.org/en-US/firefox/addon/containerpilot/" target="_blank" rel="noopener">Firefox Add-ons</a>
+      <a href="mailto:meriadol83@gmail.com">Contact</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
