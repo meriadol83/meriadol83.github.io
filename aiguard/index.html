@@ -95,7 +95,7 @@
       <a href="#rules">Team rules</a>
       <a href="privacy.html">Privacy</a>
       <a href="support.html">Support</a>
-      <a class="btn btn-primary btn-sm" href="https://open-vsx.org/extension/meriadol83/ai-context-guard" rel="noopener">Install on Open VSX</a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/meriadol83/meriadol83.github.io/releases/download/aiguard-v1.0.0/ai-context-guard-1.0.0.vsix" rel="noopener">Download .vsix</a>
     </nav>
   </div>
 </header>
@@ -104,14 +104,14 @@
   <div class="hero">
     <div class="wrap hero-in">
       <div>
-        <span class="kicker">Open VSX extension · Cursor · Windsurf · VSCodium · VS Code</span>
+        <span class="kicker">VS Code / Open VSX extension · Cursor · Windsurf · VSCodium · VS Code</span>
         <h1>Stop API keys from leaking into your <span>AI editor's context</span>.</h1>
         <p class="lede">Cursor, Windsurf and Gemini Code Assist send your workspace to the model. AI Context Guard finds API keys, JWTs and private keys in <code>.env</code> and code before the AI reads them, warns you when a secret-bearing file is still readable, and syncs <code>.cursorignore</code>, <code>.windsurfignore</code> and <code>.aiexclude</code> in one click. Free core, 100% local.</p>
         <div class="cta">
-          <a class="btn btn-primary" href="https://open-vsx.org/extension/meriadol83/ai-context-guard" rel="noopener">Install free on Open VSX</a>
+          <a class="btn btn-primary" href="https://github.com/meriadol83/meriadol83.github.io/releases/download/aiguard-v1.0.0/ai-context-guard-1.0.0.vsix" rel="noopener">Download .vsix — free (v1.0.0)</a>
           <a class="btn btn-ghost" href="https://meriadol.gumroad.com/l/ai-context-guard-pro" rel="noopener">Get Pro — $15 one-time</a>
         </div>
-        <p class="note">Works offline · no accounts · no telemetry · secret previews are always masked (3 leading + 2 trailing characters).</p>
+        <p class="note">Direct download from <a href="https://github.com/meriadol83/meriadol83.github.io/releases/tag/aiguard-v1.0.0" rel="noopener">GitHub Release</a> · the <a href="https://open-vsx.org/extension/meriadol83/ai-context-guard" rel="noopener">Open VSX Registry listing</a> is being published (in review with the registry — the same .vsix installs today via <code>code --install-extension</code>). Works offline · no accounts · no telemetry · secret previews are always masked.</p>
       </div>
       <div class="shot"><img src="images/screenshot-1-diagnostics.png" alt="AI Context Guard real-time secret diagnostics in a .env file inside VS Code"></div>
     </div>
@@ -195,21 +195,22 @@
   <section id="install">
     <div class="wrap">
       <h2>Install in 30 seconds</h2>
-      <p class="sub">AI Context Guard is published on the Open VSX Registry, which Cursor, Windsurf, VSCodium and VS Code-compatible editors use.</p>
+      <p class="sub">Grab the <code>.vsix</code> from the GitHub Release below and install it in Cursor, Windsurf, VSCodium or VS Code. The same package is being submitted to the Open VSX Registry — once listed it will also install from the Extensions panel by searching for <b>AI Context Guard</b>.</p>
       <div class="steps">
         <div class="step">
-          <h3>Open VSX</h3>
-          <p>Search for <b>AI Context Guard</b> in Cursor / Windsurf's Extensions panel, or open <a href="https://open-vsx.org/extension/meriadol83/ai-context-guard" rel="noopener">open-vsx.org/extension/meriadol83/ai-context-guard</a>.</p>
+          <h3>Download the .vsix</h3>
+          <p><a href="https://github.com/meriadol83/meriadol83.github.io/releases/download/aiguard-v1.0.0/ai-context-guard-1.0.0.vsix" rel="noopener">ai-context-guard-1.0.0.vsix</a> (54 KB) from the <a href="https://github.com/meriadol83/meriadol83.github.io/releases/tag/aiguard-v1.0.0" rel="noopener">aiguard-v1.0.0 GitHub Release</a>. SHA-256: <code>38febfa1…39b4</code>.</p>
         </div>
         <div class="step">
-          <h3>Scan &amp; sync</h3>
-          <p><code>Ctrl+Shift+P</code> → <b>AI Context Guard: Scan Workspace for Secret Exposure</b>, then <b>Sync AI Ignore Files</b>. Or install the <code>.vsix</code> with <code>code --install-extension</code>.</p>
+          <h3>Install &amp; sync</h3>
+          <p>Run <code>code --install-extension ai-context-guard-1.0.0.vsix</code> (in Cursor/Windsurf use the command palette <b>Extensions: Install from VSIX…</b>). Then <code>Ctrl+Shift+P</code> → <b>AI Context Guard: Scan Workspace for Secret Exposure</b> → <b>Sync AI Ignore Files</b>.</p>
         </div>
         <div class="step">
           <h3>Optional: Pro</h3>
           <p>Buy the <a href="https://meriadol.gumroad.com/l/ai-context-guard-pro" rel="noopener">$15 lifetime license</a>, then <code>Ctrl+Shift+P</code> → <b>AI Context Guard: Activate Pro License…</b> and paste the Gumroad key.</p>
         </div>
       </div>
+      <p class="note">Open VSX Registry: <a href="https://open-vsx.org/extension/meriadol83/ai-context-guard" rel="noopener">open-vsx.org/extension/meriadol83/ai-context-guard</a> (publishing in progress — install via the .vsix above in the meantime).</p>
     </div>
   </section>
 
@@ -229,7 +230,7 @@
             <li>Workspace scan, tree view, status bar</li>
             <li>Settings: allowlist regex, min length, targets</li>
           </ul>
-          <a class="btn btn-ghost" href="https://open-vsx.org/extension/meriadol83/ai-context-guard" rel="noopener">Install free</a>
+          <a class="btn btn-ghost" href="https://github.com/meriadol83/meriadol83.github.io/releases/download/aiguard-v1.0.0/ai-context-guard-1.0.0.vsix" rel="noopener">Download .vsix — free</a>
         </div>
         <div class="card">
           <h3>Pro <span class="tag pro">LIFETIME</span></h3>
@@ -291,7 +292,7 @@
 <footer>
   <div class="wrap">
     <p>AI Context Guard — Secret Shield &amp; .cursorignore Sync · Publisher: Meriadol (meriadol83) · Contact: <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a></p>
-    <p><a href="https://open-vsx.org/extension/meriadol83/ai-context-guard" rel="noopener">Open VSX</a> · <a href="https://meriadol.gumroad.com/l/ai-context-guard-pro" rel="noopener">Gumroad (Pro)</a> · <a href="privacy.html">Privacy Notice</a> · <a href="support.html">Support</a></p>
+    <p><a href="https://github.com/meriadol83/meriadol83.github.io/releases/download/aiguard-v1.0.0/ai-context-guard-1.0.0.vsix" rel="noopener">Download .vsix</a> · <a href="https://github.com/meriadol83/meriadol83.github.io/releases/tag/aiguard-v1.0.0" rel="noopener">GitHub Release</a> · <a href="https://open-vsx.org/extension/meriadol83/ai-context-guard" rel="noopener">Open VSX</a> · <a href="https://meriadol.gumroad.com/l/ai-context-guard-pro" rel="noopener">Gumroad (Pro)</a> · <a href="privacy.html">Privacy Notice</a> · <a href="support.html">Support</a></p>
     <p>&copy; 2026 Meriadol. Cursor, Windsurf and VS Code are trademarks of their respective owners; AI Context Guard is not affiliated with them.</p>
   </div>
 </footer>
