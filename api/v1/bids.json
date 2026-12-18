@@ -2,7 +2,7 @@
   "api": "Korea Public Data API",
   "endpoint": "bid",
   "schema_version": "1.0",
-  "generated_at": "2026-12-18T07:10:29+09:00",
+  "generated_at": "2026-12-19T07:11:28+09:00",
   "timezone": "Asia/Seoul",
   "count": 9,
   "sources": "나라장터 g2b.go.kr (추정가격 1억 원 이하, 마감 전 소액입찰)",
@@ -28,40 +28,40 @@
       "posted_at": "2026-12-15",
       "deadline": "2026-12-21",
       "deadline_time": "10:00",
-      "days_left": 3,
+      "days_left": 2,
       "period_text": "2026-12-15 17:38 ~ 2026-12-21 10:00",
       "estimated_price_krw": 85400000,
       "estimated_price_text": "85,400,000원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01906795&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01906795&bidPbancOrd=000",
-      "verified_at": "2026-12-18"
+      "verified_at": "2026-12-19"
     },
     {
-      "id": "R26BK01907248-000",
+      "id": "R26BK01914862-000",
       "type": "bid",
       "source": "나라장터",
-      "title": "2027년 대기환경측정망 유지관리 용역",
-      "organization": "경기도 의정부시",
-      "agency": "경기도 의정부시",
-      "category": "기술용역",
+      "title": "포승산단 일원 LED 가로등기구 교체공사",
+      "organization": "경기도 평택시 안중출장소",
+      "agency": "경기도 평택시 안중출장소",
+      "category": "공사",
       "sectors": [
-        "기술용역"
+        "공사"
       ],
       "region": "경기",
       "region_group": "수도권",
-      "bid_no": "R26BK01907248-000",
-      "procurement_method": "적격심사제",
-      "status": "재공고",
-      "posted_at": "2026-12-15",
+      "bid_no": "R26BK01914862-000",
+      "procurement_method": "수의시담",
+      "status": "등록공고",
+      "posted_at": "2026-12-18",
       "deadline": "2026-12-21",
       "deadline_time": "10:00",
-      "days_left": 3,
-      "period_text": "2026-12-15 20:42 ~ 2026-12-21 10:00",
-      "estimated_price_krw": 47981818,
-      "estimated_price_text": "47,981,818원",
-      "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01907248&bidPbancOrd=000",
-      "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01907248&bidPbancOrd=000",
-      "verified_at": "2026-12-18"
+      "days_left": 2,
+      "period_text": "2026-12-18 17:56 ~ 2026-12-21 10:00",
+      "estimated_price_krw": 30998182,
+      "estimated_price_text": "30,998,182원",
+      "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01914862&bidPbancOrd=000",
+      "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01914862&bidPbancOrd=000",
+      "verified_at": "2026-12-19"
     },
     {
       "id": "R26BK01906988-000",
@@ -82,13 +82,13 @@
       "posted_at": "2026-12-15",
       "deadline": "2026-12-21",
       "deadline_time": "10:00",
-      "days_left": 3,
+      "days_left": 2,
       "period_text": "2026-12-15 18:59 ~ 2026-12-21 10:00",
       "estimated_price_krw": 80000000,
       "estimated_price_text": "80,000,000원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01906988&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01906988&bidPbancOrd=000",
-      "verified_at": "2026-12-18"
+      "verified_at": "2026-12-19"
     },
     {
       "id": "R26BK01906991-000",
@@ -109,40 +109,13 @@
       "posted_at": "2026-12-15",
       "deadline": "2026-12-21",
       "deadline_time": "10:00",
-      "days_left": 3,
+      "days_left": 2,
       "period_text": "2026-12-15 18:25 ~ 2026-12-21 10:00",
       "estimated_price_krw": 56383636,
       "estimated_price_text": "56,383,636원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01906991&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01906991&bidPbancOrd=000",
-      "verified_at": "2026-12-18"
-    },
-    {
-      "id": "R26BK01906961-000",
-      "type": "bid",
-      "source": "나라장터",
-      "title": "양주백석고 고교학점제 공간조성 전기공사",
-      "organization": "경기도교육청 경기도동두천양주교육지원청",
-      "agency": "경기도교육청 경기도동두천양주교육지원청",
-      "category": "공사",
-      "sectors": [
-        "공사"
-      ],
-      "region": "경기",
-      "region_group": "수도권",
-      "bid_no": "R26BK01906961-000",
-      "procurement_method": "소액수의견적",
-      "status": "등록공고",
-      "posted_at": "2026-12-15",
-      "deadline": "2026-12-21",
-      "deadline_time": "10:00",
-      "days_left": 3,
-      "period_text": "2026-12-15 18:16 ~ 2026-12-21 10:00",
-      "estimated_price_krw": 92196364,
-      "estimated_price_text": "92,196,364원",
-      "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01906961&bidPbancOrd=000",
-      "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01906961&bidPbancOrd=000",
-      "verified_at": "2026-12-18"
+      "verified_at": "2026-12-19"
     },
     {
       "id": "R26BK01909671-000",
@@ -163,13 +136,13 @@
       "posted_at": "2026-12-16",
       "deadline": "2026-12-22",
       "deadline_time": "11:00",
-      "days_left": 4,
+      "days_left": 3,
       "period_text": "2026-12-16 17:37 ~ 2026-12-22 11:00",
       "estimated_price_krw": 85357000,
       "estimated_price_text": "85,357,000원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01909671&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01909671&bidPbancOrd=000",
-      "verified_at": "2026-12-18"
+      "verified_at": "2026-12-19"
     },
     {
       "id": "R26BK01908759-000",
@@ -190,13 +163,13 @@
       "posted_at": "2026-12-16",
       "deadline": "2026-12-22",
       "deadline_time": "14:00",
-      "days_left": 4,
+      "days_left": 3,
       "period_text": "2026-12-16 17:49 ~ 2026-12-22 14:00",
       "estimated_price_krw": 90900000,
       "estimated_price_text": "90,900,000원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01908759&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01908759&bidPbancOrd=000",
-      "verified_at": "2026-12-18"
+      "verified_at": "2026-12-19"
     },
     {
       "id": "R26BK01912892-000",
@@ -217,13 +190,13 @@
       "posted_at": "2026-12-17",
       "deadline": "2026-12-23",
       "deadline_time": "10:00",
-      "days_left": 5,
+      "days_left": 4,
       "period_text": "2026-12-17 18:27 ~ 2026-12-23 10:00",
       "estimated_price_krw": 87272727,
       "estimated_price_text": "87,272,727원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01912892&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01912892&bidPbancOrd=000",
-      "verified_at": "2026-12-18"
+      "verified_at": "2026-12-19"
     },
     {
       "id": "R26BK01912636-000",
@@ -244,13 +217,40 @@
       "posted_at": "2026-12-17",
       "deadline": "2026-12-23",
       "deadline_time": "10:00",
-      "days_left": 5,
+      "days_left": 4,
       "period_text": "2026-12-17 17:58 ~ 2026-12-23 10:00",
       "estimated_price_krw": 65000000,
       "estimated_price_text": "65,000,000원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01912636&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01912636&bidPbancOrd=000",
-      "verified_at": "2026-12-18"
+      "verified_at": "2026-12-19"
+    },
+    {
+      "id": "R26BK01915337-000",
+      "type": "bid",
+      "source": "나라장터",
+      "title": "인천외고 해오름관 내진성능평가 및 구조설계 용역",
+      "organization": "인천광역시교육청 인천광역시북부교육지원청",
+      "agency": "인천광역시교육청 인천광역시북부교육지원청",
+      "category": "기술용역",
+      "sectors": [
+        "기술용역"
+      ],
+      "region": "인천",
+      "region_group": "수도권",
+      "bid_no": "R26BK01915337-000",
+      "procurement_method": "소액수의견적",
+      "status": "등록공고",
+      "posted_at": "2026-12-18",
+      "deadline": "2026-12-24",
+      "deadline_time": "10:00",
+      "days_left": 5,
+      "period_text": "2026-12-18 18:39 ~ 2026-12-24 10:00",
+      "estimated_price_krw": 28915455,
+      "estimated_price_text": "28,915,455원",
+      "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01915337&bidPbancOrd=000",
+      "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01915337&bidPbancOrd=000",
+      "verified_at": "2026-12-19"
     }
   ]
 }

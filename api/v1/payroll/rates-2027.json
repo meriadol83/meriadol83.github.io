@@ -3,7 +3,7 @@
   "dataset": "korean-payroll-rates",
   "year": 2027,
   "schema_version": "1.0",
-  "generated_at": "2026-12-18T07:10:29+09:00",
+  "generated_at": "2026-12-19T07:11:28+09:00",
   "timezone": "Asia/Seoul",
   "currency": "KRW",
   "basis": "소득세법·조세특례제한법·4대보험 요율 고시. 생활계산소(meriadol83.github.io) 계산 엔진과 동일한 상수.",
