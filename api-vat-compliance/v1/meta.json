@@ -1,0 +1,34 @@
+{
+ "name": "Global VAT & E-Invoicing Compliance API",
+ "version": "1.0.0",
+ "generated": "2026-12-18",
+ "ratesDataSource": "European Commission TEDB",
+ "ratesDataVersion": "2026-12-17",
+ "einvoicingChecked": "2026-12-18",
+ "coverage": {
+  "vatJurisdictions": 45,
+  "euMemberStates": 27,
+  "nonEuJurisdictions": 18,
+  "einvoicingMandateRecords": 28,
+  "checksumVerifiedCountries": [
+   "BE",
+   "DE",
+   "FI",
+   "FR",
+   "IT",
+   "NL",
+   "PL",
+   "PT",
+   "SE"
+  ]
+ },
+ "endpoints": {
+  "meta": "/v1/meta.json",
+  "vatRates": "/v1/vat-rates.json",
+  "vatIdFormats": "/v1/vat-id-formats.json",
+  "einvoicingMandates": "/v1/einvoicing-mandates.json",
+  "invoiceRequiredFields": "/v1/invoice-required-fields.json"
+ },
+ "license": "Data compiled from public official sources (European Commission TEDB, national tax administrations). Attribution appreciated.",
+ "disclaimer": "Informational data, not tax, legal or accounting advice."
+}

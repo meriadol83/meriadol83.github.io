@@ -1,0 +1,852 @@
+{
+ "updated": "2026-12-17",
+ "source": "European Commission Taxes in Europe Database (TEDB), via vatnode.dev open dataset (MIT)",
+ "sourceUrl": "https://vatnode.dev/vat-rates",
+ "count": 45,
+ "euCount": 27,
+ "disclaimer": "VAT rates change; confirm with the national tax administration before relying on them for a filing.",
+ "rates": [
+  {
+   "countryCode": "AD",
+   "vatPrefix": "AD",
+   "name": "Andorra",
+   "euMember": false,
+   "currency": "EUR",
+   "vatName": "Impost General Indirecte",
+   "vatAbbreviation": "IGI",
+   "standardRate": 4.5,
+   "reducedRates": [
+    1.0,
+    2.5
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "1 letter + 6 digits + 1 letter",
+   "vatIdPattern": "^[A-Z]\\d{6}[A-Z]$",
+   "checksum": null
+  },
+  {
+   "countryCode": "AL",
+   "vatPrefix": "AL",
+   "name": "Albania",
+   "euMember": false,
+   "currency": "ALL",
+   "vatName": "Tatimi mbi vlerën e shtuar",
+   "vatAbbreviation": "TVSH",
+   "standardRate": 20.0,
+   "reducedRates": [
+    6.0,
+    10.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "1 letter + 8 digits + 1 letter",
+   "vatIdPattern": "^[A-Z]\\d{8}[A-Z]$",
+   "checksum": null
+  },
+  {
+   "countryCode": "AT",
+   "vatPrefix": "AT",
+   "name": "Austria",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Umsatzsteuer",
+   "vatAbbreviation": "USt",
+   "standardRate": 20.0,
+   "reducedRates": [
+    10.0,
+    13.0,
+    19.0
+   ],
+   "superReducedRate": 4.9,
+   "parkingRate": null,
+   "vatIdFormat": "ATU + 8 digits",
+   "vatIdPattern": "^ATU\\d{8}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "BA",
+   "vatPrefix": "BA",
+   "name": "Bosnia and Herzegovina",
+   "euMember": false,
+   "currency": "BAM",
+   "vatName": "Porez na dodanu vrijednost",
+   "vatAbbreviation": "PDV",
+   "standardRate": 17.0,
+   "reducedRates": [],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "12 digits",
+   "vatIdPattern": "^\\d{12}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "BE",
+   "vatPrefix": "BE",
+   "name": "Belgium",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Belasting over de toegevoegde waarde",
+   "vatAbbreviation": "BTW",
+   "standardRate": 21.0,
+   "reducedRates": [
+    6.0,
+    12.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": 12.0,
+   "vatIdFormat": "BE + 0/1 + 9 digits",
+   "vatIdPattern": "^BE[01]\\d{9}$",
+   "checksum": "mod97"
+  },
+  {
+   "countryCode": "BG",
+   "vatPrefix": "BG",
+   "name": "Bulgaria",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Данък върху добавената стойност",
+   "vatAbbreviation": "ДДС",
+   "standardRate": 20.0,
+   "reducedRates": [
+    9.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "BG + 9–10 digits",
+   "vatIdPattern": "^BG\\d{9,10}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "CH",
+   "vatPrefix": "CH",
+   "name": "Switzerland",
+   "euMember": false,
+   "currency": "CHF",
+   "vatName": "Mehrwertsteuer",
+   "vatAbbreviation": "MWST",
+   "standardRate": 8.1,
+   "reducedRates": [
+    2.6,
+    3.8
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "CHE-NNN.NNN.NNN (+ MWST/TVA/IVA)",
+   "vatIdPattern": "^CHE-?\\d{3}\\.?\\d{3}\\.?\\d{3}[ ]?(MWST|TVA|IVA)?$",
+   "checksum": null
+  },
+  {
+   "countryCode": "CY",
+   "vatPrefix": "CY",
+   "name": "Cyprus",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Φόρος Προστιθέμενης Αξίας",
+   "vatAbbreviation": "ΦΠΑ",
+   "standardRate": 19.0,
+   "reducedRates": [
+    5.0,
+    9.0
+   ],
+   "superReducedRate": 3.0,
+   "parkingRate": 9.0,
+   "vatIdFormat": "CY + 8 digits + 1 letter",
+   "vatIdPattern": "^CY\\d{8}[A-Z]$",
+   "checksum": null
+  },
+  {
+   "countryCode": "CZ",
+   "vatPrefix": "CZ",
+   "name": "Czech Republic",
+   "euMember": true,
+   "currency": "CZK",
+   "vatName": "Daň z přidané hodnoty",
+   "vatAbbreviation": "DPH",
+   "standardRate": 21.0,
+   "reducedRates": [
+    12.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "CZ + 8–10 digits",
+   "vatIdPattern": "^CZ\\d{8,10}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "DE",
+   "vatPrefix": "DE",
+   "name": "Germany",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Mehrwertsteuer",
+   "vatAbbreviation": "MwSt",
+   "standardRate": 19.0,
+   "reducedRates": [
+    7.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "DE + 9 digits",
+   "vatIdPattern": "^DE\\d{9}$",
+   "checksum": "iso7064_mod11_10"
+  },
+  {
+   "countryCode": "DK",
+   "vatPrefix": "DK",
+   "name": "Denmark",
+   "euMember": true,
+   "currency": "DKK",
+   "vatName": "Moms",
+   "vatAbbreviation": "moms",
+   "standardRate": 25.0,
+   "reducedRates": [],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "DK + 8 digits",
+   "vatIdPattern": "^DK\\d{8}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "EE",
+   "vatPrefix": "EE",
+   "name": "Estonia",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Käibemaks",
+   "vatAbbreviation": "km",
+   "standardRate": 24.0,
+   "reducedRates": [
+    9.0,
+    13.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "EE + 9 digits",
+   "vatIdPattern": "^EE\\d{9}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "ES",
+   "vatPrefix": "ES",
+   "name": "Spain",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Impuesto sobre el Valor Añadido",
+   "vatAbbreviation": "IVA",
+   "standardRate": 21.0,
+   "reducedRates": [
+    10.0
+   ],
+   "superReducedRate": 4.0,
+   "parkingRate": null,
+   "vatIdFormat": "ES + letter + 7 digits + letter/digit, or ES + 8 digits + letter",
+   "vatIdPattern": "^ES([A-Z]\\d{7}[A-Z0-9]|\\d{8}[A-Z])$",
+   "checksum": null
+  },
+  {
+   "countryCode": "FI",
+   "vatPrefix": "FI",
+   "name": "Finland",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Arvonlisävero",
+   "vatAbbreviation": "ALV",
+   "standardRate": 25.5,
+   "reducedRates": [
+    10.0,
+    13.5
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "FI + 8 digits",
+   "vatIdPattern": "^FI\\d{8}$",
+   "checksum": "mod11_weighted"
+  },
+  {
+   "countryCode": "FR",
+   "vatPrefix": "FR",
+   "name": "France",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Taxe sur la valeur ajoutée",
+   "vatAbbreviation": "TVA",
+   "standardRate": 20.0,
+   "reducedRates": [
+    0.9,
+    1.05,
+    5.5,
+    8.5,
+    10.0,
+    13.0
+   ],
+   "superReducedRate": 2.1,
+   "parkingRate": null,
+   "vatIdFormat": "FR + 2 alphanumeric + 9 digits",
+   "vatIdPattern": "^FR[A-HJ-NP-Z0-9]{2}\\d{9}$",
+   "checksum": "mod97_key"
+  },
+  {
+   "countryCode": "GB",
+   "vatPrefix": "GB",
+   "name": "United Kingdom",
+   "euMember": false,
+   "currency": "GBP",
+   "vatName": "Value Added Tax",
+   "vatAbbreviation": "VAT",
+   "standardRate": 20.0,
+   "reducedRates": [
+    5.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "GB + 9 digits, 12 digits, or GD/HA + 3 digits",
+   "vatIdPattern": "^GB(\\d{9}|\\d{12}|GD\\d{3}|HA\\d{3})$",
+   "checksum": null
+  },
+  {
+   "countryCode": "GE",
+   "vatPrefix": "GE",
+   "name": "Georgia",
+   "euMember": false,
+   "currency": "GEL",
+   "vatName": "დამატებული ღირებულების გადასახადი",
+   "vatAbbreviation": "დღგ",
+   "standardRate": 18.0,
+   "reducedRates": [],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "9 digits",
+   "vatIdPattern": "^\\d{9}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "GR",
+   "vatPrefix": "EL",
+   "name": "Greece",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Φόρος Προστιθέμενης Αξίας",
+   "vatAbbreviation": "ΦΠΑ",
+   "standardRate": 24.0,
+   "reducedRates": [
+    6.0,
+    13.0,
+    17.0
+   ],
+   "superReducedRate": 4.0,
+   "parkingRate": 13.0,
+   "vatIdFormat": "EL + 9 digits",
+   "vatIdPattern": "^EL\\d{9}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "HR",
+   "vatPrefix": "HR",
+   "name": "Croatia",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Porez na dodanu vrijednost",
+   "vatAbbreviation": "PDV",
+   "standardRate": 25.0,
+   "reducedRates": [
+    5.0,
+    13.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "HR + 11 digits",
+   "vatIdPattern": "^HR\\d{11}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "HU",
+   "vatPrefix": "HU",
+   "name": "Hungary",
+   "euMember": true,
+   "currency": "HUF",
+   "vatName": "Általános forgalmi adó",
+   "vatAbbreviation": "ÁFA",
+   "standardRate": 27.0,
+   "reducedRates": [
+    5.0,
+    18.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "HU + 8 digits",
+   "vatIdPattern": "^HU\\d{8}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "IE",
+   "vatPrefix": "IE",
+   "name": "Ireland",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Value Added Tax",
+   "vatAbbreviation": "VAT",
+   "standardRate": 23.0,
+   "reducedRates": [
+    9.0,
+    13.5
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "IE + 7 digits + 1–2 letters, or IE + 1 digit + letter/+/* + 5 digits + 1 letter",
+   "vatIdPattern": "^IE\\d{7}[A-W][AH]?$|^IE\\d[A-Z+*]\\d{5}[A-W]$",
+   "checksum": null
+  },
+  {
+   "countryCode": "IS",
+   "vatPrefix": "IS",
+   "name": "Iceland",
+   "euMember": false,
+   "currency": "ISK",
+   "vatName": "Virðisaukaskattur",
+   "vatAbbreviation": "VSK",
+   "standardRate": 24.0,
+   "reducedRates": [
+    11.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "5–6 digits",
+   "vatIdPattern": "^\\d{5,6}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "IT",
+   "vatPrefix": "IT",
+   "name": "Italy",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Imposta sul valore aggiunto",
+   "vatAbbreviation": "IVA",
+   "standardRate": 22.0,
+   "reducedRates": [
+    5.0,
+    10.0
+   ],
+   "superReducedRate": 4.0,
+   "parkingRate": null,
+   "vatIdFormat": "IT + 11 digits",
+   "vatIdPattern": "^IT\\d{11}$",
+   "checksum": "luhn_variant"
+  },
+  {
+   "countryCode": "LI",
+   "vatPrefix": "LI",
+   "name": "Liechtenstein",
+   "euMember": false,
+   "currency": "CHF",
+   "vatName": "Mehrwertsteuer",
+   "vatAbbreviation": "MWST",
+   "standardRate": 8.1,
+   "reducedRates": [
+    2.6,
+    3.8
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "5 digits",
+   "vatIdPattern": "^\\d{5}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "LT",
+   "vatPrefix": "LT",
+   "name": "Lithuania",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Pridėtinės vertės mokestis",
+   "vatAbbreviation": "PVM",
+   "standardRate": 21.0,
+   "reducedRates": [
+    5.0,
+    12.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "LT + 9 or 12 digits",
+   "vatIdPattern": "^LT(\\d{9}|\\d{12})$",
+   "checksum": null
+  },
+  {
+   "countryCode": "LU",
+   "vatPrefix": "LU",
+   "name": "Luxembourg",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Taxe sur la valeur ajoutée",
+   "vatAbbreviation": "TVA",
+   "standardRate": 17.0,
+   "reducedRates": [
+    8.0,
+    14.0
+   ],
+   "superReducedRate": 3.0,
+   "parkingRate": 14.0,
+   "vatIdFormat": "LU + 8 digits",
+   "vatIdPattern": "^LU\\d{8}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "LV",
+   "vatPrefix": "LV",
+   "name": "Latvia",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Pievienotās vērtības nodoklis",
+   "vatAbbreviation": "PVN",
+   "standardRate": 21.0,
+   "reducedRates": [
+    5.0,
+    12.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "LV + 11 digits",
+   "vatIdPattern": "^LV\\d{11}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "MC",
+   "vatPrefix": "MC",
+   "name": "Monaco",
+   "euMember": false,
+   "currency": "EUR",
+   "vatName": "Taxe sur la valeur ajoutée",
+   "vatAbbreviation": "TVA",
+   "standardRate": 20.0,
+   "reducedRates": [
+    5.5,
+    10.0
+   ],
+   "superReducedRate": 2.1,
+   "parkingRate": null,
+   "vatIdFormat": "FR + 2 alphanumeric + 9 digits",
+   "vatIdPattern": "^FR[A-HJ-NP-Z0-9]{2}\\d{9}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "MD",
+   "vatPrefix": "MD",
+   "name": "Moldova",
+   "euMember": false,
+   "currency": "MDL",
+   "vatName": "Taxa pe valoarea adăugată",
+   "vatAbbreviation": "TVA",
+   "standardRate": 20.0,
+   "reducedRates": [
+    8.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "7 digits",
+   "vatIdPattern": "^\\d{7}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "ME",
+   "vatPrefix": "ME",
+   "name": "Montenegro",
+   "euMember": false,
+   "currency": "EUR",
+   "vatName": "Porez na dodatu vrijednost",
+   "vatAbbreviation": "PDV",
+   "standardRate": 21.0,
+   "reducedRates": [
+    7.0,
+    15.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "8 digits",
+   "vatIdPattern": "^\\d{8}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "MK",
+   "vatPrefix": "MK",
+   "name": "North Macedonia",
+   "euMember": false,
+   "currency": "MKD",
+   "vatName": "Данок на додадена вредност",
+   "vatAbbreviation": "ДДВ",
+   "standardRate": 18.0,
+   "reducedRates": [
+    5.0,
+    10.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "MK + 13 digits",
+   "vatIdPattern": "^MK\\d{13}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "MT",
+   "vatPrefix": "MT",
+   "name": "Malta",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Taxxa tal-Valur Miżjud",
+   "vatAbbreviation": "VAT",
+   "standardRate": 18.0,
+   "reducedRates": [
+    5.0,
+    7.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": 12.0,
+   "vatIdFormat": "MT + 8 digits",
+   "vatIdPattern": "^MT\\d{8}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "NL",
+   "vatPrefix": "NL",
+   "name": "Netherlands",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Belasting over de toegevoegde waarde",
+   "vatAbbreviation": "btw",
+   "standardRate": 21.0,
+   "reducedRates": [
+    9.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "NL + 9 digits + B + 2 digits",
+   "vatIdPattern": "^NL\\d{9}B\\d{2}$",
+   "checksum": "elfproef_mod11"
+  },
+  {
+   "countryCode": "NO",
+   "vatPrefix": "NO",
+   "name": "Norway",
+   "euMember": false,
+   "currency": "NOK",
+   "vatName": "Merverdiavgift",
+   "vatAbbreviation": "MVA",
+   "standardRate": 25.0,
+   "reducedRates": [
+    12.0,
+    15.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "9 digits + MVA",
+   "vatIdPattern": "^\\d{9}MVA$",
+   "checksum": null
+  },
+  {
+   "countryCode": "PL",
+   "vatPrefix": "PL",
+   "name": "Poland",
+   "euMember": true,
+   "currency": "PLN",
+   "vatName": "Podatek od towarów i usług",
+   "vatAbbreviation": "VAT",
+   "standardRate": 23.0,
+   "reducedRates": [
+    5.0,
+    8.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "PL + 10 digits",
+   "vatIdPattern": "^PL\\d{10}$",
+   "checksum": "mod11_weighted"
+  },
+  {
+   "countryCode": "PT",
+   "vatPrefix": "PT",
+   "name": "Portugal",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Imposto sobre o Valor Acrescentado",
+   "vatAbbreviation": "IVA",
+   "standardRate": 23.0,
+   "reducedRates": [
+    6.0,
+    13.0,
+    16.0,
+    22.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": 13.0,
+   "vatIdFormat": "PT + 9 digits",
+   "vatIdPattern": "^PT\\d{9}$",
+   "checksum": "mod11_weighted"
+  },
+  {
+   "countryCode": "RO",
+   "vatPrefix": "RO",
+   "name": "Romania",
+   "euMember": true,
+   "currency": "RON",
+   "vatName": "Taxa pe valoarea adăugată",
+   "vatAbbreviation": "TVA",
+   "standardRate": 21.0,
+   "reducedRates": [
+    11.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "RO + 2–10 digits",
+   "vatIdPattern": "^RO\\d{2,10}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "RS",
+   "vatPrefix": "RS",
+   "name": "Serbia",
+   "euMember": false,
+   "currency": "RSD",
+   "vatName": "Porez na dodatu vrednost",
+   "vatAbbreviation": "PDV",
+   "standardRate": 20.0,
+   "reducedRates": [
+    10.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "9 digits",
+   "vatIdPattern": "^\\d{9}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "SE",
+   "vatPrefix": "SE",
+   "name": "Sweden",
+   "euMember": true,
+   "currency": "SEK",
+   "vatName": "Mervärdesskatt",
+   "vatAbbreviation": "moms",
+   "standardRate": 25.0,
+   "reducedRates": [
+    6.0,
+    12.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "SE + 10 digits + 01",
+   "vatIdPattern": "^SE\\d{10}01$",
+   "checksum": "luhn"
+  },
+  {
+   "countryCode": "SI",
+   "vatPrefix": "SI",
+   "name": "Slovenia",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Davek na dodano vrednost",
+   "vatAbbreviation": "DDV",
+   "standardRate": 22.0,
+   "reducedRates": [
+    5.0,
+    9.5
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "SI + 8 digits",
+   "vatIdPattern": "^SI\\d{8}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "SK",
+   "vatPrefix": "SK",
+   "name": "Slovakia",
+   "euMember": true,
+   "currency": "EUR",
+   "vatName": "Daň z pridanej hodnoty",
+   "vatAbbreviation": "DPH",
+   "standardRate": 23.0,
+   "reducedRates": [
+    5.0,
+    19.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "SK + 10 digits",
+   "vatIdPattern": "^SK\\d{10}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "TR",
+   "vatPrefix": "TR",
+   "name": "Turkey",
+   "euMember": false,
+   "currency": "TRY",
+   "vatName": "Katma Değer Vergisi",
+   "vatAbbreviation": "KDV",
+   "standardRate": 20.0,
+   "reducedRates": [
+    1.0,
+    10.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "10 digits",
+   "vatIdPattern": "^\\d{10}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "UA",
+   "vatPrefix": "UA",
+   "name": "Ukraine",
+   "euMember": false,
+   "currency": "UAH",
+   "vatName": "Податок на додану вартість",
+   "vatAbbreviation": "ПДВ",
+   "standardRate": 20.0,
+   "reducedRates": [
+    7.0,
+    14.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "9 digits",
+   "vatIdPattern": "^\\d{9}$",
+   "checksum": null
+  },
+  {
+   "countryCode": "XI",
+   "vatPrefix": "XI",
+   "name": "Northern Ireland",
+   "euMember": false,
+   "currency": "GBP",
+   "vatName": "Value Added Tax",
+   "vatAbbreviation": "VAT",
+   "standardRate": 20.0,
+   "reducedRates": [
+    5.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "XI + 9 digits, 12 digits, or GD/HA + 3 digits",
+   "vatIdPattern": "^XI(\\d{9}|\\d{12}|(GD|HA)\\d{3})$",
+   "checksum": null
+  },
+  {
+   "countryCode": "XK",
+   "vatPrefix": "XK",
+   "name": "Kosovo",
+   "euMember": false,
+   "currency": "EUR",
+   "vatName": "Tatimi mbi Vlerën e Shtuar",
+   "vatAbbreviation": "TVSH",
+   "standardRate": 18.0,
+   "reducedRates": [
+    8.0
+   ],
+   "superReducedRate": null,
+   "parkingRate": null,
+   "vatIdFormat": "9 digits",
+   "vatIdPattern": "^\\d{9}$",
+   "checksum": null
+  }
+ ]
+}

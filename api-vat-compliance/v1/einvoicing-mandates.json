@@ -1,0 +1,652 @@
+{
+ "checked": "2026-12-18",
+ "scope": "EU-27 domestic B2B e-invoicing obligations, EU-wide ViDA rules, and the UK/Northern Ireland note. Each record states the first date that binds and the channel model. Mandates attach to businesses established in that country; selling into a country does not by itself put a foreign seller inside its issuing mandate.",
+ "disclaimer": "Informational data, not tax or legal advice. Mandates and dates change often; confirm your own obligations with the national tax administration or a qualified adviser.",
+ "sources": [
+  {
+   "name": "European Commission eInvoicing Country Factsheets",
+   "url": "https://ec.europa.eu/digital-building-blocks/sites/spaces/DIGITAL/pages/467108874/eInvoicing+Country+Factsheets+for+each+Member+State+and+other+countries"
+  },
+  {
+   "name": "Council Directive (EU) 2025/516 (VAT in the Digital Age, ViDA)",
+   "url": "https://eur-lex.europa.eu/eli/dir/2025/516/oj"
+  },
+  {
+   "name": "Zeppol EU e-invoicing mandates calendar (checked 27 Aug 2026; FR 10 Oct 2026; GR/ES 25 Nov 2026)",
+   "url": "https://zeppol.com/eu-e-invoicing-mandates/"
+  },
+  {
+   "name": "Vertara e-invoicing in Europe (2 Dec 2026)",
+   "url": "https://vertara.ai/insights/e-invoicing-europe-peppol/"
+  },
+  {
+   "name": "Ediverse EU e-invoicing mandates 2026 map (4 Dec 2026)",
+   "url": "https://www.ediverse.io/en/foundations/country-eu-mandates/"
+  },
+  {
+   "name": "Polish Ministry of Finance KSeF rollout portal (updated 29 May 2026)",
+   "url": "https://ksef.podatki.gov.pl/etapy-wdrozenia-ksef/"
+  }
+ ],
+ "euWide": {
+  "vida": {
+   "instrument": "Council Directive (EU) 2025/516 (VAT in the Digital Age package)",
+   "inForce": "2025-04-14",
+   "memberStateDomesticMandateFreedomFrom": "2025-04-14",
+   "crossBorderEuB2BStructuredEInvoiceFrom": "2030-07-01",
+   "digitalReportingDeadlineDays": 10,
+   "format": "EN 16931",
+   "notes": "From 1 July 2030, intra-EU cross-border B2B supplies need a structured e-invoice (EN 16931) and digital reporting within 10 days. Member states that ran real-time reporting systems on 1 Jan 2024 may align by 1 Jan 2035."
+  }
+ },
+ "count": 28,
+ "mandates": [
+  {
+   "code": "AT",
+   "name": "Austria",
+   "status": "no_mandate",
+   "b2bMandate": false,
+   "receivingFrom": null,
+   "issuingFrom": null,
+   "phases": [
+    {
+     "from": "2014-01-01",
+     "scope": "suppliers to the federal government must e-invoice"
+    },
+    {
+     "from": "2020-04-18",
+     "scope": "all public bodies accept EN 16931"
+    }
+   ],
+   "channelModel": "network",
+   "platform": "USP portal (ebInterface and UBL)",
+   "format": "ebInterface, UBL; Peppol for cross-border",
+   "peppolRoute": true,
+   "notes": "B2G only; no B2B mandate."
+  },
+  {
+   "code": "BE",
+   "name": "Belgium",
+   "status": "live",
+   "b2bMandate": true,
+   "receivingFrom": "2026-01-01",
+   "issuingFrom": "2026-01-01",
+   "phases": [
+    {
+     "from": "2026-01-01",
+     "scope": "all VAT-liable businesses established in Belgium (B2B)"
+    }
+   ],
+   "channelModel": "network",
+   "platform": "Peppol four-corner network (Hermes access point by FOD Financien)",
+   "format": "Peppol BIS Billing 3.0",
+   "peppolRoute": true,
+   "notes": "Peppol is the route, not just one option."
+  },
+  {
+   "code": "BG",
+   "name": "Bulgaria",
+   "status": "no_mandate",
+   "b2bMandate": false,
+   "receivingFrom": null,
+   "issuingFrom": null,
+   "phases": [
+    {
+     "from": "2026-01-01",
+     "scope": "SAF-T reporting phases in, largest enterprises first"
+    }
+   ],
+   "channelModel": "reporting",
+   "platform": "CAIS EPP for B2G; SAF-T reporting",
+   "format": "EN 16931 (UBL 2.1 or CII) for B2G",
+   "peppolRoute": false,
+   "notes": "No B2B e-invoicing mandate in law."
+  },
+  {
+   "code": "CY",
+   "name": "Cyprus",
+   "status": "no_mandate",
+   "b2bMandate": false,
+   "receivingFrom": null,
+   "issuingFrom": null,
+   "phases": [
+    {
+     "from": "2019-04-01",
+     "scope": "central government receives e-invoices; sub-central since Apr 2020"
+    }
+   ],
+   "channelModel": "network",
+   "platform": "Peppol BIS through the government gateway",
+   "format": "Peppol BIS Billing 3.0",
+   "peppolRoute": true,
+   "notes": "No B2B mandate."
+  },
+  {
+   "code": "CZ",
+   "name": "Czechia",
+   "status": "no_mandate",
+   "b2bMandate": false,
+   "receivingFrom": null,
+   "issuingFrom": null,
+   "phases": [
+    {
+     "from": "2016-10-01",
+     "scope": "public authorities accept EN 16931"
+    }
+   ],
+   "channelModel": "format_only",
+   "platform": "NEN platform",
+   "format": "UBL 2.1, ISDOC, EDIFACT",
+   "peppolRoute": false,
+   "notes": "No B2B mandate; Peppol is not the national route."
+  },
+  {
+   "code": "DE",
+   "name": "Germany",
+   "status": "receiving_live",
+   "b2bMandate": true,
+   "receivingFrom": "2025-01-01",
+   "issuingFrom": "2027-01-01",
+   "phases": [
+    {
+     "from": "2025-01-01",
+     "scope": "all German businesses must be able to receive e-invoices"
+    },
+    {
+     "from": "2027-01-01",
+     "scope": "issuing mandatory for businesses with turnover over EUR 800,000"
+    },
+    {
+     "from": "2028-01-01",
+     "scope": "issuing mandatory for all"
+    }
+   ],
+   "channelModel": "format_only",
+   "platform": "no central platform; email or any channel accepted",
+   "format": "XRechnung or ZUGFeRD 2.x / Factur-X on EN 16931",
+   "peppolRoute": true,
+   "notes": "Peppol is one permitted delivery route, not required."
+  },
+  {
+   "code": "DK",
+   "name": "Denmark",
+   "status": "no_mandate",
+   "b2bMandate": false,
+   "receivingFrom": null,
+   "issuingFrom": null,
+   "phases": [
+    {
+     "from": "2024-07-01",
+     "scope": "bookkeeping systems must be able to send and receive OIOUBL or Peppol BIS (companies)"
+    },
+    {
+     "from": "2026-01-01",
+     "scope": "personally owned businesses with turnover over DKK 300,000"
+    }
+   ],
+   "channelModel": "network",
+   "platform": "Peppol / OIOUBL",
+   "format": "OIOUBL, Peppol BIS",
+   "peppolRoute": true,
+   "notes": "Bookkeeping-system duty, not an invoice mandate."
+  },
+  {
+   "code": "EE",
+   "name": "Estonia",
+   "status": "no_mandate",
+   "b2bMandate": false,
+   "receivingFrom": null,
+   "issuingFrom": null,
+   "phases": [
+    {
+     "from": "2025-07-01",
+     "scope": "a registered buyer may demand an e-invoice (EN 16931)"
+    }
+   ],
+   "channelModel": "network",
+   "platform": "private operators and Peppol",
+   "format": "EN 16931",
+   "peppolRoute": true,
+   "notes": "Buyer's right, no mandate."
+  },
+  {
+   "code": "ES",
+   "name": "Spain",
+   "status": "enacted",
+   "b2bMandate": true,
+   "receivingFrom": "2027-10-06",
+   "issuingFrom": "2027-10-06",
+   "phases": [
+    {
+     "from": "2027-10-06",
+     "scope": "taxpayers with transaction volume over EUR 8 million"
+    },
+    {
+     "from": "2028-10-06",
+     "scope": "all remaining taxpayers"
+    }
+   ],
+   "channelModel": "approved_platforms",
+   "platform": "public solution plus certified private platforms (Real Decreto 238/2026; Orden HAC/1028/2026)",
+   "format": "Facturae / EN 16931",
+   "peppolRoute": false,
+   "notes": "Peppol BIS is accepted as a format between private platforms, but the platform must be certified in Spain. Veri*factu is a separate anti-fraud invoice-register system."
+  },
+  {
+   "code": "FI",
+   "name": "Finland",
+   "status": "no_mandate",
+   "b2bMandate": false,
+   "receivingFrom": null,
+   "issuingFrom": null,
+   "phases": [
+    {
+     "from": "2019-04-01",
+     "scope": "buyer with turnover over EUR 10,000 may demand an EN 16931 invoice (Act 241/2019)"
+    }
+   ],
+   "channelModel": "network",
+   "platform": "Peppol BIS, Finvoice 3.0, TEAPPSXML 3.0",
+   "format": "EN 16931",
+   "peppolRoute": true,
+   "notes": "No mandate, but a buyer's right."
+  },
+  {
+   "code": "FR",
+   "name": "France",
+   "status": "live",
+   "b2bMandate": true,
+   "receivingFrom": "2026-09-01",
+   "issuingFrom": "2026-09-01",
+   "phases": [
+    {
+     "from": "2026-09-01",
+     "scope": "all established businesses must be able to receive e-invoices; issuing mandatory for large and mid-sized enterprises"
+    },
+    {
+     "from": "2027-09-01",
+     "scope": "issuing mandatory for SMEs and micro-enterprises"
+    }
+   ],
+   "channelModel": "approved_platforms",
+   "platform": "PDP (approved private platforms) plus state e-invoicing directory and e-reporting",
+   "format": "UBL 2.1, UN/CEFACT CII, Factur-X (EN 16931)",
+   "peppolRoute": false,
+   "notes": "Peppol BIS alone is not a compliant route in France."
+  },
+  {
+   "code": "GR",
+   "name": "Greece",
+   "status": "phasing_in",
+   "b2bMandate": true,
+   "receivingFrom": "2026-03-02",
+   "issuingFrom": "2026-03-02",
+   "phases": [
+    {
+     "from": "2026-03-02",
+     "scope": "businesses with 2023 revenue over EUR 1 million"
+    },
+    {
+     "from": "2026-11-02",
+     "scope": "all remaining businesses (moved from 1 Oct 2026); transition until 31 Jan 2027, provider-only from 1 Feb 2027"
+    }
+   ],
+   "channelModel": "clearance",
+   "platform": "myDATA with accredited e-invoicing providers",
+   "format": "EN 16931 via myDATA providers",
+   "peppolRoute": false,
+   "notes": "Peppol is the B2G route only."
+  },
+  {
+   "code": "HR",
+   "name": "Croatia",
+   "status": "live",
+   "b2bMandate": true,
+   "receivingFrom": "2026-01-01",
+   "issuingFrom": "2026-01-01",
+   "phases": [
+    {
+     "from": "2026-01-01",
+     "scope": "VAT-registered taxpayers"
+    },
+    {
+     "from": "2027-01-01",
+     "scope": "other taxpayers (issuing)"
+    }
+   ],
+   "channelModel": "clearance",
+   "platform": "Fiscalisation 2.0 national AS4 network (own access points and AMS directory) plus fiscalisation report to the tax administration",
+   "format": "HR CIUS on EN 16931",
+   "peppolRoute": false,
+   "notes": "Modelled on Peppol architecture but a national network, not Peppol."
+  },
+  {
+   "code": "HU",
+   "name": "Hungary",
+   "status": "no_mandate",
+   "b2bMandate": false,
+   "receivingFrom": null,
+   "issuingFrom": null,
+   "phases": [
+    {
+     "from": "2018-07-01",
+     "scope": "real-time invoice data reporting (NAV Online Szamla); all transactions since 1 Jan 2021"
+    },
+    {
+     "from": "2025-07-01",
+     "scope": "energy suppliers must e-invoice non-private customers"
+    },
+    {
+     "from": "2026-01-01",
+     "scope": "water utilities must e-invoice non-private customers"
+    }
+   ],
+   "channelModel": "reporting",
+   "platform": "NAV Online Szamla",
+   "format": "XML aligned to EN 16931",
+   "peppolRoute": false,
+   "notes": "Reporting model, not a general B2B e-invoicing mandate."
+  },
+  {
+   "code": "IE",
+   "name": "Ireland",
+   "status": "announced",
+   "b2bMandate": true,
+   "receivingFrom": "2028-11-01",
+   "issuingFrom": "2028-11-01",
+   "phases": [
+    {
+     "from": "2028-11-01",
+     "scope": "large corporates"
+    },
+    {
+     "from": "2029-11-01",
+     "scope": "cross-border EU B2B"
+    },
+    {
+     "from": "2030-07-01",
+     "scope": "full ViDA rules"
+    }
+   ],
+   "channelModel": "network",
+   "platform": "Peppol",
+   "format": "Peppol BIS Billing 3.0 (EN 16931)",
+   "peppolRoute": true,
+   "notes": "Peppol-based approach announced by Revenue."
+  },
+  {
+   "code": "IT",
+   "name": "Italy",
+   "status": "live",
+   "b2bMandate": true,
+   "receivingFrom": "2019-01-01",
+   "issuingFrom": "2019-01-01",
+   "phases": [
+    {
+     "from": "2019-01-01",
+     "scope": "B2B e-invoices through SdI"
+    },
+    {
+     "from": "2024-01-01",
+     "scope": "all established businesses, including flat-rate taxpayers"
+    }
+   ],
+   "channelModel": "clearance",
+   "platform": "SdI (Sistema di Interscambio)",
+   "format": "FatturaPA (XML)",
+   "peppolRoute": false,
+   "notes": "Domestic invoices pass through the state clearance platform before the buyer receives them. Peppol access points cannot deliver into SdI."
+  },
+  {
+   "code": "LT",
+   "name": "Lithuania",
+   "status": "no_mandate",
+   "b2bMandate": false,
+   "receivingFrom": null,
+   "issuingFrom": null,
+   "phases": [
+    {
+     "from": "2017-07-01",
+     "scope": "B2G via SABIS"
+    }
+   ],
+   "channelModel": "network",
+   "platform": "SABIS (connected to Peppol)",
+   "format": "Peppol BIS / EN 16931",
+   "peppolRoute": true,
+   "notes": "No B2B mandate."
+  },
+  {
+   "code": "LU",
+   "name": "Luxembourg",
+   "status": "in_preparation",
+   "b2bMandate": false,
+   "receivingFrom": null,
+   "issuingFrom": null,
+   "phases": [
+    {
+     "from": "2028-01-01",
+     "scope": "Bill 8815 (Jul 2026) proposes receiving from 1 Jan 2028, issuing phased 2028 to 2029 over Peppol"
+    },
+    {
+     "from": "2023-03-18",
+     "scope": "B2G mandatory"
+    }
+   ],
+   "channelModel": "network",
+   "platform": "Peppol",
+   "format": "Peppol BIS Billing 3.0",
+   "peppolRoute": true,
+   "notes": "Bill in parliament; not yet law."
+  },
+  {
+   "code": "LV",
+   "name": "Latvia",
+   "status": "announced",
+   "b2bMandate": true,
+   "receivingFrom": "2028-01-01",
+   "issuingFrom": "2028-01-01",
+   "phases": [
+    {
+     "from": "2026-01-01",
+     "scope": "B2G transaction data reporting to the State Revenue Service"
+    },
+    {
+     "from": "2028-01-01",
+     "scope": "B2B e-invoicing (moved back from 2026); data to the tax authority within 5 working days"
+    }
+   ],
+   "channelModel": "network",
+   "platform": "national platform and Peppol",
+   "format": "Peppol BIS / EN 16931",
+   "peppolRoute": true,
+   "notes": "Free choice of channel, Peppol included."
+  },
+  {
+   "code": "MT",
+   "name": "Malta",
+   "status": "no_mandate",
+   "b2bMandate": false,
+   "receivingFrom": null,
+   "issuingFrom": null,
+   "phases": [
+    {
+     "from": "2019-01-01",
+     "scope": "public authorities accept EN 16931 above EU thresholds"
+    }
+   ],
+   "channelModel": "network",
+   "platform": "Peppol BIS Billing 3.0",
+   "format": "Peppol BIS Billing 3.0",
+   "peppolRoute": true,
+   "notes": "No B2B mandate."
+  },
+  {
+   "code": "NL",
+   "name": "Netherlands",
+   "status": "in_preparation",
+   "b2bMandate": false,
+   "receivingFrom": null,
+   "issuingFrom": null,
+   "phases": [
+    {
+     "from": "2030-01-01",
+     "scope": "cabinet-backed Peppol-based B2B mandate announced 10 Mar 2026, phased 2030 to 2032 (draft bill expected late 2026)"
+    }
+   ],
+   "channelModel": "network",
+   "platform": "Peppol (B2G mandatory for central government suppliers since 2017)",
+   "format": "Peppol BIS Billing 3.0",
+   "peppolRoute": true,
+   "notes": "No mandate in force yet."
+  },
+  {
+   "code": "PL",
+   "name": "Poland",
+   "status": "live",
+   "b2bMandate": true,
+   "receivingFrom": "2026-02-01",
+   "issuingFrom": "2026-02-01",
+   "phases": [
+    {
+     "from": "2026-02-01",
+     "scope": "taxpayers whose 2024 sales exceeded PLN 200 million (issuing); receiving mandatory for all businesses"
+    },
+    {
+     "from": "2026-04-01",
+     "scope": "all other entrepreneurs except those with monthly invoiced sales <= PLN 10,000 net of tax"
+    },
+    {
+     "from": "2027-01-01",
+     "scope": "smallest businesses (monthly invoiced sales <= PLN 10,000)"
+    }
+   ],
+   "channelModel": "clearance",
+   "platform": "KSeF (Krajowy System e-Faktur)",
+   "format": "FA(3) XML",
+   "peppolRoute": false,
+   "notes": "KSeF 2.0; separate national schema, no native Peppol interop."
+  },
+  {
+   "code": "PT",
+   "name": "Portugal",
+   "status": "no_mandate",
+   "b2bMandate": false,
+   "receivingFrom": null,
+   "issuingFrom": null,
+   "phases": [
+    {
+     "from": "2027-01-01",
+     "scope": "PDF invoices require a qualified electronic signature (postponed from 2026)"
+    }
+   ],
+   "channelModel": "reporting",
+   "platform": "B2G: CIUS-PT on EN 16931; monthly SAF-T (PT) reporting",
+   "format": "CIUS-PT (EN 16931) for B2G",
+   "peppolRoute": false,
+   "notes": "No B2B e-invoicing mandate; PDF signature requirement from 2027."
+  },
+  {
+   "code": "RO",
+   "name": "Romania",
+   "status": "live",
+   "b2bMandate": true,
+   "receivingFrom": "2024-01-01",
+   "issuingFrom": "2024-01-01",
+   "phases": [
+    {
+     "from": "2024-01-01",
+     "scope": "large taxpayers B2B"
+    },
+    {
+     "from": "2024-07-01",
+     "scope": "all B2B taxpayers"
+    },
+    {
+     "from": "2025-01-01",
+     "scope": "B2C reporting"
+    }
+   ],
+   "channelModel": "clearance",
+   "platform": "RO e-Factura (ANAF)",
+   "format": "RO_CIUS on EN 16931 (UBL)",
+   "peppolRoute": false,
+   "notes": "Invoices are submitted to ANAF through RO e-Factura."
+  },
+  {
+   "code": "SE",
+   "name": "Sweden",
+   "status": "no_mandate",
+   "b2bMandate": false,
+   "receivingFrom": null,
+   "issuingFrom": null,
+   "phases": [
+    {
+     "from": "2019-11-01",
+     "scope": "public bodies receive EN 16931"
+    },
+    {
+     "from": "2027-11-30",
+     "scope": "government inquiry to report on B2B e-invoicing"
+    }
+   ],
+   "channelModel": "network",
+   "platform": "Peppol",
+   "format": "Peppol BIS Billing 3.0",
+   "peppolRoute": true,
+   "notes": "No B2B mandate; Peppol used for public buyers."
+  },
+  {
+   "code": "SI",
+   "name": "Slovenia",
+   "status": "announced",
+   "b2bMandate": true,
+   "receivingFrom": "2028-01-01",
+   "issuingFrom": "2028-01-01",
+   "phases": [
+    {
+     "from": "2028-01-01",
+     "scope": "B2B e-invoicing under ZIERDED (adopted 23 Oct 2025)"
+    }
+   ],
+   "channelModel": "network",
+   "platform": "decentralised: e-SLOG, EN 16931 formats, Peppol or a free state app",
+   "format": "e-SLOG / EN 16931",
+   "peppolRoute": true,
+   "notes": "One of four accepted routes."
+  },
+  {
+   "code": "SK",
+   "name": "Slovakia",
+   "status": "enacted",
+   "b2bMandate": true,
+   "receivingFrom": "2027-01-01",
+   "issuingFrom": "2027-01-01",
+   "phases": [
+    {
+     "from": "2027-01-01",
+     "scope": "B2B e-invoicing via Peppol BIS 3 with real-time reporting (law passed 9 Dec 2025)"
+    }
+   ],
+   "channelModel": "network",
+   "platform": "Peppol BIS 3 (replacing IS EFA)",
+   "format": "Peppol BIS Billing 3.0 (EN 16931)",
+   "peppolRoute": true,
+   "notes": "Planned Peppol route with real-time reporting to the tax administration."
+  },
+  {
+   "code": "XI",
+   "name": "Northern Ireland",
+   "status": "no_mandate",
+   "b2bMandate": false,
+   "receivingFrom": null,
+   "issuingFrom": null,
+   "phases": [],
+   "channelModel": "none",
+   "platform": "XI VAT numbers are valid in EU goods trade until 31 Dec 2028",
+   "format": "n/a",
+   "peppolRoute": false,
+   "notes": "No B2B e-invoicing mandate; follows UK VAT rules."
+  }
+ ]
+}

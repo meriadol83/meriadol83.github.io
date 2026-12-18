@@ -1,0 +1,460 @@
+{
+ "checked": "2026-12-18",
+ "scope": "Core invoice content required across the EU: Council Directive 2006/112/EC Article 226 particulars, and the EN 16931-1 core business terms (BTs) that the e-invoicing syntaxes (UBL, CII, Factur-X, XRechnung, Peppol BIS) carry.",
+ "disclaimer": "Informational checklist, not tax or legal advice. National rules add fields (for example Leitweg-ID in XRechnung, buyer reference BT-10). Validate finished invoices against the relevant national ruleset.",
+ "sources": [
+  {
+   "name": "Council Directive 2006/112/EC, Article 226",
+   "url": "https://eur-lex.europa.eu/eli/dir/2006/112/oj"
+  },
+  {
+   "name": "EN 16931-1:2017+A1:2019 semantic data model (BT/BG)",
+   "url": "https://standards.cencenelec.eu/"
+  },
+  {
+   "name": "European Commission eInvoicing resources (EN 16931, Peppol BIS, country CIUS)",
+   "url": "https://ec.europa.eu/digital-building-blocks/sites/spaces/DIGITAL/pages/467108874/eInvoicing+Country+Factsheets+for+each+Member+State+and+other+countries"
+  }
+ ],
+ "invoiceTypeCodes": [
+  {
+   "code": "380",
+   "name": "Commercial invoice",
+   "note": "EN 16931 BT-3 default invoice type"
+  },
+  {
+   "code": "381",
+   "name": "Credit note",
+   "note": "must reference the original invoice number (BT-25) and date (BT-26)"
+  },
+  {
+   "code": "384",
+   "name": "Corrected invoice",
+   "note": "replacement of an earlier invoice"
+  },
+  {
+   "code": "389",
+   "name": "Self-billed invoice",
+   "note": "when the buyer issues the invoice on the supplier's behalf"
+  },
+  {
+   "code": "751",
+   "name": "Invoice information for accounting purposes",
+   "note": "not a tax invoice"
+  }
+ ],
+ "vatCategories": [
+  {
+   "code": "S",
+   "name": "Standard rate",
+   "note": "VAT rate in BT-119/BT-152"
+  },
+  {
+   "code": "Z",
+   "name": "Zero rated goods",
+   "note": "zero rate in the country"
+  },
+  {
+   "code": "E",
+   "name": "Exempt from tax",
+   "note": "exemption reason text required (BT-120)"
+  },
+  {
+   "code": "AE",
+   "name": "VAT Reverse Charge",
+   "note": "intra-EU B2B and domestic reverse charge; add the reverse charge legal mention (BT-120 / Art. 226(11a))"
+  },
+  {
+   "code": "O",
+   "name": "Services outside scope of tax",
+   "note": "outside the scope of VAT"
+  },
+  {
+   "code": "G",
+   "name": "Free export item, tax not charged",
+   "note": "export outside the EU"
+  },
+  {
+   "code": "K",
+   "name": "VAT exempt for EEA intra-community supply of goods and services",
+   "note": "rare; see EN 16931 code list"
+  },
+  {
+   "code": "L",
+   "name": "Canary Islands general indirect tax",
+   "note": "IGIC (ES)"
+  },
+  {
+   "code": "M",
+   "name": "Tax for production, services and importation in Ceuta and Melilla",
+   "note": "IPSI (ES)"
+  },
+  {
+   "code": "B",
+   "name": "Transferred VAT (tax) liability in Italy",
+   "note": "split payment, IT"
+  }
+ ],
+ "article226": [
+  {
+   "ref": "226(1)",
+   "name": "Invoice issue date",
+   "bt": "BT-2",
+   "required": "mandatory"
+  },
+  {
+   "ref": "226(2)",
+   "name": "Sequential invoice number identifying the invoice (and series)",
+   "bt": "BT-1",
+   "required": "mandatory",
+   "note": "unique per series; no gaps required"
+  },
+  {
+   "ref": "226(3)",
+   "name": "Seller VAT identification number (Art. 214)",
+   "bt": "BT-31",
+   "required": "conditional",
+   "note": "required where the seller is liable for VAT or is a VAT-registered customer issuing a self-billed invoice"
+  },
+  {
+   "ref": "226(4)",
+   "name": "Buyer VAT identification number",
+   "bt": "BT-48",
+   "required": "conditional",
+   "note": "required for reverse charge (Art. 196), intra-EU supplies (Art. 138) and acquisitions (Art. 42)"
+  },
+  {
+   "ref": "226(5)",
+   "name": "Seller name and address",
+   "bt": "BT-27, BT-37 to BT-40",
+   "required": "mandatory"
+  },
+  {
+   "ref": "226(6)",
+   "name": "Buyer name and address",
+   "bt": "BT-41, BT-50 to BT-53",
+   "required": "mandatory"
+  },
+  {
+   "ref": "226(7)",
+   "name": "Quantity and nature or extent of goods supplied / services rendered",
+   "bt": "BT-129, BT-130, BT-82",
+   "required": "mandatory"
+  },
+  {
+   "ref": "226(8)",
+   "name": "Date of supply or completion of services, or date of advance payment, if different from invoice date",
+   "bt": "BT-72, BT-73, BT-74",
+   "required": "conditional"
+  },
+  {
+   "ref": "226(9)",
+   "name": "Taxable amount per VAT rate or exemption, unit price excluding VAT, discounts and rebates not included in the unit price",
+   "bt": "BT-131, BT-146, BT-116, BT-147, BT-148",
+   "required": "mandatory"
+  },
+  {
+   "ref": "226(10)",
+   "name": "VAT rate applied",
+   "bt": "BT-119, BT-152",
+   "required": "conditional",
+   "note": "required for standard-rated lines/breakdowns"
+  },
+  {
+   "ref": "226(11)",
+   "name": "VAT amount payable",
+   "bt": "BT-110, BT-117",
+   "required": "conditional",
+   "note": "not stated when exempt; invoice total with VAT is BT-112"
+  },
+  {
+   "ref": "226(11a)",
+   "name": "Where the customer is liable for VAT: the mention 'Reverse charge' or reference to the applicable VAT Directive article",
+   "bt": "BT-120",
+   "required": "conditional",
+   "note": "category code AE; Art. 226(11a) and (11b)"
+  },
+  {
+   "ref": "226(12)",
+   "name": "Where a Member State uses the exemption at the invoice level: reference to the VAT Directive or national provision and the mention 'Exempt supply'",
+   "bt": "BT-120, BT-121",
+   "required": "conditional"
+  },
+  {
+   "ref": "226(13)",
+   "name": "For intra-Community supplies of goods: buyer VAT number and the mention 'Exempt intra-Community supply' or the Art. 138 reference",
+   "bt": "BT-48, BT-120",
+   "required": "conditional"
+  },
+  {
+   "ref": "226(14)",
+   "name": "Where a self-billing arrangement is used: the mention 'Self-billing' and the Art. 224 reference",
+   "bt": "BT-120",
+   "required": "conditional"
+  },
+  {
+   "ref": "226(15)",
+   "name": "Where the margin scheme (Art. 311 to 315) applies: the corresponding mention",
+   "bt": "BT-120",
+   "required": "conditional"
+  },
+  {
+   "ref": "226(16)",
+   "name": "Where the VAT amount is expressed in a currency other than the national currency: the ISO 4217 currency code",
+   "bt": "BT-6, BT-5",
+   "required": "conditional",
+   "note": "BT-5 invoice currency; BT-6 VAT accounting currency"
+  },
+  {
+   "ref": "Art. 226 note",
+   "name": "Reference to the original invoice for credit notes / corrective invoices",
+   "bt": "BT-25, BT-26",
+   "required": "conditional"
+  }
+ ],
+ "en16931Core": [
+  {
+   "bt": "BT-1",
+   "name": "Invoice number",
+   "cardinality": "1..1",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-2",
+   "name": "Invoice issue date",
+   "cardinality": "1..1",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-3",
+   "name": "Invoice type code",
+   "cardinality": "1..1",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-5",
+   "name": "Invoice currency code",
+   "cardinality": "1..1",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-6",
+   "name": "VAT accounting currency code",
+   "cardinality": "0..1",
+   "required": "conditional",
+   "note": "when VAT is accounted in a different currency"
+  },
+  {
+   "bt": "BT-9",
+   "name": "Payment due date",
+   "cardinality": "0..1",
+   "required": "conditional",
+   "note": "when payment terms are set by due date"
+  },
+  {
+   "bt": "BT-10",
+   "name": "Buyer reference",
+   "cardinality": "0..1",
+   "required": "conditional",
+   "note": "mandatory in XRechnung (Leitweg-ID) and in Peppol BIS"
+  },
+  {
+   "bt": "BT-20",
+   "name": "Payment terms",
+   "cardinality": "0..1",
+   "required": "conditional"
+  },
+  {
+   "bt": "BT-24",
+   "name": "Specification identifier",
+   "cardinality": "1..1",
+   "required": "mandatory",
+   "note": "identifies the rule set, e.g. urn:cen.eu:en16931:2017 or a CIUS identifier"
+  },
+  {
+   "bt": "BT-27",
+   "name": "Seller name",
+   "cardinality": "1..1",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-29",
+   "name": "Seller identifier",
+   "cardinality": "0..unbounded",
+   "required": "conditional"
+  },
+  {
+   "bt": "BT-31",
+   "name": "Seller VAT identifier",
+   "cardinality": "0..1",
+   "required": "conditional"
+  },
+  {
+   "bt": "BT-34",
+   "name": "Seller electronic address",
+   "cardinality": "0..1",
+   "required": "conditional",
+   "note": "mandatory in Peppol BIS Billing 3.0"
+  },
+  {
+   "bt": "BT-37",
+   "name": "Seller address line 1",
+   "cardinality": "0..1",
+   "required": "conditional"
+  },
+  {
+   "bt": "BT-40",
+   "name": "Seller country code",
+   "cardinality": "1..1",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-41",
+   "name": "Buyer name",
+   "cardinality": "1..1",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-44",
+   "name": "Buyer identifier",
+   "cardinality": "0..1",
+   "required": "conditional"
+  },
+  {
+   "bt": "BT-47",
+   "name": "Buyer legal registration identifier",
+   "cardinality": "0..1",
+   "required": "conditional"
+  },
+  {
+   "bt": "BT-48",
+   "name": "Buyer VAT identifier",
+   "cardinality": "0..1",
+   "required": "conditional",
+   "note": "required for reverse charge and intra-EU supplies"
+  },
+  {
+   "bt": "BT-49",
+   "name": "Buyer electronic address",
+   "cardinality": "0..1",
+   "required": "conditional",
+   "note": "mandatory in Peppol BIS Billing 3.0"
+  },
+  {
+   "bt": "BT-50",
+   "name": "Buyer address line 1",
+   "cardinality": "0..1",
+   "required": "conditional"
+  },
+  {
+   "bt": "BT-53",
+   "name": "Buyer country code",
+   "cardinality": "1..1",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-55",
+   "name": "Invoice line identifier",
+   "cardinality": "1..1 per line",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-82",
+   "name": "Invoice line item name",
+   "cardinality": "1..1 per line",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-129",
+   "name": "Invoiced quantity",
+   "cardinality": "1..1 per line",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-130",
+   "name": "Invoiced quantity unit of measure code",
+   "cardinality": "1..1 per line",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-131",
+   "name": "Invoice line net amount",
+   "cardinality": "1..1 per line",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-146",
+   "name": "Invoice line item net price",
+   "cardinality": "1..1 per line",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-151",
+   "name": "Invoice line VAT category code",
+   "cardinality": "1..1 per line",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-152",
+   "name": "Invoice line VAT rate",
+   "cardinality": "0..1 per line",
+   "required": "conditional",
+   "note": "required for standard-rated lines (category S)"
+  },
+  {
+   "bt": "BT-106",
+   "name": "Sum of invoice line net amount",
+   "cardinality": "1..1",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-109",
+   "name": "Invoice total amount without VAT",
+   "cardinality": "1..1",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-110",
+   "name": "Invoice total VAT amount",
+   "cardinality": "0..1",
+   "required": "conditional",
+   "note": "required when VAT applies"
+  },
+  {
+   "bt": "BT-112",
+   "name": "Invoice total amount with VAT",
+   "cardinality": "1..1",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-115",
+   "name": "Amount due for payment",
+   "cardinality": "1..1",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-116",
+   "name": "VAT breakdown: VAT category taxable amount",
+   "cardinality": "1..1 per breakdown",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-117",
+   "name": "VAT breakdown: VAT category tax amount",
+   "cardinality": "1..1 per breakdown",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-118",
+   "name": "VAT breakdown: VAT category code",
+   "cardinality": "1..1 per breakdown",
+   "required": "mandatory"
+  },
+  {
+   "bt": "BT-119",
+   "name": "VAT breakdown: VAT category rate",
+   "cardinality": "0..1 per breakdown",
+   "required": "conditional"
+  }
+ ]
+}
