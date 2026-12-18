@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Notice - AI Context Guard | Meriadol</title>
+<meta name="description" content="AI Context Guard scans files locally inside your editor. No telemetry, no analytics, no file uploads. The only network request is the optional Pro license verification with Gumroad.">
+<link rel="canonical" href="https://meriadol83.github.io/aiguard/privacy.html">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="images/icon.png" type="image/png">
+<style>
+  body{margin:0;background:#0e161b;color:#e8f0f4;font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",Roboto,Arial,sans-serif;word-break:keep-all}
+  .wrap{max-width:820px;margin:0 auto;padding:48px 22px 72px}
+  a{color:#7cffb2}
+  h1{font-size:28px;margin:0 0 6px}
+  h2{font-size:18px;margin:34px 0 8px}
+  .muted{color:#96a8b4;font-size:14px}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#0b1217;border:1px solid #2a3d49;padding:1px 5px;border-radius:5px}
+  ul{padding-left:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="./">← AI Context Guard</a></p>
+  <h1>Privacy Notice — AI Context Guard</h1>
+  <p class="muted">Effective date: 2026-12-18 · Publisher: Meriadol (meriadol83) · Contact: <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a></p>
+
+  <h2>1. Local-only scanning</h2>
+  <p>AI Context Guard is a VS Code / Open VSX editor extension. All scanning, masking and ignore-file generation happen locally inside your editor. Your source code, <code>.env</code> files, secrets and workspace paths are <b>never uploaded</b>, transmitted or shared with the publisher or any third party.</p>
+
+  <h2>2. No telemetry or analytics</h2>
+  <ul>
+    <li>No usage analytics, crash reporting, advertising identifiers or telemetry.</li>
+    <li>No accounts or sign-ins.</li>
+    <li>The extension makes no network requests during normal use.</li>
+  </ul>
+
+  <h2>3. Optional Pro license verification (Gumroad)</h2>
+  <p>If you choose to activate a Pro license, the extension sends your license key and our Gumroad product ID over HTTPS to Gumroad's License Verification API (<code>https://api.gumroad.com/v2/licenses/verify</code>) to confirm the purchase. Gumroad's handling of that request is governed by Gumroad's own privacy policy. The extension receives only the verification result (valid/invalid, purchaser email, product name, refund status).</p>
+  <ul>
+    <li>The license key is stored in your editor's secure SecretStorage (OS keychain where available).</li>
+    <li>Only a SHA-256 hash prefix of the key plus verification status/email/check time are cached in the editor's global storage.</li>
+    <li>Re-verification happens at most every 7 days; a previously verified license keeps working offline for up to 14 days.</li>
+    <li>Use <b>AI Context Guard: Deactivate Pro License</b> to remove the stored key.</li>
+  </ul>
+
+  <h2>4. What the extension stores locally</h2>
+  <ul>
+    <li>Settings you set in VS Code (allowlist regexes, minimum secret length, ignore targets, etc.).</li>
+    <li>Files you ask it to create: managed blocks in <code>.cursorignore</code>, <code>.windsurfignore</code>, <code>.aiexclude</code>; <code>.env.example</code>; optional reports under <code>.aiguard/reports/</code>.</li>
+    <li>Pro license cache described above.</li>
+  </ul>
+
+  <h2>5. Masked previews only</h2>
+  <p>Diagnostics, reports, tree view entries and clipboard output contain masked previews (first 3 and last 2 characters) or <code>[REDACTED]</code> markers — never the full secret value. <code>aiguard:ignore</code> comments let you suppress specific findings.</p>
+
+  <h2>6. Children</h2>
+  <p>The extension is a developer tool and is not directed at children. It collects no personal data from any user.</p>
+
+  <h2>7. Changes</h2>
+  <p>Any material change to this notice will be published on this page with a new effective date.</p>
+</div>
+</body>
+</html>

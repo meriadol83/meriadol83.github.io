@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support - AI Context Guard | Meriadol</title>
+<meta name="description" content="Support, FAQ and license troubleshooting for AI Context Guard (Open VSX extension). Contact meriadol83@gmail.com.">
+<link rel="canonical" href="https://meriadol83.github.io/aiguard/support.html">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="images/icon.png" type="image/png">
+<style>
+  body{margin:0;background:#0e161b;color:#e8f0f4;font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",Roboto,Arial,sans-serif;word-break:keep-all}
+  .wrap{max-width:820px;margin:0 auto;padding:48px 22px 72px}
+  a{color:#7cffb2}
+  h1{font-size:28px;margin:0 0 6px}
+  h2{font-size:18px;margin:32px 0 8px}
+  .muted{color:#96a8b4;font-size:14px}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#0b1217;border:1px solid #2a3d49;padding:1px 5px;border-radius:5px}
+  ul,ol{padding-left:20px}
+  li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="./">← AI Context Guard</a></p>
+  <h1>Support — AI Context Guard</h1>
+  <p class="muted">Publisher: Meriadol · Email: <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a> (replies within 2 business days)</p>
+
+  <h2>Install</h2>
+  <ol>
+    <li>In Cursor, Windsurf, VSCodium or VS Code, open Extensions and search for <b>AI Context Guard</b> (identifier <code>meriadol83.ai-context-guard</code>), or download it from <a href="https://open-vsx.org/extension/meriadol83/ai-context-guard" rel="noopener">Open VSX</a>.</li>
+    <li>You can also install a downloaded <code>.vsix</code> with <code>code --install-extension ai-context-guard-1.0.0.vsix</code>.</li>
+  </ol>
+
+  <h2>Common questions</h2>
+  <ul>
+    <li><b>Why doesn't the AI editor already ignore <code>.env</code>?</b> Cursor reads <code>.cursorignore</code>, Windsurf reads <code>.windsurfignore</code>, Gemini Code Assist reads <code>.aiexclude</code>. They do not always share rules with <code>.gitignore</code>. Run <b>AI Context Guard: Sync AI Ignore Files</b> to write all of them.</li>
+    <li><b>Will my own rules in <code>.cursorignore</code> be overwritten?</b> No. The extension only maintains the block between <code># &gt;&gt;&gt; ai-context-guard:managed &gt;&gt;&gt;</code> and <code># &lt;&lt;&lt; ai-context-guard:managed &lt;&lt;&lt;</code>. Lines outside it are never touched, and pinned paths inside the block are preserved.</li>
+    <li><b>How do I hide a false positive?</b> Add <code># aiguard:ignore</code> to the end of the line (use <code>//</code> in JS/TS), add <code>aiguard:ignore-file</code> near the top of the file, or set <code>aiContextGuard.allowlistPatterns</code> to a regex.</li>
+    <li><b>Where is my Pro license key?</b> Gumroad emails it with your receipt and keeps it in your Gumroad Library under the purchase. Paste it into <b>AI Context Guard: Activate Pro License…</b>.</li>
+    <li><b>Does Pro work offline?</b> Yes. After a successful verification the license is cached and kept for up to 14 days without network access; it re-checks with Gumroad about every 7 days.</li>
+    <li><b>I reinstalled my editor / new PC.</b> Activate the same license key again on the new editor. If Gumroad rejects it, email us with your Gumroad receipt email.</li>
+    <li><b>Refunds.</b> Gumroad processes payments. Email <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a> within 14 days of purchase and we will issue a refund through Gumroad.</li>
+  </ul>
+
+  <h2>Report an issue or request a rule</h2>
+  <p>Send the rule id (e.g. <code>openai-key</code>), what you expected and the editor you use. <b>Never send a real secret or a real <code>.env</code> file</b> — masked previews are enough.</p>
+
+  <h2>Links</h2>
+  <p><a href="https://open-vsx.org/extension/meriadol83/ai-context-guard" rel="noopener">Open VSX listing</a> · <a href="https://meriadol.gumroad.com/l/ai-context-guard-pro" rel="noopener">Gumroad (Pro license)</a> · <a href="privacy.html">Privacy Notice</a></p>
+</div>
+</body>
+</html>
