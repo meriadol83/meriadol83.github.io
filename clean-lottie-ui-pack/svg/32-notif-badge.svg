@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Notification Badge">
+  <path d="M16.35 9.21 C16.35 6.63 14.25 4.53 11.67 4.53 C9.09 4.53 6.99 6.63 6.99 9.21 C6.99 14.67 4.65 16.23 4.65 16.23 L18.69 16.23 C18.69 16.23 16.35 14.67 16.35 9.21" fill="none"/>
+  <path d="M13.02 19.35 C12.74 19.83 12.23 20.13 11.67 20.13 C11.11 20.13 10.6 19.83 10.32 19.35" fill="none"/>
+  <circle cx="18.8" cy="5.2" r="1.6" fill="none" stroke-width="3.2"/>
+</svg>

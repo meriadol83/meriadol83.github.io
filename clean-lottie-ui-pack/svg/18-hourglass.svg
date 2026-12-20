@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Hourglass Flip">
+  <path d="M6 3 L18 3" fill="none"/>
+  <path d="M6 21 L18 21" fill="none"/>
+  <path d="M7 3 L7 6.2 C7 9.2 10 10.5 12 12 C14 13.5 17 14.8 17 18 L17 21" fill="none"/>
+  <path d="M17 3 L17 6.2 C17 9.2 14 10.5 12 12 C10 13.5 7 14.8 7 18 L7 21" fill="none"/>
+</svg>

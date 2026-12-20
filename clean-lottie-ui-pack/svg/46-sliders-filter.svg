@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Filter Sliders">
+  <path d="M3 6.4 L21 6.4" fill="none"/>
+  <path d="M3 12 L21 12" fill="none"/>
+  <path d="M3 17.6 L21 17.6" fill="none"/>
+  <circle cx="8" cy="6.4" r="2" fill="none"/>
+  <circle cx="15.5" cy="12" r="2" fill="none"/>
+  <circle cx="9.5" cy="17.6" r="2" fill="none"/>
+</svg>

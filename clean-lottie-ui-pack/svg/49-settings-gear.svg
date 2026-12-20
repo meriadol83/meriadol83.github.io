@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Settings Gear">
+  <path d="M12 5.8 C15.42 5.8 18.2 8.58 18.2 12 C18.2 15.42 15.42 18.2 12 18.2 C8.58 18.2 5.8 15.42 5.8 12 C5.8 8.58 8.58 5.8 12 5.8 Z" fill="none"/>
+  <path d="M12 9.3 C13.49 9.3 14.7 10.51 14.7 12 C14.7 13.49 13.49 14.7 12 14.7 C10.51 14.7 9.3 13.49 9.3 12 C9.3 10.51 10.51 9.3 12 9.3 Z" fill="none"/>
+  <path d="M17.9 12 L20.5 12" fill="none" stroke-width="2.4"/>
+  <path d="M16.17 16.17 L18.01 18.01" fill="none" stroke-width="2.4"/>
+  <path d="M12 17.9 L12 20.5" fill="none" stroke-width="2.4"/>
+  <path d="M7.83 16.17 L5.99 18.01" fill="none" stroke-width="2.4"/>
+  <path d="M6.1 12 L3.5 12" fill="none" stroke-width="2.4"/>
+  <path d="M7.83 7.83 L5.99 5.99" fill="none" stroke-width="2.4"/>
+  <path d="M12 6.1 L12 3.5" fill="none" stroke-width="2.4"/>
+  <path d="M16.17 7.83 L18.01 5.99" fill="none" stroke-width="2.4"/>
+</svg>

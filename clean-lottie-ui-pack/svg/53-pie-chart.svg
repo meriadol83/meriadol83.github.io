@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Pie Chart Sweep">
+  <path d="M12 3.4 C16.75 3.4 20.6 7.25 20.6 12 C20.6 16.75 16.75 20.6 12 20.6 C7.25 20.6 3.4 16.75 3.4 12 C3.4 7.25 7.25 3.4 12 3.4 Z" fill="none"/>
+  <path d="M12 7.8 C14.32 7.8 16.2 9.68 16.2 12 C16.2 14.32 14.32 16.2 12 16.2 C9.68 16.2 7.8 14.32 7.8 12 C7.8 9.68 9.68 7.8 12 7.8 Z" fill="none"/>
+  <path d="M12 7.8 L12 3.4" fill="none"/>
+  <path d="M15.64 14.1 L19.45 16.3" fill="none"/>
+  <path d="M8.36 14.1 L4.55 16.3" fill="none"/>
+  <path d="M12 3.4 C15.07 3.4 17.91 5.04 19.45 7.7 C20.98 10.36 20.98 13.64 19.45 16.3" fill="none" stroke-width="2.6"/>
+</svg>

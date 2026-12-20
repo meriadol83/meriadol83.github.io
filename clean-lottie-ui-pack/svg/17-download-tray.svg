@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Download Tray">
+  <path d="M4 15.8 L4 18.8 C4 19.74 4.76 20.5 5.7 20.5 L18.3 20.5 C19.24 20.5 20 19.74 20 18.8 L20 15.8" fill="none"/>
+  <path d="M12 3.6 L12 14.6" fill="none" stroke-width="2"/>
+  <path d="M7.9 10.8 L12 14.9 L16.1 10.8" fill="none" stroke-width="2"/>
+</svg>

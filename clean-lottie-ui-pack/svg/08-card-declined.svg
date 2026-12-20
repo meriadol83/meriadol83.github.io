@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Card Declined">
+  <rect x="2.5" y="5.5" width="15" height="10.5" rx="2.2" fill="none"/>
+  <path d="M2.5 9 L17.5 9" fill="none"/>
+  <path d="M4.8 12.5 L8.5 12.5" fill="none"/>
+  <path d="M18.8 14.3 C20.73 14.3 22.3 15.87 22.3 17.8 C22.3 19.73 20.73 21.3 18.8 21.3 C16.87 21.3 15.3 19.73 15.3 17.8 C15.3 15.87 16.87 14.3 18.8 14.3 Z" fill="none"/>
+  <path d="M17.6 16.6 L20 19" fill="none" stroke-width="2"/>
+  <path d="M20 16.6 L17.6 19" fill="none" stroke-width="2"/>
+</svg>
