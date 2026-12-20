@@ -1,0 +1,1707 @@
+{
+  "name": "Miren_ThreeJS_R3F_Production_Shaders_v1.0",
+  "title": "Miren Three.js & R3F Production Shaders Pack",
+  "version": "1.0.0",
+  "date": "2026-12-20",
+  "author": "Miren Studio (Dogyun Kim)",
+  "license": "MIT (commercial use permitted)",
+  "count": 24,
+  "categories": [
+    "Materials & Surface",
+    "Post-Processing",
+    "Procedural & Energy",
+    "Vertex & Scene"
+  ],
+  "shaders": [
+    {
+      "num": 1,
+      "id": "hologram",
+      "name": "Hologram Scanline",
+      "category": "Materials & Surface",
+      "kind": "surface",
+      "description": "Sci-fi hologram projection: Fresnel rim glow, animated scanlines, a travelling light sweep and subtle flicker. Transparent material — drop it on any mesh to turn it into a hologram.",
+      "tags": [
+        "hologram",
+        "scanline",
+        "fresnel",
+        "sci-fi",
+        "projection",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "sphere",
+      "files": {
+        "vert": "shaders/01_hologram/hologram.vert",
+        "frag": "shaders/01_hologram/hologram.frag",
+        "preset": "shaders/01_hologram/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#22d3ee",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#a855f7",
+          "min": null,
+          "max": null
+        },
+        "uColorC": {
+          "type": "color",
+          "default": "#050816",
+          "min": null,
+          "max": null
+        },
+        "uScanline": {
+          "type": "float",
+          "default": 140.0,
+          "min": 20.0,
+          "max": 400.0
+        },
+        "uRimPower": {
+          "type": "float",
+          "default": 2.2,
+          "min": 0.5,
+          "max": 6.0
+        },
+        "uFlicker": {
+          "type": "float",
+          "default": 0.35,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "uSweep": {
+          "type": "float",
+          "default": 0.55,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "uSpeed": {
+          "type": "float",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 3.0
+        }
+      },
+      "presets": [
+        "Cyan Violet",
+        "Matrix Green",
+        "Amber Terminal"
+      ],
+      "preview": "previews/01_hologram.png"
+    },
+    {
+      "num": 2,
+      "id": "liquid-chrome",
+      "name": "Liquid Chrome",
+      "category": "Materials & Surface",
+      "kind": "surface",
+      "description": "Liquid metal / chrome material with procedural environment reflections, rippling normals and two analytic specular lobes. No HDR environment map required.",
+      "tags": [
+        "chrome",
+        "metal",
+        "liquid",
+        "iridescent",
+        "reflect",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "torusKnot",
+      "files": {
+        "vert": "shaders/02_liquid-chrome/liquid-chrome.vert",
+        "frag": "shaders/02_liquid-chrome/liquid-chrome.frag",
+        "preset": "shaders/02_liquid-chrome/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#dbeafe",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#6366f1",
+          "min": null,
+          "max": null
+        },
+        "uColorC": {
+          "type": "color",
+          "default": "#0f172a",
+          "min": null,
+          "max": null
+        },
+        "uWobble": {
+          "type": "float",
+          "default": 0.1,
+          "min": 0.0,
+          "max": 0.6
+        },
+        "uSpeed": {
+          "type": "float",
+          "default": 0.6,
+          "min": 0.0,
+          "max": 2.0
+        },
+        "uSpec": {
+          "type": "float",
+          "default": 1.4,
+          "min": 0.0,
+          "max": 3.0
+        },
+        "uMetal": {
+          "type": "float",
+          "default": 1.0,
+          "min": 0.2,
+          "max": 1.6
+        }
+      },
+      "presets": [
+        "Silver Indigo",
+        "Rose Gold",
+        "Emerald Alloy"
+      ],
+      "preview": "previews/02_liquid-chrome.png"
+    },
+    {
+      "num": 3,
+      "id": "energy-shield",
+      "name": "Fresnel Energy Shield",
+      "category": "Procedural & Energy",
+      "kind": "surface",
+      "description": "Hex-tiled force-field shield with Fresnel edge glow, per-cell energy pulses and a travelling impact ring. Transparent additive-friendly material.",
+      "tags": [
+        "shield",
+        "hex",
+        "fresnel",
+        "energy",
+        "sci-fi",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "icosahedron",
+      "files": {
+        "vert": "shaders/03_energy-shield/energy-shield.vert",
+        "frag": "shaders/03_energy-shield/energy-shield.frag",
+        "preset": "shaders/03_energy-shield/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#38bdf8",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#8b5cf6",
+          "min": null,
+          "max": null
+        },
+        "uColorC": {
+          "type": "color",
+          "default": "#0b1020",
+          "min": null,
+          "max": null
+        },
+        "uHexScale": {
+          "type": "float",
+          "default": 7.0,
+          "min": 2.0,
+          "max": 16.0
+        },
+        "uRimPower": {
+          "type": "float",
+          "default": 2.0,
+          "min": 0.5,
+          "max": 6.0
+        },
+        "uPulse": {
+          "type": "float",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 2.0
+        },
+        "uSpeed": {
+          "type": "float",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 3.0
+        }
+      },
+      "presets": [
+        "Cryo Blue",
+        "Toxic Green",
+        "Magma Shield"
+      ],
+      "preview": "previews/03_energy-shield.png"
+    },
+    {
+      "num": 4,
+      "id": "noise-dissolve",
+      "name": "Noise Dissolve",
+      "category": "Procedural & Energy",
+      "kind": "surface",
+      "description": "FBM noise erosion dissolve with a glowing ember edge and hot core — for spawn/despawn transitions, burn-away reveals and disintegration effects. Animate uProgress from 0 to 1.",
+      "tags": [
+        "dissolve",
+        "erosion",
+        "noise",
+        "burn",
+        "transition",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "torusKnot",
+      "files": {
+        "vert": "shaders/04_noise-dissolve/noise-dissolve.vert",
+        "frag": "shaders/04_noise-dissolve/noise-dissolve.frag",
+        "preset": "shaders/04_noise-dissolve/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#a78bfa",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#f97316",
+          "min": null,
+          "max": null
+        },
+        "uColorC": {
+          "type": "color",
+          "default": "#fde68a",
+          "min": null,
+          "max": null
+        },
+        "uProgress": {
+          "type": "float",
+          "default": 0.38,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "uNoiseScale": {
+          "type": "float",
+          "default": 2.3,
+          "min": 0.4,
+          "max": 6.0
+        },
+        "uEdge": {
+          "type": "float",
+          "default": 0.09,
+          "min": 0.01,
+          "max": 0.4
+        },
+        "uSpeed": {
+          "type": "float",
+          "default": 0.25,
+          "min": 0.0,
+          "max": 2.0
+        }
+      },
+      "presets": [
+        "Violet Ember",
+        "Ice Dissolve",
+        "Toxic Burn"
+      ],
+      "preview": "previews/04_noise-dissolve.png"
+    },
+    {
+      "num": 5,
+      "id": "toon-cel",
+      "name": "Toon / Cel Shading",
+      "category": "Materials & Surface",
+      "kind": "surface",
+      "description": "Band-limited cel shading with anti-aliased light steps, a hard rim-light band and a crisp stylised specular highlight. Controllable band count for anime, comic and game looks.",
+      "tags": [
+        "toon",
+        "cel",
+        "cartoon",
+        "stylized",
+        "shading",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "sphere",
+      "files": {
+        "vert": "shaders/05_toon-cel/toon-cel.vert",
+        "frag": "shaders/05_toon-cel/toon-cel.frag",
+        "preset": "shaders/05_toon-cel/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#ff7a59",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#3b1d5e",
+          "min": null,
+          "max": null
+        },
+        "uColorC": {
+          "type": "color",
+          "default": "#fff3c4",
+          "min": null,
+          "max": null
+        },
+        "uBands": {
+          "type": "float",
+          "default": 4.0,
+          "min": 2.0,
+          "max": 8.0
+        },
+        "uRim": {
+          "type": "float",
+          "default": 0.55,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "uSpec": {
+          "type": "float",
+          "default": 0.6,
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      "presets": [
+        "Sunset Pop",
+        "Anime Sky",
+        "Mint Tea"
+      ],
+      "preview": "previews/05_toon-cel.png"
+    },
+    {
+      "num": 6,
+      "id": "glass-refraction",
+      "name": "Glassmorphism Refraction",
+      "category": "Materials & Surface",
+      "kind": "surface",
+      "description": "Fake refractive glass orb with chromatic dispersion, frosted roughness and Fresnel highlight. The shader renders its own soft gradient backdrop for the refraction sample, so the glass reads clearly on any scene.",
+      "tags": [
+        "glass",
+        "glassmorphism",
+        "refraction",
+        "frosted",
+        "dispersion",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "sphere",
+      "files": {
+        "vert": "shaders/06_glass-refraction/glass-refraction.vert",
+        "frag": "shaders/06_glass-refraction/glass-refraction.frag",
+        "preset": "shaders/06_glass-refraction/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#a5f3fc",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#c4b5fd",
+          "min": null,
+          "max": null
+        },
+        "uColorC": {
+          "type": "color",
+          "default": "#ffffff",
+          "min": null,
+          "max": null
+        },
+        "uRefract": {
+          "type": "float",
+          "default": 0.35,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "uDispersion": {
+          "type": "float",
+          "default": 0.08,
+          "min": 0.0,
+          "max": 0.4
+        },
+        "uRoughness": {
+          "type": "float",
+          "default": 0.12,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "uSpec": {
+          "type": "float",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 3.0
+        }
+      },
+      "presets": [
+        "Ice Glass",
+        "Rose Glass",
+        "Forest Glass"
+      ],
+      "preview": "previews/06_glass-refraction.png"
+    },
+    {
+      "num": 7,
+      "id": "iridescent-foil",
+      "name": "Iridescent Foil",
+      "category": "Materials & Surface",
+      "kind": "surface",
+      "description": "Thin-film interference iridescence — a view-dependent rainbow sheen like holographic foil or oil on water, with procedural micro-noise and a sharp metallic specular.",
+      "tags": [
+        "iridescent",
+        "thin-film",
+        "holographic",
+        "oil-slick",
+        "foil",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "sphere",
+      "files": {
+        "vert": "shaders/07_iridescent-foil/iridescent-foil.vert",
+        "frag": "shaders/07_iridescent-foil/iridescent-foil.frag",
+        "preset": "shaders/07_iridescent-foil/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#ffffff",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#1e1b4b",
+          "min": null,
+          "max": null
+        },
+        "uColorC": {
+          "type": "color",
+          "default": "#ffffff",
+          "min": null,
+          "max": null
+        },
+        "uThickness": {
+          "type": "float",
+          "default": 1.6,
+          "min": 0.2,
+          "max": 4.0
+        },
+        "uGrain": {
+          "type": "float",
+          "default": 0.25,
+          "min": 0.0,
+          "max": 1.5
+        },
+        "uSpeed": {
+          "type": "float",
+          "default": 0.4,
+          "min": 0.0,
+          "max": 2.0
+        },
+        "uMetal": {
+          "type": "float",
+          "default": 1.0,
+          "min": 0.3,
+          "max": 1.5
+        }
+      },
+      "presets": [
+        "Holo Pearl",
+        "Acid Foil",
+        "Warm Chrome"
+      ],
+      "preview": "previews/07_iridescent-foil.png"
+    },
+    {
+      "num": 8,
+      "id": "plasma-lava",
+      "name": "Plasma Lava Flow",
+      "category": "Procedural & Energy",
+      "kind": "surface",
+      "description": "Domain-warped FBM plasma with a dark crust, glowing magma veins and white-hot cores — animated lava, molten metal or nebula energy flowing across any mesh.",
+      "tags": [
+        "plasma",
+        "lava",
+        "magma",
+        "fbm",
+        "flow",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "sphere",
+      "files": {
+        "vert": "shaders/08_plasma-lava/plasma-lava.vert",
+        "frag": "shaders/08_plasma-lava/plasma-lava.frag",
+        "preset": "shaders/08_plasma-lava/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#fde047",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#f97316",
+          "min": null,
+          "max": null
+        },
+        "uColorC": {
+          "type": "color",
+          "default": "#1e0a0a",
+          "min": null,
+          "max": null
+        },
+        "uScale": {
+          "type": "float",
+          "default": 1.8,
+          "min": 0.4,
+          "max": 5.0
+        },
+        "uSpeed": {
+          "type": "float",
+          "default": 0.35,
+          "min": 0.0,
+          "max": 2.0
+        },
+        "uCrust": {
+          "type": "float",
+          "default": 0.42,
+          "min": 0.1,
+          "max": 0.8
+        },
+        "uGlow": {
+          "type": "float",
+          "default": 1.2,
+          "min": 0.0,
+          "max": 3.0
+        }
+      },
+      "presets": [
+        "Classic Lava",
+        "Cryo Plasma",
+        "Toxic Slime"
+      ],
+      "preview": "previews/08_plasma-lava.png"
+    },
+    {
+      "num": 9,
+      "id": "electric-veins",
+      "name": "Electric Veins",
+      "category": "Procedural & Energy",
+      "kind": "surface",
+      "description": "Ridged-noise lightning veins crawling over the surface with pulsing violet halos and white-hot filament cores. Great for energy creatures, power cores and sci-fi props.",
+      "tags": [
+        "electric",
+        "lightning",
+        "veins",
+        "energy",
+        "pulse",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "sphere",
+      "files": {
+        "vert": "shaders/09_electric-veins/electric-veins.vert",
+        "frag": "shaders/09_electric-veins/electric-veins.frag",
+        "preset": "shaders/09_electric-veins/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#e0f2fe",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#6366f1",
+          "min": null,
+          "max": null
+        },
+        "uColorC": {
+          "type": "color",
+          "default": "#05070f",
+          "min": null,
+          "max": null
+        },
+        "uScale": {
+          "type": "float",
+          "default": 1.5,
+          "min": 0.4,
+          "max": 5.0
+        },
+        "uDensity": {
+          "type": "float",
+          "default": 1.6,
+          "min": 0.5,
+          "max": 5.0
+        },
+        "uSpeed": {
+          "type": "float",
+          "default": 1.6,
+          "min": 0.0,
+          "max": 4.0
+        },
+        "uSharp": {
+          "type": "float",
+          "default": 6.0,
+          "min": 1.0,
+          "max": 20.0
+        }
+      },
+      "presets": [
+        "Storm Blue",
+        "Crimson Surge",
+        "Solar Gold"
+      ],
+      "preview": "previews/09_electric-veins.png"
+    },
+    {
+      "num": 10,
+      "id": "voronoi-caustics",
+      "name": "Voronoi Caustics",
+      "category": "Procedural & Energy",
+      "kind": "surface",
+      "description": "Animated 3D Voronoi caustic network — shimmering light cells across deep water. Two counter-animated voronoi layers combine into bright caustic filaments.",
+      "tags": [
+        "voronoi",
+        "caustics",
+        "water",
+        "cells",
+        "procedural",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "sphere",
+      "files": {
+        "vert": "shaders/10_voronoi-caustics/voronoi-caustics.vert",
+        "frag": "shaders/10_voronoi-caustics/voronoi-caustics.frag",
+        "preset": "shaders/10_voronoi-caustics/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#67e8f9",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#e0f2fe",
+          "min": null,
+          "max": null
+        },
+        "uColorC": {
+          "type": "color",
+          "default": "#082f49",
+          "min": null,
+          "max": null
+        },
+        "uScale": {
+          "type": "float",
+          "default": 2.2,
+          "min": 0.5,
+          "max": 6.0
+        },
+        "uSpeed": {
+          "type": "float",
+          "default": 0.6,
+          "min": 0.0,
+          "max": 3.0
+        },
+        "uSharp": {
+          "type": "float",
+          "default": 3.0,
+          "min": 0.5,
+          "max": 10.0
+        }
+      },
+      "presets": [
+        "Pool Aqua",
+        "Pool Sunset",
+        "Emerald"
+      ],
+      "preview": "previews/10_voronoi-caustics.png"
+    },
+    {
+      "num": 11,
+      "id": "halftone",
+      "name": "Halftone Print",
+      "category": "Materials & Surface",
+      "kind": "surface",
+      "description": "Comic-book halftone dot shading: dot radius follows the light level for a hand-printed two-ink look with accent rim and specular dot.",
+      "tags": [
+        "halftone",
+        "comic",
+        "print",
+        "dots",
+        "shading",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "sphere",
+      "files": {
+        "vert": "shaders/11_halftone/halftone.vert",
+        "frag": "shaders/11_halftone/halftone.frag",
+        "preset": "shaders/11_halftone/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#fef9c3",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#111827",
+          "min": null,
+          "max": null
+        },
+        "uColorC": {
+          "type": "color",
+          "default": "#f43f5e",
+          "min": null,
+          "max": null
+        },
+        "uDots": {
+          "type": "float",
+          "default": 24.0,
+          "min": 6.0,
+          "max": 60.0
+        },
+        "uContrast": {
+          "type": "float",
+          "default": 1.15,
+          "min": 0.5,
+          "max": 2.0
+        },
+        "uRim": {
+          "type": "float",
+          "default": 0.85,
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      "presets": [
+        "Newsprint",
+        "Cyan Pop",
+        "Manga Red"
+      ],
+      "preview": "previews/11_halftone.png"
+    },
+    {
+      "num": 12,
+      "id": "aurora-flow",
+      "name": "Aurora Flow",
+      "category": "Procedural & Energy",
+      "kind": "surface",
+      "description": "Layered aurora curtains with ray streaks, colour mixing and twinkling stars — a ready-made animated hero background. Apply to a plane or Background mesh.",
+      "tags": [
+        "aurora",
+        "gradient",
+        "mesh-gradient",
+        "background",
+        "sky",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "plane",
+      "files": {
+        "vert": "shaders/12_aurora-flow/aurora-flow.vert",
+        "frag": "shaders/12_aurora-flow/aurora-flow.frag",
+        "preset": "shaders/12_aurora-flow/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#34d399",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#818cf8",
+          "min": null,
+          "max": null
+        },
+        "uColorC": {
+          "type": "color",
+          "default": "#0b1026",
+          "min": null,
+          "max": null
+        },
+        "uSpeed": {
+          "type": "float",
+          "default": 0.45,
+          "min": 0.0,
+          "max": 2.0
+        },
+        "uIntensity": {
+          "type": "float",
+          "default": 1.25,
+          "min": 0.0,
+          "max": 2.5
+        },
+        "uStars": {
+          "type": "float",
+          "default": 0.8,
+          "min": 0.0,
+          "max": 2.0
+        }
+      },
+      "presets": [
+        "Arctic Night",
+        "Magenta Dawn",
+        "Solar Flare"
+      ],
+      "preview": "previews/12_aurora-flow.png"
+    },
+    {
+      "num": 13,
+      "id": "neon-grid",
+      "name": "Neon Tron Grid",
+      "category": "Vertex & Scene",
+      "kind": "surface",
+      "description": "Synthwave horizon: perspective neon grid, striped retro sun, glow line and twinkling stars. A complete animated hero background in a single shader.",
+      "tags": [
+        "retro",
+        "synthwave",
+        "grid",
+        "neon",
+        "tron",
+        "background",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "plane",
+      "files": {
+        "vert": "shaders/13_neon-grid/neon-grid.vert",
+        "frag": "shaders/13_neon-grid/neon-grid.frag",
+        "preset": "shaders/13_neon-grid/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#22d3ee",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#f472b6",
+          "min": null,
+          "max": null
+        },
+        "uColorC": {
+          "type": "color",
+          "default": "#0a0a1f",
+          "min": null,
+          "max": null
+        },
+        "uSpeed": {
+          "type": "float",
+          "default": 1.2,
+          "min": 0.0,
+          "max": 4.0
+        },
+        "uLine": {
+          "type": "float",
+          "default": 0.045,
+          "min": 0.01,
+          "max": 0.2
+        },
+        "uHorizon": {
+          "type": "float",
+          "default": 0.52,
+          "min": 0.3,
+          "max": 0.75
+        },
+        "uSun": {
+          "type": "float",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      "presets": [
+        "Synthwave",
+        "Matrix",
+        "Amber CRT"
+      ],
+      "preview": "previews/13_neon-grid.png"
+    },
+    {
+      "num": 14,
+      "id": "portal-swirl",
+      "name": "Portal Swirl Vortex",
+      "category": "Vertex & Scene",
+      "kind": "surface",
+      "description": "A swirling energy portal with twisted noise arms, hot core and soft circular alpha falloff. Works as a billboard portal, magic FX or a loading indicator.",
+      "tags": [
+        "portal",
+        "vortex",
+        "swirl",
+        "magic",
+        "transparent",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "plane",
+      "files": {
+        "vert": "shaders/14_portal-swirl/portal-swirl.vert",
+        "frag": "shaders/14_portal-swirl/portal-swirl.frag",
+        "preset": "shaders/14_portal-swirl/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#7c3aed",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#f472b6",
+          "min": null,
+          "max": null
+        },
+        "uColorC": {
+          "type": "color",
+          "default": "#e0f2fe",
+          "min": null,
+          "max": null
+        },
+        "uSpeed": {
+          "type": "float",
+          "default": 1.4,
+          "min": 0.0,
+          "max": 4.0
+        },
+        "uArms": {
+          "type": "float",
+          "default": 3.0,
+          "min": 1.0,
+          "max": 8.0
+        },
+        "uTwist": {
+          "type": "float",
+          "default": 2.4,
+          "min": 0.0,
+          "max": 6.0
+        },
+        "uGlow": {
+          "type": "float",
+          "default": 1.2,
+          "min": 0.2,
+          "max": 3.0
+        }
+      },
+      "presets": [
+        "Arcane Violet",
+        "Healing Gold",
+        "Abyss Teal"
+      ],
+      "preview": "previews/14_portal-swirl.png"
+    },
+    {
+      "num": 15,
+      "id": "water-waves",
+      "name": "Ocean Water Waves",
+      "category": "Vertex & Scene",
+      "kind": "surface",
+      "description": "Animated ocean surface: analytic multi-wave vertex displacement with recomputed normals, depth colour ramp, caustic shimmer, Fresnel and sharp sun glints. Needs a subdivided plane (128×128).",
+      "tags": [
+        "water",
+        "ocean",
+        "waves",
+        "vertex-displacement",
+        "caustics",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "plane",
+      "files": {
+        "vert": "shaders/15_water-waves/water-waves.vert",
+        "frag": "shaders/15_water-waves/water-waves.frag",
+        "preset": "shaders/15_water-waves/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#67e8f9",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#0b2a6f",
+          "min": null,
+          "max": null
+        },
+        "uColorC": {
+          "type": "color",
+          "default": "#e0f2fe",
+          "min": null,
+          "max": null
+        },
+        "uAmplitude": {
+          "type": "float",
+          "default": 0.2,
+          "min": 0.0,
+          "max": 0.6
+        },
+        "uFrequency": {
+          "type": "float",
+          "default": 2.4,
+          "min": 0.5,
+          "max": 6.0
+        },
+        "uSpeed": {
+          "type": "float",
+          "default": 1.2,
+          "min": 0.0,
+          "max": 3.0
+        },
+        "uGloss": {
+          "type": "float",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 3.0
+        }
+      },
+      "presets": [
+        "Pacific",
+        "Tropical Lagoon",
+        "Sunset Sea"
+      ],
+      "preview": "previews/15_water-waves.png"
+    },
+    {
+      "num": 16,
+      "id": "flag-wave",
+      "name": "Cloth Flag Wave",
+      "category": "Vertex & Scene",
+      "kind": "surface",
+      "description": "Wind-blown cloth flag: pinned hoist edge, travelling folds with analytic normals, tri-band fabric colours and a subtle woven micro-texture. Use with a subdivided plane (96×48).",
+      "tags": [
+        "flag",
+        "cloth",
+        "wave",
+        "fabric",
+        "vertex-displacement",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "plane",
+      "files": {
+        "vert": "shaders/16_flag-wave/flag-wave.vert",
+        "frag": "shaders/16_flag-wave/flag-wave.frag",
+        "preset": "shaders/16_flag-wave/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#dc2626",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#f8fafc",
+          "min": null,
+          "max": null
+        },
+        "uColorC": {
+          "type": "color",
+          "default": "#1e3a8a",
+          "min": null,
+          "max": null
+        },
+        "uAmplitude": {
+          "type": "float",
+          "default": 0.16,
+          "min": 0.0,
+          "max": 0.5
+        },
+        "uSpeed": {
+          "type": "float",
+          "default": 1.6,
+          "min": 0.0,
+          "max": 4.0
+        },
+        "uWaves": {
+          "type": "float",
+          "default": 2.2,
+          "min": 0.5,
+          "max": 6.0
+        }
+      },
+      "presets": [
+        "Tricolor",
+        "Emerald Banner",
+        "Solar Banner"
+      ],
+      "preview": "previews/16_flag-wave.png"
+    },
+    {
+      "num": 17,
+      "id": "noise-terrain",
+      "name": "FBM Noise Terrain",
+      "category": "Vertex & Scene",
+      "kind": "surface",
+      "description": "Procedural FBM terrain displaced in the vertex shader with analytic normals, elevation colour ramp and topographic contour lines. Slowly morphs over time with uSpeed.",
+      "tags": [
+        "terrain",
+        "fbm",
+        "landscape",
+        "contour",
+        "vertex-displacement",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "plane",
+      "files": {
+        "vert": "shaders/17_noise-terrain/noise-terrain.vert",
+        "frag": "shaders/17_noise-terrain/noise-terrain.frag",
+        "preset": "shaders/17_noise-terrain/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#f8fafc",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#38bdf8",
+          "min": null,
+          "max": null
+        },
+        "uColorC": {
+          "type": "color",
+          "default": "#0f172a",
+          "min": null,
+          "max": null
+        },
+        "uAmplitude": {
+          "type": "float",
+          "default": 0.5,
+          "min": 0.05,
+          "max": 1.2
+        },
+        "uScale": {
+          "type": "float",
+          "default": 1.1,
+          "min": 0.3,
+          "max": 3.0
+        },
+        "uContour": {
+          "type": "float",
+          "default": 2.6,
+          "min": 0.5,
+          "max": 8.0
+        },
+        "uSpeed": {
+          "type": "float",
+          "default": 0.15,
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      "presets": [
+        "Alpine Ice",
+        "Volcanic",
+        "Verdant"
+      ],
+      "preview": "previews/17_noise-terrain.png"
+    },
+    {
+      "num": 18,
+      "id": "crt-arcade",
+      "name": "CRT Arcade Monitor",
+      "category": "Post-Processing",
+      "kind": "post",
+      "description": "Arcade CRT post-processing: barrel screen curvature, RGB aperture grille, scanlines, rolling refresh bar, flicker, channel aberration and vignette.",
+      "tags": [
+        "crt",
+        "retro",
+        "scanlines",
+        "arcade",
+        "post-processing",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "plane",
+      "files": {
+        "vert": "shaders/18_crt-arcade/crt-arcade.vert",
+        "frag": "shaders/18_crt-arcade/crt-arcade.frag",
+        "preset": "shaders/18_crt-arcade/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#ffffff",
+          "min": null,
+          "max": null
+        },
+        "uCurve": {
+          "type": "float",
+          "default": 0.12,
+          "min": 0.0,
+          "max": 0.4
+        },
+        "uScanlines": {
+          "type": "float",
+          "default": 640.0,
+          "min": 80.0,
+          "max": 1600.0
+        },
+        "uVignette": {
+          "type": "float",
+          "default": 0.35,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "uAberration": {
+          "type": "float",
+          "default": 0.9,
+          "min": 0.0,
+          "max": 3.0
+        },
+        "uMask": {
+          "type": "float",
+          "default": 0.55,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "uFlicker": {
+          "type": "float",
+          "default": 0.06,
+          "min": 0.0,
+          "max": 0.3
+        }
+      },
+      "presets": [
+        "Arcade",
+        "P1 Phosphor",
+        "Amber Monitor"
+      ],
+      "preview": "previews/18_crt-arcade.png"
+    },
+    {
+      "num": 19,
+      "id": "pixelate",
+      "name": "Pixelate Mosaic",
+      "category": "Post-Processing",
+      "kind": "post",
+      "description": "Pixelation post pass with adjustable block size, optional colour posterisation, saturation and contrast — for pixel-art reveals, censoring and retro transitions.",
+      "tags": [
+        "pixelate",
+        "mosaic",
+        "pixel-art",
+        "retro",
+        "post-processing",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "plane",
+      "files": {
+        "vert": "shaders/19_pixelate/pixelate.vert",
+        "frag": "shaders/19_pixelate/pixelate.frag",
+        "preset": "shaders/19_pixelate/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#ffffff",
+          "min": null,
+          "max": null
+        },
+        "uPixelSize": {
+          "type": "float",
+          "default": 10.0,
+          "min": 2.0,
+          "max": 64.0
+        },
+        "uLevels": {
+          "type": "float",
+          "default": 0.0,
+          "min": 0.0,
+          "max": 16.0
+        },
+        "uSaturation": {
+          "type": "float",
+          "default": 1.15,
+          "min": 0.0,
+          "max": 2.0
+        },
+        "uContrast": {
+          "type": "float",
+          "default": 1.05,
+          "min": 0.5,
+          "max": 2.0
+        }
+      },
+      "presets": [
+        "Mosaic",
+        "8-Bit",
+        "Game Boy"
+      ],
+      "preview": "previews/19_pixelate.png"
+    },
+    {
+      "num": 20,
+      "id": "chromatic-vignette",
+      "name": "Chromatic Lens & Vignette",
+      "category": "Post-Processing",
+      "kind": "post",
+      "description": "Cinematic lens pass: radial chromatic aberration that grows toward the frame edge, soft zoom-blur falloff and a coloured vignette.",
+      "tags": [
+        "chromatic-aberration",
+        "vignette",
+        "lens",
+        "zoom-blur",
+        "post-processing",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "plane",
+      "files": {
+        "vert": "shaders/20_chromatic-vignette/chromatic-vignette.vert",
+        "frag": "shaders/20_chromatic-vignette/chromatic-vignette.frag",
+        "preset": "shaders/20_chromatic-vignette/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#000000",
+          "min": null,
+          "max": null
+        },
+        "uStrength": {
+          "type": "float",
+          "default": 0.012,
+          "min": 0.0,
+          "max": 0.05
+        },
+        "uVignette": {
+          "type": "float",
+          "default": 0.65,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "uFalloff": {
+          "type": "float",
+          "default": 1.8,
+          "min": 0.5,
+          "max": 3.0
+        },
+        "uRadial": {
+          "type": "float",
+          "default": 0.25,
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      "presets": [
+        "Cinema",
+        "Subtle Lens",
+        "Sci-Fi Edge"
+      ],
+      "preview": "previews/20_chromatic-vignette.png"
+    },
+    {
+      "num": 21,
+      "id": "film-grain",
+      "name": "Film Grain & Split Tone",
+      "category": "Post-Processing",
+      "kind": "post",
+      "description": "Analogue film finishing pass: animated two-scale grain, contrast and saturation grade, teal/orange split toning and soft vignette.",
+      "tags": [
+        "film-grain",
+        "color-grade",
+        "split-tone",
+        "analog",
+        "post-processing",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "plane",
+      "files": {
+        "vert": "shaders/21_film-grain/film-grain.vert",
+        "frag": "shaders/21_film-grain/film-grain.frag",
+        "preset": "shaders/21_film-grain/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#38bdf8",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#fb923c",
+          "min": null,
+          "max": null
+        },
+        "uGrain": {
+          "type": "float",
+          "default": 0.09,
+          "min": 0.0,
+          "max": 0.3
+        },
+        "uContrast": {
+          "type": "float",
+          "default": 1.1,
+          "min": 0.6,
+          "max": 1.8
+        },
+        "uSaturation": {
+          "type": "float",
+          "default": 1.08,
+          "min": 0.0,
+          "max": 1.8
+        },
+        "uSplit": {
+          "type": "float",
+          "default": 0.22,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "uVignette": {
+          "type": "float",
+          "default": 0.25,
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      "presets": [
+        "Teal & Orange",
+        "Vintage Sepia",
+        "Mono Noir"
+      ],
+      "preview": "previews/21_film-grain.png"
+    },
+    {
+      "num": 22,
+      "id": "glitch-slice",
+      "name": "Glitch Slice RGB Shift",
+      "category": "Post-Processing",
+      "kind": "post",
+      "description": "Datamosh style glitch: randomised horizontal slice displacement, per-slice chromatic split, block tears and accent colour bars. Drive uIntensity to 0→1 for a glitch transition.",
+      "tags": [
+        "glitch",
+        "rgb-shift",
+        "digital",
+        "transition",
+        "post-processing",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "plane",
+      "files": {
+        "vert": "shaders/22_glitch-slice/glitch-slice.vert",
+        "frag": "shaders/22_glitch-slice/glitch-slice.frag",
+        "preset": "shaders/22_glitch-slice/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#22d3ee",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#f472b6",
+          "min": null,
+          "max": null
+        },
+        "uIntensity": {
+          "type": "float",
+          "default": 0.55,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "uSpeed": {
+          "type": "float",
+          "default": 8.0,
+          "min": 1.0,
+          "max": 24.0
+        },
+        "uSlices": {
+          "type": "float",
+          "default": 18.0,
+          "min": 4.0,
+          "max": 60.0
+        },
+        "uShift": {
+          "type": "float",
+          "default": 0.12,
+          "min": 0.0,
+          "max": 0.4
+        },
+        "uRGB": {
+          "type": "float",
+          "default": 1.4,
+          "min": 0.0,
+          "max": 4.0
+        }
+      },
+      "presets": [
+        "Datamosh",
+        "VHS Tear",
+        "Cyber Burst"
+      ],
+      "preview": "previews/22_glitch-slice.png"
+    },
+    {
+      "num": 23,
+      "id": "dither-retro",
+      "name": "Retro Dither Duotone",
+      "category": "Post-Processing",
+      "kind": "post",
+      "description": "Ordered 4×4 Bayer dithering into a two-colour duotone palette with pixel blocking — Game Boy, 1-bit and risograph print looks from any render.",
+      "tags": [
+        "dither",
+        "bayer",
+        "duotone",
+        "retro",
+        "1-bit",
+        "post-processing",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "plane",
+      "files": {
+        "vert": "shaders/23_dither-retro/dither-retro.vert",
+        "frag": "shaders/23_dither-retro/dither-retro.frag",
+        "preset": "shaders/23_dither-retro/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#f8fafc",
+          "min": null,
+          "max": null
+        },
+        "uColorB": {
+          "type": "color",
+          "default": "#0f172a",
+          "min": null,
+          "max": null
+        },
+        "uPixelSize": {
+          "type": "float",
+          "default": 4.0,
+          "min": 1.0,
+          "max": 16.0
+        },
+        "uLevels": {
+          "type": "float",
+          "default": 4.0,
+          "min": 2.0,
+          "max": 8.0
+        },
+        "uDither": {
+          "type": "float",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 2.0
+        }
+      },
+      "presets": [
+        "Slate Mono",
+        "Game Boy",
+        "Amber Hack",
+        "Blueprint"
+      ],
+      "preview": "previews/23_dither-retro.png"
+    },
+    {
+      "num": 24,
+      "id": "edge-outline",
+      "name": "Sobel Edge Outline",
+      "category": "Post-Processing",
+      "kind": "post",
+      "description": "Sobel edge detection post pass: draws clean ink outlines over a toned-down fill — comic, blueprint and technical-illustration looks with adjustable threshold and line opacity.",
+      "tags": [
+        "outline",
+        "sobel",
+        "edge-detect",
+        "ink",
+        "comic",
+        "post-processing",
+        "glsl",
+        "three.js"
+      ],
+      "demoGeometry": "plane",
+      "files": {
+        "vert": "shaders/24_edge-outline/edge-outline.vert",
+        "frag": "shaders/24_edge-outline/edge-outline.frag",
+        "preset": "shaders/24_edge-outline/preset.json"
+      },
+      "uniforms": {
+        "uColorA": {
+          "type": "color",
+          "default": "#f8fafc",
+          "min": null,
+          "max": null
+        },
+        "uThreshold": {
+          "type": "float",
+          "default": 0.12,
+          "min": 0.0,
+          "max": 0.6
+        },
+        "uStrength": {
+          "type": "float",
+          "default": 2.2,
+          "min": 0.5,
+          "max": 6.0
+        },
+        "uOpacity": {
+          "type": "float",
+          "default": 0.85,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "uFill": {
+          "type": "float",
+          "default": 0.25,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "uPixel": {
+          "type": "float",
+          "default": 1.5,
+          "min": 0.5,
+          "max": 3.0
+        }
+      },
+      "presets": [
+        "Ink Sketch",
+        "Neon Outline",
+        "Blueprint"
+      ],
+      "preview": "previews/24_edge-outline.png"
+    }
+  ]
+}
