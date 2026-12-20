@@ -56,6 +56,7 @@ gtag('config', 'G-5XJVXJ3TXB');
   "isAccessibleForFree":true,
   "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
 }</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between RPM and CPM?", "acceptedAnswer": {"@type": "Answer", "text": "CPM (cost per mille) is what advertisers pay for 1,000 ad impressions; RPM (revenue per mille) is what the creator actually keeps per 1,000 total views after YouTube's 45% ad revenue share and after non-monetized views."}}, {"@type": "Question", "name": "How much do YouTube Shorts pay per 1,000 views?", "acceptedAnswer": {"@type": "Answer", "text": "Shorts RPM is usually around $0.03-$0.15 per 1,000 views, though it varies by niche and geography. It is a small fraction of long-form RPM."}}, {"@type": "Question", "name": "How much should a creator set aside for taxes?", "acceptedAnswer": {"@type": "Answer", "text": "A common starting reserve is 25-30% of gross revenue to cover self-employment tax (15.3% of net earnings) plus federal and state income tax."}}, {"@type": "Question", "name": "Are brand sponsorships counted as self-employment income?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for a creator operating as an individual or LLC, sponsorship fees are generally business income reported on a 1099-NEC and subject to self-employment tax."}}, {"@type": "Question", "name": "When does a channel start earning AdSense revenue?", "acceptedAnswer": {"@type": "Answer", "text": "After acceptance into the YouTube Partner Program, which generally requires 1,000 subscribers plus either 4,000 valid public watch hours in 12 months or 10 million valid public Shorts views in 90 days, along with policy compliance."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -118,6 +119,69 @@ gtag('config', 'G-5XJVXJ3TXB');
 
     </div>
   </div>
+
+  <section class="section" style="padding:8px 0 0">
+    <div class="prose">
+      <h2>How the YouTube RPM and sponsorship calculation works</h2>
+      <p>YouTube creator income comes from three very different streams: long-form AdSense, Shorts AdSense and direct brand sponsorships. Each has its own economics. AdSense pays a <strong>RPM</strong> (revenue per 1,000 views after YouTube's share), Shorts RPM is a fraction of long-form RPM, and sponsorships are negotiated per deal. This calculator adds them into a monthly and annual gross figure, then estimates what to set aside for taxes.</p>
+      <div class="callout"><p><strong>One-line rule:</strong> Monthly gross = (long-form views ÷ 1,000 × long-form RPM) + (Shorts views ÷ 1,000 × Shorts RPM) + sponsorships.</p></div>
+
+      <h3>The formulas behind each result</h3>
+      <div class="table-scroll">
+        <table>
+          <caption>Creator revenue calculation</caption>
+          <thead><tr><th>Metric</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td>Long-form AdSense</td><td>Long-form views ÷ 1,000 × long-form RPM</td></tr>
+            <tr><td>Shorts AdSense</td><td>Shorts views ÷ 1,000 × Shorts RPM</td></tr>
+            <tr><td>AdSense only</td><td>Long-form AdSense + Shorts AdSense</td></tr>
+            <tr><td>Total monthly gross</td><td>AdSense + monthly sponsorships</td></tr>
+            <tr><td>Annual gross revenue</td><td>Monthly gross × 12</td></tr>
+            <tr><td>Tax set-aside</td><td>Monthly gross × tax reserve %</td></tr>
+            <tr><td>Est. monthly take-home</td><td>Monthly gross − tax set-aside</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Worked example 1 — a mid-size channel (default inputs)</h3>
+      <p><strong>120,000</strong> long-form views at a <strong>$6.50</strong> RPM = <strong>$780</strong>; <strong>300,000</strong> Shorts views at <strong>$0.07</strong> = <strong>$21</strong>; sponsorships <strong>$1,500</strong>; tax reserve <strong>25%</strong>. Total monthly gross = 780 + 21 + 1,500 = <strong>$2,301</strong> (annual <strong>$27,612</strong>); AdSense alone is only <strong>$801</strong>; the tax set-aside is <strong>$575</strong> and estimated take-home is <strong>$1,726</strong>. The sponsorship is nearly twice the ad revenue — at this size, brand deals matter more than views.</p>
+
+      <h3>Worked example 2 — a larger finance or tech channel</h3>
+      <p><strong>500,000</strong> long-form views at an <strong>$8.50</strong> RPM = <strong>$4,250</strong>; <strong>1,000,000</strong> Shorts views at <strong>$0.10</strong> = <strong>$100</strong>; sponsorships <strong>$4,000</strong>. Monthly gross = <strong>$8,350</strong>; annual gross = <strong>$100,200</strong>. With a 30% tax reserve ($2,505), take-home is <strong>$5,845/month</strong>. Note that even at a million Shorts views, Shorts AdSense is just $100 — 1.2% of the total.</p>
+
+      <h3>Worked example 3 — an early-stage channel</h3>
+      <p><strong>20,000</strong> long-form views at a <strong>$4.00</strong> RPM = <strong>$80</strong>; <strong>100,000</strong> Shorts views at <strong>$0.05</strong> = <strong>$5</strong>; no sponsors yet. Monthly gross = <strong>$85</strong>; annual = $1,020. Most channels do not pay a living wage on AdSense alone until they reach hundreds of thousands of monthly views or add sponsorships, products or services.</p>
+
+      <h3>Worked example 4 — turning views into products instead of ads</h3>
+      <p>Same mid-size channel as example 1 (120,000 long-form views, 300,000 Shorts views): AdSense brings <strong>$801</strong> a month. Add a $19 template pack sold to 40 viewers (0.025% of total views) through a checkout charging 2.9% + $0.30: revenue 40 × $19 = <strong>$760</strong>, fees about <strong>$34</strong>, leaving <strong>$726</strong> — almost equal to AdSense from 420,000 views. This is why many creators treat ads as a baseline and put sponsorship, products or memberships on top.</p>
+
+      <h2>Practical cautions about creator income</h2>
+      <ul>
+        <li><strong>RPM is not CPM.</strong> CPM is what advertisers pay per 1,000 monetized impressions before YouTube's cut; RPM is your actual revenue per 1,000 total views after YouTube's share and after unmonetized views. Use RPM (which your YouTube Analytics shows) in this calculator, not the quoted CPM.</li>
+        <li><strong>RPM swings widely.</strong> Finance, business and tech niches earn far more than general entertainment; US/UK/Canada/Australia viewers pay more than many other regions; Q4 ad rates are higher and January is often the slowest month. Treat a single month as a noisy sample.</li>
+        <li><strong>Shorts pay very little per view.</strong> Shorts get huge reach but a tiny RPM ($0.03–$0.15 is typical). They are better used as a discovery funnel for long-form, products or memberships than as direct income.</li>
+        <li><strong>Sponsorships are lumpy and taxable.</strong> Brand deals may pay net-30 or net-60, and payment is self-employment income: expect self-employment tax plus income tax. A 25–30% reserve is a common starting point — confirm with a tax professional.</li>
+        <li><strong>Partner Program thresholds.</strong> AdSense revenue only starts after joining the YouTube Partner Program: generally 1,000 subscribers plus 4,000 valid public watch hours in 12 months, or 1,000 subscribers plus 10 million valid public Shorts views in 90 days (plus policy compliance).</li>
+        <li><strong>Not included:</strong> channel memberships, Super Thanks, merch, affiliate income, sponsors' in-kind value, and production costs such as editing, music licensing or gear.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>What is the difference between RPM and CPM?</summary><div class="faq-body"><p>CPM (cost per mille) is what advertisers pay for 1,000 ad impressions; RPM (revenue per mille) is what the creator actually keeps per 1,000 total views after YouTube's 45% ad revenue share and after non-monetized views. Always use RPM for creator revenue estimates.</p></div></details>
+        <details><summary>How much do YouTube Shorts pay per 1,000 views?</summary><div class="faq-body"><p>Shorts RPM is usually around $0.03–$0.15 per 1,000 views, though it varies by niche and geography. It is a small fraction of long-form RPM, which is typically several dollars for finance, business and tech content.</p></div></details>
+        <details><summary>How much should a creator set aside for taxes?</summary><div class="faq-body"><p>A common starting reserve is 25–30% of gross revenue to cover self-employment tax (15.3% of net earnings) plus federal and state income tax. Your exact rate depends on total income and deductions; this calculator only estimates the set-aside.</p></div></details>
+        <details><summary>Are brand sponsorships counted as self-employment income?</summary><div class="faq-body"><p>Yes, for a creator operating as an individual or LLC, sponsorship fees are generally business income reported on a 1099-NEC and subject to self-employment tax. Put the full monthly sponsorship average in the calculator and keep the tax reserve.</p></div></details>
+        <details><summary>When does a channel start earning AdSense revenue?</summary><div class="faq-body"><p>After acceptance into the YouTube Partner Program, which generally requires 1,000 subscribers plus either 4,000 valid public watch hours in the past 12 months or 10 million valid public Shorts views in the past 90 days, along with complying with YouTube's monetization policies. Payments are made monthly once the threshold is reached.</p></div></details>
+      </div>
+
+      <h2>Related calculators</h2>
+      <ul>
+        <li><a href="/en/hourly-to-salary.html">Hourly Rate to Annual Salary Converter</a> — compare creator income with a salary or freelance rate.</li>
+        <li><a href="/en/freelance-tax-invoice.html">Freelance Tax &amp; Invoice Tool</a> — invoice sponsors and estimate quarterly taxes.</li>
+        <li><a href="/en/stripe-paypal-fee.html">Stripe, PayPal &amp; Gumroad Fee Calculator</a> — fees when you sell your own products or memberships.</li>
+      </ul>
+    </div>
+  </section>
 
   <div class="rec-tools">
     <strong>Recommended Stack:</strong> Track invoices &amp; taxes with <a href="https://www.freshbooks.com/" target="_blank" rel="noopener noreferrer">FreshBooks</a>, manage multi-currency payouts with <a href="https://wise.com/business/" target="_blank" rel="noopener noreferrer">Wise Business</a>, or launch your store on <a href="https://shopify.pxf.io/gR34WX" target="_blank" rel="sponsored noopener noreferrer">Shopify</a>.

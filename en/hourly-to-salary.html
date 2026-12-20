@@ -56,6 +56,7 @@ gtag('config', 'G-5XJVXJ3TXB');
   "isAccessibleForFree":true,
   "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
 }</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the 2,080-hour rule and why does it appear in the calculator?", "acceptedAnswer": {"@type": "Answer", "text": "2,080 hours is 40 hours a week x 52 weeks, the standard full-time equivalent used to convert an annual salary into an hourly rate or back. The calculator shows it for reference, but the annual revenue estimate uses your billable hours after unpaid time off."}}, {"@type": "Question", "name": "How do I convert an annual salary into an hourly rate?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the annual salary by 2,080 for a 40-hour week. For example, $60,000 / 2,080 is about $28.85/hr and $100,000 / 2,080 is about $48.08/hr. Add roughly 25-35% when comparing with a contractor rate because contractors cover benefits and self-employment taxes."}}, {"@type": "Question", "name": "Why subtract unpaid PTO and holidays from the working weeks?", "acceptedAnswer": {"@type": "Answer", "text": "Employees are paid for vacation and public holidays; independent contractors are not. Taking 20 unpaid days off leaves 48 billable weeks, so ignoring unpaid time overstates annual revenue by about 8%."}}, {"@type": "Question", "name": "What overhead percentage should a 1099 contractor use?", "acceptedAnswer": {"@type": "Answer", "text": "Most independent professionals use 25-35% to cover self-employment tax (15.3% of net self-employment income), health insurance, retirement contributions, software and equipment, and income tax."}}, {"@type": "Question", "name": "How do I set a day rate or project rate?", "acceptedAnswer": {"@type": "Answer", "text": "Start with the 8-hour day rate (hourly rate x 8) and add a 10-25% premium for short or one-off bookings. For fixed-price projects, estimate hours, add 15-20% for revisions and project management, and price from your target take-home rate."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -116,6 +117,66 @@ gtag('config', 'G-5XJVXJ3TXB');
 
     </div>
   </div>
+
+  <section class="section" style="padding:8px 0 0">
+    <div class="prose">
+      <h2>How the hourly-to-salary conversion works</h2>
+      <p>Converting an hourly rate into a salary is not just multiplying by 2,080 hours. A freelancer or contractor only bills the hours they can actually sell, and those billable hours are reduced by unpaid vacation, public holidays, sick days and slow months. The calculator therefore starts with <strong>working weeks</strong>, multiplies by <strong>billable hours per week</strong>, and only then applies the hourly rate. A second adjustment subtracts an <strong>overhead and tax reserve</strong> (typical range: 25–35% for self-employed workers in the US) so the take-home figure is closer to what actually stays in your bank account.</p>
+      <div class="callout"><p><strong>One-line rule:</strong> Annual gross = hourly rate × billable hours per week × (52 − unpaid days ÷ 5). Divide by 12 for the monthly figure, and multiply by 8 for an 8-hour day rate.</p></div>
+
+      <h3>The formulas behind each result</h3>
+      <div class="table-scroll">
+        <table>
+          <caption>Formulas and a worked example ($65/hr, 35 billable hrs/week, 20 unpaid days, 28% reserve)</caption>
+          <thead><tr><th>Metric</th><th>Formula</th><th class="num">Example</th></tr></thead>
+          <tbody>
+            <tr><td>Working weeks / year</td><td>52 − (unpaid PTO &amp; holidays ÷ 5)</td><td class="num">48.0 weeks</td></tr>
+            <tr><td>Billable hours / year</td><td>Working weeks × billable hours per week</td><td class="num">1,680 hrs</td></tr>
+            <tr><td>Annual gross revenue</td><td>Billable hours × hourly rate</td><td class="num">$109,200</td></tr>
+            <tr><td>Monthly gross</td><td>Annual gross ÷ 12</td><td class="num">$9,100</td></tr>
+            <tr><td>Est. take-home</td><td>Annual gross × (1 − reserve %)</td><td class="num">$78,624</td></tr>
+            <tr><td>8-hour day rate</td><td>Hourly rate × 8</td><td class="num">$520</td></tr>
+            <tr><td>2,080-hr full-time equivalent</td><td>Hourly rate × 2,080</td><td class="num">$135,200</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Worked example 1 — part-time consultant (default inputs)</h3>
+      <p>A consultant bills <strong>$65 per hour</strong> for <strong>35 billable hours a week</strong>, takes <strong>20 unpaid days</strong> off per year (four weeks), and sets aside <strong>28%</strong> of revenue for taxes, software, insurance and retirement. Working weeks are 52 − 20 ÷ 5 = <strong>48</strong>, so annual billable hours are 48 × 35 = <strong>1,680</strong>. Annual gross revenue is 1,680 × $65 = <strong>$109,200</strong>, or <strong>$9,100 a month</strong>. After the 28% reserve, the estimated take-home is <strong>$78,624</strong>. The 8-hour day rate is $520, while the 2,080-hour full-time-equivalent figure ($135,200) is what the same hourly rate would pay if every paid hour — including vacation and holidays — were billable.</p>
+
+      <h3>Worked example 2 — full-time independent contractor</h3>
+      <p>An independent contractor charges <strong>$80 per hour</strong> and bills <strong>40 hours a week</strong>, with <strong>25 unpaid days</strong> (five weeks) and a <strong>30% reserve</strong>. Working weeks = 52 − 5 = 47; billable hours = 47 × 40 = <strong>1,880</strong>. Annual gross = 1,880 × $80 = <strong>$150,400</strong> ($12,533/month). Take-home after the reserve = <strong>$105,280</strong>. The 8-hour day rate is $640 and the FTE equivalent is $166,400. Notice that even at $80/hr, the realistic take-home is close to a $105k W-2 salary before any employer benefits — which is why comparing the headline hourly rate with a salary figure is misleading.</p>
+
+      <h3>Worked example 3 — a smaller side practice</h3>
+      <p>A designer bills <strong>$45 per hour</strong> for <strong>25 hours a week</strong>, takes <strong>15 unpaid days</strong> off and keeps a <strong>20% reserve</strong>. Working weeks = 49; billable hours = 49 × 25 = <strong>1,225</strong>; annual gross = $55,125; monthly gross = $4,594; take-home after reserve = <strong>$44,100</strong>. If the designer only bills 20 hours a week instead of 25, annual gross drops to $44,100 — a 20% cut in hours costs 20% of revenue, so tracking billable utilization is as important as raising the rate.</p>
+
+      <h2>Practical cautions before you quote a rate</h2>
+      <ul>
+        <li><strong>2,080 hours is not billable time.</strong> 2,080 = 40 × 52 is the standard paid-hours figure used for W-2 salaries. Freelancers typically bill 1,400–1,700 hours because sales, admin, invoicing and learning time are unpaid.</li>
+        <li><strong>A 1099 rate must cover the employer share.</strong> On top of income tax, self-employed workers pay the full 15.3% self-employment tax (both halves of Social Security and Medicare), buy their own health insurance and fund their own retirement and PTO. A 25–35% overhead reserve is a realistic starting point, not a profit margin.</li>
+        <li><strong>Day rates need a short-engagement premium.</strong> A one-day booking blocks a full week of scheduling flexibility, so many freelancers add 10–25% to the straight hourly × 8 day rate for short projects.</li>
+        <li><strong>The reserve is not profit.</strong> Money set aside for taxes and overhead should sit in a separate account; spending it now creates a large bill later.</li>
+        <li><strong>Compare like with like.</strong> When weighing a 1099 offer against a W-2 salary, add the value of health insurance, 401(k) match, paid leave and employer payroll taxes to the W-2 side first.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>What is the 2,080-hour rule and why does it appear in the calculator?</summary><div class="faq-body"><p>2,080 hours is 40 hours a week × 52 weeks, the standard full-time equivalent used to convert an annual salary into an hourly rate or back. The calculator shows it for reference, but the annual revenue estimate uses your <em>billable</em> hours after unpaid time off, which is the number that actually matters for a contractor.</p></div></details>
+        <details><summary>How do I convert an annual salary into an hourly rate?</summary><div class="faq-body"><p>Divide the annual salary by 2,080 for a 40-hour week. For a quick mental check, $60,000 ÷ 2,080 ≈ $28.85/hr; $100,000 ÷ 2,080 ≈ $48.08/hr. If you want to compare against a contractor rate, add roughly 25–35% for benefits and self-employment taxes.</p></div></details>
+        <details><summary>Why subtract unpaid PTO and holidays from the working weeks?</summary><div class="faq-body"><p>Employees are paid for vacation and public holidays; independent contractors are not. If you take 20 unpaid days off per year, you only have 48 billable weeks. Ignoring this overstates annual revenue by about 8%.</p></div></details>
+        <details><summary>What overhead percentage should a 1099 contractor use?</summary><div class="faq-body"><p>Most independent professionals use 25–35%. The main pieces are self-employment tax (15.3% of net self-employment income), health insurance, retirement contributions, software and equipment, and income tax. Adjust the reserve to your actual fixed costs and marginal tax rate.</p></div></details>
+        <details><summary>How do I set a day rate or project rate?</summary><div class="faq-body"><p>Start with the 8-hour day rate (hourly rate × 8) and add a 10–25% premium for short or one-off bookings. For fixed-price projects, estimate the hours, add 15–20% for revisions and project management, and divide by the target take-home rate rather than the gross hourly rate you quote publicly.</p></div></details>
+      </div>
+
+      <h2>Related calculators</h2>
+      <ul>
+        <li><a href="/en/contractor-vs-w2.html">1099 Contractor vs. W-2 Employee Calculator</a> — compare a 1099 offer with a salary plus benefits.</li>
+        <li><a href="/en/freelance-tax-invoice.html">Freelance Tax &amp; Invoice Tool</a> — estimate quarterly taxes and invoice clients.</li>
+        <li><a href="/en/stripe-paypal-fee.html">Stripe, PayPal &amp; Gumroad Fee Calculator</a> — see what you keep after processing fees.</li>
+        <li><a href="/en/ecommerce-roas-profit.html">Ecommerce ROAS &amp; Profit Calculator</a> — if you sell products instead of hours.</li>
+      </ul>
+    </div>
+  </section>
 
   <div class="rec-tools">
     <strong>Recommended Stack:</strong> Track invoices &amp; taxes with <a href="https://www.freshbooks.com/" target="_blank" rel="noopener noreferrer">FreshBooks</a>, manage multi-currency payouts with <a href="https://wise.com/business/" target="_blank" rel="noopener noreferrer">Wise Business</a>, or launch your store on <a href="https://shopify.pxf.io/gR34WX" target="_blank" rel="sponsored noopener noreferrer">Shopify</a>.

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XJVXJ3TXB"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', 'G-5XJVXJ3TXB');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주택담보대출 DSR·스트레스 DSR과 대환 손익 계산 가이드 | 생활계산소</title>
+<meta name="description" content="원리금균등·원금균등·만기일시 총이자 비교, 중도상환수수료와 대환 손익분기 개월, DSR 40%·스트레스 DSR 3단계, 대환 시나리오와 체크리스트를 정리했습니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/guide-mortgage-dsr-refinance.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활계산소">
+<meta property="og:title" content="주택담보대출 DSR·스트레스 DSR과 대환 손익 계산 가이드">
+<meta property="og:description" content="원리금균등·원금균등·만기일시 총이자 비교, 중도상환수수료와 대환 손익분기 개월, DSR 40%·스트레스 DSR 3단계, 대환 시나리오와 체크리스트를 정리했습니다.">
+<meta property="og:url" content="https://meriadol83.github.io/guide-mortgage-dsr-refinance.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://meriadol83.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "주택담보대출 DSR·스트레스 DSR과 대환(갈아타기) 손익 계산법", "description": "원리금균등·원금균등·만기일시 총이자 비교, 중도상환수수료와 대환 손익분기 개월, DSR 40%·스트레스 DSR 3단계, 대환 시나리오와 체크리스트를 정리했습니다.", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "inLanguage": "ko-KR", "author": {"@type": "Organization", "name": "생활계산소"}, "publisher": {"@type": "Organization", "name": "생활계산소", "url": "https://meriadol83.github.io/"}, "mainEntityOfPage": "https://meriadol83.github.io/guide-mortgage-dsr-refinance.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "원리금균등과 원금균등 중 어느 쪽이 총이자가 적나요?", "acceptedAnswer": {"@type": "Answer", "text": "원금균등입니다. 3억원·4.6%·30년 기준으로 원리금균등은 총이자 약 2억 5,366만원, 원금균등은 약 2억 758만원으로 4,600만원가량 차이가 납니다."}}, {"@type": "Question", "name": "중도상환수수료는 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2025년 1월 13일 개편 이후 실제 비용 범위에서만 부과합니다. 2026년 계약 기준 5대 은행 주택담보대출은 0.55~0.95%, 신용대출은 0.03~0.20% 수준이며, 3년 안에 갚을 때만 남은 기간에 비례해 부과합니다."}}, {"@type": "Question", "name": "대환하면 무조건 이득인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 금리 차로 아끼는 이자에서 중도상환수수료와 인지세·근저당 설정·말소 비용을 빼야 하고, 새 대출 심사에서 DSR 40%와 스트레스 DSR을 다시 적용받습니다. 손익분기 개월이 남은 기간보다 짧을 때만 유리합니다."}}, {"@type": "Question", "name": "손익분기 개월은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "중도상환수수료 / 월 절감액입니다. 수수료가 140만원이고 월 122,928원을 아낀다면 약 12개월입니다."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/"><span class="brand-mark">계</span>생활계산소</a>
+    <nav class="main-nav" aria-label="주 메뉴">
+      <a href="/yearend.html">연말정산</a>
+      <a href="/salary.html">월급 실수령액</a>
+      <a href="/freelancer.html">3.3% 계산기</a>
+      <a href="/loan.html">대출·대환</a>
+      <a href="/severance.html">퇴직금·실업급여</a>
+      <a href="/housing.html">전월세</a>
+      <a href="/tools/">무료 도구</a>
+      <a href="/about.html">소개</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" title="다크 모드">☾</button>
+  </div>
+</header>
+<main id="main">
+
+<section class="section tight">
+  <div class="container">
+    <div class="prose">
+      <p style="color:var(--muted);font-size:.86rem;margin-bottom:20px">2026년 12월 21일 기준 · 읽는 시간 약 9분 · <a href="/">생활계산소</a></p>
+      <h1 style="font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.04em;line-height:1.3;margin:0 0 18px">주택담보대출 DSR·스트레스 DSR과 대환(갈아타기) 손익 계산법</h1>
+      <p>금리가 조금 내려갔을 때 대출을 갈아타면 이자를 얼마나 아낄 수 있을까요. 대환의 손익은 <strong>월 절감액</strong>, <strong>중도상환수수료</strong>, <strong>손익분기 개월</strong> 세 숫자로 결정됩니다. 여기에 새 대출 심사에서 적용되는 <strong>DSR(총부채원리금상환비율) 40%</strong>와 <strong>스트레스 DSR</strong>까지 확인해야 실제로 갈아탈 수 있는지 알 수 있습니다. 이 글에서는 상환 방식별 총이자, 대환 손익 계산, 수수료 제도, DSR 심사, 체크리스트를 정리합니다.</p>
+
+      <div class="callout">
+        <p><strong>한 줄 요약</strong> — 손익분기 개월 = 중도상환수수료 ÷ 월 절감액. 이 기간이 남은 대출 기간보다 짧고, 새 대출이 DSR 40% 심사를 통과할 때만 대환이 이득입니다.</p>
+      </div>
+
+      <h2>1. 상환 방식 3가지 — 총이자가 2억원 넘게 차이</h2>
+      <p>같은 3억원, 같은 연 4.6%, 같은 30년이라도 원금을 어떻게 갚느냐에 따라 총이자가 크게 달라집니다.</p>
+      <div class="table-scroll">
+        <table>
+          <caption>3억원 · 연 4.6% · 30년 기준(추정)</caption>
+          <thead><tr><th>상환 방식</th><th class="num">월 납입금</th><th class="num">총 이자</th><th class="num">총 상환액</th><th>특징</th></tr></thead>
+          <tbody>
+            <tr><td>원리금균등</td><td class="num">1,537,933원</td><td class="num">253,655,918원</td><td class="num">553,655,918원</td><td>매달 같은 금액, 초반 이자 비중 큼</td></tr>
+            <tr><td>원금균등</td><td class="num">1,983,333원(첫 달)</td><td class="num">207,575,000원</td><td class="num">507,575,000원</td><td>원금을 같게, 매달 납입금 감소</td></tr>
+            <tr><td>만기일시</td><td class="num">1,150,000원(이자)</td><td class="num">414,000,000원</td><td class="num">714,000,000원</td><td>만기에 원금 3억원 별도 상환</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>총이자만 보면 원금균등이 가장 적지만, 첫 달 납입금이 원리금균등보다 44만원 많아 초반 부담이 큽니다. 현금흐름이 빠듯하면 원리금균등, 여유가 있고 총이자를 줄이고 싶다면 원금균등이 맞습니다. 만기일시는 월 부담이 가장 적은 대신 총이자가 원리금균등의 1.6배가 넘고 만기에 원금 3억원을 마련해야 합니다.</p>
+
+      <h2>2. 대환 손익 3단계 공식</h2>
+      <ol>
+        <li><strong>월 절감액</strong> = 기존 월 납입금 − 새 월 납입금</li>
+        <li><strong>중도상환수수료</strong> = 상환금액 × 수수료율 × (부과 기간 잔여일수 ÷ 부과 기간) — 2025년 개편 이후 3년 이내 상환분에만 비례 부과</li>
+        <li><strong>손익분기 개월</strong> = 중도상환수수료 ÷ 월 절감액</li>
+      </ol>
+      <p>손익분기 개월이 남은 대출 기간보다 짧으면 그 이후부터는 순이득입니다. 인지세, 근저당 설정·말소 비용, 보증료, 기존 대출의 우대금리 상실분도 더해 손익분기에 여유를 두고 판단하세요.</p>
+
+      <h2>3. 숫자로 보는 대환 시나리오 2가지</h2>
+      <h3>시나리오 A — 3억원 · 4.6% → 3.9% (30년 원리금균등)</h3>
+      <p>월 납입금이 1,537,933원에서 1,415,005원으로 <strong>월 122,928원</strong> 줄고, 총이자는 약 4,425만원 줄어듭니다. 수수료율 0.7%에 부과 기간 36개월 중 24개월이 남았다면 수수료는 3억 × 0.7% × 24/36 = <strong>140만원</strong>이고, 손익분기 개월은 140만 ÷ 122,928 ≈ <strong>12개월</strong>입니다. 남은 대출 기간이 1년보다 훨씬 길다면(예: 20년 이상), 1년만 지나면 이후 절감액은 모두 순이득입니다.</p>
+      <h3>시나리오 B — 2억원 · 4.3% → 3.7% (25년 원리금균등)</h3>
+      <p>월 납입금이 1,089,083원에서 1,022,828원으로 <strong>월 66,256원</strong> 줄고, 총이자는 약 1,988만원 줄어듭니다. 수수료율 0.65%, 부과 기간 36개월 중 30개월 잔여라면 수수료는 2억 × 0.65% × 30/36 = <strong>108만 3,333원</strong>, 손익분기 개월은 약 <strong>16.4개월</strong>입니다. 남은 기간이 5년 미만이라면 수수료를 회수하기 어려워 대환을 다시 생각해야 합니다.</p>
+
+      <h2>4. 중도상환수수료, 2025년 제도 개편 이후</h2>
+      <p>2025년 1월 13일부터 금융회사는 대출을 일찍 갚을 때 실제로 드는 비용(자금 운용 손실, 행정·모집 비용) 범위에서만 수수료를 받을 수 있습니다. 5대 은행 주택담보대출은 고정금리 기준 1.4%에서 <strong>0.55~0.95%</strong> 수준으로 내렸고, 신용대출은 0.03~0.20% 수준입니다.</p>
+      <ul>
+        <li><strong>부과 기간</strong>: 대출일부터 3년 안에 갚을 때만. 3년이 지나면 0원입니다.</li>
+        <li><strong>계산식</strong>: 상환금액 × 수수료율 × (부과 기간 잔여일수 ÷ 부과 기간). 30년 대출을 1년 만에 갚으면 3년 중 2년이 남아 요율의 2/3만 냅니다.</li>
+        <li><strong>면제</strong>: 연간 대출금의 10% 이내 상환분은 수수료가 면제되는 상품이 많습니다.</li>
+        <li><strong>적용 시점</strong>: 약정일 기준입니다. 2025년 이전에 받은 대출은 예전 요율(1.2~1.4%)이 적용될 수 있으니 약정서를 확인하세요.</li>
+      </ul>
+
+      <h2>5. DSR 40%와 스트레스 DSR — 대환 심사에서 달라지는 것</h2>
+      <p><strong>DSR</strong>은 모든 대출의 1년 원리금 상환액을 연소득으로 나눈 값입니다. 은행권은 40%가 상한이라, 기존 대출이 있는 상태에서 새 대출을 받으면 두 대출의 원리금을 합쳐 심사합니다. 소득이 늘지 않았다면 대환 금액이 기존보다 줄어들 수 있습니다.</p>
+      <p>여기에 <strong>스트레스 DSR</strong>이 더해집니다. 2025년 7월 1일부터 3단계가 시행되어 전 업권 모든 가계대출에 실제 금리와 별도로 <strong>1.50%포인트</strong>의 가산금리를 더해 한도를 계산합니다(2025년 말까지 지방 주택담보대출은 0.75%포인트, 신용대출은 잔액 1억원 초과 시 적용). 실제 대출금리에는 붙지 않지만 금리 상승 가능성까지 반영하므로 같은 소득이라도 한도가 낮게 나옵니다.</p>
+      <div class="table-scroll">
+        <table>
+          <caption>DSR 계산 예시 — 연소득 6,000만원, 30년 원리금균등</caption>
+          <thead><tr><th>구분</th><th class="num">월 상환 한도(DSR 40%)</th><th class="num">적용 금리</th><th class="num">가능 대출액(추정)</th></tr></thead>
+          <tbody>
+            <tr><td>실제 금리 기준</td><td class="num">200만원</td><td class="num">4.5%</td><td class="num">3억 9,472만원</td></tr>
+            <tr><td>스트레스 가산(+1.5%p) 기준</td><td class="num">200만원</td><td class="num">6.0%</td><td class="num">3억 3,358만원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>같은 연소득 6,000만원이라도 스트레스 DSR을 적용하면 대출 가능액이 약 6,100만원 줄어듭니다. 기존 대출이 3억 9천만원 수준이라면 대환 심사에서 한도가 부족해 일부 자금을 현금으로 메워야 할 수 있습니다.</p>
+
+      <h2>6. 갈아타기 전 체크리스트</h2>
+      <ul>
+        <li><strong>남은 기간</strong>: 5년 이상 남았는지. 짧으면 수수료를 회수하기 어렵습니다.</li>
+        <li><strong>수수료율과 잔여 부과기간</strong>: 약정서에서 확인하고 계산기에 넣습니다.</li>
+        <li><strong>새 대출의 총비용</strong>: 금리 외에 인지세, 근저당 설정·말소 비용, 보증료, 중도상환수수료 면제 여부.</li>
+        <li><strong>우대금리 조건</strong>: 급여이체·카드 실적·자동이체를 새 은행에서 다시 채워야 하는지.</li>
+        <li><strong>DSR 여유</strong>: 새 대출 심사에서 한도가 줄지 않는지 먼저 확인.</li>
+        <li><strong>금리인하요구권</strong>: 승진·소득 증가·신용점수 상승이 있었다면 대환 전에 기존 은행에 금리 인하를 요구해 보세요. 수수료 없이 금리를 낮출 수 있습니다.</li>
+      </ul>
+
+      <h2>7. 자주 묻는 질문</h2>
+      <div class="faq">
+        <details><summary>원리금균등과 원금균등 중 어느 쪽이 총이자가 적나요?</summary><div class="faq-body"><p>원금균등입니다. 3억원·4.6%·30년 기준으로 원리금균등은 총이자 약 2억 5,366만원, 원금균등은 약 2억 758만원으로 4,600만원가량 차이가 납니다. 다만 원금균등은 첫 달 납입금이 원리금균등보다 44만원 많습니다.</p></div></details>
+        <details><summary>중도상환수수료는 얼마인가요?</summary><div class="faq-body"><p>2025년 1월 13일 개편 이후 실제 비용 범위에서만 부과합니다. 2026년 계약 기준 5대 은행 주택담보대출은 0.55~0.95%, 신용대출은 0.03~0.20% 수준입니다. 대출일부터 3년 안에 갚을 때만 내고 남은 기간에 비례해 줄어듭니다.</p></div></details>
+        <details><summary>대환하면 무조건 이득인가요?</summary><div class="faq-body"><p>아닙니다. 금리 차로 아끼는 이자에서 중도상환수수료, 인지세·근저당 설정·말소 비용을 빼야 합니다. 또 새 대출 심사에서 DSR 40% 규제를 다시 적용받고 기존 대출의 우대금리가 사라질 수 있습니다. 손익분기 개월이 남은 기간보다 짧을 때만 유리합니다.</p></div></details>
+        <details><summary>손익분기 개월은 어떻게 계산하나요?</summary><div class="faq-body"><p>중도상환수수료 ÷ 월 절감액입니다. 수수료가 140만원이고 월 122,928원을 아낀다면 약 12개월입니다. 이 기간이 지나면 이후 절감액이 순이득이 됩니다.</p></div></details>
+        <details><summary>변동금리는 무엇에 연동되나요?</summary><div class="faq-body"><p>은행별로 COFIX(자금조달비용지수)나 금융채 금리에 연동되고, 기준금리(2026년 11월 26일 3.25%)가 방향을 정합니다. 변동 주기(6개월·12개월)마다 금리가 바뀌므로 장기 대출이라면 고정금리와 5년 총이자를 함께 비교하세요.</p></div></details>
+      </div>
+
+      <div class="callout warn">
+        <p><strong>참고</strong> — 실제 납입금과 대출 한도는 인출일·대출일수 계산·우대금리·개별 심사에 따라 달라집니다. 거래 금융기관의 약정서와 상품설명서가 우선입니다.</p>
+      </div>
+
+      <h2>근거 자료</h2>
+      <ul>
+        <li>금융위원회 중도상환수수료 제도개편(2025.1.13. 시행), 은행연합회 수수료 공시</li>
+        <li>한국은행 기준금리(2026.11.26. 3.25%), 스트레스 DSR 3단계 시행 방안(2025.7.1.)</li>
+        <li>금융소비자보호법·은행법(중도상환수수료)</li>
+      </ul>
+
+      <h2>바로 확인해 보세요</h2>
+      <ul>
+        <li><a href="/loan.html">대출 이자·대환 손익 계산기</a> — 상환 방식·대환 손익 직접 계산</li>
+        <li><a href="/guide-housing-jeonse-vs-wolse.html">전세 vs 월세 가이드</a> — 전세대출 이자와 월세 비교</li>
+        <li><a href="/guide-salary-net-pay-2027.html">2027년 월급 실수령액 가이드</a> — 상환 여력 확인</li>
+        <li><a href="/savings-interest.html">예·적금 이자 계산기</a> — 중도상환 자금 운용</li>
+      </ul>
+
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark">계</span>생활계산소</a>
+        <p style="margin:0">연말정산·월급·프리랜서 세금을 3분 안에 확인하는 무료 계산기.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/yearend.html">연말정산 계산기</a>
+        <a href="/salary.html">월급 실수령액</a>
+        <a href="/freelancer.html">3.3% 계산기</a>
+        <a href="/loan.html">대출 이자·대환</a>
+        <a href="/severance.html">퇴직금·실업급여</a>
+        <a href="/housing.html">전월세 전환율</a>
+        <a href="/delivery-margin.html">배달·셀러 마진</a>
+        <a href="/savings-interest.html">예·적금 이자</a>
+        <a href="/guide-yearend-tax-2026.html">연말정산 가이드</a>
+        <a href="/guide-salary-net-pay-2027.html">2027 실수령액 가이드</a>
+        <a href="/guide-freelancer-refund-33.html">프리랜서 환급 가이드</a>
+        <a href="/guide-mortgage-dsr-refinance.html">대출·대환 가이드</a>
+        <a href="/guide-severance-tax-guide.html">퇴직금 가이드</a>
+        <a href="/guide-housing-jeonse-vs-wolse.html">전월세 가이드</a>
+        <a href="/2026-yearend-changes.html">2026 개정세법</a>
+        <a href="/2027-insurance-rates.html">2027 4대보험</a>
+        <a href="/tools/">무료 도구</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/contact.html">문의</a>
+      </div>
+    </div>
+    <p class="footer-note">
+      생활계산소의 모든 계산은 이용자의 브라우저 안에서만 이루어지며, 입력한 금액은 서버로 전송되거나 저장되지 않습니다.
+      계산 결과는 2026년 12월 21일 기준 법령·고시를 반영한 <strong>참고용 추정치</strong>입니다. 실제 세액과 보험료는 회사 연말정산, 국세청 신고, 국민건강보험공단 고지가 기준입니다.
+      © 2026 생활계산소 · 문의 gsaver123@naver.com
+    </p>
+  </div>
+</footer>
+<script src="/assets/calc.js"></script>
+<script src="/assets/ui.js"></script>
+</body>
+</html>

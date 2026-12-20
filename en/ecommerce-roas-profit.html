@@ -64,6 +64,7 @@ gtag('config', 'G-5XJVXJ3TXB');
     {"@type":"Question","name":"Why include return rate in ROAS calculations?","acceptedAnswer":{"@type":"Answer","text":"Returns reduce net realized revenue while shipping, payment processing, and ad spend on the original order are often non-refundable, raising your true break-even ROAS."}}
   ]
 }</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is break-even ROAS?", "acceptedAnswer": {"@type": "Answer", "text": "It is the ROAS at which ad spend exactly equals the contribution margin of the orders it generates. It equals 1 / contribution margin %. If your contribution margin is 52.6% of price, break-even ROAS is 1.90x."}}, {"@type": "Question", "name": "Why include return rate in ROAS calculations?", "acceptedAnswer": {"@type": "Answer", "text": "Returns reduce net revenue while shipping, payment processing and ad spend on the original order are often not recovered. Ignoring returns makes your margin look higher and your break-even ROAS look lower than it really is."}}, {"@type": "Question", "name": "What is the difference between break-even ROAS and break-even CPA?", "acceptedAnswer": {"@type": "Answer", "text": "They express the same limit differently: break-even ROAS is a multiple (revenue / ad spend), while break-even CPA is the maximum dollar amount you can pay per order (contribution margin per order)."}}, {"@type": "Question", "name": "Why is my monthly profit negative when my ROAS is above break-even?", "acceptedAnswer": {"@type": "Answer", "text": "Fixed overhead runs whether you sell or not. You need ROAS above break-even by enough to cover fixed costs divided by order volume."}}, {"@type": "Question", "name": "Does the calculator account for repeat purchases?", "acceptedAnswer": {"@type": "Answer", "text": "No. It treats each order independently. If repeat customers are a big share of sales, you can lower the effective CPA (split acquisition spend across lifetime orders)."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -182,10 +183,68 @@ gtag('config', 'G-5XJVXJ3TXB');
     </div>
   </div>
 
-  <section class="section" style="padding-top:16px">
-    <h2>How to Use Break-Even ROAS in Paid Campaigns</h2>
-    <p><strong>Break-Even ROAS</strong> tells you the minimum Return on Ad Spend needed before your campaign starts losing money on variable costs (COGS, shipping, payment fees, and refunds). If your Break-Even ROAS is <code>2.20x</code> and your campaign delivers <code>2.80x</code>, you are generating positive contribution margin to cover fixed overhead and net profit.</p>
+  <section class="section" style="padding:8px 0 0">
+    <div class="prose">
+      <h2>How break-even ROAS and net profit are calculated</h2>
+      <p>Break-even ROAS is the minimum return on ad spend a campaign needs to cover its variable costs — COGS, shipping, payment fees, platform fees and returns. Below that number, every extra sale loses money. Above it, each order contributes toward fixed overhead and profit. This calculator works bottom-up from unit economics rather than a rule of thumb like "aim for 3x ROAS".</p>
+      <div class="callout"><p><strong>One-line rule:</strong> Contribution margin (CM) = return-adjusted revenue − COGS − shipping − payment/platform fees. Break-even ROAS = price ÷ CM. Net profit per order = CM − CPA.</p></div>
+
+      <h3>The formulas behind each result</h3>
+      <div class="table-scroll">
+        <table>
+          <caption>Unit economics and ROAS targets</caption>
+          <thead><tr><th>Metric</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td>Effective revenue after returns</td><td>Price × (1 − return rate %)</td></tr>
+            <tr><td>Payment &amp; platform fees</td><td>Price × (payment % + platform %) + payment fixed fee</td></tr>
+            <tr><td>Contribution margin (CM)</td><td>Effective revenue − COGS × (1 − return rate × 0.5) − shipping − fees</td></tr>
+            <tr><td>Contribution margin %</td><td>CM ÷ price</td></tr>
+            <tr><td>Break-even ROAS</td><td>Price ÷ CM</td></tr>
+            <tr><td>Break-even CPA</td><td>CM (maximum ad cost per order)</td></tr>
+            <tr><td>Net profit per order</td><td>CM − actual CPA</td></tr>
+            <tr><td>Monthly net profit</td><td>(CM − CPA) × monthly orders − fixed overhead</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Worked example 1 — a $65 product with $18 CPA (default inputs)</h3>
+      <p>Price <strong>$65</strong>, COGS <strong>$18</strong>, shipping and packaging <strong>$6.50</strong>, payment processing <strong>2.9% + $0.30</strong>, platform fee <strong>2.0%</strong>, return rate <strong>5%</strong>, CPA <strong>$18</strong>, <strong>400</strong> orders a month, fixed overhead <strong>$1,500</strong>. Effective revenue = 65 × 0.95 = <strong>$61.75</strong>; fees = 65 × 0.049 + 0.30 = <strong>$3.49</strong>; CM = 61.75 − 18 × 0.975 − 6.50 − 3.49 = <strong>$34.22</strong> (52.6% of price). Break-even ROAS = 65 ÷ 34.22 = <strong>1.90x</strong>; break-even CPA = $34.22. With a $18 CPA, net profit is <strong>$16.22 per order</strong> and <strong>$4,986 per month</strong> (16.22 × 400 − 1,500). Current blended ROAS is 65 ÷ 18 = <strong>3.61x</strong> — comfortably above break-even.</p>
+
+      <h3>Worked example 2 — a $45 product where 2.25x ROAS only breaks even</h3>
+      <p>Price <strong>$45</strong>, COGS <strong>$14</strong>, shipping <strong>$5.50</strong>, same fee structure, return rate <strong>8%</strong>, CPA <strong>$20</strong>, <strong>250</strong> orders a month, fixed overhead <strong>$1,200</strong>. Effective revenue = 45 × 0.92 = <strong>$41.40</strong>; fees = <strong>$2.51</strong>; CM = 41.40 − 14 × 0.96 − 5.50 − 2.51 = <strong>$19.96</strong> (44.3%). Break-even ROAS = 45 ÷ 19.96 = <strong>2.25x</strong>. The actual CPA of $20 equals the selling price ÷ 2.25, so the campaign sits exactly at break-even on variable costs: net profit per order is <strong>−$0.05</strong> and the monthly result is <strong>−$1,211</strong> after fixed overhead. At break-even ROAS you cover variable costs but not the fixed costs of running the store.</p>
+
+      <h3>Worked example 3 — testing a price increase</h3>
+      <p>Same $45 product, but the price is raised to <strong>$52</strong> while returns, fees and CPA stay similar (CPA $20). Effective revenue = $47.84; fees = $2.85; CM = 47.84 − 13.44 − 5.50 − 2.85 = <strong>$26.05</strong>; break-even ROAS falls to <strong>2.00x</strong>; net profit per order becomes +$6.05 and monthly net rises to about <strong>+$313</strong>. A $7 price increase moved the business from losing money to profitable without cutting ad spend — which is why pricing and return rate are often bigger levers than ROAS optimization.</p>
+
+      <h2>Practical cautions for paid campaigns</h2>
+      <ul>
+        <li><strong>Blended vs. meta ROAS.</strong> The calculator's current ROAS (price ÷ CPA) is blended across all orders. Platform-reported ROAS (Meta, Google) is often inflated by view-through attribution and repeat purchases; compare your blended number against the break-even line, not the platform's dashboard alone.</li>
+        <li><strong>Returns cost more than the refund.</strong> Returned orders lose the product margin, often the outbound shipping, and frequently the fixed fee. The calculator halves COGS on returns, but high-return categories (apparel, shoes) may deserve a larger buffer.</li>
+        <li><strong>Fixed overhead exists even at zero orders.</strong> Apps, website hosting, warehouse rent and tools are fixed monthly costs. The monthly net profit line deducts them; at low volume they dominate.</li>
+        <li><strong>Discounting cuts margin faster than it cuts price.</strong> A 10% discount on a 30% margin product removes a third of the margin. Check the sensitivity table before running a promotion.</li>
+        <li><strong>Use the sensitivity table to set a CPA ceiling.</strong> It shows profit per order and monthly profit at ROAS tiers from 1.5x to 5.0x. If scaling spend lowers ROAS, find the point where monthly profit starts falling.</li>
+        <li><strong>Not included:</strong> sales tax/VAT remittance, chargeback fees, customer acquisition by email/SMS, product photography, and inventory holding costs.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>What is break-even ROAS?</summary><div class="faq-body"><p>It is the ROAS at which ad spend exactly equals the contribution margin of the orders it generates. It equals 1 ÷ contribution margin %. If your contribution margin is 52.6% of price, break-even ROAS is 1.90x: $1.90 of revenue for every $1.00 of ad spend just covers variable costs.</p></div></details>
+        <details><summary>Why include return rate in ROAS calculations?</summary><div class="faq-body"><p>Returns reduce net revenue while shipping, payment processing and ad spend on the original order are often not recovered. Ignoring returns makes your margin look higher and your break-even ROAS look lower than it really is.</p></div></details>
+        <details><summary>What is the difference between break-even ROAS and break-even CPA?</summary><div class="faq-body"><p>They express the same limit differently: break-even ROAS is a multiple (revenue ÷ ad spend), while break-even CPA is the maximum dollar amount you can pay per order (contribution margin per order). Both are shown so you can set targets in whichever metric your ad platform uses.</p></div></details>
+        <details><summary>Why is my monthly profit negative when my ROAS is above break-even?</summary><div class="faq-body"><p>Fixed overhead runs whether you sell or not. In the $45 example, each order is essentially at break-even on variable costs, so the $1,200 of monthly fixed costs turns a zero into a loss. You need ROAS above break-even by enough to cover fixed costs divided by order volume.</p></div></details>
+        <details><summary>Does the calculator account for repeat purchases?</summary><div class="faq-body"><p>No. It treats each order independently. If repeat customers are a big share of sales, you can lower the effective CPA (split acquisition spend across lifetime orders) and revisit the numbers with a lifetime value assumption.</p></div></details>
+      </div>
+
+      <h2>Related calculators</h2>
+      <ul>
+        <li><a href="/en/amazon-fba-profit.html">Amazon FBA Profit &amp; Margin Calculator</a> — per-unit economics for marketplace sales.</li>
+        <li><a href="/en/stripe-paypal-fee.html">Stripe, PayPal &amp; Gumroad Fee Calculator</a> — check the payment fee line.</li>
+        <li><a href="/en/hourly-to-salary.html">Hourly Rate to Annual Salary Converter</a> — value your operating time.</li>
+        <li><a href="/en/contractor-vs-w2.html">1099 Contractor vs. W-2 Calculator</a> — if you also take contract work.</li>
+      </ul>
+    </div>
   </section>
+
   <section class="section" style="padding-top:16px">
     <div style="padding:16px;border-radius:12px;border:1px solid var(--border,#e5e7eb);background:var(--bg-soft,#f8fafc);font-size:14px">
       <strong>Recommended stack:</strong> Send paid traffic to a page you own: the offer, checkout and upsell on <a href="https://systeme.io/?sa=sa0289064839a933bc762273068a789c5d8ef1089b" target="_blank" rel="sponsored noopener noreferrer">Systeme.io</a>, or a one-page product site on <a href="https://try.carrd.com/k2p86f5w" target="_blank" rel="sponsored noopener noreferrer">Carrd</a>.

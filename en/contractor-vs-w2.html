@@ -56,6 +56,7 @@ gtag('config', 'G-5XJVXJ3TXB');
   "isAccessibleForFree":true,
   "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
 }</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does a 1099 contractor pay more Social Security and Medicare tax?", "acceptedAnswer": {"@type": "Answer", "text": "Employees and employers each pay 7.65% (12.4% Social Security + 2.9% Medicare); the employer half is hidden from the employee. A self-employed worker pays both halves, 15.3%, on 92.35% of net profit, though half of the tax is deductible against income tax."}}, {"@type": "Question", "name": "What is the break-even 1099 rate?", "acceptedAnswer": {"@type": "Answer", "text": "It is the hourly rate at which a 1099 role leaves the same after-tax value as the W-2 salary plus benefits option. If the offered rate is below this number, the W-2 offer is financially better."}}, {"@type": "Question", "name": "Should I include 401(k) match and health insurance in W-2 benefits?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Both are money the employer pays on your behalf. The benefits field should include employer-paid health insurance, 401(k) match and other cash-value benefits."}}, {"@type": "Question", "name": "How many billable hours should I enter for the 1099 option?", "acceptedAnswer": {"@type": "Answer", "text": "Use the hours you can realistically invoice, not the hours you work. Full-time contractors commonly bill 1,400-1,750 hours per year after leave, admin and sales time."}}, {"@type": "Question", "name": "Are 1099 business expenses tax-deductible?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, ordinary and necessary business expenses such as equipment, software, mileage, home-office portion and health insurance premiums can reduce taxable profit. This calculator treats them as a cost against gross revenue."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -118,6 +119,65 @@ gtag('config', 'G-5XJVXJ3TXB');
 
     </div>
   </div>
+
+  <section class="section" style="padding:8px 0 0">
+    <div class="prose">
+      <h2>How the 1099 vs. W-2 comparison works</h2>
+      <p>A higher 1099 hourly rate is not automatically better than a W-2 salary. The comparison has to account for <strong>employer-provided benefits</strong> on the W-2 side and for the <strong>extra self-employment tax, health insurance and business expenses</strong> on the 1099 side. This calculator converts both offers into the after-tax value they leave in your pocket over a year, then finds the hourly rate a 1099 role would need just to match the W-2 package.</p>
+      <div class="callout"><p><strong>One-line rule:</strong> W-2 after-tax value = salary × (1 − income tax rate − 7.65%) + benefits. 1099 net = profit − self-employment tax − income tax on (profit − half of SE tax).</p></div>
+
+      <h3>The formulas behind each result</h3>
+      <div class="table-scroll">
+        <table>
+          <caption>How each figure is derived</caption>
+          <thead><tr><th>Metric</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td>W-2 total after-tax value</td><td>Salary × (1 − tax rate − 7.65%) + benefits &amp; 401(k) match</td></tr>
+            <tr><td>1099 gross revenue</td><td>Hourly rate × billable hours per year</td></tr>
+            <tr><td>1099 profit</td><td>Gross revenue − health insurance &amp; business expenses</td></tr>
+            <tr><td>Self-employment tax</td><td>Profit × 92.35% × 15.3%</td></tr>
+            <tr><td>1099 net after-tax value</td><td>Profit − SE tax − (profit − 50% of SE tax) × income tax rate</td></tr>
+            <tr><td>Break-even 1099 rate</td><td>(W-2 after-tax value ÷ (1 − tax rate − 14.1%) + expenses) ÷ billable hours</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Worked example 1 — $95k W-2 vs. $70/hr 1099 (default inputs)</h3>
+      <p>W-2 salary <strong>$95,000</strong> plus <strong>$12,000</strong> in benefits and 401(k) match; 1099 rate <strong>$70/hr</strong> for <strong>1,750 billable hours</strong>; health insurance and business costs <strong>$9,500</strong>; estimated income tax rate <strong>22%</strong>. W-2 after-tax value = 95,000 × (1 − 0.22 − 0.0765) + 12,000 = <strong>$78,833</strong>. 1099 gross = $122,500; profit = $113,000; self-employment tax = 113,000 × 0.9235 × 0.153 = <strong>$15,966</strong>; 1099 net = <strong>$73,930</strong>. The W-2 offer is ahead by <strong>$4,903</strong>, even though the 1099 headline rate looks like a raise. The break-even 1099 rate is <strong>$76/hr</strong>.</p>
+
+      <h3>Worked example 2 — a bigger salary gap</h3>
+      <p>W-2 <strong>$120,000</strong> + <strong>$18,000</strong> benefits; 1099 <strong>$95/hr</strong> for <strong>1,600 hours</strong>; expenses <strong>$14,000</strong>; tax rate <strong>24%</strong>. W-2 after-tax = 120,000 × (1 − 0.24 − 0.0765) + 18,000 = <strong>$100,020</strong>. 1099 gross = $152,000; profit = $138,000; SE tax = <strong>$19,499</strong>; net = <strong>$87,721</strong>. W-2 wins by <strong>$12,299</strong>; the break-even 1099 rate is about <strong>$110/hr</strong>. Fewer billable hours (1,600 vs. 1,750) and the 24% bracket both work against the 1099 offer.</p>
+
+      <h3>Worked example 3 — when 1099 clearly wins</h3>
+      <p>Same W-2 offer ($120,000 + $18,000), but the 1099 rate is <strong>$100/hr</strong> and you bill <strong>1,900 hours</strong> (little unbilled time), with the same $14,000 expenses and 24% tax. 1099 gross = $190,000; profit = $176,000; SE tax = $24,868; net = <strong>$111,878</strong> — about <strong>$11,858 ahead</strong> of the W-2 package. The break-even rate falls to about <strong>$91/hr</strong>. The lesson: billable hours and the rate together decide the outcome, not the rate alone.</p>
+
+      <h2>Practical cautions before choosing 1099</h2>
+      <ul>
+        <li><strong>Benefits are worth more than health insurance.</strong> Add the 401(k) match (often 3–6% of salary), paid vacation and holidays, workers' compensation, life and disability insurance, and the employer's 7.65% payroll tax share. A common rule of thumb is that benefits add 20–30% to a W-2 salary.</li>
+        <li><strong>Quarterly estimated taxes.</strong> As a 1099 contractor you pay income tax and self-employment tax directly to the IRS four times a year. Underpayment can trigger penalties, so set the reserve aside every invoice.</li>
+        <li><strong>Unbilled time is real.</strong> Sales, proposals, invoicing, admin, learning and gaps between contracts all eat into the hours you can bill. Many contractors bill 1,400–1,700 hours in a full year, not 2,080.</li>
+        <li><strong>Deductions help, but only on real business costs.</strong> Home-office, equipment, software, mileage and health-insurance premiums can reduce taxable profit; this calculator folds expenses into the cost line rather than modeling each deduction.</li>
+        <li><strong>Scope creep and payment risk.</strong> A W-2 job has predictable pay and unemployment insurance; a 1099 contract does not. Build a buffer for late-paying clients and contract termination.</li>
+        <li><strong>Employment classification rules.</strong> Calling a worker 1099 does not make it so — the IRS and state agencies look at control, equipment and independence. If the role looks like an employee, the classification is a risk for both sides.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>Why does a 1099 contractor pay more Social Security and Medicare tax?</summary><div class="faq-body"><p>Employees and employers each pay 7.65% (12.4% Social Security + 2.9% Medicare) — the employer half is hidden from the employee. A self-employed worker pays both halves, 15.3%, on 92.35% of net profit, though half of the tax is deductible against income tax.</p></div></details>
+        <details><summary>What is the break-even 1099 rate?</summary><div class="faq-body"><p>It is the hourly rate at which a 1099 role leaves the same after-tax value as the W-2 salary plus benefits option. If the offered rate is below this number, the W-2 offer is financially better — before considering job stability and other non-cash factors.</p></div></details>
+        <details><summary>Should I include 401(k) match and health insurance in W-2 benefits?</summary><div class="faq-body"><p>Yes. Both are money the employer pays on your behalf. The calculator's benefits field should include health insurance premiums covered by the employer, 401(k) match, and any other cash-value benefit; do not double-count benefits you would also have to buy as a contractor.</p></div></details>
+        <details><summary>How many billable hours should I enter for the 1099 option?</summary><div class="faq-body"><p>Use the hours you can realistically invoice, not the hours you work. Full-time contractors commonly bill 1,400–1,750 hours per year after leave, admin and sales time. Remember the 1099 side has no paid vacation unless you build it into your rate.</p></div></details>
+        <details><summary>Are 1099 business expenses tax-deductible?</summary><div class="faq-body"><p>Yes, ordinary and necessary business expenses — equipment, software, mileage, home-office portion and health insurance premiums — can reduce taxable profit. This calculator treats them as a cost against gross revenue, which is a simplification; a detailed tax return may treat some costs differently.</p></div></details>
+      </div>
+
+      <h2>Related calculators</h2>
+      <ul>
+        <li><a href="/en/hourly-to-salary.html">Hourly Rate to Annual Salary &amp; Day Rate Converter</a> — convert a 1099 rate into an annual figure with unpaid time off.</li>
+        <li><a href="/en/freelance-tax-invoice.html">Freelance Tax &amp; Invoice Tool</a> — set aside quarterly taxes and bill clients.</li>
+        <li><a href="/en/stripe-paypal-fee.html">Stripe, PayPal &amp; Gumroad Fee Calculator</a> — fees on client payments.</li>
+      </ul>
+    </div>
+  </section>
 
   <div class="rec-tools">
     <strong>Recommended Stack:</strong> Track invoices &amp; taxes with <a href="https://www.freshbooks.com/" target="_blank" rel="noopener noreferrer">FreshBooks</a>, manage multi-currency payouts with <a href="https://wise.com/business/" target="_blank" rel="noopener noreferrer">Wise Business</a>, or launch your store on <a href="https://shopify.pxf.io/gR34WX" target="_blank" rel="sponsored noopener noreferrer">Shopify</a>.

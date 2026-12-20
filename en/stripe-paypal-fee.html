@@ -56,6 +56,7 @@ gtag('config', 'G-5XJVXJ3TXB');
   "isAccessibleForFree":true,
   "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
 }</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the formula to pass credit card fees to a client?", "acceptedAnswer": {"@type": "Answer", "text": "Invoice = (target net + fixed fee) / (1 - percentage fee). For 2.9% + $0.30 on a $1,000 target, that is $1,030.07. Simply adding 2.9% to the invoice underpays you because the fee also applies to the added amount."}}, {"@type": "Question", "name": "Why is the effective fee higher than the advertised percentage?", "acceptedAnswer": {"@type": "Answer", "text": "The fixed per-transaction fee is spread over the amount. On a $1,000 payment, $0.30 adds only 0.03%; on a $15 payment, the same fixed fee adds 2% or more."}}, {"@type": "Question", "name": "Are fees refunded when a customer requests a refund?", "acceptedAnswer": {"@type": "Answer", "text": "Most processors return the percentage portion of the fee when you refund, but keep the fixed fee. Chargebacks and dispute fees are usually not refunded."}}, {"@type": "Question", "name": "Should I use Stripe, PayPal or a marketplace like Gumroad?", "acceptedAnswer": {"@type": "Answer", "text": "Stripe is usually cheaper for direct card payments; PayPal is useful for buyers who prefer their balance; marketplaces like Gumroad handle delivery and checkout but charge a higher total percentage."}}, {"@type": "Question", "name": "How do international cards and currency conversion affect the fee?", "acceptedAnswer": {"@type": "Answer", "text": "Cross-border cards typically cost 1-1.5% more than domestic cards, and currency conversion adds another markup. Use the International Card preset as a starting point for overseas orders."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -123,6 +124,69 @@ gtag('config', 'G-5XJVXJ3TXB');
 
     </div>
   </div>
+
+  <section class="section" style="padding:8px 0 0">
+    <div class="prose">
+      <h2>How the payment processing fee calculation works</h2>
+      <p>Every card, PayPal or Gumroad payment carries a <strong>percentage fee plus a fixed fee per transaction</strong>. The percentage scales with the amount; the fixed fee does not, which is why small tickets carry a much higher effective fee rate than large ones. This calculator shows both directions: what you keep when you charge a gross amount, and what you need to invoice to net a target amount after fees.</p>
+      <div class="callout"><p><strong>One-line rule:</strong> Fee = amount × fee % + fixed fee. To net a target: invoice = (target + fixed fee) ÷ (1 − fee %).</p></div>
+
+      <h3>The formulas behind each result</h3>
+      <div class="table-scroll">
+        <table>
+          <caption>Fee and gross-up formulas</caption>
+          <thead><tr><th>Metric</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td>Processing fee</td><td>Amount × fee % + fixed fee</td></tr>
+            <tr><td>You keep (charging gross)</td><td>Amount − processing fee</td></tr>
+            <tr><td>Effective fee rate</td><td>Processing fee ÷ amount</td></tr>
+            <tr><td>Invoice to hit a net target</td><td>(Target net + fixed fee) ÷ (1 − fee %)</td></tr>
+            <tr><td>Fee on a refunded sale</td><td>The percentage portion is usually returned; the fixed fee often is not</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Worked example 1 — $1,000 Stripe US card payment (default inputs)</h3>
+      <p>Stripe US card at <strong>2.9% + $0.30</strong>. Fee = 1,000 × 0.029 + 0.30 = <strong>$29.30</strong>; you keep <strong>$970.70</strong>; the effective fee is <strong>2.93%</strong>. If you want to net exactly $1,000, invoice (1,000 + 0.30) ÷ 0.971 = <strong>$1,030.07</strong> — the extra $30.07 covers the percentage fee that applies to the grossed-up amount as well.</p>
+
+      <h3>Worked example 2 — a $100 PayPal invoice</h3>
+      <p>PayPal Standard at <strong>3.49% + $0.49</strong>. Fee = 100 × 0.0349 + 0.49 = <strong>$3.98</strong>; you keep <strong>$96.02</strong> (effective <strong>3.98%</strong>). To net $100 you would invoice (100 + 0.49) ÷ 0.9651 = <strong>$104.13</strong>. On a $1,000 invoice the same processor charges $35.39 and leaves $964.61 — the fixed fee matters much less as the ticket grows.</p>
+
+      <h3>Worked example 3 — small tickets and platform fees</h3>
+      <p>A <strong>$15</strong> digital product sold through a Gumroad-style <strong>10% + $0.50</strong> fee: fee = 15 × 0.10 + 0.50 = <strong>$2.00</strong>; you keep <strong>$13.00</strong>, an effective fee of <strong>13.3%</strong>. To net $15 you would invoice (15 + 0.50) ÷ 0.90 = <strong>$17.22</strong>. The same $15 item processed as an international card (<strong>4.4% + $0.30</strong>): fee = <strong>$0.96</strong>, effective <strong>6.4%</strong>. Low-ticket products feel fixed fees five times more than a $200 order does — bundling into a 3-pack or setting a minimum order size is usually the cheapest fix.</p>
+
+      <h3>Worked example 4 — a $500 invoice at 2.9% + $0.30</h3>
+      <p>Fee = 500 × 0.029 + 0.30 = <strong>$14.80</strong>; you keep <strong>$485.20</strong> (effective 2.96%). To net exactly $500, invoice (500 + 0.30) ÷ 0.971 = <strong>$515.25</strong>. Compare that with the $15 ticket above: the fixed fee adds only 0.06% to a $500 invoice but 3.3% to a $15 one. If most of your sales are under $20, a small minimum order or a bundle usually saves more than negotiating the percentage rate.</p>
+
+      <h2>Practical cautions</h2>
+      <ul>
+        <li><strong>Presets are starting points.</strong> Rates differ by country, card type (domestic vs. international), payment method (card, ACH, wallet, PayPal) and monthly volume. Verify the actual rate in your processor dashboard or contract.</li>
+        <li><strong>Refunds and chargebacks.</strong> Refunds usually return the percentage fee but not the fixed fee; chargebacks add a separate dispute fee (commonly $15–$25) on top of the lost sale. Budget for 0.5–2% of revenue in disputes and refunds.</li>
+        <li><strong>Currency conversion.</strong> Selling internationally adds a conversion markup (often 1–4%) when the payout currency differs from the buyer's. Quote in your settlement currency when possible.</li>
+        <li><strong>Passing fees to customers.</strong> Grossing up is common in B2B invoicing, but some marketplaces' terms (and some US states) restrict surcharging card payments. Check the processor's rules before adding a line item.</li>
+        <li><strong>Platform fee vs. processing fee.</strong> Gumroad, Shopify and similar platforms charge their own platform fee on top of the card processor's fee. Enter the total percentage and total fixed fee you actually pay, or run each separately.</li>
+        <li><strong>Payout timing and rolling reserves.</strong> Many processors hold a reserve or delay the first payouts by a few days to weeks for new accounts. That does not change the fee, but it affects cash flow planning — keep a month of operating cash before you rely on payouts.</li>
+        <li><strong>Tax reporting.</strong> Payment processors issue a 1099-K or similar annual statement once gross volume crosses the reporting threshold. Fees are a business expense, so export the monthly fee report and reconcile it with your accounting records.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>What is the formula to pass credit card fees to a client?</summary><div class="faq-body"><p>Invoice = (target net + fixed fee) ÷ (1 − percentage fee). For 2.9% + $0.30 on a $1,000 target, that is $1,030.07. Simply adding 2.9% to the invoice underpays you because the fee also applies to the added amount.</p></div></details>
+        <details><summary>Why is the effective fee higher than the advertised percentage?</summary><div class="faq-body"><p>The fixed per-transaction fee is spread over the amount. On a $1,000 payment, $0.30 adds only 0.03%; on a $15 payment, the same fixed fee adds 2% or more. That is why the effective rate on small tickets is much higher.</p></div></details>
+        <details><summary>Are fees refunded when a customer requests a refund?</summary><div class="faq-body"><p>Most processors return the percentage portion of the fee when you refund, but keep the fixed fee. Chargebacks and dispute fees are usually not refunded. Check your processor's refund policy before quoting a refund policy to customers.</p></div></details>
+        <details><summary>Should I use Stripe, PayPal or a marketplace like Gumroad?</summary><div class="faq-body"><p>Stripe is usually cheaper for direct card payments; PayPal is useful for buyers who prefer their balance or don't have a card; marketplaces like Gumroad handle file delivery, tax and checkout but charge a higher total percentage. The right choice depends on checkout conversion as much as on the fee rate.</p></div></details>
+        <details><summary>How do international cards and currency conversion affect the fee?</summary><div class="faq-body"><p>Cross-border cards typically cost 1–1.5% more than domestic cards, and currency conversion adds another markup. Use the International Card preset as a starting point for overseas orders and verify the actual payout in your processor's fee report.</p></div></details>
+      </div>
+
+      <h2>Related calculators</h2>
+      <ul>
+        <li><a href="/en/ecommerce-roas-profit.html">Ecommerce ROAS &amp; Profit Calculator</a> — include processing fees in per-order profit.</li>
+        <li><a href="/en/amazon-fba-profit.html">Amazon FBA Profit Calculator</a> — compare marketplace fees with your own checkout.</li>
+        <li><a href="/en/hourly-to-salary.html">Hourly Rate to Annual Salary Converter</a> — turn retained revenue into a salary.</li>
+        <li><a href="/en/freelance-tax-invoice.html">Freelance Tax &amp; Invoice Tool</a> — build an invoice that nets your target.</li>
+      </ul>
+    </div>
+  </section>
 
   <div class="rec-tools">
     <strong>Recommended Stack:</strong> Track invoices &amp; taxes with <a href="https://www.freshbooks.com/" target="_blank" rel="noopener noreferrer">FreshBooks</a>, manage multi-currency payouts with <a href="https://wise.com/business/" target="_blank" rel="noopener noreferrer">Wise Business</a>, or launch your store on <a href="https://shopify.pxf.io/gR34WX" target="_blank" rel="sponsored noopener noreferrer">Shopify</a>.

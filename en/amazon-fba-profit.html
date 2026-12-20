@@ -56,6 +56,7 @@ gtag('config', 'G-5XJVXJ3TXB');
   "isAccessibleForFree":true,
   "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
 }</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is ACoS and how does it relate to this calculator?", "acceptedAnswer": {"@type": "Answer", "text": "ACoS (Advertising Cost of Sale) is ad spend divided by ad-attributed revenue. The break-even ACoS shown is gross profit before advertising divided by the selling price, the highest share of revenue you can spend on ads before the product stops being profitable."}}, {"@type": "Question", "name": "What counts as landed COGS?", "acceptedAnswer": {"@type": "Answer", "text": "Unit purchase price plus inbound freight, import duties, prep and labeling, and inspection costs. If your supplier quotes FOB, add shipping and duty before entering the figure."}}, {"@type": "Question", "name": "What net margin should an Amazon FBA product have?", "acceptedAnswer": {"@type": "Answer", "text": "Most sellers target 20-30% net margin after all fees and advertising. Margins below 10-15% leave little room for returns, fee increases or a price war."}}, {"@type": "Question", "name": "How is ROI on COGS calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Net profit per unit divided by landed COGS. A $10.54 profit on $8.50 of goods is a 124% return on the capital tied up in inventory."}}, {"@type": "Question", "name": "Why is the calculator showing a loss when the item looks cheap to make?", "acceptedAnswer": {"@type": "Answer", "text": "Fixed per-unit fees such as FBA fulfillment and the minimum referral fee take a higher share of low-priced products. The break-even PPC figure shows how much room you have; if it is near zero, raise the price, bundle the item or reduce product cost."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -118,6 +119,67 @@ gtag('config', 'G-5XJVXJ3TXB');
 
     </div>
   </div>
+
+  <section class="section" style="padding:8px 0 0">
+    <div class="prose">
+      <h2>How the Amazon FBA profit calculation works</h2>
+      <p>An Amazon product can look profitable on the price tag and still lose money once referral fees, FBA fulfillment fees, landed cost of goods, storage and advertising are deducted. This calculator breaks a single unit down to <strong>net profit per unit</strong>, <strong>net margin</strong>, <strong>ROI on landed COGS</strong>, and the maximum <strong>break-even PPC cost per unit</strong> you can spend before the product stops making money.</p>
+      <div class="callout"><p><strong>One-line rule:</strong> Net profit per unit = selling price − referral fee − FBA fulfillment fee − landed COGS − storage/returns buffer − PPC per unit.</p></div>
+
+      <h3>The formulas behind each result</h3>
+      <div class="table-scroll">
+        <table>
+          <caption>FBA unit economics, step by step</caption>
+          <thead><tr><th>Metric</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td>Amazon referral fee</td><td>Selling price × referral fee % (15% for most categories)</td></tr>
+            <tr><td>Total Amazon fees</td><td>Referral fee + FBA fulfillment fee</td></tr>
+            <tr><td>Gross profit before PPC</td><td>Price − total Amazon fees − landed COGS − storage/returns buffer</td></tr>
+            <tr><td>Net profit per unit</td><td>Gross profit before PPC − PPC cost per unit</td></tr>
+            <tr><td>Net margin</td><td>Net profit per unit ÷ selling price</td></tr>
+            <tr><td>ROI on landed COGS</td><td>Net profit per unit ÷ landed COGS</td></tr>
+            <tr><td>Max break-even PPC / unit</td><td>Gross profit before PPC</td></tr>
+            <tr><td>Break-even ACoS</td><td>Gross profit before PPC ÷ selling price</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Worked example 1 — a healthy $34.99 product (default inputs)</h3>
+      <p>Selling price <strong>$34.99</strong>, landed COGS <strong>$8.50</strong>, referral fee <strong>15%</strong>, FBA fee <strong>$5.40</strong>, PPC <strong>$4.20</strong> per unit, storage and returns buffer <strong>$1.10</strong>. Referral fee = $5.25; total Amazon fees = $10.65; gross profit before PPC = 34.99 − 10.65 − 8.50 − 1.10 = <strong>$14.74</strong>. After $4.20 of advertising, net profit is <strong>$10.54 per unit</strong> — a <strong>30.1% net margin</strong> and a <strong>124% ROI on COGS</strong>. You can spend up to <strong>$14.74</strong> per unit on PPC before losing money, which equals a break-even ACoS of <strong>42.1%</strong>.</p>
+
+      <h3>Worked example 2 — a tighter $24.99 product</h3>
+      <p>Selling price <strong>$24.99</strong>, COGS <strong>$7.20</strong>, referral 15% (<strong>$3.75</strong>), FBA <strong>$4.75</strong>, PPC <strong>$5.50</strong>, storage <strong>$1.30</strong>. Total fees = $8.50; gross profit before PPC = 24.99 − 8.50 − 7.20 − 1.30 = <strong>$7.99</strong>. Net profit = <strong>$2.49</strong> per unit, a <strong>10.0% net margin</strong> and <strong>34.6% ROI</strong>. Max break-even PPC is $7.99 and break-even ACoS is <strong>32.0%</strong>. The same fee structure that left $10.54 of profit on a $34.99 item leaves only $2.49 here — a single $1 price cut or an ad-cost increase wipes it out.</p>
+
+      <h3>Worked example 3 — a low-priced item that loses money</h3>
+      <p>Selling price <strong>$19.99</strong>, COGS <strong>$6.50</strong>, referral 15% (<strong>$3.00</strong>), FBA <strong>$4.40</strong>, PPC <strong>$5.00</strong>, storage <strong>$1.20</strong>. Gross profit before PPC = 19.99 − 7.40 − 6.50 − 1.20 = <strong>$4.89</strong>; after PPC the unit loses <strong>$0.11</strong> (−0.6% margin). Low-priced, bulky or heavy products are the most common cause of this — fixed fulfillment fees consume a larger share of each sale.</p>
+
+      <h2>Practical cautions for FBA sellers</h2>
+      <ul>
+        <li><strong>Landed COGS includes freight and duties.</strong> Product cost + shipping to Amazon + import duty + prep/labeling. Using only the factory price understates cost by 15–30%.</li>
+        <li><strong>FBA fees depend on size tier and weight.</strong> Always pull the exact fulfillment fee for your product's dimensions from Amazon's fee schedule rather than the default $5.40; oversize or peak-season fees can be several dollars higher.</li>
+        <li><strong>Storage fees are seasonal.</strong> Q4 storage and aged-inventory surcharges rise sharply. The "storage &amp; return buffer" field is a flat monthly average — check it against actual storage reports.</li>
+        <li><strong>Returns and refunds are real costs.</strong> Returned items can come back unsellable and the referral fee is only partially refunded. Keep a buffer of at least 2–5% of the selling price.</li>
+        <li><strong>PPC is the most flexible lever.</strong> The break-even ACoS tells you the ceiling for cost-per-click and campaign spend. Don't scale campaigns past it unless you have a higher-margin bundle or repeat-purchase path.</li>
+        <li><strong>Cash tied up in inventory.</strong> ROI is calculated on COGS, but you also finance unsold units for 60–120 days. A 30% margin with slow turns can still crush cash flow.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>What is ACoS and how does it relate to this calculator?</summary><div class="faq-body"><p>ACoS (Advertising Cost of Sale) is ad spend divided by ad-attributed revenue. The break-even ACoS shown here is gross profit before advertising divided by the selling price — the highest share of revenue you can spend on ads before the product stops being profitable.</p></div></details>
+        <details><summary>What counts as "landed COGS"?</summary><div class="faq-body"><p>Unit purchase price plus inbound freight, import duties, prep and labeling, and any inspection costs. If your supplier quotes FOB, add shipping and duty before entering the figure.</p></div></details>
+        <details><summary>What net margin should an Amazon FBA product have?</summary><div class="faq-body"><p>Most sellers target 20–30% net margin after all fees and advertising. Margins below 10–15% leave almost no room for returns, fee increases or a price war; use the calculator to test a lower price and see whether the product still survives.</p></div></details>
+        <details><summary>How is ROI on COGS calculated?</summary><div class="faq-body"><p>Net profit per unit divided by landed COGS. A $10.54 profit on $8.50 of goods is a 124% return on the capital tied up in inventory — a common screening metric for whether a product is worth ordering again.</p></div></details>
+        <details><summary>Why is the calculator showing a loss when the item looks cheap to make?</summary><div class="faq-body"><p>Fixed per-unit fees (FBA fulfillment, the $0.30 minimum referral fee, payment/storage costs) take a higher share of low-priced products. The break-even PPC figure shows how much room you have; if it is near zero, raise the price, bundle the item or reduce the product cost.</p></div></details>
+      </div>
+
+      <h2>Related calculators</h2>
+      <ul>
+        <li><a href="/en/ecommerce-roas-profit.html">Ecommerce ROAS &amp; Profit Calculator</a> — break-even ROAS and CPA for your own store.</li>
+        <li><a href="/en/stripe-paypal-fee.html">Stripe, PayPal &amp; Gumroad Fee Calculator</a> — payment processing on orders.</li>
+        <li><a href="/en/hourly-to-salary.html">Hourly Rate to Annual Salary Converter</a> — value your time running the business.</li>
+      </ul>
+    </div>
+  </section>
 
   <div class="rec-tools">
     <strong>Recommended Stack:</strong> Track invoices &amp; taxes with <a href="https://www.freshbooks.com/" target="_blank" rel="noopener noreferrer">FreshBooks</a>, manage multi-currency payouts with <a href="https://wise.com/business/" target="_blank" rel="noopener noreferrer">Wise Business</a>, or launch your store on <a href="https://shopify.pxf.io/gR34WX" target="_blank" rel="sponsored noopener noreferrer">Shopify</a>.

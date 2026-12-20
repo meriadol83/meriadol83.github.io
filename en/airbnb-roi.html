@@ -56,6 +56,7 @@ gtag('config', 'G-5XJVXJ3TXB');
   "isAccessibleForFree":true,
   "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
 }</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is cash-on-cash return for a short-term rental?", "acceptedAnswer": {"@type": "Answer", "text": "Cash-on-cash return is the annual net cashflow divided by the total cash you invested to get the unit running (down payment, closing costs, furniture, deposits). It measures the return on your own money."}}, {"@type": "Question", "name": "How do I calculate the occupancy I need to break even?", "acceptedAnswer": {"@type": "Answer", "text": "Divide your fixed monthly costs (mortgage or rent plus utilities and supplies) by the maximum monthly revenue after fees: 30.4 x ADR x (1 - fee %). The result is the minimum occupancy at which net cashflow reaches zero."}}, {"@type": "Question", "name": "Should the mortgage payment be entered in full?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For cashflow analysis the full payment leaves your account. For tax reporting, only the interest portion is deductible, so keep the cashflow and tax views separate."}}, {"@type": "Question", "name": "Does this calculator include cleaning fees and supplies?", "acceptedAnswer": {"@type": "Answer", "text": "Not automatically. Cleaning, linen replacement, restocking and repairs are often the largest hidden costs. Add an estimate to the monthly operating-cost field or treat it as a separate line in your budget."}}, {"@type": "Question", "name": "Can I use this for rental arbitrage (lease then sublet)?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enter the monthly lease rent as the mortgage/rent cost and your furnishing plus security deposit as the total cash invested. The break-even occupancy result is the key number to check."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -118,6 +119,66 @@ gtag('config', 'G-5XJVXJ3TXB');
 
     </div>
   </div>
+
+  <section class="section" style="padding:8px 0 0">
+    <div class="prose">
+      <h2>How the Airbnb cashflow and ROI calculation works</h2>
+      <p>Short-term rental deals succeed or fail on three numbers: how many nights you actually book, what it costs to run the unit every month, and how much cash you had to put in to get it. This calculator converts an average daily rate (ADR) and an annual occupancy percentage into booked nights, gross revenue, platform or management fees, monthly net cashflow, annual cash-on-cash return, and the occupancy rate at which you merely break even.</p>
+      <div class="callout"><p><strong>One-line rule:</strong> Monthly net cashflow = (ADR × 30.4 × occupancy) − (mortgage or rent + utilities/Wi-Fi/supplies + platform fees). Cash-on-cash return = annual net cashflow ÷ total cash invested.</p></div>
+
+      <h3>The formulas behind each result</h3>
+      <div class="table-scroll">
+        <table>
+          <caption>How each output is calculated</caption>
+          <thead><tr><th>Metric</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td>Booked nights / month</td><td>30.4 × occupancy %</td></tr>
+            <tr><td>Monthly gross revenue</td><td>ADR × booked nights</td></tr>
+            <tr><td>Platform / management fee</td><td>Monthly gross revenue × fee %</td></tr>
+            <tr><td>Total monthly expenses</td><td>Mortgage or rent + utilities, Wi-Fi &amp; supplies + fees</td></tr>
+            <tr><td>Monthly net cashflow</td><td>Gross revenue − total expenses</td></tr>
+            <tr><td>Annual net cashflow</td><td>Monthly net cashflow × 12</td></tr>
+            <tr><td>Cash-on-cash return</td><td>Annual net cashflow ÷ total cash invested</td></tr>
+            <tr><td>Break-even occupancy</td><td>(Mortgage or rent + utilities) ÷ (30.4 × ADR × (1 − fee %))</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Worked example 1 — a mortgaged condo (default inputs)</h3>
+      <p>ADR <strong>$185</strong>, occupancy <strong>68%</strong>, mortgage <strong>$1,950/month</strong>, utilities, Wi-Fi and supplies <strong>$420/month</strong>, platform and management fee <strong>3%</strong>, and <strong>$55,000</strong> of cash invested (down payment, closing costs and furniture). Booked nights = 30.4 × 0.68 = <strong>20.7 nights</strong>; gross revenue = 185 × 20.7 = <strong>$3,824/month</strong>; fees = 3% = <strong>$115</strong>; total expenses = 1,950 + 420 + 115 = <strong>$2,485</strong>. Monthly net cashflow = <strong>$1,340</strong> (about $16,075 a year), which is a <strong>29.2% cash-on-cash return</strong> on the $55,000 invested. The break-even occupancy is <strong>43.4%</strong>: below that, the unit loses money every month.</p>
+
+      <h3>Worked example 2 — a higher-rate unit with higher fixed costs</h3>
+      <p>ADR <strong>$240</strong>, occupancy <strong>55%</strong>, mortgage <strong>$2,600</strong>, operating costs <strong>$520</strong>, a <strong>5%</strong> fee that includes co-hosting, and <strong>$90,000</strong> invested. Booked nights = 16.7; gross revenue = <strong>$4,013</strong>; fees = <strong>$201</strong>; total expenses = <strong>$3,321</strong>; monthly net cashflow = <strong>$692</strong> ($8,306/year), a <strong>9.2% cash-on-cash return</strong>. Break-even occupancy rises to <strong>45.0%</strong>. The higher nightly rate did not automatically produce a better deal — the heavier mortgage and lower occupancy absorbed most of the extra revenue.</p>
+
+      <h3>Worked example 3 — lease arbitrage that loses money</h3>
+      <p>You rent a unit for <strong>$2,300/month</strong> (counted as the monthly rent input), charge <strong>$160/night</strong> at <strong>60% occupancy</strong>, pay <strong>$350</strong> in utilities and supplies, a <strong>10%</strong> management fee, and invest $15,000 in furniture and deposits. Booked nights = 18.24; gross revenue = <strong>$2,918</strong>; fee = <strong>$292</strong>; expenses = 2,300 + 350 + 292 = <strong>$2,942</strong>; monthly net cashflow = <strong>−$23</strong>. At 65% occupancy the same unit would make roughly +$220/month — small changes in occupancy swing the whole deal.</p>
+
+      <h2>Practical cautions before you sign</h2>
+      <ul>
+        <li><strong>Annual occupancy hides seasonality.</strong> A 68% yearly average can mean 90% in summer and 35% in winter. Check your cash reserve against the slowest two months, not the average.</li>
+        <li><strong>Not included in this calculator:</strong> cleaning and turnover fees (often $80–$150 per stay or a per-clean charge), supplies restocking, damage, Airbnb host service fees beyond the percentage entered, local lodging taxes, insurance, HOA or municipal short-term-rental rules, and furniture replacement.</li>
+        <li><strong>Mortgage principal is a cash expense but not a tax expense.</strong> The full payment leaves your bank account, yet for tax purposes only interest, property tax, insurance and other operating costs are deductible. Use the calculator for cashflow, then keep a separate tax worksheet.</li>
+        <li><strong>Management fees vary widely.</strong> Full-service managers typically charge 15–25% of revenue; self-managers still pay the platform's host fee (commonly around 3%). Enter the fee you will actually pay.</li>
+        <li><strong>Regulation and lease terms come first.</strong> Many cities limit short-term rentals, and most residential leases prohibit subletting or arbitrage. Confirm rules before counting on the revenue.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>What is cash-on-cash return for a short-term rental?</summary><div class="faq-body"><p>Cash-on-cash return is the annual net cashflow divided by the total cash you invested to get the unit running (down payment, closing costs, furniture, deposits). It measures the return on your own money, ignoring mortgage principal paydown and property appreciation.</p></div></details>
+        <details><summary>How do I calculate the occupancy I need to break even?</summary><div class="faq-body"><p>Divide your fixed monthly costs (mortgage or rent plus utilities and supplies) by the maximum monthly revenue after fees: 30.4 × ADR × (1 − fee %). The result, shown in the calculator, is the minimum occupancy at which net cashflow reaches zero.</p></div></details>
+        <details><summary>Should the mortgage payment be entered in full?</summary><div class="faq-body"><p>Yes. For cashflow analysis the full payment leaves your account. For tax reporting, only the interest portion is deductible — keep the cashflow and tax views separate.</p></div></details>
+        <details><summary>Does this calculator include cleaning fees and supplies?</summary><div class="faq-body"><p>Not automatically. Cleaning, linen replacement, restocking and repairs are often the largest hidden costs (roughly $100–$150 per turnover or a flat cleaner charge). Add an estimate to the monthly operating-cost field or treat it as a separate line in your budget.</p></div></details>
+        <details><summary>Can I use this for rental arbitrage (lease then sublet)?</summary><div class="faq-body"><p>Yes. Enter the monthly lease rent as the mortgage/rent cost and your furnishing plus security deposit as the total cash invested. Lease arbitrage usually has lower upfront cash but higher break-even occupancy, so the break-even occupancy result is the key number to check.</p></div></details>
+      </div>
+
+      <h2>Related calculators</h2>
+      <ul>
+        <li><a href="/en/hourly-to-salary.html">Hourly Rate to Annual Salary &amp; Day Rate Converter</a> — turn rental income or side work into an annual figure.</li>
+        <li><a href="/en/stripe-paypal-fee.html">Stripe, PayPal &amp; Gumroad Fee Calculator</a> — fees when you take direct bookings.</li>
+        <li><a href="/en/ecommerce-roas-profit.html">Ecommerce ROAS &amp; Profit Calculator</a> — unit economics for any per-booking or per-order business.</li>
+      </ul>
+    </div>
+  </section>
 
   <div class="rec-tools">
     <strong>Recommended Stack:</strong> Track invoices &amp; taxes with <a href="https://www.freshbooks.com/" target="_blank" rel="noopener noreferrer">FreshBooks</a>, manage multi-currency payouts with <a href="https://wise.com/business/" target="_blank" rel="noopener noreferrer">Wise Business</a>, or launch your store on <a href="https://shopify.pxf.io/gR34WX" target="_blank" rel="sponsored noopener noreferrer">Shopify</a>.
