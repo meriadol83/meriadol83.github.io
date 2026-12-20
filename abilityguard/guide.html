@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AbilityGuard — Documentation</title>
+<style>
+:root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --indigo:#4338ca; --bg:#f8fafc; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Liberation Sans", Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; font-size:15px; }
+header.hero { background: linear-gradient(135deg,#1e1b4b,#4338ca); color:#fff; padding:42px 28px; }
+header.hero .inner { max-width: 960px; margin:0 auto; }
+header.hero h1 { margin:0 0 6px; font-size:34px; letter-spacing:-0.01em; }
+header.hero p { margin:0; color:#c7d2fe; font-size:16px; }
+header.hero .meta { margin-top:14px; font-size:13px; color:#a5b4fc; }
+main { max-width: 960px; margin: 28px auto 60px; background:#fff; border:1px solid var(--line); border-radius:12px; padding: 30px 42px 46px; box-shadow: 0 1px 3px rgba(15,23,42,.05); }
+h1 { font-size:28px; margin-top: 8px; }
+h2 { font-size:21px; margin: 34px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+h1 + h2, h1 + p + h2 { border-top: 0; padding-top: 0; }
+h3 { font-size:17px; margin: 24px 0 8px; }
+p { margin: 10px 0; }
+a { color: var(--indigo); }
+code { background:#f1f5f9; color:#334155; padding: 1px 6px; border-radius: 4px; font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre { background:#0f172a; color:#e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+pre code { background: transparent; color: inherit; padding: 0; }
+table { width:100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 14px; }
+th { text-align:left; background:#f1f5f9; color:#475569; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+ul, ol { padding-left: 22px; }
+li { margin: 5px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 26px 0; }
+figure { margin: 18px 0; }
+figure img { width:100%; border:1px solid var(--line); border-radius: 10px; box-shadow: 0 3px 10px rgba(15,23,42,.08); }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+footer { max-width: 960px; margin: 0 auto 40px; padding: 0 20px; color: var(--muted); font-size: 13px; text-align:center; }
+@media (max-width: 720px) { main { margin: 14px; padding: 20px; } }
+</style>
+</head>
+<body>
+<header class="hero"><div class="inner">
+<h1>AbilityGuard</h1>
+<p>AI Agent Access Control &amp; Audit Log for WordPress Abilities — Documentation</p>
+<div class="meta">Version 1.0.0 · Miren Studio · GPL-2.0-or-later (code) · WordPress 7.1+ (tested to 7.2) · PHP 7.4+</div>
+</div></header>
+<main>
+<p><strong>Version 1.0.0</strong> · by Miren Studio · GPL-2.0-or-later (code)</p>
+<p>AbilityGuard adds access control and an audit log to the WordPress <strong>Abilities API</strong>. It lets you decide what AI agents and API clients may do with the abilities registered on your site: <strong>Allow</strong>, <strong>Require approval</strong>, or <strong>Block</strong> — and records every call.</p>
+<hr>
+<h2 id="1-requirements">1. Requirements</h2>
+<table><thead><tr><th>Item</th><th>Minimum</th><th>Tested with</th></tr></thead><tbody>
+<tr><td>WordPress</td><td>7.1 (guard hooks; the Abilities API itself arrived in 6.9)</td><td>7.2</td></tr>
+<tr><td>PHP</td><td>7.4</td><td>8.4</td></tr>
+<tr><td>Other plugins</td><td>None</td><td>Does not require WooCommerce, Elementor or any page builder</td></tr>
+<tr><td>External accounts / services</td><td>None</td><td>Everything runs on your own server</td></tr>
+</tbody></table>
+<p>The Abilities API arrived in WordPress 6.9, and the hooks AbilityGuard uses (<code>wp_pre_execute_ability</code>, <code>wp_ability_permission_result</code>, <code>wp_after_execute_ability</code>) were added in WordPress 7.1. On an older version the plugin still activates and shows an admin notice explaining that it needs WordPress 7.1 or newer; nothing is blocked or broken.</p>
+<hr>
+<h2 id="2-installation">2. Installation</h2>
+<ol>
+<li>In WordPress go to <strong>Plugins → Add New → Upload Plugin</strong>.</li>
+<li>Choose <code>abilityguard-1.0.0.zip</code> and click <strong>Install Now</strong>, then <strong>Activate</strong>.</li>
+<li>On activation AbilityGuard creates two database tables (<code>{prefix}abilityguard_log</code> and <code>{prefix}abilityguard_approvals</code>) and default settings.</li>
+<li>Open <strong>AbilityGuard</strong> in the admin menu.</li>
+</ol>
+<p>No configuration is required before the plugin works: out of the box it is in <strong>monitor-friendly</strong> mode — the guard is active for REST API ability calls, the default policy is <strong>Allow</strong>, and every call is written to the audit log.</p>
+<hr>
+<h2 id="3-how-wordpress-abilities-are-called">3. How WordPress abilities are called</h2>
+<p>WordPress 6.9 introduced the Abilities API. Plugins register abilities (for example <code>core/get-site-info</code> or <code>content/update-post</code>) with:</p>
+<ul>
+<li>a <strong>name</strong> (namespaced, e.g. <code>content/delete-post</code>),</li>
+<li>a <strong>category</strong>, a label and a description,</li>
+<li><strong>annotations</strong> — <code>readonly</code>, <code>destructive</code>, <code>idempotent</code>,</li>
+<li><strong>required capabilities</strong> and/or a permission callback,</li>
+<li>an <strong>input schema</strong>, an output schema and an execute callback.</li>
+</ul>
+<p>Abilities that are marked <code>public</code> / <code>show_in_rest</code> are exposed over the REST API:</p>
+<ul>
+<li><code>GET  /wp-json/wp-abilities/v1/abilities</code> — list the abilities the caller can see</li>
+<li><code>POST /wp-json/wp-abilities/v1/abilities/{name}/run</code> — run an ability (GET for read-only abilities, DELETE for destructive + idempotent abilities)</li>
+</ul>
+<p>AI connectors, MCP servers and remote clients authenticate with an application password (or another WordPress authentication method) and call those routes. AbilityGuard hooks the Abilities API itself (WordPress 7.1+ hooks), so it works no matter which client or MCP plugin sent the call.</p>
+<hr>
+<h2 id="4-the-screens">4. The screens</h2>
+<h3 id="4-1-dashboard">4.1 Dashboard</h3>
+<ul>
+<li><strong>Four counters for the last 7 days</strong> — calls, allowed, blocked, awaiting approval.</li>
+<li><strong>Recent activity</strong> — the newest calls with ability, result, source and user.</li>
+<li><strong>Pending approvals</strong> — calls currently held for a decision.</li>
+<li><strong>Guard status</strong> — current state (Active/Paused), guarded scope, default policy, registered abilities, custom policies, and the <strong>Pause all ability calls / Resume ability calls</strong> button.</li>
+<li><strong>How abilities are called</strong> — the two REST routes for reference.</li>
+</ul>
+<h3 id="4-2-abilities">4.2 Abilities</h3>
+<p>Lists every ability registered on the site, grouped by category, with:</p>
+<ul>
+<li><strong>Ability</strong> — label, code name, description and required capabilities.</li>
+<li><strong>Annotations</strong> — <code>Read only</code>, <code>Destructive</code> (from the ability&#x27;s <code>destructive</code> annotation) or <code>Writes data</code> (no read-only annotation).</li>
+<li><strong>REST</strong> — <code>Exposed</code> when the ability is available over REST; <code>Internal only</code> when it is not.</li>
+<li><strong>Policy</strong> — per-ability choice:</li>
+</ul>
+<p>  * <strong>Use default (…)</strong> — follow the default policy from Settings.</p>
+<p>  * <strong>Allow</strong> — the call runs normally when the caller has permission.</p>
+<p>  * <strong>Require approval</strong> — the call is held until an administrator approves it.</p>
+<p>  * <strong>Block</strong> — the call is refused (HTTP 403).</p>
+<p>Two buttons:</p>
+<ul>
+<li><strong>Save ability policies</strong> — saves every select on the page.</li>
+<li><strong>Apply recommended policy</strong> — sets <strong>Allow</strong> for abilities annotated <code>readonly: true</code>, and <strong>Require approval</strong> for every other ability (destructive, writing, or without a read-only annotation). It overwrites the current per-ability choices, so review the table afterwards.</li>
+</ul>
+<h3 id="4-3-approvals">4.3 Approvals</h3>
+<p>Calls to abilities whose policy is <strong>Require approval</strong> wait here.</p>
+<ul>
+<li><strong>Waiting for a decision</strong> — request number, ability, who asked (user, client application password name or user agent, source), top-level input field names, time, and <strong>Approve / Reject</strong> buttons.</li>
+<li><strong>Recent decisions</strong> — approved, used, rejected and expired requests.</li>
+</ul>
+<p><strong>How an approval works</strong></p>
+<ol>
+<li>The client calls the ability. AbilityGuard does not run it; it stores a pending request and returns a WP_Error with code <code>abilityguard_approval_required</code>, HTTP status <strong>428</strong>, and the <code>request_id</code>.</li>
+<li>The site receives an email alert (if &quot;Email me when a call is waiting for approval&quot; is on).</li>
+<li>An administrator clicks <strong>Approve</strong>. This issues a <strong>one-time pass</strong> tied to the ability name and a hash of the input payload, valid for the *approval window* (15 minutes by default).</li>
+<li>The client retries the same call within the window. The ability runs, the pass is marked <strong>Used</strong>, and the call is logged as <code>Approved (one-time)</code>.</li>
+<li>Anything else creates a new pending request: a different input, a different ability, a retry after the pass expired, or a retry after the pass was used.</li>
+<li><strong>Reject</strong> closes the request. The call stays denied and the client must make a new request (which waits again).</li>
+</ol>
+<p>Duplicate calls for the same ability and input while a request is already pending reuse the existing request and do not send another email.</p>
+<h3 id="4-4-audit-log">4.4 Audit Log</h3>
+<p>One row per ability invocation:</p>
+<table><thead><tr><th>Column</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Time</td><td>When the call happened (shown in the site timezone; stored in UTC)</td></tr>
+<tr><td>Ability</td><td>Ability code name, plus an error code or approval number when relevant</td></tr>
+<tr><td>Result</td><td><code>Allowed</code>, <code>Approved (one-time)</code>, <code>Monitored</code> (not guarded in the current scope), <code>Blocked</code>, <code>Awaiting approval</code>, <code>Permission denied</code>, <code>Error</code></td></tr>
+<tr><td>User</td><td>WordPress login of the caller (and the client label on a second line)</td></tr>
+<tr><td>Source</td><td><code>REST API</code>, <code>Admin</code>, <code>WP-CLI</code>, <code>Cron</code> or <code>Internal</code></td></tr>
+<tr><td>Input fields</td><td>Top-level field names of the input — never values</td></tr>
+<tr><td>ms</td><td>Execution time in milliseconds</td></tr>
+</tbody></table>
+<ul>
+<li><strong>Filters</strong> — by result, by ability name (contains), and by UTC date range.</li>
+<li><strong>Export CSV</strong> — downloads the rows matching the current filter (UTF-8 with BOM for Excel, formula characters neutralised).</li>
+<li><strong>Retention</strong> — entries older than the retention period are removed automatically when an administrator visits the admin (hourly check). <code>0</code> keeps entries until you delete them.</li>
+<li><strong>Delete all log entries</strong> — clears the audit log; approval requests stay on the Approvals screen.</li>
+</ul>
+<p>Log entries are updated as the call finishes: a call that is allowed and then fails the ability&#x27;s own permission check is recorded as <code>Permission denied</code>; a call whose callback returns an error is recorded as <code>Error</code> with the error code.</p>
+<h3 id="4-5-settings">4.5 Settings</h3>
+<table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Default policy</td><td>Allow</td><td>Policy for abilities without their own choice on the Abilities screen</td></tr>
+<tr><td>Guarded scope</td><td>REST API calls only</td><td><code>REST API calls only</code> enforces policies only on REST calls (where agents, MCP connectors and remote clients run abilities). <code>Every call</code> also enforces them on admin, WP-CLI, WP-Cron and internal PHP calls. Calls outside the scope are still logged as <code>Monitored</code></td></tr>
+<tr><td>Pause switch</td><td>Off</td><td>Blocks every guarded call with <code>abilityguard_paused</code> (HTTP 403), even abilities set to Allow</td></tr>
+<tr><td>Hide blocked abilities from the REST abilities list</td><td>Off</td><td>Removes abilities whose policy is Block from <code>GET /wp-json/wp-abilities/v1/abilities</code>. They stay registered and visible on the Abilities screen</td></tr>
+<tr><td>Approval window</td><td>15 minutes</td><td>How long an approved one-time pass is valid (1–1440)</td></tr>
+<tr><td>Alert email</td><td>Site admin email</td><td>Recipient for approval and blocked-call alerts</td></tr>
+<tr><td>Email me when a call is waiting for approval</td><td>On</td><td>Sends one email per new pending request</td></tr>
+<tr><td>Email me when a call is blocked by policy</td><td>Off</td><td>Sends an email each time a call is blocked by policy</td></tr>
+<tr><td>Input logging</td><td>Input field names only</td><td>Records the top-level input field names, or <code>Do not record input at all</code></td></tr>
+<tr><td>Caller IP address</td><td>Store a salted hash</td><td>Stores a one-way salted SHA-256 hash of the caller IP, or does not record it</td></tr>
+<tr><td>Log retention</td><td>90 days</td><td>Automatic deletion of older log entries (0 = keep)</td></tr>
+<tr><td>Uninstall cleanup</td><td>Off</td><td>When on, deleting the plugin removes settings, policies, approvals and the log tables</td></tr>
+</tbody></table>
+<p>Emails go through <code>wp_mail()</code>, so the site needs a working mail setup. The audit log always records calls whether email is on or off.</p>
+<hr>
+<h2 id="screenshots">Screenshots</h2><p>Captured on a WordPress 7.2 demo site with sample abilities registered by test plugins.</p><figure><img src="screenshots/screenshot-1.png" alt="Dashboard — call counters, recent activity, pending approvals and the pause switch."><figcaption>Dashboard — call counters, recent activity, pending approvals and the pause switch.</figcaption></figure>
+<figure><img src="screenshots/screenshot-2.png" alt="Abilities — every registered ability with annotations, REST exposure and its policy."><figcaption>Abilities — every registered ability with annotations, REST exposure and its policy.</figcaption></figure>
+<figure><img src="screenshots/screenshot-3.png" alt="Approvals — a call waiting for a human decision, with one click to approve or reject."><figcaption>Approvals — a call waiting for a human decision, with one click to approve or reject.</figcaption></figure>
+<figure><img src="screenshots/screenshot-4.png" alt="Audit Log — every call, filterable and exportable to CSV."><figcaption>Audit Log — every call, filterable and exportable to CSV.</figcaption></figure>
+<figure><img src="screenshots/screenshot-5.png" alt="Settings — guard scope, approval window, alerts, privacy and retention."><figcaption>Settings — guard scope, approval window, alerts, privacy and retention.</figcaption></figure>
+<hr><h2 id="5-behaviour-and-return-values">5. Behaviour and return values</h2>
+<table><thead><tr><th>Situation</th><th>Returned to the caller</th></tr></thead><tbody>
+<tr><td>Policy Block</td><td><code>WP_Error</code> code <code>abilityguard_blocked</code>, HTTP <strong>403</strong></td></tr>
+<tr><td>Pause switch on</td><td><code>WP_Error</code> code <code>abilityguard_paused</code>, HTTP <strong>403</strong></td></tr>
+<tr><td>Policy Require approval, no valid pass</td><td><code>WP_Error</code> code <code>abilityguard_approval_required</code>, HTTP <strong>428</strong>, data <code>request_id</code></td></tr>
+<tr><td>Policy Allow, permission passes, callback succeeds</td><td>Normal ability result</td></tr>
+<tr><td>Policy Allow, ability&#x27;s own permission check fails</td><td>The ability&#x27;s normal permission error (<code>ability_invalid_permissions</code>); logged as <code>Permission denied</code></td></tr>
+<tr><td>Ability callback error / invalid input / invalid output</td><td>The normal WP_Error; logged as <code>Error</code> with its code</td></tr>
+</tbody></table>
+<p>AbilityGuard never grants a permission the caller did not already have; it can only deny or delay a call.</p>
+<p><strong>Developer filter</strong></p>
+<ul>
+<li><code>abilityguard_is_rest_request</code> (bool) — overrides how AbilityGuard decides whether the current request is a REST request. Useful for custom REST proxies or automated tests.</li>
+</ul>
+<hr>
+<h2 id="6-privacy-and-data-stored">6. Privacy and data stored</h2>
+<p>AbilityGuard has no external calls, no tracking pixels, no accounts and no license server.</p>
+<p><strong>Audit log table</strong> (<code>{prefix}abilityguard_log</code>): UTC time, ability name, result, enforced flag, user ID and login, client label (application password name, or the User-Agent header truncated to 120 characters), source, salted IP hash (optional), top-level input field names (optional), duration in milliseconds, error code, related approval ID.</p>
+<p><strong>Approvals table</strong> (<code>{prefix}abilityguard_approvals</code>): ability name, SHA-256 hash of the input payload, top-level input field names, requesting user ID and login, client label, source, salted IP hash (optional), status (<code>pending</code>, <code>approved</code>, <code>used</code>, <code>rejected</code>, <code>expired</code>), timestamps, deciding user ID.</p>
+<p>Never stored: input values, output values, ability results, request bodies, cookies or passwords.</p>
+<p>The IP hash is <code>sha256( IP | wp_salt(&#x27;auth&#x27;) )</code> and cannot be reversed to the address. Pending requests expire after 7 days; unused approved passes expire at the end of the approval window.</p>
+<hr>
+<h2 id="7-quick-start-checklist">7. Quick start checklist</h2>
+<ol>
+<li><strong>AbilityGuard → Abilities</strong> — check the list. On a fresh WordPress 7.2 site you will see the read-only core abilities (<code>core/get-site-info</code>, <code>core/content-query</code>, <code>core/settings-get</code>, <code>core/users-query</code>, …) and any ability registered by your plugins.</li>
+<li>Click <strong>Apply recommended policy</strong> → read-only abilities are allowed, everything else needs approval. Adjust any row you feel differently about and click <strong>Save ability policies</strong>.</li>
+<li><strong>AbilityGuard → Settings</strong> — confirm the guarded scope (<code>REST API calls only</code> is right for most sites), set the alert email and turn on &quot;Email me when a call is blocked by policy&quot; if you want a message on every block.</li>
+<li>Test from the outside: create an application password on your user profile (Users → Profile → Application Passwords) and call a real ability, for example <code>core/get-site-info</code>:</li>
+</ol>
+<p>   <code>GET https://your-site.example/wp-json/wp-abilities/v1/abilities/core/get-site-info/run</code> with Basic auth (user name and application password).</p>
+<ol>
+<li>Watch <strong>AbilityGuard → Audit Log</strong>. Calls to abilities set to Require approval appear in <strong>Approvals</strong>; approve one and ask the client to retry.</li>
+</ol>
+<p>To test the guard without REST: set the scope to <strong>Every call</strong> with a test ability set to Block.</p>
+<hr>
+<h2 id="8-troubleshooting">8. Troubleshooting</h2>
+<ul>
+<li><strong>&quot;The Abilities API is not available&quot;</strong> — the site runs WordPress older than 7.1. Update WordPress core.</li>
+<li><strong>The abilities list is empty</strong> — no plugin (or core) has registered abilities yet. Core read-only abilities exist since WordPress 6.9.</li>
+<li><strong>No email alerts</strong> — WordPress <code>wp_mail()</code> depends on your host or an SMTP plugin. Check that the alert email is valid; the audit log works without email.</li>
+<li><strong>A client keeps getting <code>abilityguard_approval_required</code></strong> — the pass is one-time and tied to the exact input payload. Ask the client to retry the *same* call within the approval window after you approve, or approve the new pending request if the input changed.</li>
+<li><strong>A blocked ability still appears to a client</strong> — turn on &quot;Hide blocked abilities from the REST abilities list&quot;. Note that blocking still refuses the call (HTTP 403) even when the ability is discovered.</li>
+<li><strong>A read-only plugin ability shows &quot;Writes data&quot;</strong> — the ability does not declare the <code>readonly</code> annotation. Set its policy manually.</li>
+</ul>
+<hr>
+<h2 id="9-uninstall">9. Uninstall</h2>
+<ul>
+<li>With <strong>Uninstall cleanup</strong> off (default): deleting the plugin keeps your settings, policies, approvals and audit log so a reinstall picks up where you left off.</li>
+<li>With <strong>Uninstall cleanup</strong> on: <code>uninstall.php</code> drops <code>{prefix}abilityguard_log</code>, <code>{prefix}abilityguard_approvals</code> and deletes the options <code>abilityguard_settings</code>, <code>abilityguard_policies</code>, <code>abilityguard_db_version</code>, <code>abilityguard_last_cleanup</code>.</li>
+</ul>
+<hr>
+<h2 id="10-support-and-license">10. Support and license</h2>
+<ul>
+<li>Support: through the WPBay product page support system.</li>
+<li>Code license: GPL-2.0-or-later. Documentation and images: Miren Studio, provided for use with the plugin.</li>
+<li>AbilityGuard is an access-control and audit tool. It is not a security certification and does not replace an ability&#x27;s own permission checks. Review the abilities your plugins register and test in a staging site before changing policies on a live store.</li>
+</ul>
+</main>
+<footer>AbilityGuard v1.0.0 · © Miren Studio · Documentation for use with the AbilityGuard plugin.</footer>
+</body>
+</html>
