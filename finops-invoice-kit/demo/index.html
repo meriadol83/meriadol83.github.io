@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miren FinOps &amp; Invoice Studio — SaaS Dashboard &amp; Invoice Builder</title>
+<meta name="description" content="Zero-dependency SaaS finance dashboard and A4 invoice / quote builder in vanilla HTML, CSS and JavaScript. Works 100% offline with localStorage.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f7cff'/%3E%3Cpath d='M17 46V18h7l8 12 8-12h7v28h-7V30l-8 11-8-11v16z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/dashboard" aria-label="Miren FinOps home" style="text-decoration:none;color:inherit">
+      <span class="brand-mark" id="brand-mark">M</span>
+      <span class="brand-text"><b>Miren FinOps</b><span>Invoice Studio</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/dashboard">Dashboard</a>
+      <a href="#/invoices">Invoices</a>
+      <a href="#/quotes">Quotes</a>
+      <a href="#/clients">Clients</a>
+      <a href="#/settings">Settings</a>
+    </nav>
+    <div class="topbar-actions">
+      <input class="search-input" id="global-search" type="search" placeholder="Search invoices…" aria-label="Search invoices">
+      <a class="btn btn-primary btn-sm" href="#/editor?type=invoice">+ Invoice</a>
+      <button class="icon-btn" id="theme-toggle" title="Toggle dark / light theme" aria-label="Toggle theme">◐</button>
+    </div>
+  </div>
+</header>
+
+<main class="view" id="view" aria-live="polite"></main>
+
+<div id="print-root" aria-hidden="true"></div>
+<div id="toast-host" aria-live="polite"></div>
+
+<footer style="max-width:1320px;margin:0 auto;padding:0 22px 28px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+  <span>Miren FinOps &amp; Invoice Studio v1.0 — zero dependencies · works offline · data stays in your browser</span>
+  <span>Docs: <a href="Documentation/index.html">Documentation/index.html</a></span>
+</footer>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/finance.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/invoice.js"></script>
+<script src="assets/js/exporters.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

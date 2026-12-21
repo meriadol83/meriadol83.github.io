@@ -1,0 +1,1317 @@
+{
+  "version": 1,
+  "savedAt": "2026-12-21T10:35:45.290Z",
+  "settings": {
+    "company": {
+      "name": "Miren Studio",
+      "initials": "M",
+      "email": "billing@mirenstudio.example",
+      "phone": "+1 (415) 555-0134",
+      "address": "2261 Market Street, Suite 4410\nSan Francisco, CA 94114\nUnited States",
+      "taxId": "US EIN 88-1234567"
+    },
+    "baseCurrency": "USD",
+    "currencies": {
+      "USD": {
+        "name": "US Dollar",
+        "symbol": "$",
+        "rateToBase": 1
+      },
+      "EUR": {
+        "name": "Euro",
+        "symbol": "€",
+        "rateToBase": 1.09
+      },
+      "GBP": {
+        "name": "British Pound",
+        "symbol": "£",
+        "rateToBase": 1.27
+      },
+      "JPY": {
+        "name": "Japanese Yen",
+        "symbol": "¥",
+        "rateToBase": 0.0064
+      },
+      "KRW": {
+        "name": "Korean Won",
+        "symbol": "₩",
+        "rateToBase": 0.00072
+      },
+      "CAD": {
+        "name": "Canadian Dollar",
+        "symbol": "CA$",
+        "rateToBase": 0.73
+      },
+      "AUD": {
+        "name": "Australian Dollar",
+        "symbol": "A$",
+        "rateToBase": 0.66
+      },
+      "CHF": {
+        "name": "Swiss Franc",
+        "symbol": "CHF",
+        "rateToBase": 1.13
+      },
+      "SGD": {
+        "name": "Singapore Dollar",
+        "symbol": "S$",
+        "rateToBase": 0.74
+      },
+      "INR": {
+        "name": "Indian Rupee",
+        "symbol": "₹",
+        "rateToBase": 0.012
+      },
+      "SEK": {
+        "name": "Swedish Krona",
+        "symbol": "kr",
+        "rateToBase": 0.095
+      },
+      "AED": {
+        "name": "UAE Dirham",
+        "symbol": "AED",
+        "rateToBase": 0.272
+      },
+      "BRL": {
+        "name": "Brazilian Real",
+        "symbol": "R$",
+        "rateToBase": 0.19
+      },
+      "MXN": {
+        "name": "Mexican Peso",
+        "symbol": "MX$",
+        "rateToBase": 0.056
+      }
+    },
+    "defaultTaxRate": 0,
+    "defaultTermsDays": 30,
+    "defaultNotes": "Thank you for your business. Payment is due within the terms above.",
+    "defaultTerms": "Bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+    "invoicePrefix": "INV-2026-",
+    "nextInvoiceNumber": 1035,
+    "quotePrefix": "QTE-2026-",
+    "nextQuoteNumber": 108,
+    "theme": "dark",
+    "accent": "#4f7cff",
+    "locale": "en-US"
+  },
+  "clients": [
+    {
+      "id": "c1",
+      "name": "Northwind Analytics",
+      "contact": "Priya Raman",
+      "email": "billing@northwind-analytics.io",
+      "address": "440 Market Street, Suite 900\nSan Francisco, CA 94105\nUnited States",
+      "taxId": "EIN 47-2201938",
+      "currency": "USD",
+      "notes": "Monthly analytics platform retainer. Net 14."
+    },
+    {
+      "id": "c2",
+      "name": "Bluepeak Logistics",
+      "contact": "Daniel Cho",
+      "email": "ap@bluepeaklogistics.com",
+      "address": "1180 Wilshire Blvd\nLos Angeles, CA 90017\nUnited States",
+      "taxId": "EIN 95-3810442",
+      "currency": "USD",
+      "notes": "Project based. Purchase order required on invoices."
+    },
+    {
+      "id": "c3",
+      "name": "Lumen Health Labs",
+      "contact": "Dr. Sofia Alvarez",
+      "email": "finance@lumenhealth.co",
+      "address": "22 Innovation Way\nBoston, MA 02210\nUnited States",
+      "taxId": "EIN 84-6612097",
+      "currency": "USD",
+      "notes": "Compliance review takes 5 business days."
+    },
+    {
+      "id": "c4",
+      "name": "Kestrel Robotics",
+      "contact": "Min-jae Park",
+      "email": "accounts@kestrelrobotics.kr",
+      "address": "152 Teheran-ro, Gangnam-gu\nSeoul 06236\nSouth Korea",
+      "taxId": "123-45-67890",
+      "currency": "KRW",
+      "notes": "Telemetry dashboard retainer, VAT 10%."
+    },
+    {
+      "id": "c5",
+      "name": "Orbital Retail Group",
+      "contact": "Hannah Weber",
+      "email": "billing@orbitalretail.de",
+      "address": "Friedrichstrasse 95\n10117 Berlin\nGermany",
+      "taxId": "DE 291 774 015",
+      "currency": "EUR",
+      "notes": "EU retail analytics retainer, MwSt 19%."
+    },
+    {
+      "id": "c6",
+      "name": "Fjord & Field Studio",
+      "contact": "Elias Nordmann",
+      "email": "studio@fjordfield.no",
+      "address": "Storgata 12\n0155 Oslo\nNorway",
+      "taxId": "NO 918 442 771 MVA",
+      "currency": "EUR",
+      "notes": "Design studio partner — invoices in EUR."
+    },
+    {
+      "id": "c7",
+      "name": "Cobalt Fintech",
+      "contact": "Amara Okafor",
+      "email": "ops@cobaltfintech.co.uk",
+      "address": "20 Finsbury Circus\nLondon EC2M 7EB\nUnited Kingdom",
+      "taxId": "GB 421 8836 09",
+      "currency": "GBP",
+      "notes": "Payments ops dashboard retainer, VAT 20%."
+    },
+    {
+      "id": "c8",
+      "name": "Tidewater Media",
+      "contact": "Lucas Martin",
+      "email": "accounts@tidewatermedia.ca",
+      "address": "400 Rue Saint-Jacques\nMontreal, QC H2Y 1S1\nCanada",
+      "taxId": "GST/HST 81234 5678 RT0001",
+      "currency": "CAD",
+      "notes": "GST 5%."
+    },
+    {
+      "id": "c9",
+      "name": "Sakura Cloud KK",
+      "contact": "Yuki Tanaka",
+      "email": "keiri@sakuracloud.jp",
+      "address": "Shibuya 2-24-12\nTokyo 150-0002\nJapan",
+      "taxId": "T7011001123456",
+      "currency": "JPY",
+      "notes": "Cloud cost dashboard retainer, 10% consumption tax."
+    },
+    {
+      "id": "c10",
+      "name": "Atlas Ventures",
+      "contact": "Grace Miller",
+      "email": "finance@atlasventures.vc",
+      "address": "500 7th Avenue\nNew York, NY 10018\nUnited States",
+      "taxId": "EIN 13-7749021",
+      "currency": "USD",
+      "notes": "Investor reporting projects."
+    }
+  ],
+  "invoices": [
+    {
+      "id": "inv_ggtxypi2x3c",
+      "type": "invoice",
+      "number": "INV-2026-1001",
+      "clientId": "c2",
+      "issueDate": "2026-01-10",
+      "dueDate": "2026-02-09",
+      "status": "paid",
+      "paidDate": "2026-02-02",
+      "currency": "USD",
+      "recurring": null,
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_ibn7rjs2x3c",
+          "description": "Data pipeline discovery workshop",
+          "qty": 1,
+          "rate": 3200,
+          "taxRate": 8.25
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 30 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-01-10T09:00:00.000Z",
+      "updatedAt": "2026-01-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv_1n0mm072x3c",
+      "type": "invoice",
+      "number": "INV-2026-1002",
+      "clientId": "c10",
+      "issueDate": "2026-01-25",
+      "dueDate": "2026-02-24",
+      "status": "paid",
+      "paidDate": "2026-02-12",
+      "currency": "USD",
+      "recurring": null,
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_r4sx6072x3c",
+          "description": "Q3 growth dashboard build",
+          "qty": 1,
+          "rate": 5400,
+          "taxRate": 0
+        },
+        {
+          "id": "li_hld4szi2x3c",
+          "description": "Data source connectors",
+          "qty": 3,
+          "rate": 350,
+          "taxRate": 0
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 30 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-01-25T09:00:00.000Z",
+      "updatedAt": "2026-01-25T09:00:00.000Z"
+    },
+    {
+      "id": "inv_0x3dguv2x3c",
+      "type": "invoice",
+      "number": "INV-2026-1003",
+      "clientId": "c1",
+      "issueDate": "2026-02-09",
+      "dueDate": "2026-02-23",
+      "status": "paid",
+      "paidDate": "2026-02-14",
+      "currency": "USD",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_jzqq9op2x3c",
+          "description": "Analytics platform retainer",
+          "qty": 1,
+          "rate": 4800,
+          "taxRate": 0
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 14 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-02-09T09:00:00.000Z",
+      "updatedAt": "2026-02-09T09:00:00.000Z"
+    },
+    {
+      "id": "inv_ztqq3y22x3d",
+      "type": "invoice",
+      "number": "INV-2026-1004",
+      "clientId": "c5",
+      "issueDate": "2026-02-24",
+      "dueDate": "2026-03-17",
+      "status": "paid",
+      "paidDate": "2026-03-08",
+      "currency": "EUR",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_g0p4jzj2x3d",
+          "description": "EU retail analytics retainer",
+          "qty": 1,
+          "rate": 3200,
+          "taxRate": 19
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 21 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-02-24T09:00:00.000Z",
+      "updatedAt": "2026-02-24T09:00:00.000Z"
+    },
+    {
+      "id": "inv_61va6md2x3d",
+      "type": "invoice",
+      "number": "INV-2026-1005",
+      "clientId": "c4",
+      "issueDate": "2026-03-11",
+      "dueDate": "2026-04-01",
+      "status": "paid",
+      "paidDate": "2026-03-17",
+      "currency": "KRW",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_m5iiwvs2x3d",
+          "description": "Robotics telemetry dashboard retainer",
+          "qty": 1,
+          "rate": 6200000,
+          "taxRate": 10
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 21 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-03-11T09:00:00.000Z",
+      "updatedAt": "2026-03-11T09:00:00.000Z"
+    },
+    {
+      "id": "inv_3qyt3wv2x3d",
+      "type": "invoice",
+      "number": "INV-2026-1006",
+      "clientId": "c3",
+      "issueDate": "2026-03-26",
+      "dueDate": "2026-04-25",
+      "status": "paid",
+      "paidDate": "2026-04-07",
+      "currency": "USD",
+      "recurring": null,
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_b1z3fu62x3d",
+          "description": "HIPAA-ready reporting module",
+          "qty": 1,
+          "rate": 6800,
+          "taxRate": 0
+        },
+        {
+          "id": "li_tkn8jk22x3d",
+          "description": "Security review support",
+          "qty": 6,
+          "rate": 200,
+          "taxRate": 0
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 30 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-03-26T09:00:00.000Z",
+      "updatedAt": "2026-03-26T09:00:00.000Z"
+    },
+    {
+      "id": "inv_262uwpz2x3d",
+      "type": "invoice",
+      "number": "INV-2026-1007",
+      "clientId": "c1",
+      "issueDate": "2026-04-10",
+      "dueDate": "2026-04-24",
+      "status": "paid",
+      "paidDate": "2026-04-14",
+      "currency": "USD",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_i7etpu72x3d",
+          "description": "Analytics platform retainer",
+          "qty": 1,
+          "rate": 4800,
+          "taxRate": 0
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 14 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-04-10T09:00:00.000Z",
+      "updatedAt": "2026-04-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv_jykavhq2x3d",
+      "type": "invoice",
+      "number": "INV-2026-1008",
+      "clientId": "c7",
+      "issueDate": "2026-04-25",
+      "dueDate": "2026-05-16",
+      "status": "paid",
+      "paidDate": "2026-05-03",
+      "currency": "GBP",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_ir4glha2x3d",
+          "description": "Payments ops dashboard retainer",
+          "qty": 1,
+          "rate": 2400,
+          "taxRate": 20
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 21 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-04-25T09:00:00.000Z",
+      "updatedAt": "2026-04-25T09:00:00.000Z"
+    },
+    {
+      "id": "inv_8lr3dzq2x3e",
+      "type": "invoice",
+      "number": "INV-2026-1009",
+      "clientId": "c9",
+      "issueDate": "2026-05-10",
+      "dueDate": "2026-06-09",
+      "status": "paid",
+      "paidDate": "2026-05-16",
+      "currency": "JPY",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_gsc9vbf2x3e",
+          "description": "Cloud cost dashboard retainer",
+          "qty": 1,
+          "rate": 480000,
+          "taxRate": 10
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 30 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-05-10T09:00:00.000Z",
+      "updatedAt": "2026-05-10T09:00:00.000Z"
+    },
+    {
+      "id": "inv_56u9ld02x3e",
+      "type": "invoice",
+      "number": "INV-2026-1010",
+      "clientId": "c6",
+      "issueDate": "2026-05-25",
+      "dueDate": "2026-06-15",
+      "status": "paid",
+      "paidDate": "2026-06-09",
+      "currency": "EUR",
+      "recurring": null,
+      "discountPct": 5,
+      "items": [
+        {
+          "id": "li_4c4qjsr2x3e",
+          "description": "Brand finance microsite",
+          "qty": 1,
+          "rate": 2200,
+          "taxRate": 19
+        },
+        {
+          "id": "li_jufc2cz2x3e",
+          "description": "Quote builder customisation",
+          "qty": 1,
+          "rate": 900,
+          "taxRate": 19
+        }
+      ],
+      "notes": "Discount of 5% applied for multi-item engagement.",
+      "terms": "Payment due within 21 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-05-25T09:00:00.000Z",
+      "updatedAt": "2026-05-25T09:00:00.000Z"
+    },
+    {
+      "id": "inv_p2b5t3y2x3e",
+      "type": "invoice",
+      "number": "INV-2026-1011",
+      "clientId": "c1",
+      "issueDate": "2026-06-09",
+      "dueDate": "2026-06-23",
+      "status": "paid",
+      "paidDate": "2026-06-13",
+      "currency": "USD",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_1tsr6dk2x3e",
+          "description": "Analytics platform retainer",
+          "qty": 1,
+          "rate": 4800,
+          "taxRate": 0
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 14 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-06-09T09:00:00.000Z",
+      "updatedAt": "2026-06-09T09:00:00.000Z"
+    },
+    {
+      "id": "inv_04vsll82x3e",
+      "type": "invoice",
+      "number": "INV-2026-1012",
+      "clientId": "c8",
+      "issueDate": "2026-06-24",
+      "dueDate": "2026-07-24",
+      "status": "paid",
+      "paidDate": "2026-07-08",
+      "currency": "CAD",
+      "recurring": null,
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_z2qzkqn2x3e",
+          "description": "Client portal UX audit & prototype",
+          "qty": 1,
+          "rate": 3900,
+          "taxRate": 5
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 30 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-06-24T09:00:00.000Z",
+      "updatedAt": "2026-06-24T09:00:00.000Z"
+    },
+    {
+      "id": "inv_nndr1y92x3e",
+      "type": "invoice",
+      "number": "INV-2026-1013",
+      "clientId": "c5",
+      "issueDate": "2026-07-09",
+      "dueDate": "2026-07-30",
+      "status": "paid",
+      "paidDate": "2026-07-16",
+      "currency": "EUR",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_li9syb82x3e",
+          "description": "EU retail analytics retainer",
+          "qty": 1,
+          "rate": 3200,
+          "taxRate": 19
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 21 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-07-09T09:00:00.000Z",
+      "updatedAt": "2026-07-09T09:00:00.000Z"
+    },
+    {
+      "id": "inv_d561wx42x3e",
+      "type": "invoice",
+      "number": "INV-2026-1014",
+      "clientId": "c4",
+      "issueDate": "2026-07-24",
+      "dueDate": "2026-08-14",
+      "status": "paid",
+      "paidDate": "2026-07-29",
+      "currency": "KRW",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_nknu6j82x3e",
+          "description": "Robotics telemetry dashboard retainer",
+          "qty": 1,
+          "rate": 6200000,
+          "taxRate": 10
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 21 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-07-24T09:00:00.000Z",
+      "updatedAt": "2026-07-24T09:00:00.000Z"
+    },
+    {
+      "id": "inv_43gze6c2x3e",
+      "type": "invoice",
+      "number": "INV-2026-1015",
+      "clientId": "c2",
+      "issueDate": "2026-08-08",
+      "dueDate": "2026-09-07",
+      "status": "paid",
+      "paidDate": "2026-08-22",
+      "currency": "USD",
+      "recurring": null,
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_d1x8owm2x3e",
+          "description": "Warehouse margin analytics sprint",
+          "qty": 1,
+          "rate": 4600,
+          "taxRate": 8.25
+        },
+        {
+          "id": "li_c4gngse2x3e",
+          "description": "Executive readout deck",
+          "qty": 2,
+          "rate": 400,
+          "taxRate": 8.25
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 30 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-08-08T09:00:00.000Z",
+      "updatedAt": "2026-08-08T09:00:00.000Z"
+    },
+    {
+      "id": "inv_w63btot2x3e",
+      "type": "invoice",
+      "number": "INV-2026-1016",
+      "clientId": "c1",
+      "issueDate": "2026-08-23",
+      "dueDate": "2026-09-06",
+      "status": "paid",
+      "paidDate": "2026-08-27",
+      "currency": "USD",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_xbakchq2x3e",
+          "description": "Analytics platform retainer",
+          "qty": 1,
+          "rate": 4800,
+          "taxRate": 0
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 14 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-08-23T09:00:00.000Z",
+      "updatedAt": "2026-08-23T09:00:00.000Z"
+    },
+    {
+      "id": "inv_4a35clt2x3e",
+      "type": "invoice",
+      "number": "INV-2026-1017",
+      "clientId": "c7",
+      "issueDate": "2026-09-07",
+      "dueDate": "2026-09-28",
+      "status": "paid",
+      "paidDate": "2026-09-14",
+      "currency": "GBP",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_okr0alh2x3e",
+          "description": "Payments ops dashboard retainer",
+          "qty": 1,
+          "rate": 2400,
+          "taxRate": 20
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 21 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-09-07T09:00:00.000Z",
+      "updatedAt": "2026-09-07T09:00:00.000Z"
+    },
+    {
+      "id": "inv_43jow0z2x3e",
+      "type": "invoice",
+      "number": "INV-2026-1018",
+      "clientId": "c3",
+      "issueDate": "2026-09-22",
+      "dueDate": "2026-10-22",
+      "status": "paid",
+      "paidDate": "2026-10-06",
+      "currency": "USD",
+      "recurring": null,
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_inrkek62x3e",
+          "description": "Rx billing reconciliation module",
+          "qty": 1,
+          "rate": 7400,
+          "taxRate": 0
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 30 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-09-22T09:00:00.000Z",
+      "updatedAt": "2026-09-22T09:00:00.000Z"
+    },
+    {
+      "id": "inv_86ck0z62x3e",
+      "type": "invoice",
+      "number": "INV-2026-1019",
+      "clientId": "c9",
+      "issueDate": "2026-10-07",
+      "dueDate": "2026-11-06",
+      "status": "paid",
+      "paidDate": "2026-10-12",
+      "currency": "JPY",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_up0282o2x3e",
+          "description": "Cloud cost dashboard retainer",
+          "qty": 1,
+          "rate": 480000,
+          "taxRate": 10
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 30 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-10-07T09:00:00.000Z",
+      "updatedAt": "2026-10-07T09:00:00.000Z"
+    },
+    {
+      "id": "inv_zdozlso2x3e",
+      "type": "invoice",
+      "number": "INV-2026-1020",
+      "clientId": "c1",
+      "issueDate": "2026-10-22",
+      "dueDate": "2026-11-05",
+      "status": "paid",
+      "paidDate": "2026-10-27",
+      "currency": "USD",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_2eeuf662x3e",
+          "description": "Analytics platform retainer",
+          "qty": 1,
+          "rate": 4800,
+          "taxRate": 0
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 14 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-10-22T09:00:00.000Z",
+      "updatedAt": "2026-10-22T09:00:00.000Z"
+    },
+    {
+      "id": "inv_wn7fu082x3e",
+      "type": "invoice",
+      "number": "INV-2026-1021",
+      "clientId": "c5",
+      "issueDate": "2026-11-06",
+      "dueDate": "2026-11-27",
+      "status": "paid",
+      "paidDate": "2026-11-14",
+      "currency": "EUR",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_h7oybyz2x3e",
+          "description": "EU retail analytics retainer",
+          "qty": 1,
+          "rate": 3200,
+          "taxRate": 19
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 21 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-11-06T09:00:00.000Z",
+      "updatedAt": "2026-11-06T09:00:00.000Z"
+    },
+    {
+      "id": "inv_ky4s0sj2x3e",
+      "type": "invoice",
+      "number": "INV-2026-1022",
+      "clientId": "c10",
+      "issueDate": "2026-11-11",
+      "dueDate": "2026-12-11",
+      "status": "paid",
+      "paidDate": "2026-11-23",
+      "currency": "USD",
+      "recurring": null,
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_iwd4t3m2x3e",
+          "description": "Investor reporting portal — phase 1",
+          "qty": 1,
+          "rate": 6800,
+          "taxRate": 0
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 30 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-11-11T09:00:00.000Z",
+      "updatedAt": "2026-11-11T09:00:00.000Z"
+    },
+    {
+      "id": "inv_v7rcxqh2x3e",
+      "type": "invoice",
+      "number": "INV-2026-1023",
+      "clientId": "c4",
+      "issueDate": "2026-11-15",
+      "dueDate": "2026-12-15",
+      "status": "sent",
+      "paidDate": null,
+      "currency": "KRW",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_ucw1evu2x3e",
+          "description": "Robotics telemetry dashboard retainer",
+          "qty": 1,
+          "rate": 6200000,
+          "taxRate": 10
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 30 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-11-15T09:00:00.000Z",
+      "updatedAt": "2026-11-15T09:00:00.000Z"
+    },
+    {
+      "id": "inv_rhjy7eg2x3e",
+      "type": "invoice",
+      "number": "INV-2026-1024",
+      "clientId": "c8",
+      "issueDate": "2026-11-18",
+      "dueDate": "2026-12-18",
+      "status": "sent",
+      "paidDate": null,
+      "currency": "CAD",
+      "recurring": null,
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_wc1lg6o2x3e",
+          "description": "Tidewater media kit dashboard",
+          "qty": 1,
+          "rate": 2600,
+          "taxRate": 5
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 30 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-11-18T09:00:00.000Z",
+      "updatedAt": "2026-11-18T09:00:00.000Z"
+    },
+    {
+      "id": "inv_xnrihkg2x3e",
+      "type": "invoice",
+      "number": "INV-2026-1025",
+      "clientId": "c7",
+      "issueDate": "2026-11-26",
+      "dueDate": "2026-12-17",
+      "status": "paid",
+      "paidDate": "2026-12-02",
+      "currency": "GBP",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_kqwdvr22x3e",
+          "description": "Payments ops dashboard retainer",
+          "qty": 1,
+          "rate": 2400,
+          "taxRate": 20
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 21 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-11-26T09:00:00.000Z",
+      "updatedAt": "2026-11-26T09:00:00.000Z"
+    },
+    {
+      "id": "inv_tla5lqy2x3e",
+      "type": "invoice",
+      "number": "INV-2026-1026",
+      "clientId": "c1",
+      "issueDate": "2026-12-03",
+      "dueDate": "2026-12-17",
+      "status": "paid",
+      "paidDate": "2026-12-08",
+      "currency": "USD",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_xevwcat2x3e",
+          "description": "Analytics platform retainer",
+          "qty": 1,
+          "rate": 4800,
+          "taxRate": 0
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 14 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-12-03T09:00:00.000Z",
+      "updatedAt": "2026-12-03T09:00:00.000Z"
+    },
+    {
+      "id": "inv_d1ncwtf2x3e",
+      "type": "invoice",
+      "number": "INV-2026-1027",
+      "clientId": "c5",
+      "issueDate": "2026-12-09",
+      "dueDate": "2026-12-30",
+      "status": "sent",
+      "paidDate": null,
+      "currency": "EUR",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_oqwavic2x3e",
+          "description": "EU retail analytics retainer",
+          "qty": 1,
+          "rate": 3200,
+          "taxRate": 19
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 21 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-12-09T09:00:00.000Z",
+      "updatedAt": "2026-12-09T09:00:00.000Z"
+    },
+    {
+      "id": "inv_dxwcbnw2x3e",
+      "type": "invoice",
+      "number": "INV-2026-1028",
+      "clientId": "c4",
+      "issueDate": "2026-12-13",
+      "dueDate": "2027-01-03",
+      "status": "sent",
+      "paidDate": null,
+      "currency": "KRW",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_brqbq462x3e",
+          "description": "Robotics telemetry dashboard retainer",
+          "qty": 1,
+          "rate": 6200000,
+          "taxRate": 10
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 21 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-12-13T09:00:00.000Z",
+      "updatedAt": "2026-12-13T09:00:00.000Z"
+    },
+    {
+      "id": "inv_hfd5ccy2x3e",
+      "type": "invoice",
+      "number": "INV-2026-1029",
+      "clientId": "c7",
+      "issueDate": "2026-12-15",
+      "dueDate": "2027-01-05",
+      "status": "sent",
+      "paidDate": null,
+      "currency": "GBP",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_fh4d59h2x3e",
+          "description": "Payments ops dashboard retainer",
+          "qty": 1,
+          "rate": 2400,
+          "taxRate": 20
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 21 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-12-15T09:00:00.000Z",
+      "updatedAt": "2026-12-15T09:00:00.000Z"
+    },
+    {
+      "id": "inv_ez5sh5k2x3e",
+      "type": "invoice",
+      "number": "INV-2026-1030",
+      "clientId": "c1",
+      "issueDate": "2026-12-16",
+      "dueDate": "2026-12-30",
+      "status": "paid",
+      "paidDate": "2026-12-19",
+      "currency": "USD",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_xc108hm2x3e",
+          "description": "Analytics platform retainer",
+          "qty": 1,
+          "rate": 4800,
+          "taxRate": 0
+        },
+        {
+          "id": "li_cj73g0a2x3e",
+          "description": "Ad-hoc dashboard requests (5 h)",
+          "qty": 5,
+          "rate": 160,
+          "taxRate": 0
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 14 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-12-16T09:00:00.000Z",
+      "updatedAt": "2026-12-16T09:00:00.000Z"
+    },
+    {
+      "id": "inv_0eitnnc2x3e",
+      "type": "invoice",
+      "number": "INV-2026-1031",
+      "clientId": "c9",
+      "issueDate": "2026-12-18",
+      "dueDate": "2027-01-17",
+      "status": "sent",
+      "paidDate": null,
+      "currency": "JPY",
+      "recurring": "monthly",
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_8zq1arn2x3e",
+          "description": "Cloud cost dashboard retainer",
+          "qty": 1,
+          "rate": 480000,
+          "taxRate": 10
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 30 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-12-18T09:00:00.000Z",
+      "updatedAt": "2026-12-18T09:00:00.000Z"
+    },
+    {
+      "id": "inv_lhuqdv52x3e",
+      "type": "invoice",
+      "number": "INV-2026-1032",
+      "clientId": "c6",
+      "issueDate": "2026-12-19",
+      "dueDate": "2027-01-09",
+      "status": "sent",
+      "paidDate": null,
+      "currency": "EUR",
+      "recurring": null,
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_trio9892x3e",
+          "description": "Nordic price list microsite",
+          "qty": 1,
+          "rate": 1400,
+          "taxRate": 19
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 21 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-12-19T09:00:00.000Z",
+      "updatedAt": "2026-12-19T09:00:00.000Z"
+    },
+    {
+      "id": "inv_c5yscbn2x3e",
+      "type": "invoice",
+      "number": "INV-2026-1033",
+      "clientId": "c2",
+      "issueDate": "2026-12-20",
+      "dueDate": "2027-01-19",
+      "status": "draft",
+      "paidDate": null,
+      "currency": "USD",
+      "recurring": null,
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_pdedzj22x3e",
+          "description": "Realtime inventory alerts add-on",
+          "qty": 1,
+          "rate": 1800,
+          "taxRate": 8.25
+        },
+        {
+          "id": "li_oxvnmd42x3e",
+          "description": "Integration support hours",
+          "qty": 3,
+          "rate": 150,
+          "taxRate": 8.25
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 30 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-12-20T09:00:00.000Z",
+      "updatedAt": "2026-12-20T09:00:00.000Z"
+    },
+    {
+      "id": "inv_rav0gpp2x3e",
+      "type": "invoice",
+      "number": "INV-2026-1034",
+      "clientId": "c3",
+      "issueDate": "2026-12-21",
+      "dueDate": "2027-01-20",
+      "status": "draft",
+      "paidDate": null,
+      "currency": "USD",
+      "recurring": null,
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_9ntm9vw2x3e",
+          "description": "Q4 compliance report add-on",
+          "qty": 4,
+          "rate": 450,
+          "taxRate": 0
+        }
+      ],
+      "notes": "",
+      "terms": "Payment due within 30 days by bank transfer or card. Late payments accrue 1.5% interest per month where permitted by law.",
+      "createdAt": "2026-12-21T09:00:00.000Z",
+      "updatedAt": "2026-12-21T09:00:00.000Z"
+    },
+    {
+      "id": "qte_knocxms2x3e",
+      "type": "quote",
+      "number": "QTE-2026-101",
+      "clientId": "c2",
+      "issueDate": "2026-10-02",
+      "dueDate": "2026-11-01",
+      "status": "accepted",
+      "paidDate": null,
+      "currency": "USD",
+      "recurring": null,
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_vowvvdz2x3e",
+          "description": "Point-of-sale margin dashboard",
+          "qty": 1,
+          "rate": 3100,
+          "taxRate": 8.25
+        }
+      ],
+      "notes": "",
+      "terms": "Quote valid for 30 days from the issue date. 50% deposit due on acceptance.",
+      "createdAt": "2026-10-02T09:00:00.000Z",
+      "updatedAt": "2026-10-02T09:00:00.000Z"
+    },
+    {
+      "id": "qte_wfkks5d2x3e",
+      "type": "quote",
+      "number": "QTE-2026-102",
+      "clientId": "c6",
+      "issueDate": "2026-11-01",
+      "dueDate": "2026-12-01",
+      "status": "expired",
+      "paidDate": null,
+      "currency": "EUR",
+      "recurring": null,
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_ywfdgb02x3e",
+          "description": "Nordic storefront margin dashboard",
+          "qty": 1,
+          "rate": 3100,
+          "taxRate": 19
+        }
+      ],
+      "notes": "",
+      "terms": "Quote valid for 30 days from the issue date. 50% deposit due on acceptance.",
+      "createdAt": "2026-11-01T09:00:00.000Z",
+      "updatedAt": "2026-11-01T09:00:00.000Z"
+    },
+    {
+      "id": "qte_l128z532x3e",
+      "type": "quote",
+      "number": "QTE-2026-103",
+      "clientId": "c2",
+      "issueDate": "2026-10-27",
+      "dueDate": "2026-11-26",
+      "status": "accepted",
+      "paidDate": null,
+      "currency": "USD",
+      "recurring": null,
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_byxkpwc2x3e",
+          "description": "FY27 analytics roadmap & dashboard rebuild",
+          "qty": 1,
+          "rate": 8500,
+          "taxRate": 0
+        }
+      ],
+      "notes": "",
+      "terms": "Quote valid for 30 days from the issue date. 50% deposit due on acceptance.",
+      "createdAt": "2026-10-27T09:00:00.000Z",
+      "updatedAt": "2026-10-27T09:00:00.000Z"
+    },
+    {
+      "id": "qte_j18v2uj2x3e",
+      "type": "quote",
+      "number": "QTE-2026-104",
+      "clientId": "c3",
+      "issueDate": "2026-11-23",
+      "dueDate": "2026-12-23",
+      "status": "sent",
+      "paidDate": null,
+      "currency": "USD",
+      "recurring": null,
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_4quc2xf2x3e",
+          "description": "Patient billing portal — phase 2",
+          "qty": 1,
+          "rate": 9200,
+          "taxRate": 0
+        }
+      ],
+      "notes": "",
+      "terms": "Quote valid for 30 days from the issue date. 50% deposit due on acceptance.",
+      "createdAt": "2026-11-23T09:00:00.000Z",
+      "updatedAt": "2026-11-23T09:00:00.000Z"
+    },
+    {
+      "id": "qte_fzpxcph2x3e",
+      "type": "quote",
+      "number": "QTE-2026-105",
+      "clientId": "c10",
+      "issueDate": "2026-11-30",
+      "dueDate": "2026-12-28",
+      "status": "sent",
+      "paidDate": null,
+      "currency": "USD",
+      "recurring": null,
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_5kkcm112x3e",
+          "description": "LP quarterly reporting automation",
+          "qty": 1,
+          "rate": 5400,
+          "taxRate": 0
+        }
+      ],
+      "notes": "",
+      "terms": "Quote valid for 28 days from the issue date. 50% deposit due on acceptance.",
+      "createdAt": "2026-11-30T09:00:00.000Z",
+      "updatedAt": "2026-11-30T09:00:00.000Z"
+    },
+    {
+      "id": "qte_v0zjjas2x3e",
+      "type": "quote",
+      "number": "QTE-2026-106",
+      "clientId": "c8",
+      "issueDate": "2026-12-07",
+      "dueDate": "2027-01-06",
+      "status": "draft",
+      "paidDate": null,
+      "currency": "CAD",
+      "recurring": null,
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_155er4d2x3e",
+          "description": "Multi-language invoice kit customisation",
+          "qty": 1,
+          "rate": 1600,
+          "taxRate": 5
+        },
+        {
+          "id": "li_7mtngnw2x3e",
+          "description": "Staff training workshop",
+          "qty": 2,
+          "rate": 450,
+          "taxRate": 5
+        }
+      ],
+      "notes": "",
+      "terms": "Quote valid for 30 days from the issue date. 50% deposit due on acceptance.",
+      "createdAt": "2026-12-07T09:00:00.000Z",
+      "updatedAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "id": "qte_4rv5mww2x3e",
+      "type": "quote",
+      "number": "QTE-2026-107",
+      "clientId": "c9",
+      "issueDate": "2026-11-06",
+      "dueDate": "2026-11-20",
+      "status": "sent",
+      "paidDate": null,
+      "currency": "JPY",
+      "recurring": null,
+      "discountPct": 0,
+      "items": [
+        {
+          "id": "li_pk434yv2x3e",
+          "description": "Cloud cost allocation dashboard — phase 2",
+          "qty": 1,
+          "rate": 980000,
+          "taxRate": 10
+        }
+      ],
+      "notes": "",
+      "terms": "Quote valid for 14 days from the issue date. 50% deposit due on acceptance.",
+      "createdAt": "2026-11-06T09:00:00.000Z",
+      "updatedAt": "2026-11-06T09:00:00.000Z"
+    }
+  ]
+}

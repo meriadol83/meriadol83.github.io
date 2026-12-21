@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miren FinOps &amp; Invoice Studio — Zero-Dependency SaaS Dashboard &amp; A4 Invoice Builder Source Kit</title>
+<meta name="description" content="Commercial source kit: SaaS finance dashboard (MRR, ARR, aging) + live A4 quote/invoice builder with print/PDF, 14 currencies, CSV/JSON export, dark/light themes. Plain HTML, CSS and vanilla JavaScript — 0 dependencies, 100% offline.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/finops-invoice-kit/">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Miren FinOps &amp; Invoice Studio — Zero-Dependency SaaS Dashboard &amp; Invoice Builder Source Kit">
+<meta property="og:description" content="Vanilla JS source kit: MRR/ARR dashboard, aging, multi-currency tax engine, live A4 invoice &amp; quote builder, print/PDF, CSV/JSON export. Copy into any project, runs offline.">
+<meta property="og:url" content="https://meriadol83.github.io/finops-invoice-kit/">
+<meta property="og:image" content="https://meriadol83.github.io/finops-invoice-kit/images/cover-1280x720.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" type="image/png" href="images/thumbnail-80x80.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Miren FinOps & Invoice Studio — Zero-Dependency SaaS Dashboard & PDF Quote/Invoice Builder Source Kit",
+  "description": "Commercial source code kit in plain HTML5, CSS3 and ES6+ JavaScript: SaaS finance dashboard (MRR, ARR, outstanding, overdue, aging, top clients), invoices and quotes with a live A4 builder and print/PDF, 14 currencies with editable FX, per-line tax and discounts, CSV/JSON export and import, dark/light themes, localStorage persistence, full HTML + PDF developer documentation. Zero runtime dependencies and 100% offline.",
+  "image": "https://meriadol83.github.io/finops-invoice-kit/images/cover-1280x720.png",
+  "brand": {"@type": "Brand", "name": "Miren Studio"},
+  "offers": [
+    {"@type": "Offer", "url": "https://meriadol.gumroad.com/l/finops-invoice-kit", "price": "24.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": "Miren Studio"}},
+    {"@type": "Offer", "url": "https://meriadol83.itch.io/finops-invoice-kit", "price": "16.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": "Miren Studio"}}
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #0b1018; --bg2: #0f1726; --panel: #131b2a; --panel2: #182235; --line: #24314a; --line2: #1c2739;
+    --text: #e8edf7; --text2: #c3cde0; --muted: #8b98b0; --accent: #4f7cff; --accent2: #7aa2ff; --purple: #a855f7;
+    --good: #22c55e; --warn: #f59e0b; --max: 1180px; --r: 16px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Liberation Sans", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent2); }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+  .nav { position: sticky; top: 0; z-index: 30; background: rgba(11,16,24,.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav-in { display: flex; align-items: center; gap: 14px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); text-decoration: none; font-size: 16px; }
+  .mark { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, var(--accent), var(--purple)); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 16px; }
+  .links { margin-left: auto; display: flex; gap: 20px; align-items: center; font-size: 14px; }
+  .links a { color: var(--text2); text-decoration: none; }
+  .links a:hover { color: #fff; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 11px; padding: 11px 18px; font-weight: 700; font-size: 14.5px; text-decoration: none; border: 1px solid transparent; transition: .15s; cursor: pointer; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #3c68ee; }
+  .btn-ghost { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.02); }
+  .btn-ghost:hover { border-color: #3a4e78; }
+  .btn-purple { background: #7c3aed; color: #fff; }
+  .btn-green { background: #16a34a; color: #fff; }
+  .btn-sm { padding: 8px 13px; font-size: 13px; border-radius: 9px; }
+
+  .hero { position: relative; overflow: hidden; padding: 60px 0 40px; }
+  .hero::before { content: ""; position: absolute; inset: -260px 0 auto -8%; height: 640px; background: radial-gradient(640px 340px at 24% 38%, rgba(79,124,255,.28), transparent 66%), radial-gradient(520px 300px at 82% 20%, rgba(168,85,247,.2), transparent 66%); pointer-events: none; }
+  .hero-in { position: relative; display: grid; grid-template-columns: 1.02fr .98fr; gap: 38px; align-items: center; }
+  .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: #cfdcff; background: rgba(79,124,255,.14); border: 1px solid rgba(79,124,255,.42); padding: 5px 12px; border-radius: 999px; }
+  h1 { font-size: 46px; line-height: 1.08; letter-spacing: -.03em; margin: 16px 0 14px; font-weight: 800; }
+  h1 span { background: linear-gradient(90deg, #7aa2ff, #c084fc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { color: var(--text2); font-size: 17.5px; margin: 0 0 22px; max-width: 560px; }
+  .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge { font-size: 12.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--text2); }
+  .frame { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #0e1524; box-shadow: 0 34px 80px rgba(0,0,0,.55); }
+  .frame-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #131c2e; border-bottom: 1px solid var(--line2); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .frame-url { margin-left: 8px; font: 11px var(--mono); color: #7f8eab; background: #0b1220; border: 1px solid var(--line2); border-radius: 99px; padding: 2px 10px; }
+
+  section { padding: 54px 0; }
+  .sec-head { margin-bottom: 26px; }
+  .sec-head .tag { color: var(--accent2); font-weight: 700; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; }
+  .sec-head h2 { font-size: 32px; letter-spacing: -.025em; margin: 6px 0 8px; }
+  .sec-head p { color: var(--muted); margin: 0; max-width: 720px; }
+
+  .demo-shell { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--panel); box-shadow: 0 30px 70px rgba(0,0,0,.45); }
+  .demo-bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line2); background: #0f1726; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+  .demo-bar b { color: var(--text); }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 4px rgba(34,197,94,.18); }
+  .demo-bar a { margin-left: auto; }
+  .demo-shell iframe { width: 100%; height: 760px; border: 0; display: block; background: #0b1018; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
+  .card .ico { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: rgba(79,124,255,.16); color: #9db8ff; font-size: 18px; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 6px; font-size: 16.5px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .card ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; }
+
+  .inside { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .tree { background: #0d1420; border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; font: 12.5px/1.75 var(--mono); color: #a9b7d1; white-space: pre; overflow-x: auto; }
+  .tree b { color: #e8edf7; }
+  .tree i { color: #7f8eab; font-style: normal; }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+  .checks li { display: flex; gap: 10px; align-items: flex-start; color: var(--text2); font-size: 14.5px; }
+  .checks li::before { content: "✓"; color: var(--good); font-weight: 800; flex: none; }
+  .checks li b { color: var(--text); }
+
+  .mods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+  .mod { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; }
+  .mod code { font: 700 12.5px var(--mono); color: #9db8ff; }
+  .mod span { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+  pre.code { background: #0d1420; border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; overflow-x: auto; font: 12.5px/1.6 var(--mono); color: #cbd6ea; margin: 0; }
+
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .gallery figure { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); }
+  .gallery figure img { width: 100%; }
+  .gallery figcaption { padding: 9px 13px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line2); }
+
+  .buy { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .offer { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; display: flex; flex-direction: column; }
+  .offer.featured { border-color: rgba(79,124,255,.65); box-shadow: 0 0 0 1px rgba(79,124,255,.35), 0 24px 60px rgba(79,124,255,.16); }
+  .offer .store { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+  .offer .price { font-size: 38px; font-weight: 800; letter-spacing: -.03em; margin: 6px 0 2px; }
+  .offer .price small { font-size: 14px; color: var(--muted); font-weight: 600; margin-left: 4px; }
+  .offer p { color: var(--muted); font-size: 13.5px; margin: 6px 0 16px; flex: 1; }
+  .offer .btn { width: 100%; }
+  .offer .flag { position: absolute; top: 15px; right: 15px; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: rgba(79,124,255,.2); color: #9db8ff; border: 1px solid rgba(79,124,255,.4); }
+  .note { color: var(--muted); font-size: 13px; margin-top: 14px; }
+
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  details summary { cursor: pointer; font-weight: 700; }
+  details p { color: var(--muted); margin: 10px 0 0; font-size: 14.5px; }
+
+  footer.site { border-top: 1px solid var(--line); padding: 30px 0 46px; color: var(--muted); font-size: 13.5px; }
+  footer.site .f-in { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; align-items: center; }
+  footer.site a { color: var(--text2); margin-left: 14px; text-decoration: none; }
+  footer.site a:hover { color: #fff; }
+
+  @media (max-width: 960px) {
+    .hero-in, .inside { grid-template-columns: 1fr; }
+    .cards, .mods, .buy { grid-template-columns: 1fr 1fr; }
+    h1 { font-size: 36px; }
+    .links a:not(.btn) { display: none; }
+    .demo-shell iframe { height: 620px; }
+  }
+  @media (max-width: 640px) {
+    .cards, .mods, .buy, .gallery { grid-template-columns: 1fr; }
+    h1 { font-size: 31px; }
+    .hero { padding-top: 36px; }
+    .demo-shell iframe { height: 560px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="mark">M</span>Miren FinOps &amp; Invoice Studio</a>
+    <div class="links">
+      <a href="#demo">Live demo</a>
+      <a href="#features">Features</a>
+      <a href="#inside">What's inside</a>
+      <a href="#code">Code structure</a>
+      <a href="docs/index.html">Docs</a>
+      <a class="btn btn-primary btn-sm" href="#buy">Buy — from $16</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <span class="kicker">SOURCE CODE KIT · VANILLA JAVASCRIPT · v1.0.0</span>
+      <h1>SaaS finance dashboard &amp; <span>A4 invoice builder</span> — zero dependencies</h1>
+      <p class="lede">A complete, commercial source kit for freelancers, agencies and SaaS teams: MRR/ARR dashboard, quotes, invoices and a live A4 builder that prints pixel-perfect PDFs. Plain HTML, CSS and ES6+ JavaScript — copy it into any project, no build step, works 100% offline.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#demo">▶ Try the live demo</a>
+        <a class="btn btn-ghost" href="docs/index.html">Read the docs</a>
+      </div>
+      <div class="badges">
+        <span class="badge">0 runtime dependencies</span>
+        <span class="badge">100% offline</span>
+        <span class="badge">14 currencies</span>
+        <span class="badge">A4 print / PDF</span>
+        <span class="badge">Dark &amp; light</span>
+        <span class="badge">HTML + PDF docs</span>
+      </div>
+    </div>
+    <div class="frame">
+      <div class="frame-bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="frame-url">meriadol83.github.io/finops-invoice-kit/demo/</span></div>
+      <img src="images/editor.png" alt="Miren FinOps & Invoice Studio invoice editor with live A4 preview" width="1440" height="950">
+    </div>
+  </div>
+</header>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Live interactive demo</div>
+      <h2>The real application, running right here</h2>
+      <p>This is not a video or a static mock-up — it is the actual source kit loaded below. Edit a line item, switch to Quotes, convert a quote to an invoice, toggle the theme, or hit <b>Print / Save PDF</b>. Everything you change is stored only in your browser (localStorage).</p>
+    </div>
+    <div class="demo-shell">
+      <div class="demo-bar"><span class="live-dot"></span><b>Live demo</b> · sample workspace preloaded · nothing is sent to a server <a href="demo/index.html" target="_blank" rel="noopener">Open in full window ↗</a></div>
+      <iframe src="demo/index.html" title="Miren FinOps & Invoice Studio live interactive demo" loading="lazy"></iframe>
+    </div>
+    <p class="note">Tip: the demo opens with 10 sample clients, 34 invoices and 7 quotes dated relative to today, so the charts and dashboard always look live. Use <b>Settings → Data → Reload sample workspace</b> to reset it anytime.</p>
+  </div>
+</section>
+
+<section id="features" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">What you get</div>
+      <h2>Everything a small SaaS back office needs — in one static folder</h2>
+      <p>Built as a real product, not a demo: every view is functional, every number is computed in a documented finance engine, and the same HTML string powers the live preview and the printed A4 page.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="ico">📊</div><h3>FinOps dashboard</h3><p>MRR, ARR, outstanding, overdue, collected (12 months), average days to pay, open quote pipeline, receivables aging and top clients — all normalised to your base currency.</p></div>
+      <div class="card"><div class="ico">🧾</div><h3>Invoices &amp; quotes</h3><p>Line items with per-line tax rates, percentage discounts, recurring billing flags, status workflow (draft → sent → paid / overdue), duplicate, search and filter.</p></div>
+      <div class="card"><div class="ico">🖨️</div><h3>Live A4 builder + PDF</h3><p>Type on the left, see the real 210 mm page on the right. Print / Save as PDF uses the browser's native engine and a print stylesheet that outputs only the sheet.</p></div>
+      <div class="card"><div class="ico">💱</div><h3>Multi-currency &amp; tax</h3><p>14 currencies out of the box with editable FX rates, zero-decimal handling for JPY/KRW, proportional discounts before tax, base-currency equivalents on every document.</p></div>
+      <div class="card"><div class="ico">📤</div><h3>CSV &amp; JSON export</h3><p>Invoices CSV, line-items CSV, clients CSV, and full JSON backup with validated restore. No server — downloads are generated in the browser.</p></div>
+      <div class="card"><div class="ico">🎨</div><h3>Themes &amp; responsive UI</h3><p>Dark and light themes, 8 accent colours driven by CSS variables, and a layout that works down to 390 px phones without page-level overflow.</p></div>
+      <div class="card"><div class="ico">⚡</div><h3>Zero dependencies</h3><p>No frameworks, no jQuery, no chart library, no CDN, no build tool, no tracking. Six small JavaScript files and one stylesheet.</p></div>
+      <div class="card"><div class="ico">🔌</div><h3>Embeddable modules</h3><p>Use the whole app, or call <code>Miren.invoice.renderSheet()</code> and <code>Miren.charts.line()</code> directly inside your own existing product.</p></div>
+      <div class="card"><div class="ico">📚</div><h3>Developer documentation</h3><p>A 12-section HTML guide plus a typeset PDF: data model, full JavaScript API reference, math formulas, print notes, customisation and embedding recipes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">What's inside the download</div>
+      <h2>One ZIP · source, docs and screenshots</h2>
+      <p>About 2 MB, ready to unzip and open. <code>Source/index.html</code> runs straight from disk (file://) — no server needed.</p>
+    </div>
+    <div class="inside">
+      <div class="tree"><b>Miren-FinOps-Invoice-Studio-v1.0/</b>
+├── README.txt
+├── LICENSE.txt            <i>commercial single-team license</i>
+├── CHANGELOG.md
+├── <b>Source/</b>
+│   ├── index.html         <i>app shell</i>
+│   ├── assets/css/app.css <i>tokens, components, A4, print</i>
+│   ├── assets/js/store.js       <i>localStorage, seed, import</i>
+│   ├── assets/js/finance.js     <i>FX, tax, aging, SaaS metrics</i>
+│   ├── assets/js/charts.js      <i>SVG line / donut / bars</i>
+│   ├── assets/js/invoice.js     <i>A4 sheet renderer</i>
+│   ├── assets/js/exporters.js   <i>CSV + download helper</i>
+│   ├── assets/js/app.js         <i>router, 6 views, editor</i>
+│   └── sample-data/presets.json
+└── <b>Documentation/</b>
+    ├── index.html               <i>12-section developer guide</i>
+    ├── Miren-FinOps-Invoice-Studio-Documentation.pdf
+    ├── sample-invoice-print.pdf <i>example output</i>
+    └── screenshots/</div>
+      <ul class="checks">
+        <li><b>~1,900 lines</b> of commented, readable code across 6 JS modules + 1 CSS file</li>
+        <li><b>56/56 automated QA checks</b> passed in headless Chromium — desktop, mobile, print PDF and offline file:// launch, with zero console errors</li>
+        <li><b>Commercial license</b> — use in unlimited personal, client and commercial projects; rebrand and modify freely; no reselling the source as a template</li>
+        <li><b>No generative-AI features</b>, no external APIs, no telemetry — the code does exactly what you read</li>
+        <li><b>Documentation in two formats</b> — browser-friendly HTML and a typeset 11-page PDF</li>
+        <li><b>Example PDF output</b> — see exactly what customers will receive</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="code" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Built for developers</div>
+      <h2>A small, documented API under <code>window.Miren</code></h2>
+      <p>Each module is independent and easy to lift out. Swap <code>Store.load/save</code> for your own backend and keep everything else.</p>
+    </div>
+    <div class="mods">
+      <div class="mod"><code>Miren.Store</code><span>load · save · reset · importJSON · exportJSON · subscribe · uid</span></div>
+      <div class="mod"><code>Miren.finance</code><span>computeTotals · toBase · effectiveStatus · metrics · fmtMoney · dates</span></div>
+      <div class="mod"><code>Miren.charts</code><span>line(el, opts) · donut(el, opts) · bars(el, opts)</span></div>
+      <div class="mod"><code>Miren.invoice</code><span>renderSheet(invoice, state, { print }) → HTML string</span></div>
+      <div class="mod"><code>Miren.exporters</code><span>invoicesCSV · lineItemsCSV · clientsCSV · toCSV · download</span></div>
+      <div class="mod"><code>Miren.app</code><span>state() · refresh() — the running application</span></div>
+    </div>
+<pre class="code">// Embed just the invoice renderer in your own product
+&lt;link rel="stylesheet" href="assets/css/app.css"&gt;
+&lt;div id="invoice"&gt;&lt;/div&gt;
+&lt;script src="assets/js/store.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/finance.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/invoice.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const state = Miren.Store.load();
+  const invoice = state.invoices[0];
+  document.getElementById('invoice').innerHTML = Miren.invoice.renderSheet(invoice, state);
+&lt;/script&gt;
+
+// Or drop the whole app into a <main id="view">, <div id="print-root"> and &lt;div id="toast-host"&gt;
+// and load the six scripts in order — the hash router takes over from #/dashboard.</pre>
+    <p class="note" style="margin-top:14px">Full reference: <a href="docs/index.html">docs/index.html</a> (12 sections, data model, formulas, customisation, FAQ).</p>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Screenshots</div>
+      <h2>Every screen, no mock-ups</h2>
+      <p>Captured from the running application.</p>
+    </div>
+    <div class="gallery">
+      <figure><img src="images/dashboard-dark.png" alt="Dashboard dark theme" loading="lazy"><figcaption>Dashboard — dark theme (KPIs, 12-month revenue, status donut, aging, top clients)</figcaption></figure>
+      <figure><img src="images/dashboard-light.png" alt="Dashboard light theme" loading="lazy"><figcaption>Dashboard — light theme</figcaption></figure>
+      <figure><img src="images/editor.png" alt="Invoice editor" loading="lazy"><figcaption>Invoice editor — form + live A4 preview</figcaption></figure>
+      <figure><img src="images/quote-editor.png" alt="Quote editor" loading="lazy"><figcaption>Quote editor — accept or convert to invoice in one click</figcaption></figure>
+      <figure><img src="images/invoices.png" alt="Invoices list" loading="lazy"><figcaption>Invoices list — search, status filter, CSV exports</figcaption></figure>
+      <figure><img src="images/clients.png" alt="Clients" loading="lazy"><figcaption>Clients — billed totals, open balances, currency</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="buy" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Get the source kit</div>
+      <h2>Same package, three trusted storefronts</h2>
+      <p>Instant download (ZIP) after checkout. Includes source, HTML + PDF documentation, screenshots, sample data, README, CHANGELOG and commercial single-team license.</p>
+    </div>
+    <div class="buy">
+      <div class="offer featured">
+        <span class="flag">Most popular</span>
+        <span class="store">Gumroad</span>
+        <div class="price">$24 <small>USD</small></div>
+        <p>Instant download · lifetime access to your files · cards &amp; PayPal · VAT handled at checkout.</p>
+        <a class="btn btn-primary" href="https://meriadol.gumroad.com/l/finops-invoice-kit" target="_blank" rel="noopener">Buy on Gumroad →</a>
+      </div>
+      <div class="offer">
+        <span class="store">itch.io</span>
+        <div class="price">$16 <small>USD</small></div>
+        <p>Best price · pay what you want above the minimum · instant download.</p>
+        <a class="btn btn-purple" href="https://meriadol83.itch.io/finops-invoice-kit" target="_blank" rel="noopener">Buy on itch.io →</a>
+      </div>
+      <div class="offer">
+        <span class="store">Codester</span>
+        <div class="price">$19 <small>USD</small></div>
+        <p>Source code marketplace for developers &amp; agencies · reviewed listing · PayPal-friendly checkout.</p>
+        <a class="btn btn-green" id="codester-link" href="https://www.codester.com/" target="_blank" rel="noopener">View on Codester →</a>
+      </div>
+    </div>
+    <p class="note">Not sure which one? Start with <a href="#demo">the live demo</a> above, then pick the storefront you already use. Need help choosing for a team/agency license? Use the marketplace message form on any listing.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><div class="tag">FAQ</div><h2>Before you buy</h2></div>
+    <details open><summary>Where is my data stored — is there a backend?</summary><p>No backend. Everything lives in your browser's localStorage under <code>miren.finops.v1</code>, and you can export/import JSON backups. To connect your own API, replace <code>Store.load</code> / <code>Store.save</code> — the rest of the app keeps working.</p></details>
+    <details><summary>Can I use it in client projects or inside a SaaS I sell?</summary><p>Yes. The license covers unlimited personal, client and commercial projects, modification and rebranding. You just can't resell or redistribute the source itself as a template/starter kit.</p></details>
+    <details><summary>Does it generate invoices with AI?</summary><p>No. There are no generative-AI features, no external APIs and no network calls at runtime. Every calculation and layout is plain, readable JavaScript you control.</p></details>
+    <details><summary>Does it print real A4 PDFs?</summary><p>Yes — the Print / Save PDF button opens the browser's native print dialog with an A4 print stylesheet (210 × 297 mm, margins 0). Choose “Save as PDF” in Chrome, Edge or Firefox. A sample output PDF is included in the download.</p></details>
+    <details><summary>Which browsers are supported?</summary><p>Chrome / Edge 111+, Firefox 126+, Safari 16.4+ on desktop and mobile.</p></details>
+    <details><summary>Is e-invoicing (Peppol / EN 16931) included?</summary><p>No — it is a clean printable business invoice/quote builder with free-text tax labels, notes and terms. Check your country's e-invoicing rules with your accountant.</p></details>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap f-in">
+    <div>© 2026 Miren Studio · Miren FinOps &amp; Invoice Studio v1.0.0</div>
+    <div>
+      <a href="https://meriadol.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a>
+      <a href="https://meriadol83.itch.io/" target="_blank" rel="noopener">itch.io store</a>
+      <a href="docs/index.html">Documentation</a>
+      <a href="demo/index.html">Live demo</a>
+      <a href="/en/">More tools</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

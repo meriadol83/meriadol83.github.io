@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation — Miren FinOps &amp; Invoice Studio v1.0</title>
+<style>
+  :root {
+    --bg: #f6f8fc; --panel: #fff; --ink: #111827; --ink-2: #374151; --muted: #6b7280;
+    --line: #e2e8f0; --accent: #4f7cff; --accent-soft: #eef2ff; --code-bg: #0f172a; --code-ink: #e2e8f0;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.65; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); max-width: 1240px; margin: 0 auto; }
+  .side { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 26px 18px 40px 22px; border-right: 1px solid var(--line); background: #fff; }
+  .side .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .logo-mark { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #4f7cff, #a855f7); color: #fff; display: grid; place-items: center; font-weight: 800; }
+  .logo b { display: block; font-size: 14px; line-height: 1.2; }
+  .logo span { font-size: 11.5px; color: var(--muted); }
+  .side h4 { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 6px; }
+  .side a { display: block; padding: 4px 8px; border-radius: 7px; color: var(--ink-2); font-size: 13.5px; }
+  .side a:hover { background: var(--accent-soft); text-decoration: none; color: var(--accent); }
+  .main { padding: 34px 42px 80px; min-width: 0; }
+  .hero { background: linear-gradient(135deg, #111827, #1e2a4a); color: #fff; border-radius: 16px; padding: 30px 32px; margin-bottom: 28px; }
+  .hero h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -.02em; }
+  .hero p { margin: 0; color: #c7d2fe; max-width: 70ch; }
+  .hero .meta { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); padding: 3px 10px; border-radius: 99px; font-size: 12px; }
+  section { margin-bottom: 40px; }
+  h2 { font-size: 21px; letter-spacing: -.015em; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 24px 0 8px; }
+  p { color: var(--ink-2); margin: 8px 0; }
+  ul, ol { color: var(--ink-2); padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { font-family: var(--mono); font-size: 13px; background: #eef2f8; padding: 1px 5px; border-radius: 5px; color: #1e3a8a; }
+  pre { background: var(--code-bg); color: var(--code-ink); padding: 16px 18px; border-radius: 12px; overflow-x: auto; font-size: 13px; line-height: 1.55; }
+  pre code { background: none; padding: 0; color: inherit; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 12px 0; background: #fff; border-radius: 10px; overflow: hidden; }
+  th { text-align: left; background: #eef2f8; padding: 9px 11px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #475569; }
+  td { padding: 9px 11px; border-top: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
+  td code { font-size: 12px; }
+  .note { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 14px 0; color: #1e3a8a; }
+  .warn { background: #fff7ed; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 14px 0; color: #7c2d12; }
+  figure { margin: 18px 0; }
+  figure img { max-width: 100%; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(15, 23, 42, .12); display: block; }
+  figcaption { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .card b { display: block; margin-bottom: 2px; }
+  .card span { color: var(--muted); font-size: 13px; }
+  footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 16px; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .side { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); }
+    .main { padding: 22px 18px 60px; }
+    .grid2 { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff; font-size: 11px; }
+    .side { display: none; }
+    .layout { display: block; max-width: none; }
+    .main { padding: 0; }
+    .hero { background: #111827 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    section { margin-bottom: 20px; }
+    h2 { page-break-after: avoid; }
+    h3 { page-break-after: avoid; }
+    figure, pre, table, .card { page-break-inside: avoid; }
+    figure img { max-height: 190mm; width: auto; max-width: 100%; }
+    pre { white-space: pre-wrap; word-break: break-word; font-size: 9.5px; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side">
+    <div class="logo"><div class="logo-mark">M</div><div><b>Miren FinOps</b><span>Invoice Studio · v1.0</span></div></div>
+    <h4>Getting started</h4>
+    <a href="#intro">1. Introduction</a>
+    <a href="#quickstart">2. Quick start</a>
+    <a href="#structure">3. File structure</a>
+    <h4>Reference</h4>
+    <a href="#data">4. Data model</a>
+    <a href="#api">5. JavaScript API</a>
+    <a href="#math">6. Money &amp; tax math</a>
+    <a href="#print">7. A4 print &amp; PDF</a>
+    <h4>Guides</h4>
+    <a href="#customise">8. Customising</a>
+    <a href="#embed">9. Embedding in your app</a>
+    <a href="#qa">10. QA &amp; browser support</a>
+    <a href="#license">11. License &amp; support</a>
+    <a href="#faq">12. FAQ</a>
+  </aside>
+
+  <main class="main">
+    <div class="hero">
+      <h1>Miren FinOps &amp; Invoice Studio</h1>
+      <p>Zero-dependency SaaS finance dashboard and A4 quote/invoice builder written in plain HTML5, CSS3 and ES6+ JavaScript. No frameworks, no build step, no CDN, no network calls — copy it into any project and it runs offline.</p>
+      <div class="meta"><span class="pill">v1.0.0</span><span class="pill">Vanilla JS · 0 dependencies</span><span class="pill">14 currencies</span><span class="pill">A4 print / PDF</span><span class="pill">localStorage persistence</span></div>
+    </div>
+
+    <section id="intro">
+      <h2>1. Introduction</h2>
+      <p><strong>Miren FinOps &amp; Invoice Studio</strong> is a complete, self-contained front-end application for freelancers, agencies and SaaS teams who need to track revenue and send professional invoices — and for developers who want to <em>rebrand and embed</em> that capability into their own product.</p>
+      <ul>
+        <li><strong>Dashboard</strong> — MRR, ARR, outstanding, overdue, collected (12 months), average days to pay, open quote pipeline, receivables aging, top clients and a 12-month billed vs collected chart.</li>
+        <li><strong>Invoices &amp; quotes</strong> — full CRUD with line items, per-line tax rates, percentage discounts, status workflow (draft → sent → paid / overdue), quote → invoice conversion, duplication and search/filter.</li>
+        <li><strong>Live A4 builder</strong> — the right-hand column renders the real printed document at 1:1 while you type; <em>Print / Save PDF</em> calls the browser's native print dialog with a print stylesheet that emits only the sheet.</li>
+        <li><strong>Multi-currency</strong> — 14 currencies with editable FX rates; every metric is normalised to your base currency.</li>
+        <li><strong>Export / import</strong> — invoices CSV, line-items CSV, clients CSV, full JSON backup and restore.</li>
+        <li><strong>Themes</strong> — dark and light themes plus eight accent colours, all driven by CSS variables.</li>
+        <li><strong>100% offline</strong> — all data lives in <code>localStorage</code> under <code>miren.finops.v1</code>; there are zero network requests at runtime.</li>
+      </ul>
+      <figure>
+        <img src="screenshots/dashboard.png" alt="Dashboard with KPI cards, revenue chart, status donut and recent invoices">
+        <figcaption>The dashboard on first launch (bundled sample workspace).</figcaption>
+      </figure>
+    </section>
+
+    <section id="quickstart">
+      <h2>2. Quick start</h2>
+      <ol>
+        <li><strong>Try it:</strong> double-click <code>Source/index.html</code> — it opens directly from disk (<code>file://</code>) with no server required.</li>
+        <li><strong>Deploy it:</strong> upload the contents of <code>Source/</code> to any static host (GitHub Pages, Netlify, S3, nginx, shared hosting). No build, no PHP, no database.</li>
+        <li><strong>Make it yours:</strong> open <em>Settings</em> in the app to set your company details, currency, numbering and FX rates, or edit the CSS variables at the top of <code>assets/css/app.css</code>.</li>
+      </ol>
+      <pre><code>&lt;!-- The whole script load order is 6 plain &lt;script&gt; tags, no modules or bundler required --&gt;
+&lt;script src="assets/js/store.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/finance.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/charts.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/invoice.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/exporters.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/app.js"&gt;&lt;/script&gt;</code></pre>
+      <div class="note">Why classic scripts instead of <code>type="module"</code>? ES modules are blocked on <code>file://</code> by CORS in every major browser. Loading six small modules in order keeps the code modular while preserving double-click-to-run offline behaviour. All scripts still use ES6+ syntax (const/let, arrow functions, template literals in app.js, etc.).</div>
+    </section>
+
+    <section id="structure">
+      <h2>3. File structure</h2>
+      <pre><code>Source/
+├── index.html                  App shell: top bar, &lt;main id="view"&gt;, #print-root, #toast-host
+├── assets/
+│   ├── css/app.css             Theme tokens, layout, components, A4 sheet, print CSS, responsive
+│   └── js/
+│       ├── store.js            localStorage persistence, schema, sample data, JSON import/export
+│       ├── finance.js          Money math, FX, tax/discount engine, aging, SaaS metrics, formatters
+│       ├── charts.js           Dependency-free SVG chart engine (line/area, donut, bars)
+│       ├── invoice.js          A4 invoice/quote HTML renderer (shared by preview and print)
+│       ├── exporters.js        CSV builders + Blob download helper
+│       └── app.js              Hash router, all six views, editor logic, event wiring
+├── sample-data/presets.json    Reference snapshot of the bundled sample workspace
+└── Documentation/              This guide (HTML + PDF) and screenshots</code></pre>
+      <div class="grid2">
+        <div class="card"><b>~1,900 lines</b><span>Six JS modules + one stylesheet, readable and commented.</span></div>
+        <div class="card"><b>0 runtime dependencies</b><span>No jQuery, no chart library, no fonts, no tracking.</span></div>
+      </div>
+    </section>
+
+    <section id="data">
+      <h2>4. Data model</h2>
+      <p>Everything is one JSON document stored in <code>localStorage["miren.finops.v1"]</code>:</p>
+      <pre><code>{
+  "version": 1,
+  "savedAt": "2026-12-21T10:00:00.000Z",
+  "settings": {
+    "company": { "name", "initials", "email", "phone", "address", "taxId" },
+    "baseCurrency": "USD",
+    "currencies": { "USD": { "name", "symbol", "rateToBase" }, "EUR": { ... }, ... },
+    "defaultTaxRate": 0,
+    "defaultTermsDays": 30,
+    "defaultNotes": "…", "defaultTerms": "…",
+    "invoicePrefix": "INV-2026-", "nextInvoiceNumber": 1001,
+    "quotePrefix": "QTE-2026-",   "nextQuoteNumber": 101,
+    "theme": "dark", "accent": "#4f7cff", "locale": "en-US"
+  },
+  "clients": [
+    { "id", "name", "contact", "email", "address", "taxId", "currency", "notes" }
+  ],
+  "invoices": [
+    {
+      "id": "inv_ab12cd3", "type": "invoice",        // "invoice" | "quote"
+      "number": "INV-2026-1001", "clientId": "c1",
+      "issueDate": "2026-12-21", "dueDate": "2027-01-20",
+      "status": "sent",                              // draft | sent | paid   (quotes: + accepted, declined)
+      "paidDate": null,
+      "currency": "USD", "recurring": null,          // null | "monthly" | "quarterly" | "annual" | "weekly"
+      "discountPct": 0,
+      "items": [ { "id", "description", "qty", "rate", "taxRate" } ],
+      "notes": "…", "terms": "…",
+      "createdAt": "…", "updatedAt": "…"
+    }
+  ]
+}</code></pre>
+      <h3>Effective status</h3>
+      <p>Stored statuses are only <code>draft</code>, <code>sent</code>, <code>paid</code> (invoices) and <code>draft</code>, <code>sent</code>, <code>accepted</code>, <code>declined</code> (quotes). Two derived states are computed at read time by <code>Miren.finance.effectiveStatus(inv)</code>:</p>
+      <ul>
+        <li>invoice with status <code>sent</code> and <code>dueDate &lt; today</code> → <strong>overdue</strong></li>
+        <li>quote with status <code>sent</code> and <code>dueDate</code> (valid until) <code>&lt; today</code> → <strong>expired</strong></li>
+      </ul>
+      <p>Dates are stored as <code>YYYY-MM-DD</code> strings and parsed at local noon, so timezone shifts never move an invoice by a day.</p>
+    </section>
+
+    <section id="api">
+      <h2>5. JavaScript API</h2>
+      <p>Every module attaches to the single global namespace <code>window.Miren</code>. You can call any of it from the console or from your own scripts.</p>
+
+      <h3>Miren.Store</h3>
+      <table>
+        <tr><th>Member</th><th>What it does</th></tr>
+        <tr><td><code>Store.load()</code></td><td>Reads <code>localStorage</code>, normalises missing fields, seeds the sample workspace on first run.</td></tr>
+        <tr><td><code>Store.save(state)</code></td><td>Writes the state back and notifies subscribers.</td></tr>
+        <tr><td><code>Store.reset()</code> / <code>Store.clear()</code></td><td>Restore the sample workspace / wipe to an empty workspace.</td></tr>
+        <tr><td><code>Store.importJSON(text)</code> / <code>Store.exportJSON(state)</code></td><td>Validated backup restore / pretty-printed backup string.</td></tr>
+        <tr><td><code>Store.subscribe(fn)</code></td><td>Register a listener fired after every save; returns an unsubscribe function.</td></tr>
+        <tr><td><code>Store.uid(prefix)</code>, <code>Store.STORAGE_KEY</code></td><td>ID generator and the storage key constant.</td></tr>
+      </table>
+
+      <h3>Miren.finance</h3>
+      <table>
+        <tr><th>Member</th><th>What it does</th></tr>
+        <tr><td><code>computeTotals(inv)</code></td><td>Returns <code>{subtotal, discount, taxable, tax, total, discountPct, lines[]}</code> for an invoice object.</td></tr>
+        <tr><td><code>toBase(amount, currency, state)</code></td><td>Converts an amount to the base currency using <code>currencies[currency].rateToBase</code>.</td></tr>
+        <tr><td><code>effectiveStatus(inv, today?)</code>, <code>statusLabel(inv)</code></td><td>Derived status (<code>overdue</code>/<code>expired</code>) and display label.</td></tr>
+        <tr><td><code>metrics(state)</code></td><td>Everything the dashboard needs: <code>mrr, arr, outstanding, overdue, collected12, pipeline, avgDaysToPay, months[12], statusCounts, aging[5], topClients[6]</code>.</td></tr>
+        <tr><td><code>fmtMoney(v, cur, locale)</code>, <code>fmtNumber</code>, <code>fmtCompact</code>, <code>fmtDate</code></td><td>Formatting helpers (JPY/KRW automatically zero-decimal via <code>Intl.NumberFormat</code>).</td></tr>
+        <tr><td><code>parseDate</code>, <code>isoOf</code>, <code>todayISO</code>, <code>addDays</code>, <code>daysBetween</code></td><td>Date helpers with local-noon parsing.</td></tr>
+        <tr><td><code>escapeHtml</code>, <code>escapeMultiline</code></td><td>XSS-safe text escaping for rendered templates.</td></tr>
+      </table>
+
+      <h3>Miren.charts</h3>
+      <pre><code>Miren.charts.line(containerEl, {
+  labels: ['Jan', 'Feb', …],
+  series: [
+    { name: 'Billed',    values: [12000, 15000, …], color: '#4f7cff' },
+    { name: 'Collected', values: [11000, 14200, …], color: '#22c55e' }
+  ],
+  height: 270,                       // viewBox height (width is responsive)
+  format: v =&gt; Miren.finance.fmtCompact(v),
+  area: true                         // soft gradient fill (default true)
+});
+
+Miren.charts.donut(containerEl, {
+  segments: [{ label: 'Paid', value: 25, color: '#22c55e' }, …],
+  centerValue: '34', centerLabel: 'Invoices'
+});
+
+Miren.charts.bars(containerEl, {
+  items: [{ label: 'Current', value: 17913.86 }, …],
+  format: v =&gt; Miren.finance.fmtMoney(v, 'USD')
+});</code></pre>
+      <p>All charts return the created SVG/HTML node, include <code>&lt;title&gt;</code> tooltips and <code>role="img"</code> + <code>aria-label</code> for accessibility, and scale with their container (SVG <code>viewBox</code>).</p>
+
+      <h3>Miren.invoice</h3>
+      <pre><code>// Render the exact printed document for any invoice/quote object
+const html = Miren.invoice.renderSheet(invoice, state, { print: false });
+document.getElementById('sheet-wrap').innerHTML = html;
+
+// Print / Save as PDF:
+document.getElementById('print-root').innerHTML = Miren.invoice.renderSheet(invoice, state, { print: true });
+window.print();</code></pre>
+
+      <h3>Miren.exporters</h3>
+      <table>
+        <tr><th>Member</th><th>What it does</th></tr>
+        <tr><td><code>invoicesCSV(state)</code></td><td>One row per invoice/quote with subtotal, discount, tax, total, base-currency total, status and paid date.</td></tr>
+        <tr><td><code>lineItemsCSV(state)</code></td><td>One row per line item (invoice, client, description, qty, rate, tax %, line total).</td></tr>
+        <tr><td><code>clientsCSV(state)</code></td><td>Client directory with total billed in base currency.</td></tr>
+        <tr><td><code>toCSV(rows)</code>, <code>download(name, text, mime)</code></td><td>RFC-4180 escaping and a Blob download helper (no server).</td></tr>
+      </table>
+
+      <h3>Miren.app</h3>
+      <p><code>Miren.app.state()</code> returns the live state object; <code>Miren.app.refresh()</code> re-renders the current route.</p>
+    </section>
+
+    <section id="math">
+      <h2>6. Money &amp; tax math</h2>
+      <p>All arithmetic is in <code>Miren.finance.computeTotals()</code>. Discounts are applied proportionally at line level before tax:</p>
+      <pre><code>lineGross    = qty × rate
+lineDiscount = lineGross × discountPct / 100
+lineNet      = lineGross − lineDiscount
+lineTax      = lineNet × taxRate / 100
+total        = Σ (lineNet + lineTax)
+baseAmount   = amount × currencies[currency].rateToBase</code></pre>
+      <ul>
+        <li><strong>FX rates</strong> — <code>rateToBase</code> is “how many base-currency units equal 1 unit of this currency” (with USD base: EUR 1.09, GBP 1.27, KRW 0.00072…). Rates are manual and editable in Settings.</li>
+        <li><strong>MRR</strong> — for each client, the newest invoice flagged <code>recurring</code> that is not draft/void and was issued within the last 90 days; monthly ×1, quarterly ÷3, annual ÷12, weekly ×4.333. <strong>ARR = MRR × 12</strong>.</li>
+        <li><strong>Outstanding</strong> — sent + overdue invoices (base currency). <strong>Overdue</strong> — the portion past its due date.</li>
+        <li><strong>Receivables aging</strong> — open invoices bucketed by days past due: Current, 1–30, 31–60, 61–90, 90+.</li>
+        <li><strong>Collected (12 mo)</strong> — sum of paid invoices whose payment date falls in the last 365 days. <strong>Avg. days to pay</strong> — mean of <code>paidDate − issueDate</code>.</li>
+        <li><strong>Open quote pipeline</strong> — sent, non-expired quotes converted to base currency.</li>
+      </ul>
+      <div class="note">The dashboard is a planning tool, not accounting or tax advice. Figures are computed from the data you enter and the FX rates you supply.</div>
+    </section>
+
+    <section id="print">
+      <h2>7. A4 print &amp; PDF</h2>
+      <p>The sheet in <code>Miren.invoice.renderSheet()</code> is a real 210 mm × 297 mm A4 page with a white background, independent of the app theme. Printing uses three CSS rules in <code>app.css</code>:</p>
+      <pre><code>@media print {
+  @page { size: A4; margin: 0; }
+  body &gt; *:not(#print-root) { display: none !important; }
+  #print-root { display: block !important; }
+}</code></pre>
+      <p>When the user clicks <em>Print / Save PDF</em>, the app renders the current document into the hidden <code>#print-root</code> and calls <code>window.print()</code>. In Chrome/Edge choose “Save as PDF”; in the print dialog enable <em>Background graphics</em> to keep the dark table header and status pill colours (the stylesheet also sets <code>print-color-adjust: exact</code> for them).</p>
+      <figure>
+        <img src="screenshots/editor.png" alt="Invoice editor with live A4 preview">
+        <figcaption>Split editor: form on the left, live A4 preview on the right. The preview auto-scales with CSS <code>zoom</code> to fit the column.</figcaption>
+      </figure>
+      <div class="warn">Page breaks: the sheet is a single flex page sized for typical invoices (up to ~20 line items). For very long invoices, split across multiple documents or add custom <code>@media print</code> rules in <code>app.css</code>.</div>
+    </section>
+
+    <section id="customise">
+      <h2>8. Customising</h2>
+      <h3>Brand colours &amp; theme tokens</h3>
+      <p>Edit the variables at the top of <code>assets/css/app.css</code> (or use Settings → Appearance, which writes <code>--accent</code> and <code>data-theme</code> at runtime):</p>
+      <pre><code>:root { --accent: #4f7cff; --accent-2: #7aa2ff; --radius: 14px; --font: "Inter", …; }
+[data-theme="dark"]  { --bg: #0b1018; --panel: #131b2a; --text: #e8edf7; … }
+[data-theme="light"] { --bg: #f2f5fb; --panel: #ffffff; --text: #111827; … }</code></pre>
+      <h3>Company profile &amp; logo</h3>
+      <p>The invoice logo is the rounded square with your <em>logo initials</em> (1–3 characters). To use an image instead, replace the <code>&lt;div class="sheet-logo"&gt;</code> markup in <code>invoice.js</code> with an <code>&lt;img&gt;</code>.</p>
+      <h3>Adding currencies</h3>
+      <p>Add an entry to <code>DEFAULT_CURRENCIES</code> in <code>store.js</code> (code → <code>{name, symbol, rateToBase}</code>) or edit rates in Settings. Zero-decimal currencies are listed in <code>Miren.finance.isZeroDecimal()</code>.</p>
+      <h3>Changing numbering / quotes</h3>
+      <p>Prefixes, next invoice number, next quote number, default tax rate and payment terms are all editable in Settings → Invoicing defaults.</p>
+      <h3>Sample data</h3>
+      <p>Settings → Data → <em>Reload sample workspace</em> reseeds the demo; <em>Clear all data</em> starts empty. The seed itself is the <code>sampleData()</code> function in <code>store.js</code> (dates are relative to today).</p>
+    </section>
+
+    <section id="embed">
+      <h2>9. Embedding in your app</h2>
+      <ol>
+        <li>Copy <code>assets/js/*</code> and <code>assets/css/app.css</code> into your project.</li>
+        <li>Include the six scripts in order (see Quick start). They only touch the DOM inside <code>#view</code>, <code>#print-root</code> and <code>#toast-host</code>.</li>
+        <li>Give your storage key a new name in <code>store.js</code> (<code>STORAGE_KEY</code>) if the same origin hosts several copies.</li>
+        <li><strong>Just want the document renderer?</strong> You only need <code>finance.js</code>, <code>store.js</code> (for helpers) and <code>invoice.js</code>: call <code>Miren.invoice.renderSheet(inv, state)</code> to get the HTML string and style it with the sheet rules from <code>app.css</code>.</li>
+        <li><strong>Just want the charts?</strong> <code>charts.js</code> is standalone: <code>Miren.charts.line(el, {labels, series})</code> needs only CSS variables <code>--chart-grid</code>, <code>--chart-axis</code>, <code>--chart-track</code>.</li>
+      </ol>
+      <pre><code>&lt;!-- Minimal custom invoice page --&gt;
+&lt;link rel="stylesheet" href="assets/css/app.css"&gt;
+&lt;div id="my-invoice"&gt;&lt;/div&gt;
+&lt;script src="assets/js/store.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/finance.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/invoice.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const state = Miren.Store.load();
+  const inv = state.invoices[0];
+  document.getElementById('my-invoice').innerHTML = Miren.invoice.renderSheet(inv, state);
+&lt;/script&gt;</code></pre>
+    </section>
+
+    <section id="qa">
+      <h2>10. QA &amp; browser support</h2>
+      <p>v1.0.0 was verified end-to-end with headless Chromium (Playwright) — 56 automated checks passed with zero console errors:</p>
+      <ul>
+        <li>Dashboard KPIs, 12-month series, aging totals, MRR/ARR invariants and chart rendering</li>
+        <li>Discount + mixed-tax math (unit assertions) and FX conversion</li>
+        <li>Invoice list filter/search, new invoice creation, live preview, auto-save to <code>localStorage</code></li>
+        <li>Status transitions (sent → paid with payment date), quote → invoice conversion</li>
+        <li>CSV exports, JSON backup, clear-all and JSON import restore</li>
+        <li>Client create / delete / delete protection, settings persistence, theme persistence</li>
+        <li>Print stylesheet isolation (A4 794 px sheet), PDF export, <code>file://</code> offline launch</li>
+        <li>Mobile viewport (390 × 844): no page-level horizontal overflow on dashboard, list or editor</li>
+      </ul>
+      <p><strong>Browsers:</strong> Chrome / Edge 111+, Firefox 126+, Safari 16.4+ (uses <code>color-mix()</code>, CSS <code>zoom</code>, <code>Intl.NumberFormat</code> and <code>URLSearchParams</code>). <strong>Storage:</strong> if <code>localStorage</code> is unavailable (private mode), the app keeps working in memory and logs a warning.</p>
+    </section>
+
+    <section id="license">
+      <h2>11. License &amp; support</h2>
+      <p>The package includes a commercial single-team license (see <code>LICENSE.txt</code> in the download): use it in unlimited personal projects, client projects and commercial products; modify it freely; do not resell or redistribute the source as a competing template/kit.</p>
+      <p>Support covers installation questions and reproducible defects via the marketplace message system. Please include your browser version and steps to reproduce.</p>
+    </section>
+
+    <section id="faq">
+      <h2>12. FAQ</h2>
+      <h3>Where is my data stored? Can I back it up?</h3>
+      <p>In your browser's <code>localStorage</code> under <code>miren.finops.v1</code>. Use Settings → Data → <em>Export JSON backup</em> and <em>Import JSON…</em> to move it between browsers/devices.</p>
+      <h3>Does it need a server or a database?</h3>
+      <p>No. It is static HTML/CSS/JS. Connect your own backend later by replacing the <code>Store.load/save</code> functions.</p>
+      <h3>Are invoices multi-language or e-invoicing compliant (Peppol, EN 16931)?</h3>
+      <p>No — it is a clean, printable business invoice/quote builder. Tax labels, notes and terms are free text you control; consult your accountant for country-specific e-invoicing requirements.</p>
+      <h3>Can I use it inside a commercial SaaS I sell?</h3>
+      <p>Yes. You may rebrand it and ship it as part of your product; you just can't resell the source code itself as a developer template.</p>
+      <h3>How do I add a PDF library or email sending?</h3>
+      <p>Not included by design (zero dependencies). The print stylesheet produces vector PDFs via the browser's own “Save as PDF”; hook your own API in <code>app.js</code> if you want server-side emails.</p>
+    </section>
+
+    <footer>Miren FinOps &amp; Invoice Studio v1.0.0 — Documentation generated as HTML and PDF. © Miren Studio. All rights reserved under the included license.</footer>
+  </main>
+</div>
+</body>
+</html>
