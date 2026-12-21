@@ -1,0 +1,326 @@
+{
+ "product": "Miren Clean Cyber-Minimal OBS Overlay & Interactive Widget Pack",
+ "version": "1.0",
+ "channels": {
+  "gumroad": "https://meriadol.gumroad.com/",
+  "itch": "https://meriadol83.itch.io/",
+  "booth": "https://mirenstudio.booth.pm/"
+ },
+ "files": [
+  {
+   "path": "index.html",
+   "bytes": 18125,
+   "sha256": "f1013752a932dd0507fa5ebcafbf1a810801c211e560579011ae96cfa4767f9b"
+  },
+  {
+   "path": "assets/landing.css",
+   "bytes": 12277,
+   "sha256": "dc26ed4966c298df208c301688fe9a6712c8b41bdf9d6d327666c9667cdf7feb"
+  },
+  {
+   "path": "assets/landing.js",
+   "bytes": 10743,
+   "sha256": "39e72ca4868fad34c0c3127871c53ce08aae72b7062cf2272bf344c76261f629"
+  },
+  {
+   "path": "img/booth_thumb_1000x1000.png",
+   "bytes": 452584,
+   "sha256": "f6b3f58dc9e209a1621e2ca5a67aae59507e6748dce3793963d83fc0082225f6"
+  },
+  {
+   "path": "img/cover_1280x720.png",
+   "bytes": 299000,
+   "sha256": "3fcfcde43c6fc7918e6163e02e19d41ad98e764464f6fedd71856c6b68d181c7"
+  },
+  {
+   "path": "img/cover_1600x900.png",
+   "bytes": 368179,
+   "sha256": "8c5ee28a178b4215e4969b6c5d35ced37105e380fbbed72f444d84826d046db3"
+  },
+  {
+   "path": "img/itch_shot_1_starting_soon.jpg",
+   "bytes": 86391,
+   "sha256": "14b0de9ccd6c031c8aa1946489ae44dabae3040f3b75c2298fd61279e918c208"
+  },
+  {
+   "path": "img/itch_shot_2_brb_timer.jpg",
+   "bytes": 44520,
+   "sha256": "e0c9c01790112f9c6dea4bf78076bc9c75ad0c6e057b69eb69f456e22a2eaff0"
+  },
+  {
+   "path": "img/itch_shot_3_chat_alerts.jpg",
+   "bytes": 42833,
+   "sha256": "8fba9e9afe145cd1aae9914ec0049ce6068987695d76c0a08eef891fbab9c954"
+  },
+  {
+   "path": "img/itch_shot_4_pomodoro_goal.jpg",
+   "bytes": 60484,
+   "sha256": "695d147e46e53b1c0e7a59426621f160e87616485e73dbc3da3e20b198d7ed19"
+  },
+  {
+   "path": "img/itch_shot_5_now_playing.jpg",
+   "bytes": 35346,
+   "sha256": "d595d1b375f32aa6460f958960117cd638f6f27d723c9343cd1c788671bc46fe"
+  },
+  {
+   "path": "img/og_1200x630.png",
+   "bytes": 273383,
+   "sha256": "bba7957208e1e02b216fadbc5ba7fe006402a3d2aecf30e820575096b79c247f"
+  },
+  {
+   "path": "img/widget_01.jpg",
+   "bytes": 86686,
+   "sha256": "3bd21f770553f3a3bd9042ad635de0fff2f65a384172a6e3bb0a32e8a437e411"
+  },
+  {
+   "path": "img/widget_02.jpg",
+   "bytes": 39109,
+   "sha256": "133fc11c63c2aa20c0cc6cedc86387d417a1e708000ddc9544e91caaaad27b87"
+  },
+  {
+   "path": "img/widget_03.jpg",
+   "bytes": 52746,
+   "sha256": "a5621569ed905248d653ea68f2659fddfa35405e819e7834be03f85167891b20"
+  },
+  {
+   "path": "img/widget_04.jpg",
+   "bytes": 35627,
+   "sha256": "62a6d1218ee5e60232c922ecc224edac5abbaf86bd8b0ee22c95a9e282e56fd7"
+  },
+  {
+   "path": "img/widget_05.jpg",
+   "bytes": 52345,
+   "sha256": "8c509505a5cc594ab10293f4e260e524bb6e013fd3d1b1c9611eba9c0241e55a"
+  },
+  {
+   "path": "img/widget_06.jpg",
+   "bytes": 26477,
+   "sha256": "48aee6ce6a72350b9ae80c8a390132d4f34cdc6e3ef88007059dbc7de9c5f33f"
+  },
+  {
+   "path": "overlays/amber/chatbox_01_glass.png",
+   "bytes": 28867,
+   "sha256": "257513444d6c95b3b77a4172b161b0d27af28e15527e09221882102294f99272"
+  },
+  {
+   "path": "overlays/amber/chatbox_02_terminal.png",
+   "bytes": 24530,
+   "sha256": "8bd0e809d8a953bd5f5424d8199eb5b7e3959c61f998545e25102c36e14ba3e1"
+  },
+  {
+   "path": "overlays/amber/chatbox_03_hairline.png",
+   "bytes": 28024,
+   "sha256": "eeaa3493484c9f866e9cabf1344239c28b08ee46b7aaffb3b2b75a89490c8db0"
+  },
+  {
+   "path": "overlays/amber/chatbox_04_notched.png",
+   "bytes": 37291,
+   "sha256": "e57b21df4be4b0b2ae37a8965ec8c054cca6c1858ccc3614b5718671fcb6d566"
+  },
+  {
+   "path": "overlays/amber/ticker_01_pill.png",
+   "bytes": 29682,
+   "sha256": "c373740ecbed895bac5fd21af7410a33803b3c477e5fdfd4a09a8bb915dc54db"
+  },
+  {
+   "path": "overlays/amber/ticker_02_hud_angles.png",
+   "bytes": 34263,
+   "sha256": "087b48c3fba116bfd5b9b14b5ff43b1986a5fe67294d0633ce1b5357d98c9ef5"
+  },
+  {
+   "path": "overlays/amber/ticker_03_double_line.png",
+   "bytes": 19100,
+   "sha256": "4f6397d9011e57d02628c859a7208569d6134c1a7438793dec01fa9d2737f55f"
+  },
+  {
+   "path": "overlays/amber/ticker_04_blocks.png",
+   "bytes": 41395,
+   "sha256": "2457cd5b559c9f19fe4bcce4fd9dc48f0f344966ed0878c8fd2de3e8d5900aec"
+  },
+  {
+   "path": "overlays/amber/webcam_01_hud_corners.png",
+   "bytes": 31171,
+   "sha256": "84eaee7f46ac7ea310a0b79c1c124f951db2493d1f6d05af7599747fce898da2"
+  },
+  {
+   "path": "overlays/amber/webcam_02_minimal_line.png",
+   "bytes": 16741,
+   "sha256": "94a32375b4722c739cbdb9fb6ad956459ab19ae5f34e7bfd5634bd3b422482f4"
+  },
+  {
+   "path": "overlays/amber/webcam_03_cyber_chamfer.png",
+   "bytes": 31835,
+   "sha256": "9075be5f82cb7985b1ba23c4903f358a226a95090d2af939f61a191ccb19038a"
+  },
+  {
+   "path": "overlays/amber/webcam_04_neon_pill.png",
+   "bytes": 47578,
+   "sha256": "7680b6f6f9858bbf47af75b110f6d1b3b9583a22f10d6789ba526cbe3c55708d"
+  },
+  {
+   "path": "overlays/midnight/chatbox_01_glass.png",
+   "bytes": 28922,
+   "sha256": "8daad6bbbd839579b9ca39c897aca8145b71cdb9c65a999d742dc958dcc6458d"
+  },
+  {
+   "path": "overlays/midnight/chatbox_02_terminal.png",
+   "bytes": 24281,
+   "sha256": "cc20652825fe175d199952ed0a656fbf6c00eb1efafa8d7a97d5543f0ca6c0c2"
+  },
+  {
+   "path": "overlays/midnight/chatbox_03_hairline.png",
+   "bytes": 27876,
+   "sha256": "a7b8c7aa86c72b3616578221a87343e34045f7a61ee4f998dda26f2cac625322"
+  },
+  {
+   "path": "overlays/midnight/chatbox_04_notched.png",
+   "bytes": 37213,
+   "sha256": "a166e014a1b8218f8d2c0fba6b04089028a41dde2b18763c849f5500bca9c5e1"
+  },
+  {
+   "path": "overlays/midnight/ticker_01_pill.png",
+   "bytes": 29615,
+   "sha256": "df5eecbb39243492d7ad9ee1148b4c2dd9cabb840b42f99b38f13475bb3cf512"
+  },
+  {
+   "path": "overlays/midnight/ticker_02_hud_angles.png",
+   "bytes": 34315,
+   "sha256": "0fc2156925ea8a4d10bd1d030487b2ff9be6ad4e8ef2b4533fbbfc560f688d3e"
+  },
+  {
+   "path": "overlays/midnight/ticker_03_double_line.png",
+   "bytes": 18922,
+   "sha256": "681253a3f9c47cc17d5bf13ce550129ad8fc3e6cd2db1e75f9aa4e527683e066"
+  },
+  {
+   "path": "overlays/midnight/ticker_04_blocks.png",
+   "bytes": 41203,
+   "sha256": "58be1caa9f29ca7bb84172e83655e48fe3c063a8a6dfa4e0f5a8760bfbd6e9b1"
+  },
+  {
+   "path": "overlays/midnight/webcam_01_hud_corners.png",
+   "bytes": 30893,
+   "sha256": "e35f2743f50519e5fda7abf6cf3bbf8adc09611adbe034d2d5064e1f9789a986"
+  },
+  {
+   "path": "overlays/midnight/webcam_02_minimal_line.png",
+   "bytes": 16661,
+   "sha256": "52499b3c8dc686d24460a1a078581c4abf18500f8e995452d77afdc2e5c9d2f0"
+  },
+  {
+   "path": "overlays/midnight/webcam_03_cyber_chamfer.png",
+   "bytes": 31597,
+   "sha256": "89d8d4234709f0bbbff467ae1436d970a3069588a62430995ed014f3d5ec424c"
+  },
+  {
+   "path": "overlays/midnight/webcam_04_neon_pill.png",
+   "bytes": 47188,
+   "sha256": "d8cc012c7413ccf9159375e80ca613903f2cbe9c3541fb632aa370a1cbfb1830"
+  },
+  {
+   "path": "overlays/mono/chatbox_01_glass.png",
+   "bytes": 29035,
+   "sha256": "40be90fb5058c47795246812c9b1161c1ab26c4cdf66da68128c9848b94d72c3"
+  },
+  {
+   "path": "overlays/mono/chatbox_02_terminal.png",
+   "bytes": 24531,
+   "sha256": "b43f9c9a86c361de6be5b3bd55b2ae3a72deb8ded09a813dfa2a4ad5e6c7fbf8"
+  },
+  {
+   "path": "overlays/mono/chatbox_03_hairline.png",
+   "bytes": 27678,
+   "sha256": "4fe6f68453fbbb6c44df6a81c6fa4e08ac3e385c0f4eae4858bbaacbc9c4078d"
+  },
+  {
+   "path": "overlays/mono/chatbox_04_notched.png",
+   "bytes": 37319,
+   "sha256": "638526cf19fa58bac4fbe27d66a7b84076075a8e5f7f042efe27b7ce52103559"
+  },
+  {
+   "path": "overlays/mono/ticker_01_pill.png",
+   "bytes": 29329,
+   "sha256": "9967e916cb8aa6270dfc9a478685570083757e71ccf912649208f220350687d5"
+  },
+  {
+   "path": "overlays/mono/ticker_02_hud_angles.png",
+   "bytes": 33535,
+   "sha256": "71b682c23f3a616f9f3639bc39bb4bf72449886c9c81565f09ea669e5abd016d"
+  },
+  {
+   "path": "overlays/mono/ticker_03_double_line.png",
+   "bytes": 18297,
+   "sha256": "34054c46ed59037b50ce02d7bd5df09107246abb31083602489013770a3f39eb"
+  },
+  {
+   "path": "overlays/mono/ticker_04_blocks.png",
+   "bytes": 40030,
+   "sha256": "7ea49fa3ae9553d78b40d8031cc3a9a04472ac6225b78722f0ce63ef34dafc3e"
+  },
+  {
+   "path": "overlays/mono/webcam_01_hud_corners.png",
+   "bytes": 30853,
+   "sha256": "0f44ee9731ccfa403b988cb86b4a4912740b470bc0c2699c4280fb54fc0b6e80"
+  },
+  {
+   "path": "overlays/mono/webcam_02_minimal_line.png",
+   "bytes": 16399,
+   "sha256": "937a9f548650deca252182ac8921eb8a80ed7824fa86d452d1d2d9b4dd09b0ae"
+  },
+  {
+   "path": "overlays/mono/webcam_03_cyber_chamfer.png",
+   "bytes": 31058,
+   "sha256": "42c6c288c85825b8afa23283b02c2fcbdf12775c0d5c6b312a95f869cde14c8d"
+  },
+  {
+   "path": "overlays/mono/webcam_04_neon_pill.png",
+   "bytes": 47388,
+   "sha256": "6c01a4154dbdc9fca09d8ceb79bd22f77c6ab350f375ac059ca616c4cfea7d5e"
+  },
+  {
+   "path": "scenes/scene_amber.jpg",
+   "bytes": 155427,
+   "sha256": "c2fc80e84ca040dcaa96769611783fb2becda594ffd4a4fb378f1b0ef5298e08"
+  },
+  {
+   "path": "scenes/scene_midnight.jpg",
+   "bytes": 155589,
+   "sha256": "188d441361490b133e622ff9e5604384ee51ba2170c947a477cff47e30200a63"
+  },
+  {
+   "path": "scenes/scene_mono.jpg",
+   "bytes": 144754,
+   "sha256": "5c54e66328d93ec980028149f3ef51fbf1ebedb6ab012d16ff84257f8605cba3"
+  },
+  {
+   "path": "widgets/01_starting_soon.html",
+   "bytes": 110563,
+   "sha256": "a005e8b3417f975817ea06016b966dfd011a64a3c544657049a609f49d375a64"
+  },
+  {
+   "path": "widgets/02_brb_timer.html",
+   "bytes": 108672,
+   "sha256": "f1c6e405d844f162a14fea4c084768f8dc1526c95c8480b198c64495f3cddd8a"
+  },
+  {
+   "path": "widgets/03_ending_screen.html",
+   "bytes": 108201,
+   "sha256": "4385dadb63006d8cf4bf10c8c8fd6225469309a7c8309a9ad1a8f593936b3cac"
+  },
+  {
+   "path": "widgets/04_chat_and_alerts.html",
+   "bytes": 111234,
+   "sha256": "be544988555f688741c32aad4909e62bc7da2530e5884424fa0eb7adcda67083"
+  },
+  {
+   "path": "widgets/05_pomodoro_goal.html",
+   "bytes": 113282,
+   "sha256": "65cc52cb297bbba457e1f1b2376931110a1bb66a4ae8c539e7b8a4c125d69df0"
+  },
+  {
+   "path": "widgets/06_now_playing_bar.html",
+   "bytes": 107931,
+   "sha256": "a40cc0a022107c48e51e2b099bfe1f8f8e090899846817ea177a063d05cb0d57"
+  }
+ ]
+}

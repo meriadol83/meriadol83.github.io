@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miren Clean Cyber-Minimal OBS Overlay &amp; Interactive Widget Pack v1.0</title>
+<meta name="description" content="6 interactive OBS browser-source widgets + 36 transparent 1920×1080 PNG overlays in 3 themes. Clean cyber-minimal stream HUD for OBS Studio & Streamlabs — pure HTML/CSS/JS, zero dependencies.">
+<meta property="og:title" content="Miren Clean Cyber-Minimal OBS Overlay &amp; Interactive Widget Pack">
+<meta property="og:description" content="6 interactive OBS widgets · 36 transparent PNG overlays · 3 themes · 1920×1080. Try the live playground.">
+<meta property="og:image" content="https://meriadol83.github.io/obs-clean-hud-pack/img/og_1200x630.png">
+<meta property="og:url" content="https://meriadol83.github.io/obs-clean-hud-pack/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/landing.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand mono" href="#top"><i></i>MIREN STUDIO // OBS PACK</a>
+    <nav class="nav-links">
+      <a href="#playground">Live demo</a><a href="#widgets">Widgets</a><a href="#overlays">Overlays</a><a href="#inside">What's inside</a><a href="#pricing">Get it</a>
+    </nav>
+    <a class="nav-cta" href="#pricing">Get the pack</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="eyebrow mono">OBS STUDIO / STREAMLABS · BROWSER SOURCE · v1.0</div>
+    <h1>Clean Cyber-Minimal<br><em>OBS Overlay &amp;</em> Interactive Widget Pack</h1>
+    <p class="lede">Six live HTML widgets and 36 transparent overlays for streamers and VTubers — starting soon screens, BRB ring, ending scene, chat + alerts, Pomodoro goal board and a now-playing visualizer bar. Drop one file into an OBS Browser Source and it just runs: no plugins, no internet, no dependencies.</p>
+    <div class="chips mono">
+      <span class="chip hot">6 HTML WIDGETS</span><span class="chip">36 PNG OVERLAYS</span><span class="chip">3 THEMES</span><span class="chip">1920×1080</span><span class="chip">ZERO GENERATIVE AI</span>
+    </div>
+    <div class="buy-row">
+      <a class="btn primary" href="#playground">▶ Try the live playground</a>
+      <a class="btn" href="https://meriadol.gumroad.com/" target="_blank" rel="noopener">Gumroad <small>$9.99</small></a>
+      <a class="btn" href="https://meriadol83.itch.io/" target="_blank" rel="noopener">itch.io <small>$7.99</small></a>
+      <a class="btn amber" href="https://mirenstudio.booth.pm/" target="_blank" rel="noopener">BOOTH <small>¥1,200</small></a>
+    </div>
+  </section>
+
+  <section class="block" id="playground">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow mono">LIVE INTERACTIVE DEMO</div>
+          <h2>Style your HUD right here</h2>
+          <p class="sec-sub">Pick a widget, choose a theme or a custom accent colour, change the text and countdown — the preview is the real widget running in an OBS-sized 16:9 browser source. Every field maps 1:1 to a URL parameter you paste into OBS.</p>
+        </div>
+      </div>
+      <div class="play">
+        <div class="controls panel">
+          <div class="tabs" id="tabs"></div>
+          <div class="field">
+            <label>Theme preset</label>
+            <select id="themeSel">
+              <option value="midnight">Midnight Cyan (default)</option>
+              <option value="amber">Warm Amber</option>
+              <option value="mono">Monochrome Pro</option>
+            </select>
+          </div>
+          <div class="field row">
+            <div>
+              <label>Custom accent</label>
+              <div class="swatch">
+                <input type="color" id="accentPick" value="#35e0ff" aria-label="Accent colour">
+                <button id="accentChk" value="0" type="button">Off — use theme</button>
+              </div>
+            </div>
+          </div>
+          <div id="fields"></div>
+          <div class="extra-actions" id="extraActions"></div>
+          <div class="copy-row">
+            <input id="obsUrl" readonly aria-label="OBS browser source URL">
+            <button id="copyBtn" type="button">COPY</button>
+          </div>
+        </div>
+        <div>
+          <div class="preview studio" id="preview">
+            <iframe id="stageFrame" title="OBS widget live preview" allowtransparency="true"></iframe>
+            <span class="preview-note mono">BROWSER SOURCE · 1920×1080 · TRANSPARENT</span>
+          </div>
+          <div class="backdrop-row" id="backdropRow">
+            <span class="mono">Test backdrop:</span>
+            <button class="bd on" data-bd="studio" type="button">Studio</button>
+            <button class="bd" data-bd="neon" type="button">Neon gameplay</button>
+            <button class="bd" data-bd="amber" type="button">Amber room</button>
+            <button class="bd" data-bd="checker" type="button">Checker</button>
+            <span class="mono" style="margin-left:auto;font-size:12px" id="widgetDesc"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="widgets">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow mono">THE 6 INTERACTIVE WIDGETS</div>
+          <h2>One HTML file per scene</h2>
+          <p class="sec-sub">Every widget is a single self-contained HTML file (fonts embedded, zero network requests) that scales to any browser-source size. Use the buttons on screen, the OBS “Interact” window, keyboard keys or the <span class="mono">MirenWidget</span> JavaScript API.</p>
+        </div>
+      </div>
+      <div class="grid3">
+        <div class="card"><img src="img/widget_01.jpg" alt="Starting Soon widget"><div class="body"><div class="tagline mono">01 · SCENE SCREEN</div><h3>Starting Soon</h3><p>Animated particle network + perspective grid, big countdown, progress bar, ETA clock, tonight's lineup and topic chips.</p></div></div>
+        <div class="card"><img src="img/widget_02.jpg" alt="BRB ring timer widget"><div class="body"><div class="tagline mono">02 · SCENE SCREEN</div><h3>BRB Ring Timer</h3><p>Circular ring countdown with 72 tick marks, glowing gradient arc, ETA pill and hold-music equalizer.</p></div></div>
+        <div class="card"><img src="img/widget_03.jpg" alt="Ending screen widget"><div class="body"><div class="tagline mono">03 · SCENE SCREEN</div><h3>Ending Screen</h3><p>Rising sparkles, “Thanks for Watching”, end countdown, next-stream card and social links panel.</p></div></div>
+        <div class="card"><img src="img/widget_04.jpg" alt="Chat frame and alert widget"><div class="body"><div class="tagline mono">04 · CHAT + ALERTS</div><h3>Chat Frame + Alerts</h3><p>Glass chat frame with animated messages plus a top alert banner for followers, members and tips — fire test alerts with F / S / D or the API.</p></div></div>
+        <div class="card"><img src="img/widget_05.jpg" alt="Pomodoro and goal gauge widget"><div class="body"><div class="tagline mono">05 · FOCUS + GOAL</div><h3>Pomodoro + Goal Gauge</h3><p>Interactive Focus / Short / Long timer with auto-advance, session dots and a stream-goal progress bar with today's focus time.</p></div></div>
+        <div class="card"><img src="img/widget_06.jpg" alt="Now Playing status bar widget"><div class="body"><div class="tagline mono">06 · STATUS BAR</div><h3>Now Playing / Status Bar</h3><p>ON AIR pill, spinning album art, track + artist, 32-bar canvas visualizer, progress bar and live clock.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="overlays">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow mono">PNG OVERLAYS · 12 DESIGNS × 3 THEMES</div>
+          <h2>Transparent 1920×1080 overlays</h2>
+          <p class="sec-sub">4 webcam frames, 4 chat boxes and 4 ticker bars per theme — 36 PNGs in total. Every file is a full 1920×1080 transparent canvas already positioned for a standard layout; just drop it as an OBS Image Source on top of your scene.</p>
+        </div>
+      </div>
+      <div class="gallery-tabs">
+        <button class="otab on" data-theme="midnight" type="button">Midnight Cyan</button>
+        <button class="otab" data-theme="amber" type="button">Warm Amber</button>
+        <button class="otab" data-theme="mono" type="button">Monochrome Pro</button>
+      </div>
+      <div class="ogrid" id="ogrid"></div>
+      <div class="sec-head" style="margin-top:36px">
+        <div><h2 style="font-size:24px">16:9 scene frames</h2><p class="sec-sub">Composed preview scenes included as <span class="mono">scenes/scene_{theme}.jpg</span> — use them as reference layouts for your own scenes.</p></div>
+      </div>
+      <div class="grid3">
+        <div class="card"><img src="scenes/scene_midnight.jpg" alt="Midnight Cyan scene frame"><div class="body"><div class="tagline mono">MIDNIGHT CYAN</div><h3>scene_midnight.jpg</h3><p>#35E0FF accent · deep navy glass panels</p></div></div>
+        <div class="card"><img src="scenes/scene_amber.jpg" alt="Warm Amber scene frame"><div class="body"><div class="tagline mono">WARM AMBER</div><h3>scene_amber.jpg</h3><p>#FFB24A accent · espresso panels</p></div></div>
+        <div class="card"><img src="scenes/scene_mono.jpg" alt="Monochrome Pro scene frame"><div class="body"><div class="tagline mono">MONOCHROME PRO</div><h3>scene_mono.jpg</h3><p>#F5F7FA accent · graphite panels</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="inside">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow mono">WHAT'S INSIDE THE DOWNLOAD</div>
+          <h2>Everything you need, nothing you have to install</h2>
+        </div>
+      </div>
+      <div class="inside">
+        <div class="ibox"><b>6</b><span>interactive HTML widgets (fonts embedded)</span></div>
+        <div class="ibox"><b>36</b><span>transparent 1920×1080 PNG overlays</span></div>
+        <div class="ibox"><b>3</b><span>themes · Midnight / Amber / Mono</span></div>
+        <div class="ibox"><b>15</b><span>page PDF guide + 한국어 / 日本語 quick start</span></div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Folder</th><th>Contents</th></tr></thead>
+          <tbody>
+            <tr><td><code>widgets/</code></td><td>01_starting_soon · 02_brb_timer · 03_ending_screen · 04_chat_and_alerts · 05_pomodoro_goal · 06_now_playing_bar (.html)</td></tr>
+            <tr><td><code>overlays/midnight|amber|mono/</code></td><td>webcam_01–04, chatbox_01–04, ticker_01–04 (1920×1080 RGBA PNG, 12 per theme)</td></tr>
+            <tr><td><code>scenes/</code></td><td>scene_midnight.jpg · scene_amber.jpg · scene_mono.jpg (1920×1080)</td></tr>
+            <tr><td><code>guide/</code></td><td>Miren_OBS_Widget_Pack_Setup_Guide.pdf — OBS + Streamlabs setup, every URL parameter, troubleshooting, 한국어 / 日本語</td></tr>
+            <tr><td>root</td><td>README.md · LICENSE.txt (personal &amp; commercial streaming use)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow mono">SETUP &amp; FAQ</div>
+          <h2>60-second setup in OBS Studio</h2>
+        </div>
+      </div>
+      <details open>
+        <summary>How do I add a widget in OBS Studio?</summary>
+        <p>1 · Select your scene → <b>Sources +</b> → <b>Browser</b>. 2 · Tick <b>Local file</b> and choose one of the <code>widgets/*.html</code> files (or paste the copied URL). 3 · Set <b>Width 1920</b> and <b>Height 1080</b>. 4 · Leave Custom CSS empty. The background is transparent, so the widget sits cleanly over your game or camera. To change colours or text, add URL parameters such as <code>?theme=amber&amp;minutes=15</code> in the source properties.</p>
+      </details>
+      <details>
+        <summary>How do I customise colours, nickname, text and timers?</summary>
+        <p>Every option is a URL parameter. Use the playground above, press <b>COPY</b> and paste the URL into OBS. Common ones: <code>theme=midnight|amber|mono</code>, <code>accent=%23ff5fa2</code>, <code>minutes=15</code>, <code>title=…</code>, <code>goal_current=900&amp;goal_target=1000</code>, <code>track=…&amp;artist=…</code>. Booleans use 1/0: <code>controls=1</code> shows on-screen test buttons, <code>demo=0</code> turns off the demo chat loop.</p>
+      </details>
+      <details>
+        <summary>How do the interactive parts work (buttons, alerts, chat)?</summary>
+        <p>Right-click the source in OBS → <b>Interact</b> to click buttons live inside the browser source (Pomodoro start/pause/skip, chat test triggers). You can also bind keys: chat widget listens for <code>F</code> / <code>S</code> / <code>D</code> / <code>C</code>, Pomodoro for <code>Space</code> / <code>S</code> / <code>R</code>. For real chat or alerts, call <code>MirenWidget.addChat(name, text, color, badge)</code> or <code>MirenWidget.alert('follow' | 'sub' | 'donation', name, extra)</code> from your bot or a wrapper page via postMessage: <code>{type:'miren-alert', kind:'sub', name:'@you'}</code>.</p>
+      </details>
+      <details>
+        <summary>Do I need plugins, internet or a specific browser?</summary>
+        <p>No. Everything is plain HTML/CSS/JS with inline SVG and canvas, and the Miren Geometric / Miren Mono fonts are embedded inside each file. OBS Studio’s built-in Browser Source (Chromium/CEF) and Streamlabs Desktop both work offline. No external requests are made.</p>
+      </details>
+      <details>
+        <summary>Is any of it AI-generated? What’s the license?</summary>
+        <p>100% hand-coded and procedurally rendered (Python/Pillow artwork), with zero third-party or generative-AI assets. Use it on unlimited personal and commercial streams and videos; modifying for your own channel is fine. Reselling or redistributing the files as an asset pack is not allowed.</p>
+      </details>
+      <div class="kr-jp" style="margin-top:26px">
+        <div class="panel" style="padding:20px 22px">
+          <div class="eyebrow mono">빠른 시작 · 한국어</div>
+          <p style="color:var(--muted);font-size:14px;margin:10px 0 0">OBS → 소스(＋) → <b style="color:var(--ink)">브라우저</b> → 로컬 파일에서 <span class="mono">widgets/*.html</span> 선택(또는 URL 붙여넣기) → 너비 1920 · 높이 1080. 배경은 기본 투명이라 게임·카메라 위에 그대로 올라갑니다. 색·문구·시간은 URL 끝 파라미터로 바꾸고, 버튼은 소스 우클릭 → 상호작용에서 클릭합니다. PNG 오버레이는 <span class="mono">overlays/</span> 폴더의 3개 테마(각 12장)를 OBS 이미지 소스로 맨 위에 올리세요.</p>
+        </div>
+        <div class="panel" style="padding:20px 22px">
+          <div class="eyebrow mono">クイックスタート · 日本語</div>
+          <p style="color:var(--muted);font-size:14px;margin:10px 0 0">OBS のソース（＋）→ <b style="color:var(--ink)">ブラウザ</b> → ローカルファイルから <span class="mono">widgets/*.html</span> を選択（または URL を貼り付け）→ 幅 1920・高さ 1080。背景は透明なのでゲームやカメラの上にそのまま重ねられます。色や文字・タイマーは URL パラメータで変更し、ボタン操作はソースを右クリック →「操作（Interact）」から。PNG オーバーレイは <span class="mono">overlays/</span> の3テーマ（各12枚）を OBS の画像ソースとして最上位に配置します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow mono">GET THE PACK</div>
+          <h2>Same files, same license — pick your store</h2>
+          <p class="sec-sub">Instant digital download (ZIP, ~6 MB): 6 HTML widgets · 36 PNG overlays · 3 scene frames · PDF guide · README · license.</p>
+        </div>
+      </div>
+      <div class="price-grid">
+        <div class="price">
+          <span class="where mono">ITCH.IO</span>
+          <span class="amt">$7.99 <small style="font-size:13px;color:var(--muted);font-weight:500">USD</small></span>
+          <p>Pay-what-you-want above $7.99 · instant download · itch.io library keeps your updates.</p>
+          <a class="btn primary" href="https://meriadol83.itch.io/" target="_blank" rel="noopener">Buy on itch.io</a>
+        </div>
+        <div class="price featured">
+          <span class="where mono">GUMROAD</span>
+          <span class="amt">$9.99 <small style="font-size:13px;color:var(--muted);font-weight:500">USD</small></span>
+          <p>Instant download · Gumroad receipt with your personal download link · pay in any currency.</p>
+          <a class="btn primary" href="https://meriadol.gumroad.com/" target="_blank" rel="noopener">Buy on Gumroad</a>
+        </div>
+        <div class="price">
+          <span class="where mono">BOOTH (PIXIV)</span>
+          <span class="amt">¥1,200 <small style="font-size:13px;color:var(--muted);font-weight:500">JPY</small></span>
+          <p>日本語対応 · BOOTH ダウンロード商品 · PayPal / pixiv 決済で購入できます。</p>
+          <a class="btn amber" href="https://mirenstudio.booth.pm/" target="_blank" rel="noopener">Buy on BOOTH</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>© 2026 Miren Studio · <a href="mailto:meriadol83@gmail.com" style="color:var(--accent)">meriadol83@gmail.com</a></div>
+    <div class="mono">OBS STUDIO · STREAMLABS · 1920×1080 · v1.0</div>
+  </div>
+</footer>
+<div class="toast" id="toast">Copied OBS URL</div>
+<script src="assets/landing.js"></script>
+</body>
+</html>
