@@ -2,15 +2,15 @@
  "product": "Miren Clean Cyber-Minimal OBS Overlay & Interactive Widget Pack",
  "version": "1.0",
  "channels": {
-  "gumroad": "https://meriadol.gumroad.com/",
-  "itch": "https://meriadol83.itch.io/",
-  "booth": "https://mirenstudio.booth.pm/"
+  "gumroad": "https://meriadol.gumroad.com/l/obs-clean-hud-pack",
+  "itch": "https://meriadol83.itch.io/obs-clean-hud-pack",
+  "booth": "https://mirenstudio.booth.pm/items/9464926"
  },
  "files": [
   {
    "path": "index.html",
-   "bytes": 18125,
-   "sha256": "f1013752a932dd0507fa5ebcafbf1a810801c211e560579011ae96cfa4767f9b"
+   "bytes": 18227,
+   "sha256": "3b7a7c95627ce7b2ceb2b57cfa2bec65a00b129d8dd24d14b0cdeb3f0510e57c"
   },
   {
    "path": "assets/landing.css",
