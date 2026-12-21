@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 56" width="192" height="56" role="img" aria-label="button — pressed">
+<title>button — pressed</title>
+<defs><linearGradient id="parchment-button_pressed-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e4c4"/><stop offset="1" stop-color="#eed7a8"/></linearGradient></defs>
+<g id="button-body"><path d="M17,4 H175 Q188,4 188,17 V39 Q188,52 175,52 H17 Q4,52 4,39 V17 Q4,4 17,4 Z" fill="url(#parchment-button_pressed-bg)" stroke="#c39a68" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g id="inner-trim"><path d="M19,9 H173 Q183,9 183,19 V37 Q183,47 173,47 H19 Q9,47 9,37 V19 Q9,9 19,9 Z" fill="none" stroke="#c39a68" stroke-width="1.1" opacity="0.45" stroke-linejoin="round"/></g>
+<g id="inner-shadow"><path d="M16 10 H176" stroke="#4d3018" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/></g>
+<g id="side-studs"><path d="M18,24.5 L22.5,29 L18,33.5 L13.5,29 Z" fill="#a97a4c" stroke="#c39a68" stroke-width="0.9"/><path d="M174,24.5 L178.5,29 L174,33.5 L169.5,29 Z" fill="#a97a4c" stroke="#c39a68" stroke-width="0.9"/></g>
+</svg>

@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miren Modular RPG &amp; Sci-Fi 2D GUI + 80 Vector Skill Icons Kit — SVG + PNG game UI pack</title>
+<meta name="description" content="Modular 2D game UI kit: 3 complete themes (Obsidian Fantasy, Cyber HUD, Cozy Parchment) × 23 9-slice components + 80 vector skill icons. Editable SVG + transparent PNG 128/256/512. $9.99 on itch.io, $12.99 on Gumroad.">
+<link rel="canonical" href="https://meriadol83.github.io/miren-game-ui-kit/">
+<meta property="og:title" content="Miren Modular RPG &amp; Sci-Fi 2D GUI + 80 Vector Skill Icons Kit">
+<meta property="og:description" content="3 complete 2D game UI themes · 23 9-slice components each · 80 vector skill icons · editable SVG + PNG.">
+<meta property="og:image" content="https://meriadol83.github.io/miren-game-ui-kit/images/cover.png">
+<meta property="og:type" content="product">
+<link rel="icon" href="/favicon.svg">
+<style>
+@font-face{font-family:'Poppins';src:url('fonts/Poppins-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Poppins';src:url('fonts/Poppins-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Poppins';src:url('fonts/Poppins-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Poppins';src:url('fonts/Poppins-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+:root{--bg:#0b0817;--bg2:#141026;--card:#191433;--line:rgba(255,255,255,.12);--txt:#f3eefe;--mut:#b3a7cf;--gold:#f3d98b;--vio:#c8a8ff;--pink:#ff7bb8;--ink:#0b0817}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'Poppins',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:50;background:rgba(11,8,23,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.brand{font-weight:800;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.brand i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--vio) 55%,var(--pink));color:#140f26;font-style:normal;font-weight:900;font-size:15px}
+nav.links{display:flex;gap:16px;margin-left:auto;font-size:14px}
+nav.links a{text-decoration:none;color:var(--mut)}
+nav.links a:hover{color:#fff}
+.top .cta{font-size:13px;font-weight:700;text-decoration:none;padding:8px 14px;border-radius:999px;background:linear-gradient(92deg,var(--gold),var(--pink));color:#190f2a}
+.hero{position:relative;padding:54px 0 26px;overflow:hidden}
+.hero .bgstars{position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(120,86,200,.5),transparent 62%);pointer-events:none}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.2em;color:var(--vio);border:1.4px solid rgba(200,168,255,.5);border-radius:999px;padding:6px 14px}
+h1{margin:16px 0 8px;font-size:clamp(32px,5.2vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+h1 em{font-style:normal;background:linear-gradient(92deg,var(--gold),var(--vio) 52%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(16px,2.1vw,20px);color:#e1d6fb;max-width:820px;margin:0 0 18px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pill{font-size:13px;font-weight:600;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px}
+.btn{display:inline-flex;flex-direction:column;align-items:flex-start;text-decoration:none;border-radius:14px;padding:12px 20px;font-weight:800;line-height:1.15}
+.btn small{font-weight:600;font-size:12px;opacity:.85}
+.btn-itch{background:linear-gradient(135deg,#fa5c5c,#c41f3d);color:#fff}
+.btn-gum{background:linear-gradient(135deg,var(--gold),var(--pink));color:#190f2a}
+.btn-ghost{border:1.5px solid var(--line);color:var(--txt);padding:14px 18px;font-weight:700;font-size:14px}
+.hero-shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.hero-shot img{display:block;width:100%;height:auto}
+section{padding:54px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+h2{margin:0;font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.01em}
+.sec-sub{color:var(--mut);margin:4px 0 0;font-size:15px}
+.themebar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tbtn{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font:inherit;font-weight:700;font-size:14px;color:#e9e0ff;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:9px 16px}
+.tbtn i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.tbtn.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(243,217,139,.18)}
+.stage-wrap{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:16px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5);background:#08060f}
+.stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:top left;display:none;overflow:hidden;font-family:'Poppins',-apple-system,"Segoe UI",Roboto,sans-serif}
+.stage.on{display:block}
+.st-bgfx{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 80px),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 80px)}
+.stage .nine{border-style:solid;border-width:24px;border-image-slice:24 fill;border-image-repeat:stretch}
+.st-hud{position:absolute;left:24px;top:24px;width:372px;height:182px;display:flex;align-items:center;gap:14px;padding:0 6px}
+.st-avatar{position:relative;width:80px;height:80px;flex:none}
+.st-avatar .st-slotbg{position:absolute;inset:0;width:80px;height:80px}
+.st-avatar .st-item{position:absolute;left:12px;top:12px;width:56px;height:56px}
+.st-pname{font-weight:700;font-size:15px;line-height:1.3}
+.st-pname span{font-weight:500;font-size:13px;color:var(--dim)}
+.st-psub{font-size:10px;color:var(--dim);margin-bottom:3px;letter-spacing:.08em;text-transform:uppercase}
+.st-bar{position:relative;width:244px;height:29px;margin-top:2px}
+.st-barframe{position:absolute;left:0;top:0;width:244px;height:29px;opacity:.96}
+.st-barfill{position:absolute;left:8px;top:7px;height:15px;overflow:hidden}
+.st-barfill img{width:100%;height:15px;display:block}
+.st-barlabel{position:absolute;left:0;top:0;width:244px;height:29px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',Consolas,monospace;font-weight:800;font-size:10.5px;letter-spacing:.06em;color:#fff;text-shadow:0 1px 3px #000,0 0 2px #000}
+.st-ribbon{position:absolute;left:590px;top:14px;width:420px;height:80px;display:flex;align-items:center;justify-content:center}
+.st-ribbon img{position:absolute;inset:0;width:420px;height:80px}
+.st-ribbon span{position:relative;z-index:2;font-weight:800;font-size:19px;letter-spacing:.14em;text-transform:uppercase}
+.st-quest{position:absolute;left:1156px;top:24px;width:420px;height:300px}
+.st-frame{position:absolute;inset:0;width:100%;height:100%}
+.st-qhead{position:absolute;left:0;top:0;width:420px;height:72px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;letter-spacing:.22em;padding-top:20px;z-index:2}
+.st-qlist{position:absolute;left:30px;top:84px;width:360px;z-index:2}
+.st-qrow{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(128,128,128,.22)}
+.st-qrow:last-child{border-bottom:none}
+.st-qic{width:28px;height:28px;flex:none}
+.st-qtext{display:flex;flex-direction:column;line-height:1.2}
+.st-qtext b{font-size:13px;font-weight:600}
+.st-qtext span{font-size:10.5px;color:var(--dim);font-weight:700}
+.st-tabs{position:absolute;left:1178px;top:332px;display:flex}
+.st-tabs img{width:126px;height:37px;display:block}
+.st-tablab{position:absolute;top:338px;font-size:11px;font-weight:700;letter-spacing:.08em;width:126px;text-align:center;z-index:2}
+.st-inv{position:absolute;left:24px;top:560px;width:344px;height:308px;padding:16px 6px 0 6px}
+.st-invtitle{font-weight:800;font-size:13px;letter-spacing:.18em;padding:0 18px 8px;display:flex;justify-content:space-between}
+.st-invtitle i{font-style:normal;font-weight:800;font-size:11px;color:var(--dim)}
+.st-grid{display:grid;grid-template-columns:repeat(4,66px);gap:8px;justify-content:center}
+.st-slot{position:relative;width:66px;height:66px}
+.st-slotbg{position:absolute;inset:0;width:66px;height:66px}
+.st-item{position:absolute;left:9px;top:9px;width:48px;height:48px}
+.st-tip{position:absolute;left:386px;top:596px;width:260px;height:80px;padding:12px 20px 0}
+.st-tip img{position:absolute;left:0;top:0;width:260px;height:80px}
+.st-tip b{display:block;position:relative;font-size:12.5px}
+.st-tip span{display:block;position:relative;font-size:10.5px;color:var(--dim)}
+.st-dialogue{position:absolute;left:430px;top:726px;width:560px;height:140px}
+.st-speaker{position:absolute;left:30px;top:6px;width:176px;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.1em;z-index:2}
+.st-dtext{position:absolute;left:126px;top:42px;width:408px;font-size:14.5px;line-height:1.45;font-weight:500;z-index:2}
+.st-dtext i{font-style:normal;color:var(--dim)}
+.st-continue{position:absolute;left:1006px;top:780px;width:160px;height:46px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;letter-spacing:.08em}
+.st-continue img{position:absolute;inset:0;width:160px;height:46px}
+.st-continue span{position:relative;z-index:2}
+.st-mini{position:absolute;left:1376px;top:672px;width:200px;height:200px}
+.st-mini>img{position:absolute;inset:0;width:200px;height:200px}
+.st-mini svg{position:absolute;left:36px;top:36px}
+.st-minilab{position:absolute;left:1376px;top:876px;width:200px;text-align:center;font-weight:800;font-size:10px;color:var(--dim);letter-spacing:.08em}
+.demogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+.demo-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.demo-card h3{margin:0 0 4px;font-size:16px}
+.demo-card p{margin:0 0 14px;color:var(--mut);font-size:13px}
+.playbtn{cursor:pointer;background:none;border:0;padding:0;display:block;width:220px;height:64px;position:relative}
+.playbtn img{width:220px;height:64px;display:block}
+.playbtn span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#f7eeda;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.playbtn[data-theme="parchment"] span{color:#3b2716;text-shadow:none}
+.rows{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.statetag{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--gold)}
+.nine-demo{border-style:solid;border-width:24px;border-image-slice:24 fill;border-image-repeat:stretch;height:96px;width:280px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;letter-spacing:.08em;margin:6px 0 10px;transition:width .05s linear}
+input[type=range]{width:100%;accent-color:#f3d98b}
+.ic-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.ic-search{flex:1;min-width:220px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;color:var(--txt);font:inherit;font-size:14px;padding:10px 14px}
+.ic-search:focus{outline:2px solid var(--gold);outline-offset:1px}
+.chip{cursor:pointer;font:inherit;font-size:12.5px;font-weight:600;color:#e6ddfc;background:var(--card);border:1.4px solid var(--line);border-radius:999px;padding:7px 12px;display:inline-flex;align-items:center;gap:7px}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip b{opacity:.6;font-weight:800}
+.chip.on{border-color:var(--gold);color:#fff}
+.ic-count{font-size:13px;color:var(--mut);margin-left:auto}
+.ic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.ic-card{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--txt);font:inherit;transition:transform .08s ease,border-color .08s ease}
+.ic-card:hover{transform:translateY(-2px);border-color:var(--vio)}
+.ic-card img{width:64px;height:64px;display:block}
+.ic-card span{font-size:10.5px;color:var(--mut);text-align:center;line-height:1.2}
+.ic-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(5,3,12,.78);padding:18px}
+.ic-modal.on{display:flex}
+.ic-modal .box{background:var(--bg2);border:1px solid var(--line);border-radius:18px;max-width:520px;width:100%;padding:22px;display:grid;grid-template-columns:168px 1fr;gap:18px;align-items:center;position:relative}
+.ic-modal img.big{width:168px;height:168px;display:block}
+.ic-modal h3{margin:0 0 2px;font-size:20px}
+.ic-modal .cat{color:var(--mut);font-size:13px;margin-bottom:10px}
+.ic-modal .files{display:flex;flex-wrap:wrap;gap:8px}
+.ic-modal .files a{font-size:13px;font-weight:700;text-decoration:none;border:1.4px solid var(--line);border-radius:10px;padding:7px 12px}
+.ic-modal .files a:hover{border-color:var(--gold)}
+.ic-modal .close{position:absolute;right:12px;top:10px;background:none;border:0;color:var(--mut);font-size:24px;cursor:pointer;line-height:1}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px}
+.count{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.count b{display:block;font-size:30px;font-weight:800;background:linear-gradient(92deg,var(--gold),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.count span{font-size:13px;color:var(--mut)}
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+@media (max-width:860px){.two{grid-template-columns:1fr}nav.links{display:none}}
+table.spec{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.spec th,table.spec td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+table.spec th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+table.spec tr:last-child td{border-bottom:none}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--gold)}
+ul.cats{margin:0;padding-left:18px;font-size:13.5px;color:#ddd4f5}
+ul.cats li{margin-bottom:8px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.gallery a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);text-decoration:none;background:var(--card)}
+.gallery img{display:block;width:100%;height:auto}
+.gallery figcaption{padding:10px 14px;font-size:13px;color:var(--mut)}
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.price-card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.price-card.featured{border-color:var(--gold);box-shadow:0 0 0 4px rgba(243,217,139,.1)}
+.price-card h3{margin:0;font-size:20px}
+.price-card .amount{font-size:36px;font-weight:800}
+.price-card .amount small{font-size:14px;font-weight:600;color:var(--mut)}
+.price-card ul{margin:0;padding-left:18px;font-size:13.5px;color:#ddd4f5}
+.price-card .btn{align-items:center;text-align:center;width:100%;margin-top:auto}
+.note{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:13.5px;color:#d9cff2;margin-top:18px}
+details.faq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+details.faq summary{cursor:pointer;font-weight:700;font-size:15px}
+details.faq p{margin:10px 0 0;color:#d6ccef;font-size:14px}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:13px}
+footer a{color:var(--txt)}
+@media (max-width:520px){.ic-modal .box{grid-template-columns:1fr} .ic-modal img.big{margin:0 auto}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Miren Modular RPG & Sci-Fi 2D GUI + 80 Vector Skill Icons Kit", "description": "3 complete 2D game UI themes (23 components each, 9-slice ready) + 80 vector skill icons. Editable SVG + transparent PNG at 128/256/512 px. No generative image AI used.", "brand": {"@type": "Brand", "name": "MirenStudio"}, "category": "Game Development > 2D UI Assets", "offers": [{"@type": "Offer", "name": "itch.io", "price": "9.99", "priceCurrency": "USD", "url": "https://meriadol83.itch.io/miren-game-ui-kit", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Gumroad", "price": "12.99", "priceCurrency": "USD", "url": "https://meriadol.gumroad.com/l/miren-game-ui-kit", "availability": "https://schema.org/InStock"}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><i>M</i>MirenStudio · Game UI Kit</a>
+  <nav class="links"><a href="#preview">Live preview</a><a href="#icons">80 icons</a><a href="#inside">What's inside</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <a class="cta" href="#pricing">Get the kit</a>
+</div></header>
+
+<div class="hero"><div class="bgstars"></div><div class="wrap">
+  <span class="eyebrow">2D GAME UI &amp; ICON KIT · V1.0.0</span>
+  <h1>Modular RPG &amp; Sci-Fi<br><em>2D GUI + 80 Vector Skill Icons</em></h1>
+  <p class="lede">3 complete, switchable UI themes built for 9-slice layouts — panels, 4-state buttons, HP/MP/XP bars, inventory, quest, shop, dialogue, minimap, tabs, sliders and tooltips — plus 80 original vector icons. Editable SVG source + transparent PNG at 128 / 256 / 512 px.</p>
+  <div class="pills"><span class="pill">Obsidian Fantasy</span><span class="pill">Cyber HUD</span><span class="pill">Cozy Parchment</span><span class="pill">149 SVG + 447 PNG</span><span class="pill">Unity · Godot · RPG Maker · HTML5</span><span class="pill">Royalty-free</span></div>
+  <div class="ctas">
+    <a class="btn btn-itch" href="https://meriadol83.itch.io/miren-game-ui-kit" target="_blank" rel="noopener">Buy on itch.io · $9.99 <small>instant download · ZIP 12 MB</small></a>
+    <a class="btn btn-gum" href="https://meriadol.gumroad.com/l/miren-game-ui-kit" target="_blank" rel="noopener">Buy on Gumroad · $12.99 <small>same pack · lifetime updates</small></a>
+    <a class="btn btn-ghost" href="#preview">▶ Try the live preview</a>
+  </div>
+  <div class="hero-shot"><img src="images/cover.png" alt="Miren Modular RPG &amp; Sci-Fi 2D GUI + 80 Vector Skill Icons Kit — three themes and icon rows"></div>
+</div></div>
+
+<section id="preview"><div class="wrap">
+  <div class="sec-head"><div><h2>Live previewer</h2><p class="sec-sub">Every pixel below is the actual SVG asset from the pack — switch themes, test a button, resize a 9-slice panel.</p></div></div>
+  <div class="themebar" id="themebar"><button class="tbtn on" type="button" data-theme="obsidian"><i style="background:linear-gradient(135deg,#c9a24a,#9b7bff)"></i>Obsidian Fantasy</button><button class="tbtn" type="button" data-theme="cyber"><i style="background:linear-gradient(135deg,#27d3e6,#ff5fa2)"></i>Cyber HUD</button><button class="tbtn" type="button" data-theme="parchment"><i style="background:linear-gradient(135deg,#6f4a2c,#4f8f5a)"></i>Cozy Parchment</button></div>
+  <div class="stage-wrap" id="stagewrap">
+<div class="stage" data-theme="obsidian" style="background:radial-gradient(circle at 50% 28%, #45326c 0%, #241a3d 42%, #0c0817 100%);color:#f7eeda;--dim:#b9a888;--accent:#c8a8ff;--accent2:#f3d98b">
+  <div class="st-bgfx"></div>
+  <div class="st-hud nine" style="border-image-source:url('ui/obsidian/panel_9slice.svg')">
+    <div class="st-avatar"><img class="st-slotbg" src="ui/obsidian/slot_selected.svg" alt=""><img src="icons/12-helmet.svg" alt="Helmet" class="st-item" style="" loading="lazy"></div>
+    <div>
+      <div class="st-pname">KAEL <span>Riftblade · Lv. 27</span></div>
+      <div class="st-psub">Obsidian Order</div>
+      <div class="st-bar"><img class="st-barframe" src="ui/obsidian/bar_frame.svg" alt=""><div class="st-barfill" style="width:176px"><img src="ui/obsidian/bar_fill_hp.svg" alt=""></div><div class="st-barlabel">HP  240 / 300</div></div><div class="st-bar"><img class="st-barframe" src="ui/obsidian/bar_frame.svg" alt=""><div class="st-barfill" style="width:156px"><img src="ui/obsidian/bar_fill_mp.svg" alt=""></div><div class="st-barlabel">MP  86 / 120</div></div><div class="st-bar"><img class="st-barframe" src="ui/obsidian/bar_frame.svg" alt=""><div class="st-barfill" style="width:97px"><img src="ui/obsidian/bar_fill_xp.svg" alt=""></div><div class="st-barlabel">XP  4,380 / 10,000</div></div>
+    </div>
+  </div>
+  <div class="st-ribbon"><img src="ui/obsidian/title_banner.svg" alt=""><span>Ashes of the Gate</span></div>
+  <div class="st-quest">
+    <img class="st-frame" src="ui/obsidian/quest_frame.svg" alt="">
+    <div class="st-qhead">QUEST LOG</div>
+    <div class="st-qlist"><div class="st-qrow"><img src="icons/77-check.svg" alt="Check" class="st-qic" style="" loading="lazy"><div class="st-qtext"><b>Recover the Obsidian Sigil</b><span>Done</span></div></div><div class="st-qrow"><img src="icons/77-check.svg" alt="Check" class="st-qic" style="" loading="lazy"><div class="st-qtext"><b>Speak with Elena, the Cartographer</b><span>Done</span></div></div><div class="st-qrow"><img src="icons/80-exclamation.svg" alt="Exclamation" class="st-qic" style="" loading="lazy"><div class="st-qtext"><b>Clear the Sunken Vault</b><span>2 / 5</span></div></div><div class="st-qrow"><img src="icons/72-star.svg" alt="Star" class="st-qic" style="" loading="lazy"><div class="st-qtext"><b>Return to the Obsidian Gate</b><span>Reward 1,250 XP</span></div></div></div>
+  </div>
+  <div class="st-tabs"><img src="ui/obsidian/tab_active.svg" alt=""><img src="ui/obsidian/tab_inactive.svg" alt=""></div>
+  <div class="st-tablab" style="left:1178px">MAIN</div><div class="st-tablab" style="left:1304px;opacity:.7">SIDE</div>
+  <div class="st-inv nine" style="border-image-source:url('ui/obsidian/panel_9slice.svg')">
+    <div class="st-invtitle"><span>INVENTORY</span><i>12 / 24</i></div>
+    <div class="st-grid"><div class="st-slot"><img class="st-slotbg" src="ui/obsidian/slot.svg" alt=""><img src="icons/01-sword.svg" alt="Sword" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/obsidian/slot.svg" alt=""><img src="icons/21-health_potion.svg" alt="Health Potion" class="st-item" style="" loading="lazy"></div><div class="st-slot on"><img class="st-slotbg" src="ui/obsidian/slot_selected.svg" alt=""><img src="icons/22-mana_potion.svg" alt="Mana Potion" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/obsidian/slot.svg" alt=""><img src="icons/11-shield.svg" alt="Shield" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/obsidian/slot.svg" alt=""><img src="icons/25-tome.svg" alt="Tome" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/obsidian/slot.svg" alt=""><img src="icons/28-key.svg" alt="Key" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/obsidian/slot.svg" alt=""><img src="icons/30-gem.svg" alt="Gem" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/obsidian/slot.svg" alt=""><img src="icons/31-fireball.svg" alt="Fireball" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/obsidian/slot.svg" alt=""><img src="icons/51-wood.svg" alt="Wood" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/obsidian/slot.svg" alt=""><img src="icons/42-stealth.svg" alt="Stealth" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/obsidian/slot.svg" alt=""><img src="icons/61-burn.svg" alt="Burn" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/obsidian/slot.svg" alt=""><img src="icons/73-coin.svg" alt="Coin" class="st-item" style="" loading="lazy"></div></div>
+  </div>
+  <div class="st-tip"><img src="ui/obsidian/tooltip_frame.svg" alt=""><b>Mana Potion</b><span>Restores 60 MP · Common</span></div>
+  <div class="st-dialogue">
+    <img class="st-frame" src="ui/obsidian/dialogue_box.svg" alt="">
+    <div class="st-speaker">ELENA · CARTOGRAPHER</div>
+    <div class="st-dtext">The Vault only opens for those who carry the Obsidian Sigil. <i>Take it — and mind the wards below.</i></div>
+  </div>
+  <div class="st-continue"><img src="ui/obsidian/button_hover.svg" alt=""><span>Continue</span></div>
+  <div class="st-mini">
+    <img src="ui/obsidian/minimap_frame.svg" alt="">
+    <svg viewBox="0 0 128 128" width="128" height="128" aria-hidden="true">
+      <path d="M14 96 C30 70 48 78 62 58 C74 42 92 44 114 28" fill="none" stroke="#c8a8ff" stroke-width="2.4" stroke-dasharray="5 5" opacity=".9"/>
+      <circle cx="22" cy="94" r="5" fill="#c8a8ff"/>
+      <rect x="54" y="50" width="16" height="16" transform="rotate(45 62 58)" fill="none" stroke="#f7eeda" stroke-width="2.2"/>
+      <circle cx="110" cy="30" r="6" fill="none" stroke="#f7eeda" stroke-width="2.2"/><circle cx="110" cy="30" r="2.2" fill="#c8a8ff"/>
+      <path d="M18 18 l7 0 M18 18 l0 7 M110 110 l-7 0 M110 110 l0 -7" stroke="#f7eeda" stroke-width="2" opacity=".6"/>
+    </svg>
+  </div>
+  <div class="st-minilab">MIREN · SECTOR 04 · 41.2, 118.7</div>
+</div>
+<div class="stage" data-theme="cyber" style="background:linear-gradient(180deg, #04121e 0%, #08283f 48%, #04121e 100%);color:#e6fbff;--dim:#7fa6b8;--accent:#ff5fa2;--accent2:#27d3e6">
+  <div class="st-bgfx"></div>
+  <div class="st-hud nine" style="border-image-source:url('ui/cyber/panel_9slice.svg')">
+    <div class="st-avatar"><img class="st-slotbg" src="ui/cyber/slot_selected.svg" alt=""><img src="icons/12-helmet.svg" alt="Helmet" class="st-item" style="" loading="lazy"></div>
+    <div>
+      <div class="st-pname">KAEL <span>Riftblade · Lv. 27</span></div>
+      <div class="st-psub">Obsidian Order</div>
+      <div class="st-bar"><img class="st-barframe" src="ui/cyber/bar_frame.svg" alt=""><div class="st-barfill" style="width:176px"><img src="ui/cyber/bar_fill_hp.svg" alt=""></div><div class="st-barlabel">HP  240 / 300</div></div><div class="st-bar"><img class="st-barframe" src="ui/cyber/bar_frame.svg" alt=""><div class="st-barfill" style="width:156px"><img src="ui/cyber/bar_fill_mp.svg" alt=""></div><div class="st-barlabel">MP  86 / 120</div></div><div class="st-bar"><img class="st-barframe" src="ui/cyber/bar_frame.svg" alt=""><div class="st-barfill" style="width:97px"><img src="ui/cyber/bar_fill_xp.svg" alt=""></div><div class="st-barlabel">XP  4,380 / 10,000</div></div>
+    </div>
+  </div>
+  <div class="st-ribbon"><img src="ui/cyber/title_banner.svg" alt=""><span>Ashes of the Gate</span></div>
+  <div class="st-quest">
+    <img class="st-frame" src="ui/cyber/quest_frame.svg" alt="">
+    <div class="st-qhead">QUEST LOG</div>
+    <div class="st-qlist"><div class="st-qrow"><img src="icons/77-check.svg" alt="Check" class="st-qic" style="" loading="lazy"><div class="st-qtext"><b>Recover the Obsidian Sigil</b><span>Done</span></div></div><div class="st-qrow"><img src="icons/77-check.svg" alt="Check" class="st-qic" style="" loading="lazy"><div class="st-qtext"><b>Speak with Elena, the Cartographer</b><span>Done</span></div></div><div class="st-qrow"><img src="icons/80-exclamation.svg" alt="Exclamation" class="st-qic" style="" loading="lazy"><div class="st-qtext"><b>Clear the Sunken Vault</b><span>2 / 5</span></div></div><div class="st-qrow"><img src="icons/72-star.svg" alt="Star" class="st-qic" style="" loading="lazy"><div class="st-qtext"><b>Return to the Obsidian Gate</b><span>Reward 1,250 XP</span></div></div></div>
+  </div>
+  <div class="st-tabs"><img src="ui/cyber/tab_active.svg" alt=""><img src="ui/cyber/tab_inactive.svg" alt=""></div>
+  <div class="st-tablab" style="left:1178px">MAIN</div><div class="st-tablab" style="left:1304px;opacity:.7">SIDE</div>
+  <div class="st-inv nine" style="border-image-source:url('ui/cyber/panel_9slice.svg')">
+    <div class="st-invtitle"><span>INVENTORY</span><i>12 / 24</i></div>
+    <div class="st-grid"><div class="st-slot"><img class="st-slotbg" src="ui/cyber/slot.svg" alt=""><img src="icons/01-sword.svg" alt="Sword" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/cyber/slot.svg" alt=""><img src="icons/21-health_potion.svg" alt="Health Potion" class="st-item" style="" loading="lazy"></div><div class="st-slot on"><img class="st-slotbg" src="ui/cyber/slot_selected.svg" alt=""><img src="icons/22-mana_potion.svg" alt="Mana Potion" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/cyber/slot.svg" alt=""><img src="icons/11-shield.svg" alt="Shield" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/cyber/slot.svg" alt=""><img src="icons/25-tome.svg" alt="Tome" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/cyber/slot.svg" alt=""><img src="icons/28-key.svg" alt="Key" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/cyber/slot.svg" alt=""><img src="icons/30-gem.svg" alt="Gem" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/cyber/slot.svg" alt=""><img src="icons/31-fireball.svg" alt="Fireball" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/cyber/slot.svg" alt=""><img src="icons/51-wood.svg" alt="Wood" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/cyber/slot.svg" alt=""><img src="icons/42-stealth.svg" alt="Stealth" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/cyber/slot.svg" alt=""><img src="icons/61-burn.svg" alt="Burn" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/cyber/slot.svg" alt=""><img src="icons/73-coin.svg" alt="Coin" class="st-item" style="" loading="lazy"></div></div>
+  </div>
+  <div class="st-tip"><img src="ui/cyber/tooltip_frame.svg" alt=""><b>Mana Potion</b><span>Restores 60 MP · Common</span></div>
+  <div class="st-dialogue">
+    <img class="st-frame" src="ui/cyber/dialogue_box.svg" alt="">
+    <div class="st-speaker">ELENA · CARTOGRAPHER</div>
+    <div class="st-dtext">The Vault only opens for those who carry the Obsidian Sigil. <i>Take it — and mind the wards below.</i></div>
+  </div>
+  <div class="st-continue"><img src="ui/cyber/button_hover.svg" alt=""><span>Continue</span></div>
+  <div class="st-mini">
+    <img src="ui/cyber/minimap_frame.svg" alt="">
+    <svg viewBox="0 0 128 128" width="128" height="128" aria-hidden="true">
+      <path d="M14 96 C30 70 48 78 62 58 C74 42 92 44 114 28" fill="none" stroke="#ff5fa2" stroke-width="2.4" stroke-dasharray="5 5" opacity=".9"/>
+      <circle cx="22" cy="94" r="5" fill="#ff5fa2"/>
+      <rect x="54" y="50" width="16" height="16" transform="rotate(45 62 58)" fill="none" stroke="#e6fbff" stroke-width="2.2"/>
+      <circle cx="110" cy="30" r="6" fill="none" stroke="#e6fbff" stroke-width="2.2"/><circle cx="110" cy="30" r="2.2" fill="#ff5fa2"/>
+      <path d="M18 18 l7 0 M18 18 l0 7 M110 110 l-7 0 M110 110 l0 -7" stroke="#e6fbff" stroke-width="2" opacity=".6"/>
+    </svg>
+  </div>
+  <div class="st-minilab">MIREN · SECTOR 04 · 41.2, 118.7</div>
+</div>
+<div class="stage" data-theme="parchment" style="background:radial-gradient(circle at 50% 24%, #fbf1dc 0%, #ecd7aa 58%, #d6b47a 100%);color:#3b2716;--dim:#8a6a48;--accent:#4f8f5a;--accent2:#6f4a2c">
+  <div class="st-bgfx"></div>
+  <div class="st-hud nine" style="border-image-source:url('ui/parchment/panel_9slice.svg')">
+    <div class="st-avatar"><img class="st-slotbg" src="ui/parchment/slot_selected.svg" alt=""><img src="icons/12-helmet.svg" alt="Helmet" class="st-item" style="" loading="lazy"></div>
+    <div>
+      <div class="st-pname">KAEL <span>Riftblade · Lv. 27</span></div>
+      <div class="st-psub">Obsidian Order</div>
+      <div class="st-bar"><img class="st-barframe" src="ui/parchment/bar_frame.svg" alt=""><div class="st-barfill" style="width:176px"><img src="ui/parchment/bar_fill_hp.svg" alt=""></div><div class="st-barlabel">HP  240 / 300</div></div><div class="st-bar"><img class="st-barframe" src="ui/parchment/bar_frame.svg" alt=""><div class="st-barfill" style="width:156px"><img src="ui/parchment/bar_fill_mp.svg" alt=""></div><div class="st-barlabel">MP  86 / 120</div></div><div class="st-bar"><img class="st-barframe" src="ui/parchment/bar_frame.svg" alt=""><div class="st-barfill" style="width:97px"><img src="ui/parchment/bar_fill_xp.svg" alt=""></div><div class="st-barlabel">XP  4,380 / 10,000</div></div>
+    </div>
+  </div>
+  <div class="st-ribbon"><img src="ui/parchment/title_banner.svg" alt=""><span>Ashes of the Gate</span></div>
+  <div class="st-quest">
+    <img class="st-frame" src="ui/parchment/quest_frame.svg" alt="">
+    <div class="st-qhead">QUEST LOG</div>
+    <div class="st-qlist"><div class="st-qrow"><img src="icons/77-check.svg" alt="Check" class="st-qic" style="" loading="lazy"><div class="st-qtext"><b>Recover the Obsidian Sigil</b><span>Done</span></div></div><div class="st-qrow"><img src="icons/77-check.svg" alt="Check" class="st-qic" style="" loading="lazy"><div class="st-qtext"><b>Speak with Elena, the Cartographer</b><span>Done</span></div></div><div class="st-qrow"><img src="icons/80-exclamation.svg" alt="Exclamation" class="st-qic" style="" loading="lazy"><div class="st-qtext"><b>Clear the Sunken Vault</b><span>2 / 5</span></div></div><div class="st-qrow"><img src="icons/72-star.svg" alt="Star" class="st-qic" style="" loading="lazy"><div class="st-qtext"><b>Return to the Obsidian Gate</b><span>Reward 1,250 XP</span></div></div></div>
+  </div>
+  <div class="st-tabs"><img src="ui/parchment/tab_active.svg" alt=""><img src="ui/parchment/tab_inactive.svg" alt=""></div>
+  <div class="st-tablab" style="left:1178px">MAIN</div><div class="st-tablab" style="left:1304px;opacity:.7">SIDE</div>
+  <div class="st-inv nine" style="border-image-source:url('ui/parchment/panel_9slice.svg')">
+    <div class="st-invtitle"><span>INVENTORY</span><i>12 / 24</i></div>
+    <div class="st-grid"><div class="st-slot"><img class="st-slotbg" src="ui/parchment/slot.svg" alt=""><img src="icons/01-sword.svg" alt="Sword" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/parchment/slot.svg" alt=""><img src="icons/21-health_potion.svg" alt="Health Potion" class="st-item" style="" loading="lazy"></div><div class="st-slot on"><img class="st-slotbg" src="ui/parchment/slot_selected.svg" alt=""><img src="icons/22-mana_potion.svg" alt="Mana Potion" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/parchment/slot.svg" alt=""><img src="icons/11-shield.svg" alt="Shield" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/parchment/slot.svg" alt=""><img src="icons/25-tome.svg" alt="Tome" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/parchment/slot.svg" alt=""><img src="icons/28-key.svg" alt="Key" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/parchment/slot.svg" alt=""><img src="icons/30-gem.svg" alt="Gem" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/parchment/slot.svg" alt=""><img src="icons/31-fireball.svg" alt="Fireball" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/parchment/slot.svg" alt=""><img src="icons/51-wood.svg" alt="Wood" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/parchment/slot.svg" alt=""><img src="icons/42-stealth.svg" alt="Stealth" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/parchment/slot.svg" alt=""><img src="icons/61-burn.svg" alt="Burn" class="st-item" style="" loading="lazy"></div><div class="st-slot"><img class="st-slotbg" src="ui/parchment/slot.svg" alt=""><img src="icons/73-coin.svg" alt="Coin" class="st-item" style="" loading="lazy"></div></div>
+  </div>
+  <div class="st-tip"><img src="ui/parchment/tooltip_frame.svg" alt=""><b>Mana Potion</b><span>Restores 60 MP · Common</span></div>
+  <div class="st-dialogue">
+    <img class="st-frame" src="ui/parchment/dialogue_box.svg" alt="">
+    <div class="st-speaker">ELENA · CARTOGRAPHER</div>
+    <div class="st-dtext">The Vault only opens for those who carry the Obsidian Sigil. <i>Take it — and mind the wards below.</i></div>
+  </div>
+  <div class="st-continue"><img src="ui/parchment/button_hover.svg" alt=""><span>Continue</span></div>
+  <div class="st-mini">
+    <img src="ui/parchment/minimap_frame.svg" alt="">
+    <svg viewBox="0 0 128 128" width="128" height="128" aria-hidden="true">
+      <path d="M14 96 C30 70 48 78 62 58 C74 42 92 44 114 28" fill="none" stroke="#4f8f5a" stroke-width="2.4" stroke-dasharray="5 5" opacity=".9"/>
+      <circle cx="22" cy="94" r="5" fill="#4f8f5a"/>
+      <rect x="54" y="50" width="16" height="16" transform="rotate(45 62 58)" fill="none" stroke="#3b2716" stroke-width="2.2"/>
+      <circle cx="110" cy="30" r="6" fill="none" stroke="#3b2716" stroke-width="2.2"/><circle cx="110" cy="30" r="2.2" fill="#4f8f5a"/>
+      <path d="M18 18 l7 0 M18 18 l0 7 M110 110 l-7 0 M110 110 l0 -7" stroke="#3b2716" stroke-width="2" opacity=".6"/>
+    </svg>
+  </div>
+  <div class="st-minilab">MIREN · SECTOR 04 · 41.2, 118.7</div>
+</div></div>
+  <div class="demogrid">
+    <div class="demo-card">
+      <h3>Button state tester</h3>
+      <p>Hover or press the button — it swaps between the real <code>normal → hover → pressed</code> states of the active theme. Tick “disabled” to see the disabled state.</p>
+      <div class="rows">
+        <button class="playbtn" id="playbtn" type="button" data-theme="obsidian">
+          <img id="playbtn-img" src="ui/obsidian/button_normal.svg" alt=""><span>Click / hold me</span>
+        </button>
+        <label style="font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="disabledchk"> disabled</label>
+        <span class="statetag" id="statetag">state: normal</span>
+      </div>
+    </div>
+    <div class="demo-card">
+      <h3>9-slice panel resizer</h3>
+      <p>CSS <code>border-image: … 24 fill stretch</code> on the theme's <code>panel_9slice.svg</code> (96×96, 24 px margin). Drag to stretch — corners stay crisp.</p>
+      <div class="nine-demo" id="ninedemo">INVENTORY · 12 / 24</div>
+      <input type="range" id="ninerange" min="180" max="920" value="280" step="10" aria-label="Panel width">
+    </div>
+  </div>
+</div></section>
+
+<section id="icons"><div class="wrap">
+  <div class="sec-head"><div><h2>80 vector skill icons</h2><p class="sec-sub">8 categories × 10 icons · 64×64 viewBox · named layers <code>tile</code> + <code>glyph</code> · PNG 128 / 256 / 512.</p></div></div>
+  <div class="ic-tools">
+    <input class="ic-search" id="icsearch" type="search" placeholder="Search icons — sword, potion, fireball, shield…" aria-label="Search icons">
+    <span class="ic-count" id="iccount">80 / 80</span>
+  </div>
+  <div class="ic-tools" id="chips"><button class="chip on" type="button" data-cat="all">All <b>80</b></button><button class="chip" type="button" data-cat="weapons"><i style="background:#c0392b"></i>Weapons <b>10</b></button><button class="chip" type="button" data-cat="armor"><i style="background:#2f6fb5"></i>Armor &amp; Gear <b>10</b></button><button class="chip" type="button" data-cat="potions"><i style="background:#2e9e6b"></i>Potions &amp; Consumables <b>10</b></button><button class="chip" type="button" data-cat="magic"><i style="background:#7b4fd6"></i>Magic &amp; Spells <b>10</b></button><button class="chip" type="button" data-cat="skills"><i style="background:#d98a1f"></i>Skills &amp; Abilities <b>10</b></button><button class="chip" type="button" data-cat="resources"><i style="background:#8b6b3f"></i>Resources &amp; Crafting <b>10</b></button><button class="chip" type="button" data-cat="status"><i style="background:#1f9aa8"></i>Status Effects <b>10</b></button><button class="chip" type="button" data-cat="ui"><i style="background:#4a5b8c"></i>UI Symbols <b>10</b></button></div>
+  <div class="ic-grid" id="icgrid"><button class="ic-card" type="button" data-slug="01-sword" data-num="1" data-title="sword" data-cat="weapons" data-cat-title="weapons" aria-label="Sword icon"><img src="icons/01-sword.svg" alt="" loading="lazy"><span>01 · Sword</span></button><button class="ic-card" type="button" data-slug="02-greatsword" data-num="2" data-title="greatsword" data-cat="weapons" data-cat-title="weapons" aria-label="Greatsword icon"><img src="icons/02-greatsword.svg" alt="" loading="lazy"><span>02 · Greatsword</span></button><button class="ic-card" type="button" data-slug="03-dagger" data-num="3" data-title="dagger" data-cat="weapons" data-cat-title="weapons" aria-label="Dagger icon"><img src="icons/03-dagger.svg" alt="" loading="lazy"><span>03 · Dagger</span></button><button class="ic-card" type="button" data-slug="04-axe" data-num="4" data-title="axe" data-cat="weapons" data-cat-title="weapons" aria-label="Axe icon"><img src="icons/04-axe.svg" alt="" loading="lazy"><span>04 · Axe</span></button><button class="ic-card" type="button" data-slug="05-bow" data-num="5" data-title="bow" data-cat="weapons" data-cat-title="weapons" aria-label="Bow icon"><img src="icons/05-bow.svg" alt="" loading="lazy"><span>05 · Bow</span></button><button class="ic-card" type="button" data-slug="06-arrow" data-num="6" data-title="arrow" data-cat="weapons" data-cat-title="weapons" aria-label="Arrow icon"><img src="icons/06-arrow.svg" alt="" loading="lazy"><span>06 · Arrow</span></button><button class="ic-card" type="button" data-slug="07-staff" data-num="7" data-title="staff" data-cat="weapons" data-cat-title="weapons" aria-label="Staff icon"><img src="icons/07-staff.svg" alt="" loading="lazy"><span>07 · Staff</span></button><button class="ic-card" type="button" data-slug="08-wand" data-num="8" data-title="wand" data-cat="weapons" data-cat-title="weapons" aria-label="Wand icon"><img src="icons/08-wand.svg" alt="" loading="lazy"><span>08 · Wand</span></button><button class="ic-card" type="button" data-slug="09-spear" data-num="9" data-title="spear" data-cat="weapons" data-cat-title="weapons" aria-label="Spear icon"><img src="icons/09-spear.svg" alt="" loading="lazy"><span>09 · Spear</span></button><button class="ic-card" type="button" data-slug="10-hammer" data-num="10" data-title="hammer" data-cat="weapons" data-cat-title="weapons" aria-label="Hammer icon"><img src="icons/10-hammer.svg" alt="" loading="lazy"><span>10 · Hammer</span></button><button class="ic-card" type="button" data-slug="11-shield" data-num="11" data-title="shield" data-cat="armor" data-cat-title="armor &amp; gear" aria-label="Shield icon"><img src="icons/11-shield.svg" alt="" loading="lazy"><span>11 · Shield</span></button><button class="ic-card" type="button" data-slug="12-helmet" data-num="12" data-title="helmet" data-cat="armor" data-cat-title="armor &amp; gear" aria-label="Helmet icon"><img src="icons/12-helmet.svg" alt="" loading="lazy"><span>12 · Helmet</span></button><button class="ic-card" type="button" data-slug="13-chestplate" data-num="13" data-title="chestplate" data-cat="armor" data-cat-title="armor &amp; gear" aria-label="Chestplate icon"><img src="icons/13-chestplate.svg" alt="" loading="lazy"><span>13 · Chestplate</span></button><button class="ic-card" type="button" data-slug="14-gauntlets" data-num="14" data-title="gauntlets" data-cat="armor" data-cat-title="armor &amp; gear" aria-label="Gauntlets icon"><img src="icons/14-gauntlets.svg" alt="" loading="lazy"><span>14 · Gauntlets</span></button><button class="ic-card" type="button" data-slug="15-boots" data-num="15" data-title="boots" data-cat="armor" data-cat-title="armor &amp; gear" aria-label="Boots icon"><img src="icons/15-boots.svg" alt="" loading="lazy"><span>15 · Boots</span></button><button class="ic-card" type="button" data-slug="16-ring" data-num="16" data-title="ring" data-cat="armor" data-cat-title="armor &amp; gear" aria-label="Ring icon"><img src="icons/16-ring.svg" alt="" loading="lazy"><span>16 · Ring</span></button><button class="ic-card" type="button" data-slug="17-amulet" data-num="17" data-title="amulet" data-cat="armor" data-cat-title="armor &amp; gear" aria-label="Amulet icon"><img src="icons/17-amulet.svg" alt="" loading="lazy"><span>17 · Amulet</span></button><button class="ic-card" type="button" data-slug="18-cloak" data-num="18" data-title="cloak" data-cat="armor" data-cat-title="armor &amp; gear" aria-label="Cloak icon"><img src="icons/18-cloak.svg" alt="" loading="lazy"><span>18 · Cloak</span></button><button class="ic-card" type="button" data-slug="19-belt" data-num="19" data-title="belt" data-cat="armor" data-cat-title="armor &amp; gear" aria-label="Belt icon"><img src="icons/19-belt.svg" alt="" loading="lazy"><span>19 · Belt</span></button><button class="ic-card" type="button" data-slug="20-quiver" data-num="20" data-title="quiver" data-cat="armor" data-cat-title="armor &amp; gear" aria-label="Quiver icon"><img src="icons/20-quiver.svg" alt="" loading="lazy"><span>20 · Quiver</span></button><button class="ic-card" type="button" data-slug="21-health_potion" data-num="21" data-title="health potion" data-cat="potions" data-cat-title="potions &amp; consumables" aria-label="Health Potion icon"><img src="icons/21-health_potion.svg" alt="" loading="lazy"><span>21 · Health Potion</span></button><button class="ic-card" type="button" data-slug="22-mana_potion" data-num="22" data-title="mana potion" data-cat="potions" data-cat-title="potions &amp; consumables" aria-label="Mana Potion icon"><img src="icons/22-mana_potion.svg" alt="" loading="lazy"><span>22 · Mana Potion</span></button><button class="ic-card" type="button" data-slug="23-elixir" data-num="23" data-title="elixir" data-cat="potions" data-cat-title="potions &amp; consumables" aria-label="Elixir icon"><img src="icons/23-elixir.svg" alt="" loading="lazy"><span>23 · Elixir</span></button><button class="ic-card" type="button" data-slug="24-scroll" data-num="24" data-title="scroll" data-cat="potions" data-cat-title="potions &amp; consumables" aria-label="Scroll icon"><img src="icons/24-scroll.svg" alt="" loading="lazy"><span>24 · Scroll</span></button><button class="ic-card" type="button" data-slug="25-tome" data-num="25" data-title="tome" data-cat="potions" data-cat-title="potions &amp; consumables" aria-label="Tome icon"><img src="icons/25-tome.svg" alt="" loading="lazy"><span>25 · Tome</span></button><button class="ic-card" type="button" data-slug="26-ration" data-num="26" data-title="ration" data-cat="potions" data-cat-title="potions &amp; consumables" aria-label="Ration icon"><img src="icons/26-ration.svg" alt="" loading="lazy"><span>26 · Ration</span></button><button class="ic-card" type="button" data-slug="27-bomb" data-num="27" data-title="bomb" data-cat="potions" data-cat-title="potions &amp; consumables" aria-label="Bomb icon"><img src="icons/27-bomb.svg" alt="" loading="lazy"><span>27 · Bomb</span></button><button class="ic-card" type="button" data-slug="28-key" data-num="28" data-title="key" data-cat="potions" data-cat-title="potions &amp; consumables" aria-label="Key icon"><img src="icons/28-key.svg" alt="" loading="lazy"><span>28 · Key</span></button><button class="ic-card" type="button" data-slug="29-coin_pouch" data-num="29" data-title="coin pouch" data-cat="potions" data-cat-title="potions &amp; consumables" aria-label="Coin Pouch icon"><img src="icons/29-coin_pouch.svg" alt="" loading="lazy"><span>29 · Coin Pouch</span></button><button class="ic-card" type="button" data-slug="30-gem" data-num="30" data-title="gem" data-cat="potions" data-cat-title="potions &amp; consumables" aria-label="Gem icon"><img src="icons/30-gem.svg" alt="" loading="lazy"><span>30 · Gem</span></button><button class="ic-card" type="button" data-slug="31-fireball" data-num="31" data-title="fireball" data-cat="magic" data-cat-title="magic &amp; spells" aria-label="Fireball icon"><img src="icons/31-fireball.svg" alt="" loading="lazy"><span>31 · Fireball</span></button><button class="ic-card" type="button" data-slug="32-ice_shard" data-num="32" data-title="ice shard" data-cat="magic" data-cat-title="magic &amp; spells" aria-label="Ice Shard icon"><img src="icons/32-ice_shard.svg" alt="" loading="lazy"><span>32 · Ice Shard</span></button><button class="ic-card" type="button" data-slug="33-lightning" data-num="33" data-title="lightning" data-cat="magic" data-cat-title="magic &amp; spells" aria-label="Lightning icon"><img src="icons/33-lightning.svg" alt="" loading="lazy"><span>33 · Lightning</span></button><button class="ic-card" type="button" data-slug="34-arcane_orb" data-num="34" data-title="arcane orb" data-cat="magic" data-cat-title="magic &amp; spells" aria-label="Arcane Orb icon"><img src="icons/34-arcane_orb.svg" alt="" loading="lazy"><span>34 · Arcane Orb</span></button><button class="ic-card" type="button" data-slug="35-heal" data-num="35" data-title="heal" data-cat="magic" data-cat-title="magic &amp; spells" aria-label="Heal icon"><img src="icons/35-heal.svg" alt="" loading="lazy"><span>35 · Heal</span></button><button class="ic-card" type="button" data-slug="36-poison_cloud" data-num="36" data-title="poison cloud" data-cat="magic" data-cat-title="magic &amp; spells" aria-label="Poison Cloud icon"><img src="icons/36-poison_cloud.svg" alt="" loading="lazy"><span>36 · Poison Cloud</span></button><button class="ic-card" type="button" data-slug="37-earth_spike" data-num="37" data-title="earth spike" data-cat="magic" data-cat-title="magic &amp; spells" aria-label="Earth Spike icon"><img src="icons/37-earth_spike.svg" alt="" loading="lazy"><span>37 · Earth Spike</span></button><button class="ic-card" type="button" data-slug="38-wind_slash" data-num="38" data-title="wind slash" data-cat="magic" data-cat-title="magic &amp; spells" aria-label="Wind Slash icon"><img src="icons/38-wind_slash.svg" alt="" loading="lazy"><span>38 · Wind Slash</span></button><button class="ic-card" type="button" data-slug="39-holy_light" data-num="39" data-title="holy light" data-cat="magic" data-cat-title="magic &amp; spells" aria-label="Holy Light icon"><img src="icons/39-holy_light.svg" alt="" loading="lazy"><span>39 · Holy Light</span></button><button class="ic-card" type="button" data-slug="40-shadow_bolt" data-num="40" data-title="shadow bolt" data-cat="magic" data-cat-title="magic &amp; spells" aria-label="Shadow Bolt icon"><img src="icons/40-shadow_bolt.svg" alt="" loading="lazy"><span>40 · Shadow Bolt</span></button><button class="ic-card" type="button" data-slug="41-dash" data-num="41" data-title="dash" data-cat="skills" data-cat-title="skills &amp; abilities" aria-label="Dash icon"><img src="icons/41-dash.svg" alt="" loading="lazy"><span>41 · Dash</span></button><button class="ic-card" type="button" data-slug="42-stealth" data-num="42" data-title="stealth" data-cat="skills" data-cat-title="skills &amp; abilities" aria-label="Stealth icon"><img src="icons/42-stealth.svg" alt="" loading="lazy"><span>42 · Stealth</span></button><button class="ic-card" type="button" data-slug="43-shield_bash" data-num="43" data-title="shield bash" data-cat="skills" data-cat-title="skills &amp; abilities" aria-label="Shield Bash icon"><img src="icons/43-shield_bash.svg" alt="" loading="lazy"><span>43 · Shield Bash</span></button><button class="ic-card" type="button" data-slug="44-taunt" data-num="44" data-title="taunt" data-cat="skills" data-cat-title="skills &amp; abilities" aria-label="Taunt icon"><img src="icons/44-taunt.svg" alt="" loading="lazy"><span>44 · Taunt</span></button><button class="ic-card" type="button" data-slug="45-berserk" data-num="45" data-title="berserk" data-cat="skills" data-cat-title="skills &amp; abilities" aria-label="Berserk icon"><img src="icons/45-berserk.svg" alt="" loading="lazy"><span>45 · Berserk</span></button><button class="ic-card" type="button" data-slug="46-time_slow" data-num="46" data-title="time slow" data-cat="skills" data-cat-title="skills &amp; abilities" aria-label="Time Slow icon"><img src="icons/46-time_slow.svg" alt="" loading="lazy"><span>46 · Time Slow</span></button><button class="ic-card" type="button" data-slug="47-summon" data-num="47" data-title="summon" data-cat="skills" data-cat-title="skills &amp; abilities" aria-label="Summon icon"><img src="icons/47-summon.svg" alt="" loading="lazy"><span>47 · Summon</span></button><button class="ic-card" type="button" data-slug="48-charge" data-num="48" data-title="charge" data-cat="skills" data-cat-title="skills &amp; abilities" aria-label="Charge icon"><img src="icons/48-charge.svg" alt="" loading="lazy"><span>48 · Charge</span></button><button class="ic-card" type="button" data-slug="49-combo" data-num="49" data-title="combo" data-cat="skills" data-cat-title="skills &amp; abilities" aria-label="Combo icon"><img src="icons/49-combo.svg" alt="" loading="lazy"><span>49 · Combo</span></button><button class="ic-card" type="button" data-slug="50-sprint" data-num="50" data-title="sprint" data-cat="skills" data-cat-title="skills &amp; abilities" aria-label="Sprint icon"><img src="icons/50-sprint.svg" alt="" loading="lazy"><span>50 · Sprint</span></button><button class="ic-card" type="button" data-slug="51-wood" data-num="51" data-title="wood" data-cat="resources" data-cat-title="resources &amp; crafting" aria-label="Wood icon"><img src="icons/51-wood.svg" alt="" loading="lazy"><span>51 · Wood</span></button><button class="ic-card" type="button" data-slug="52-iron_ore" data-num="52" data-title="iron ore" data-cat="resources" data-cat-title="resources &amp; crafting" aria-label="Iron Ore icon"><img src="icons/52-iron_ore.svg" alt="" loading="lazy"><span>52 · Iron Ore</span></button><button class="ic-card" type="button" data-slug="53-crystal" data-num="53" data-title="crystal" data-cat="resources" data-cat-title="resources &amp; crafting" aria-label="Crystal icon"><img src="icons/53-crystal.svg" alt="" loading="lazy"><span>53 · Crystal</span></button><button class="ic-card" type="button" data-slug="54-gold_coin" data-num="54" data-title="gold coin" data-cat="resources" data-cat-title="resources &amp; crafting" aria-label="Gold Coin icon"><img src="icons/54-gold_coin.svg" alt="" loading="lazy"><span>54 · Gold Coin</span></button><button class="ic-card" type="button" data-slug="55-herb" data-num="55" data-title="herb" data-cat="resources" data-cat-title="resources &amp; crafting" aria-label="Herb icon"><img src="icons/55-herb.svg" alt="" loading="lazy"><span>55 · Herb</span></button><button class="ic-card" type="button" data-slug="56-leather" data-num="56" data-title="leather" data-cat="resources" data-cat-title="resources &amp; crafting" aria-label="Leather icon"><img src="icons/56-leather.svg" alt="" loading="lazy"><span>56 · Leather</span></button><button class="ic-card" type="button" data-slug="57-stone" data-num="57" data-title="stone" data-cat="resources" data-cat-title="resources &amp; crafting" aria-label="Stone icon"><img src="icons/57-stone.svg" alt="" loading="lazy"><span>57 · Stone</span></button><button class="ic-card" type="button" data-slug="58-cloth" data-num="58" data-title="cloth" data-cat="resources" data-cat-title="resources &amp; crafting" aria-label="Cloth icon"><img src="icons/58-cloth.svg" alt="" loading="lazy"><span>58 · Cloth</span></button><button class="ic-card" type="button" data-slug="59-mana_crystal" data-num="59" data-title="mana crystal" data-cat="resources" data-cat-title="resources &amp; crafting" aria-label="Mana Crystal icon"><img src="icons/59-mana_crystal.svg" alt="" loading="lazy"><span>59 · Mana Crystal</span></button><button class="ic-card" type="button" data-slug="60-blueprint" data-num="60" data-title="blueprint" data-cat="resources" data-cat-title="resources &amp; crafting" aria-label="Blueprint icon"><img src="icons/60-blueprint.svg" alt="" loading="lazy"><span>60 · Blueprint</span></button><button class="ic-card" type="button" data-slug="61-burn" data-num="61" data-title="burn" data-cat="status" data-cat-title="status effects" aria-label="Burn icon"><img src="icons/61-burn.svg" alt="" loading="lazy"><span>61 · Burn</span></button><button class="ic-card" type="button" data-slug="62-freeze" data-num="62" data-title="freeze" data-cat="status" data-cat-title="status effects" aria-label="Freeze icon"><img src="icons/62-freeze.svg" alt="" loading="lazy"><span>62 · Freeze</span></button><button class="ic-card" type="button" data-slug="63-poison" data-num="63" data-title="poison" data-cat="status" data-cat-title="status effects" aria-label="Poison icon"><img src="icons/63-poison.svg" alt="" loading="lazy"><span>63 · Poison</span></button><button class="ic-card" type="button" data-slug="64-stun" data-num="64" data-title="stun" data-cat="status" data-cat-title="status effects" aria-label="Stun icon"><img src="icons/64-stun.svg" alt="" loading="lazy"><span>64 · Stun</span></button><button class="ic-card" type="button" data-slug="65-bleed" data-num="65" data-title="bleed" data-cat="status" data-cat-title="status effects" aria-label="Bleed icon"><img src="icons/65-bleed.svg" alt="" loading="lazy"><span>65 · Bleed</span></button><button class="ic-card" type="button" data-slug="66-barrier" data-num="66" data-title="barrier" data-cat="status" data-cat-title="status effects" aria-label="Barrier icon"><img src="icons/66-barrier.svg" alt="" loading="lazy"><span>66 · Barrier</span></button><button class="ic-card" type="button" data-slug="67-regen" data-num="67" data-title="regen" data-cat="status" data-cat-title="status effects" aria-label="Regen icon"><img src="icons/67-regen.svg" alt="" loading="lazy"><span>67 · Regen</span></button><button class="ic-card" type="button" data-slug="68-haste" data-num="68" data-title="haste" data-cat="status" data-cat-title="status effects" aria-label="Haste icon"><img src="icons/68-haste.svg" alt="" loading="lazy"><span>68 · Haste</span></button><button class="ic-card" type="button" data-slug="69-slow" data-num="69" data-title="slow" data-cat="status" data-cat-title="status effects" aria-label="Slow icon"><img src="icons/69-slow.svg" alt="" loading="lazy"><span>69 · Slow</span></button><button class="ic-card" type="button" data-slug="70-curse" data-num="70" data-title="curse" data-cat="status" data-cat-title="status effects" aria-label="Curse icon"><img src="icons/70-curse.svg" alt="" loading="lazy"><span>70 · Curse</span></button><button class="ic-card" type="button" data-slug="71-heart" data-num="71" data-title="heart" data-cat="ui" data-cat-title="ui symbols" aria-label="Heart icon"><img src="icons/71-heart.svg" alt="" loading="lazy"><span>71 · Heart</span></button><button class="ic-card" type="button" data-slug="72-star" data-num="72" data-title="star" data-cat="ui" data-cat-title="ui symbols" aria-label="Star icon"><img src="icons/72-star.svg" alt="" loading="lazy"><span>72 · Star</span></button><button class="ic-card" type="button" data-slug="73-coin" data-num="73" data-title="coin" data-cat="ui" data-cat-title="ui symbols" aria-label="Coin icon"><img src="icons/73-coin.svg" alt="" loading="lazy"><span>73 · Coin</span></button><button class="ic-card" type="button" data-slug="74-gear" data-num="74" data-title="gear" data-cat="ui" data-cat-title="ui symbols" aria-label="Gear icon"><img src="icons/74-gear.svg" alt="" loading="lazy"><span>74 · Gear</span></button><button class="ic-card" type="button" data-slug="75-lock" data-num="75" data-title="lock" data-cat="ui" data-cat-title="ui symbols" aria-label="Lock icon"><img src="icons/75-lock.svg" alt="" loading="lazy"><span>75 · Lock</span></button><button class="ic-card" type="button" data-slug="76-plus" data-num="76" data-title="plus" data-cat="ui" data-cat-title="ui symbols" aria-label="Plus icon"><img src="icons/76-plus.svg" alt="" loading="lazy"><span>76 · Plus</span></button><button class="ic-card" type="button" data-slug="77-check" data-num="77" data-title="check" data-cat="ui" data-cat-title="ui symbols" aria-label="Check icon"><img src="icons/77-check.svg" alt="" loading="lazy"><span>77 · Check</span></button><button class="ic-card" type="button" data-slug="78-arrow" data-num="78" data-title="arrow" data-cat="ui" data-cat-title="ui symbols" aria-label="Arrow icon"><img src="icons/78-arrow.svg" alt="" loading="lazy"><span>78 · Arrow</span></button><button class="ic-card" type="button" data-slug="79-bag" data-num="79" data-title="bag" data-cat="ui" data-cat-title="ui symbols" aria-label="Bag icon"><img src="icons/79-bag.svg" alt="" loading="lazy"><span>79 · Bag</span></button><button class="ic-card" type="button" data-slug="80-exclamation" data-num="80" data-title="exclamation" data-cat="ui" data-cat-title="ui symbols" aria-label="Exclamation icon"><img src="icons/80-exclamation.svg" alt="" loading="lazy"><span>80 · Exclamation</span></button></div>
+</div></section>
+
+<section id="inside"><div class="wrap">
+  <div class="sec-head"><div><h2>What's inside the pack</h2><p class="sec-sub">One ZIP · 149 editable SVG files + 447 transparent PNG exports · 12.1 MB</p></div></div>
+  <div class="counts">
+    <div class="count"><b>3</b><span>themes (23 components each)</span></div>
+    <div class="count"><b>69</b><span>UI SVG files, named layers</span></div>
+    <div class="count"><b>80</b><span>vector icons, 8 categories</span></div>
+    <div class="count"><b>447</b><span>PNG exports (128 / 256 / 512)</span></div>
+    <div class="count"><b>149</b><span>SVG files total</span></div>
+  </div>
+  <div class="two">
+    <div>
+      <h3 style="margin:0 0 10px;font-size:17px">UI components — same 23 in every theme</h3>
+      <table class="spec"><thead><tr><th>Component</th><th>Size (px)</th><th>Stretch</th></tr></thead><tbody><tr><td><code>panel_9slice</code></td><td>96×96</td><td>9-slice · 24px</td></tr><tr><td><code>button_normal</code></td><td>192×56</td><td>9-slice · 24px</td></tr><tr><td><code>button_hover</code></td><td>192×56</td><td>9-slice · 24px</td></tr><tr><td><code>button_pressed</code></td><td>192×56</td><td>9-slice · 24px</td></tr><tr><td><code>button_disabled</code></td><td>192×56</td><td>9-slice · 24px</td></tr><tr><td><code>bar_frame</code></td><td>256×36</td><td>9-slice · 24px</td></tr><tr><td><code>bar_fill_hp</code></td><td>240×20</td><td>single image</td></tr><tr><td><code>bar_fill_mp</code></td><td>240×20</td><td>single image</td></tr><tr><td><code>bar_fill_xp</code></td><td>240×20</td><td>single image</td></tr><tr><td><code>slot</code></td><td>72×72</td><td>9-slice · 20px</td></tr><tr><td><code>slot_selected</code></td><td>72×72</td><td>9-slice · 20px</td></tr><tr><td><code>quest_frame</code></td><td>420×300</td><td>9-slice · 28px</td></tr><tr><td><code>shop_frame</code></td><td>480×320</td><td>9-slice · 28px</td></tr><tr><td><code>dialogue_box</code></td><td>560×140</td><td>9-slice · 28px</td></tr><tr><td><code>tooltip_frame</code></td><td>260×80</td><td>9-slice · 20px</td></tr><tr><td><code>minimap_frame</code></td><td>220×220</td><td>single image</td></tr><tr><td><code>slider_track</code></td><td>220×24</td><td>single image</td></tr><tr><td><code>slider_thumb</code></td><td>28×36</td><td>single image</td></tr><tr><td><code>checkbox_off</code></td><td>32×32</td><td>single image</td></tr><tr><td><code>checkbox_on</code></td><td>32×32</td><td>single image</td></tr><tr><td><code>tab_active</code></td><td>150×44</td><td>9-slice · 24px</td></tr><tr><td><code>tab_inactive</code></td><td>150×44</td><td>9-slice · 24px</td></tr><tr><td><code>title_banner</code></td><td>420×80</td><td>9-slice · 40px</td></tr></tbody></table>
+    </div>
+    <div>
+      <h3 style="margin:0 0 10px;font-size:17px">Icon categories</h3>
+      <ul class="cats"><li><b style="color:#c0392b">Weapons</b> — Sword, Greatsword, Dagger, Axe, Bow, Arrow, Staff, Wand, Spear, Hammer</li><li><b style="color:#2f6fb5">Armor & Gear</b> — Shield, Helmet, Chestplate, Gauntlets, Boots, Ring, Amulet, Cloak, Belt, Quiver</li><li><b style="color:#2e9e6b">Potions & Consumables</b> — Health Potion, Mana Potion, Elixir, Scroll, Tome, Ration, Bomb, Key, Coin Pouch, Gem</li><li><b style="color:#7b4fd6">Magic & Spells</b> — Fireball, Ice Shard, Lightning, Arcane Orb, Heal, Poison Cloud, Earth Spike, Wind Slash, Holy Light, Shadow Bolt</li><li><b style="color:#d98a1f">Skills & Abilities</b> — Dash, Stealth, Shield Bash, Taunt, Berserk, Time Slow, Summon, Charge, Combo, Sprint</li><li><b style="color:#8b6b3f">Resources & Crafting</b> — Wood, Iron Ore, Crystal, Gold Coin, Herb, Leather, Stone, Cloth, Mana Crystal, Blueprint</li><li><b style="color:#1f9aa8">Status Effects</b> — Burn, Freeze, Poison, Stun, Bleed, Barrier, Regen, Haste, Slow, Curse</li><li><b style="color:#4a5b8c">UI Symbols</b> — Heart, Star, Coin, Gear, Lock, Plus, Check, Arrow, Bag, Exclamation</li></ul>
+      <div class="note"><b>Production disclosure.</b> Every asset is deterministic vector geometry written in code (paths, polygons, circles) and stored as plain editable SVG. No image-generation model, no third-party or scraped art, no stock imagery. The generator scripts were authored with AI coding assistance from a human-specified design brief — the scripts are deterministic and can be inspected on request.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="sec-head"><div><h2>Preview gallery</h2><p class="sec-sub">Mock game scenes assembled live from the kit's own SVG components — plus full component catalogs.</p></div></div>
+  <div class="gallery">
+    <figure style="margin:0"><a href="images/scene_obsidian.png" target="_blank" rel="noopener"><img src="images/scene_obsidian.png" alt="Obsidian Fantasy mock game scene" loading="lazy"></a><figcaption>Obsidian Fantasy — HUD, quest log, inventory, dialogue, minimap</figcaption></figure>
+    <figure style="margin:0"><a href="images/scene_cyber.png" target="_blank" rel="noopener"><img src="images/scene_cyber.png" alt="Cyber HUD mock game scene" loading="lazy"></a><figcaption>Cyber HUD — neon cyan lines, magenta accents</figcaption></figure>
+    <figure style="margin:0"><a href="images/scene_parchment.png" target="_blank" rel="noopener"><img src="images/scene_parchment.png" alt="Cozy Parchment mock game scene" loading="lazy"></a><figcaption>Cozy Parchment — warm paper, ink borders</figcaption></figure>
+    <figure style="margin:0"><a href="images/components_obsidian.png" target="_blank" rel="noopener"><img src="images/components_obsidian.png" alt="Obsidian Fantasy component catalog" loading="lazy"></a><figcaption>Obsidian Fantasy — 23-component catalog</figcaption></figure>
+    <figure style="margin:0"><a href="images/components_cyber.png" target="_blank" rel="noopener"><img src="images/components_cyber.png" alt="Cyber HUD component catalog" loading="lazy"></a><figcaption>Cyber HUD — 23-component catalog</figcaption></figure>
+    <figure style="margin:0"><a href="images/components_parchment.png" target="_blank" rel="noopener"><img src="images/components_parchment.png" alt="Cozy Parchment component catalog" loading="lazy"></a><figcaption>Cozy Parchment — 23-component catalog</figcaption></figure>
+    <figure style="margin:0"><a href="images/contact_sheet_80.png" target="_blank" rel="noopener"><img src="images/contact_sheet_80.png" alt="80 icon contact sheet" loading="lazy"></a><figcaption>All 80 vector skill icons</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <div class="sec-head"><div><h2>Get the kit</h2><p class="sec-sub">Same v1.0.0 pack on both stores — choose whichever checkout you prefer.</p></div></div>
+  <div class="pricing">
+    <div class="price-card featured">
+      <h3>itch.io</h3>
+      <div class="amount">$9.99 <small>USD · or more</small></div>
+      <ul><li>Instant download · ZIP 12.1 MB</li><li>149 SVG + 447 PNG (128/256/512)</li><li>Royalty-free commercial license</li><li>Free v1.x updates</li></ul>
+      <a class="btn btn-itch" href="https://meriadol83.itch.io/miren-game-ui-kit" target="_blank" rel="noopener">Buy on itch.io · $9.99</a>
+    </div>
+    <div class="price-card">
+      <h3>Gumroad</h3>
+      <div class="amount">$12.99 <small>USD</small></div>
+      <ul><li>Instant download · ZIP 12.1 MB</li><li>Same 3 themes + 80 icons pack</li><li>Royalty-free commercial license</li><li>Lifetime access to the files</li></ul>
+      <a class="btn btn-gum" href="https://meriadol.gumroad.com/l/miren-game-ui-kit" target="_blank" rel="noopener">Buy on Gumroad · $12.99</a>
+    </div>
+  </div>
+  <div class="note">License in short: use the assets in unlimited personal and commercial games and client projects; modify, recolour and re-slice them freely; don't resell or redistribute the source files as an asset pack. Full text in <code>LICENSE.txt</code> inside the ZIP.</div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="sec-head"><div><h2>FAQ</h2></div></div>
+  <details class="faq"><summary>Which engines does the kit work with?</summary><p>Anything that reads SVG or PNG: Unity (Sprite Editor 9-slice borders), Godot (NinePatchRect), RPG Maker MV/MZ, GameMaker, Construct, Phaser / PixiJS / HTML5 Canvas, Figma and Illustrator. 9-slice margins are listed in <code>manifest.json</code>.</p></details>
+  <details class="faq"><summary>Are the files really editable?</summary><p>Yes — every SVG is plain vector geometry with named groups (<code>frame</code>, <code>inner-trim</code>, <code>corner-ornaments</code>, <code>gloss</code>… and <code>tile</code> / <code>glyph</code> for icons). Recolour by editing the hex fills/gradients, or hide the <code>tile</code> group for a pure glyph icon.</p></details>
+  <details class="faq"><summary>What PNG sizes are included?</summary><p>Every SVG is exported to transparent PNG with the longest side at 128, 256 and 512 px — 447 PNG files in total.</p></details>
+  <details class="faq"><summary>Is any AI-generated art used?</summary><p>No image-generation model was used. All artwork is deterministic vector geometry defined in code (procedural SVG), with no third-party or scraped assets. See “Production disclosure” above for the full tooling note.</p></details>
+  <details class="faq"><summary>What does the license allow?</summary><p>Commercial royalty-free: unlimited personal and commercial games, apps, videos and client work; modify and re-slice freely. You may not resell or redistribute the source files as an asset pack.</p></details>
+</div></section>
+
+<div class="ic-modal" id="icmodal" role="dialog" aria-modal="true" aria-label="Icon preview">
+  <div class="box">
+    <button class="close" id="icclose" type="button" aria-label="Close">×</button>
+    <img class="big" id="icbig" src="" alt="">
+    <div>
+      <h3 id="ictitle"></h3>
+      <div class="cat" id="iccat"></div>
+      <div class="files" id="icfiles"></div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <p><b>MirenStudio</b> · Game UI &amp; Icon kits · <a href="/">meriadol83.github.io</a> · <a href="https://meriadol83.itch.io/miren-game-ui-kit" target="_blank" rel="noopener">itch.io</a> · <a href="https://meriadol.gumroad.com/l/miren-game-ui-kit" target="_blank" rel="noopener">Gumroad</a></p>
+  <p style="opacity:.7">© 2026 MirenStudio. “Miren Modular RPG &amp; Sci-Fi 2D GUI + 80 Vector Skill Icons Kit” v1.0.0.</p>
+</div></footer>
+
+<script>
+(function(){
+  const THEMES = ['obsidian','cyber','parchment'];
+  let theme = 'obsidian';
+  // ---- stage scaling
+  const wrap = document.getElementById('stagewrap');
+  function scaleStages(){
+    const s = wrap.clientWidth / 1600;
+    wrap.querySelectorAll('.stage').forEach(el => el.style.transform = 'scale(' + s + ')');
+  }
+  window.addEventListener('resize', scaleStages); scaleStages();
+  // ---- theme switching
+  const stages = wrap.querySelectorAll('.stage');
+  function setTheme(t){
+    theme = t;
+    stages.forEach(el => el.classList.toggle('on', el.dataset.theme === t));
+    document.querySelectorAll('.tbtn').forEach(b => b.classList.toggle('on', b.dataset.theme === t));
+    playbtn.dataset.theme = t; playState = 'normal'; renderPlay();
+    nine.style.borderImageSource = "url('ui/" + t + "/panel_9slice.svg')";
+    const pal = {obsidian:['#f3d98b','#c8a8ff'],cyber:['#27d3e6','#ff5fa2'],parchment:['#6f4a2c','#4f8f5a']}[t];
+    nine.style.color = t === 'parchment' ? '#3b2716' : '#f7eeda';
+  }
+  document.querySelectorAll('.tbtn').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.theme)));
+  // ---- button state tester
+  const playbtn = document.getElementById('playbtn');
+  const playimg = document.getElementById('playbtn-img');
+  const statetag = document.getElementById('statetag');
+  const dis = document.getElementById('disabledchk');
+  let playState = 'normal', hovering = false, pressing = false;
+  function renderPlay(){
+    if(dis.checked) playState = 'disabled';
+    else if(pressing) playState = 'pressed';
+    else if(hovering) playState = 'hover';
+    else playState = 'normal';
+    playimg.src = 'ui/' + theme + '/' + (playState === 'disabled' ? 'button_disabled' : playState === 'pressed' ? 'button_pressed' : playState === 'hover' ? 'button_hover' : 'button_normal') + '.svg';
+    statetag.textContent = 'state: ' + playState;
+  }
+  playbtn.addEventListener('mouseenter', () => { hovering = true; renderPlay(); });
+  playbtn.addEventListener('mouseleave', () => { hovering = false; pressing = false; renderPlay(); });
+  playbtn.addEventListener('mousedown', () => { pressing = true; renderPlay(); });
+  window.addEventListener('mouseup', () => { pressing = false; renderPlay(); });
+  playbtn.addEventListener('touchstart', () => { pressing = true; hovering = true; renderPlay(); }, {passive:true});
+  playbtn.addEventListener('touchend', () => { pressing = false; renderPlay(); });
+  dis.addEventListener('change', renderPlay);
+  // ---- 9-slice resizer
+  const nine = document.getElementById('ninedemo');
+  const range = document.getElementById('ninerange');
+  range.addEventListener('input', () => { nine.style.width = range.value + 'px'; });
+  // ---- icon explorer
+  const grid = document.getElementById('icgrid');
+  const cards = Array.from(grid.querySelectorAll('.ic-card'));
+  const search = document.getElementById('icsearch');
+  const count = document.getElementById('iccount');
+  let cat = 'all';
+  function applyFilter(){
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(c => {
+      const okCat = cat === 'all' || c.dataset.cat === cat;
+      const hay = c.dataset.title + ' ' + c.dataset.cat + ' ' + c.dataset.catTitle + ' ' + c.dataset.num;
+      const okQ = !q || hay.includes(q);
+      const show = okCat && okQ;
+      c.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    count.textContent = shown + ' / 80';
+  }
+  search.addEventListener('input', applyFilter);
+  document.querySelectorAll('#chips .chip').forEach(ch => ch.addEventListener('click', () => {
+    cat = ch.dataset.cat;
+    document.querySelectorAll('#chips .chip').forEach(x => x.classList.toggle('on', x === ch));
+    applyFilter();
+  }));
+  // ---- modal
+  const modal = document.getElementById('icmodal');
+  const big = document.getElementById('icbig');
+  const title = document.getElementById('ictitle');
+  const catEl = document.getElementById('iccat');
+  const files = document.getElementById('icfiles');
+  grid.addEventListener('click', e => {
+    const card = e.target.closest('.ic-card');
+    if (!card) return;
+    const slug = card.dataset.slug;
+    const num = card.dataset.num;
+    const name = card.querySelector('span').textContent.replace(/^\d+ · /, '');
+    big.src = 'icons/' + slug + '.svg';
+    title.textContent = num + ' · ' + name;
+    catEl.textContent = card.dataset.catTitle.replace(/\b\w/g, m => m.toUpperCase());
+    files.innerHTML = '<a href="icons/' + slug + '.svg" target="_blank" rel="noopener">Open SVG ↗</a>' +
+      '<a href="' + 'https://meriadol83.itch.io/miren-game-ui-kit' + '" target="_blank" rel="noopener">PNG 128/256/512 in the pack →</a>';
+    modal.classList.add('on');
+  });
+  document.getElementById('icclose').addEventListener('click', () => modal.classList.remove('on'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('on'); });
+  window.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('on'); });
+  setTheme('obsidian');
+})();
+</script>
+</body>
+</html>

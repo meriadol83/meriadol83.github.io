@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Sword skill icon">
+  <title>Miren Studio — Sword (Weapons)</title>
+  <defs>
+    <linearGradient id="gdm-ic-sword" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c0392b"/>
+      <stop offset="1" stop-color="#7b1e16"/>
+    </linearGradient>
+  </defs>
+  <g id="tile">
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="url(#gdm-ic-sword)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"/>
+    <rect x="5" y="5" width="54" height="22" rx="10" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="none" stroke="#000000" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+  <g id="glyph" transform="translate(0 0)">
+    <polygon points="32,9 38,18 38,41 26,41 26,18" fill="#ffffff" fill-opacity="1.0"/><path d="M32 18 V38" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" /><rect x="17" y="41" width="30" height="5" rx="2.5" fill="#ffffff" fill-opacity="1.0"/><rect x="29" y="46" width="6" height="9" rx="2" fill="#ffffff" fill-opacity="1.0"/><circle cx="32" cy="57" r="3" fill="none" stroke="#ffffff" stroke-width="3.0" stroke-opacity="1.0"/>
+  </g>
+</svg>

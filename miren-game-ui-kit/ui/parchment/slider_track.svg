@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 24" width="220" height="24" role="img" aria-label="slider track">
+<title>slider track</title>
+<defs><linearGradient id="parchment-slider_track-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e4c4"/><stop offset="1" stop-color="#e3c689"/></linearGradient></defs>
+<g id="track-groove"><path d="M10,5 H210 Q216,5 216,11 V13 Q216,19 210,19 H10 Q4,19 4,13 V11 Q4,5 10,5 Z" fill="url(#parchment-slider_track-bg)" stroke="#6f4a2c" stroke-width="2.2" stroke-linejoin="round"/></g>
+<g id="track-highlight"><path d="M22 9 H198" stroke="#a97a4c" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/></g>
+</svg>

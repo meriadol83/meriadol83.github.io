@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 56" width="192" height="56" role="img" aria-label="button — hover">
+<title>button — hover</title>
+<defs><linearGradient id="obsidian-button_hover-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a74"/><stop offset="1" stop-color="#3d2f62"/></linearGradient></defs>
+<g id="glow"><path d="M12,2 H180 L190,12 V44 L180,54 H12 L2,44 V12 Z" fill="none" stroke="#c8a8ff" stroke-width="5" opacity="0.35" stroke-linejoin="round"/></g>
+<g id="button-body"><path d="M13,4 H179 L188,13 V43 L179,52 H13 L4,43 V13 Z" fill="url(#obsidian-button_hover-bg)" stroke="#f3d98b" stroke-width="3.0" stroke-linejoin="round"/></g>
+<g id="inner-trim"><path d="M15,9 H177 L183,15 V41 L177,47 H15 L9,41 V15 Z" fill="none" stroke="#f3d98b" stroke-width="1.1" opacity="0.45" stroke-linejoin="round"/></g>
+<g id="gloss"><path d="M18 10 H174" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/></g>
+<g id="side-studs"><path d="M18,23.5 L22.5,28 L18,32.5 L13.5,28 Z" fill="#f3d98b" stroke="#6d5423" stroke-width="0.9"/><circle cx="18" cy="28" r="1.6" fill="#9b7bff"/><path d="M174,23.5 L178.5,28 L174,32.5 L169.5,28 Z" fill="#f3d98b" stroke="#6d5423" stroke-width="0.9"/><circle cx="174" cy="28" r="1.6" fill="#9b7bff"/></g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Coin Pouch skill icon">
+  <title>Miren Studio — Coin Pouch (Potions &amp; Consumables)</title>
+  <defs>
+    <linearGradient id="gdm-ic-coin_pouch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e9e6b"/>
+      <stop offset="1" stop-color="#13553a"/>
+    </linearGradient>
+  </defs>
+  <g id="tile">
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="url(#gdm-ic-coin_pouch)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"/>
+    <rect x="5" y="5" width="54" height="22" rx="10" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="none" stroke="#000000" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+  <g id="glyph" transform="translate(0 0)">
+    <path d="M22 25 C14 33 15 49 25 53 H39 C49 49 50 33 42 25 Z" fill="none" stroke="#ffffff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1.0" /><path d="M22 25 C24 21 27 19 32 19 C37 19 40 21 42 25" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1.0" /><path d="M22 25 H42" fill="none" stroke="#ffffff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1.0" /><circle cx="32" cy="39" r="6.5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-opacity="1.0"/><path d="M32.0,34.8 L33.2,37.8 L36.2,39.0 L33.2,40.2 L32.0,43.2 L30.8,40.2 L27.8,39.0 L30.8,37.8 Z" fill="#ffffff" fill-opacity="1.0"/>
+  </g>
+</svg>

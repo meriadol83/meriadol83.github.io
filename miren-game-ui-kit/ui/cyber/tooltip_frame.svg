@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 80" width="260" height="80" role="img" aria-label="tooltip frame">
+<title>tooltip frame</title>
+<defs><linearGradient id="cyber-tooltip_frame-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a5575"/><stop offset="1" stop-color="#071824"/></linearGradient></defs>
+<g id="frame"><path d="M12,4 H248 L256,12 V48 L248,56 H12 L4,48 V12 Z" fill="url(#cyber-tooltip_frame-bg)" stroke="#27d3e6" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g id="pointer"><path d="M116.0 56 H144.0 L130.0 74 Z" fill="#0b2436" stroke="#27d3e6" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g id="inner-trim"><path d="M15,10 H245 L250,15 V45 L245,50 H15 L10,45 V15 Z" fill="none" stroke="#b5f4ff" stroke-width="1.1" opacity="0.45" stroke-linejoin="round"/></g>
+<g id="corner-ornaments"><path d="M10 22.0 V10 H22.0" fill="none" stroke="#b5f4ff" stroke-width="2.0" stroke-linecap="square" opacity="0.9"/><rect x="13.5" y="13.5" width="3" height="3" fill="#7cffcb" opacity="0.95"/><path d="M250 22.0 V10 H238.0" fill="none" stroke="#b5f4ff" stroke-width="2.0" stroke-linecap="square" opacity="0.9"/><rect x="243.5" y="13.5" width="3" height="3" fill="#7cffcb" opacity="0.95"/><path d="M10 58.0 V70 H22.0" fill="none" stroke="#b5f4ff" stroke-width="2.0" stroke-linecap="square" opacity="0.9"/><rect x="13.5" y="63.5" width="3" height="3" fill="#7cffcb" opacity="0.95"/><path d="M250 58.0 V70 H238.0" fill="none" stroke="#b5f4ff" stroke-width="2.0" stroke-linecap="square" opacity="0.9"/><rect x="243.5" y="63.5" width="3" height="3" fill="#7cffcb" opacity="0.95"/></g>
+</svg>

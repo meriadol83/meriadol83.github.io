@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 80" width="420" height="80" role="img" aria-label="title banner ribbon">
+<title>title banner ribbon</title>
+<defs><linearGradient id="parchment-title_banner-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf0d8"/><stop offset="1" stop-color="#d9b980"/></linearGradient></defs>
+<g id="ribbon-tails"><path d="M14 18 L62 12 V64 L14 70 L26 44 Z" fill="#eed7a8" stroke="#6f4a2c" stroke-width="2.5" stroke-linejoin="round"/><path d="M406 18 L358 12 V64 L406 70 L394 44 Z" fill="#eed7a8" stroke="#6f4a2c" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g id="banner-body"><path d="M62,10 H358 Q368,10 368,20 V60 Q368,70 358,70 H62 Q52,70 52,60 V20 Q52,10 62,10 Z" fill="url(#parchment-title_banner-bg)" stroke="#6f4a2c" stroke-width="3" stroke-linejoin="round"/></g>
+<g id="banner-inner"><path d="M66,18 H354 Q360,18 360,24 V56 Q360,62 354,62 H66 Q60,62 60,56 V24 Q60,18 66,18 Z" fill="none" stroke="#a97a4c" stroke-width="1.2" opacity="0.5" stroke-linejoin="round"/></g>
+<g id="banner-gems"><path d="M76 40 l7 -7 l7 7 l-7 7 Z" fill="#a97a4c"/><path d="M330 40 l7 -7 l7 7 l-7 7 Z" fill="#a97a4c"/></g>
+</svg>

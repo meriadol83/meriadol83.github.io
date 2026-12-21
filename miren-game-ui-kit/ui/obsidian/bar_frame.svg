@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 36" width="256" height="36" role="img" aria-label="stat bar frame (9-slice safe ends 24px)">
+<title>stat bar frame (9-slice safe ends 24px)</title>
+<defs><linearGradient id="obsidian-bar_frame-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d2f62"/><stop offset="1" stop-color="#161122"/></linearGradient></defs>
+<g id="bar-frame"><path d="M10,3 H246 L253,10 V26 L246,33 H10 L3,26 V10 Z" fill="url(#obsidian-bar_frame-bg)" stroke="#c9a24a" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g id="bar-groove"><path d="M13,9 H243 L247,13 V23 L243,27 H13 L9,23 V13 Z" fill="#07050d" opacity="0.65" stroke-linejoin="round"/></g>
+<g id="end-caps"><path d="M15 18 l4.5 -5 v10 Z" fill="#f3d98b"/><path d="M241 18 l-4.5 -5 v10 Z" fill="#f3d98b"/></g>
+</svg>

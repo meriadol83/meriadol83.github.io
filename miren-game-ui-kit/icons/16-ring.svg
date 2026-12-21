@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Ring skill icon">
+  <title>Miren Studio — Ring (Armor &amp; Gear)</title>
+  <defs>
+    <linearGradient id="gdm-ic-ring" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f6fb5"/>
+      <stop offset="1" stop-color="#163a6b"/>
+    </linearGradient>
+  </defs>
+  <g id="tile">
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="url(#gdm-ic-ring)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"/>
+    <rect x="5" y="5" width="54" height="22" rx="10" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="none" stroke="#000000" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+  <g id="glyph" transform="translate(0 0)">
+    <circle cx="32" cy="39" r="11" fill="none" stroke="#ffffff" stroke-width="4.0" stroke-opacity="1.0"/><polygon points="32,12 41,21 32,30 23,21" fill="#ffffff" fill-opacity="1.0"/><path d="M23 21 H41" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" /><circle cx="32" cy="26" r="3" fill="none" stroke="#ffffff" stroke-width="3.0" stroke-opacity="0.85"/><path d="M25 15 L22 22 M39 15 L42 22" fill="none" stroke="#ffffff" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+  </g>
+</svg>

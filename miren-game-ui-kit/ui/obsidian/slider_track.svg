@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 24" width="220" height="24" role="img" aria-label="slider track">
+<title>slider track</title>
+<defs><linearGradient id="obsidian-slider_track-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#161122"/><stop offset="1" stop-color="#3d2f62"/></linearGradient></defs>
+<g id="track-groove"><path d="M10,5 H210 L216,11 V13 L210,19 H10 L4,13 V11 Z" fill="url(#obsidian-slider_track-bg)" stroke="#c9a24a" stroke-width="2.2" stroke-linejoin="round"/></g>
+<g id="track-highlight"><path d="M22 9 H198" stroke="#f3d98b" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/></g>
+</svg>

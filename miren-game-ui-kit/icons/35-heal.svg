@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Heal skill icon">
+  <title>Miren Studio — Heal (Magic &amp; Spells)</title>
+  <defs>
+    <linearGradient id="gdm-ic-heal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7b4fd6"/>
+      <stop offset="1" stop-color="#3a2178"/>
+    </linearGradient>
+  </defs>
+  <g id="tile">
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="url(#gdm-ic-heal)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"/>
+    <rect x="5" y="5" width="54" height="22" rx="10" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="none" stroke="#000000" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+  <g id="glyph" transform="translate(0 0)">
+    <circle cx="32" cy="32" r="21" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-opacity="0.35"/><rect x="27" y="14" width="10" height="36" rx="3.5" fill="#ffffff" fill-opacity="1.0"/><rect x="14" y="27" width="36" height="10" rx="3.5" fill="#ffffff" fill-opacity="1.0"/><path d="M50.0,10.0 L51.27,13.73 L55.0,15.0 L51.27,16.27 L50.0,20.0 L48.73,16.27 L45.0,15.0 L48.73,13.73 Z" fill="#ffffff" fill-opacity="0.9"/><path d="M14.0,45.0 L15.27,48.73 L19.0,50.0 L15.27,51.27 L14.0,55.0 L12.73,51.27 L9.0,50.0 L12.73,48.73 Z" fill="#ffffff" fill-opacity="0.9"/>
+  </g>
+</svg>

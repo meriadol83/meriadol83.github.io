@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Ice Shard skill icon">
+  <title>Miren Studio — Ice Shard (Magic &amp; Spells)</title>
+  <defs>
+    <linearGradient id="gdm-ic-ice_shard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7b4fd6"/>
+      <stop offset="1" stop-color="#3a2178"/>
+    </linearGradient>
+  </defs>
+  <g id="tile">
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="url(#gdm-ic-ice_shard)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"/>
+    <rect x="5" y="5" width="54" height="22" rx="10" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="none" stroke="#000000" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+  <g id="glyph" transform="translate(0 0)">
+    <polygon points="32,8 39,27 32,56 25,27" fill="#ffffff" fill-opacity="1.0"/><polygon points="16,24 23,28 20,44 15,36" fill="#ffffff" fill-opacity="0.8"/><polygon points="48,24 49,36 44,44 41,28" fill="#ffffff" fill-opacity="0.8"/><path d="M32 18 V46" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" />
+  </g>
+</svg>

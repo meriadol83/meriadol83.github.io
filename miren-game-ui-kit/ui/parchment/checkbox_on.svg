@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="checkbox checked">
+<title>checkbox checked</title>
+<defs><linearGradient id="parchment-checkbox_on-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d48e"/><stop offset="1" stop-color="#b07c3a"/></linearGradient></defs>
+<g id="box"><path d="M8,3 H24 Q29,3 29,8 V24 Q29,29 24,29 H8 Q3,29 3,24 V8 Q3,3 8,3 Z" fill="url(#parchment-checkbox_on-bg)" stroke="#a97a4c" stroke-width="2.2" stroke-linejoin="round"/></g>
+<g id="checkmark"><path d="M8.5 16.5 L14 22 L23.5 11" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Chestplate skill icon">
+  <title>Miren Studio — Chestplate (Armor &amp; Gear)</title>
+  <defs>
+    <linearGradient id="gdm-ic-chestplate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f6fb5"/>
+      <stop offset="1" stop-color="#163a6b"/>
+    </linearGradient>
+  </defs>
+  <g id="tile">
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="url(#gdm-ic-chestplate)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"/>
+    <rect x="5" y="5" width="54" height="22" rx="10" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="none" stroke="#000000" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+  <g id="glyph" transform="translate(0 0)">
+    <path d="M22 15 L11 22 L16 31 L22 28 V51 H42 V28 L48 31 L53 22 L42 15 L32 22 Z" fill="none" stroke="#ffffff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1.0" /><path d="M32 22 V51" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" /><path d="M22 36 H42" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" /><polygon points="32,28 36,34 32,40 28,34" fill="#ffffff" fill-opacity="0.9"/>
+  </g>
+</svg>

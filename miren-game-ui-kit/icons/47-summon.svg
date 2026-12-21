@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Summon skill icon">
+  <title>Miren Studio — Summon (Skills &amp; Abilities)</title>
+  <defs>
+    <linearGradient id="gdm-ic-summon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d98a1f"/>
+      <stop offset="1" stop-color="#7a4608"/>
+    </linearGradient>
+  </defs>
+  <g id="tile">
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="url(#gdm-ic-summon)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"/>
+    <rect x="5" y="5" width="54" height="22" rx="10" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="none" stroke="#000000" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+  <g id="glyph" transform="translate(0 0)">
+    <path d="M32 10 L50 32 L32 54 L14 32 Z" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1.0" /><circle cx="32" cy="32" r="11" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-opacity="1.0"/><path d="M32.0,25.0 L33.98,30.02 L39.0,32.0 L33.98,33.98 L32.0,39.0 L30.02,33.98 L25.0,32.0 L30.02,30.02 Z" fill="#ffffff" fill-opacity="1.0"/><circle cx="32" cy="10" r="2.0" fill="none" stroke="#ffffff" stroke-width="3.0" stroke-opacity="1.0"/><circle cx="50" cy="32" r="2.0" fill="none" stroke="#ffffff" stroke-width="3.0" stroke-opacity="1.0"/><circle cx="32" cy="54" r="2.0" fill="none" stroke="#ffffff" stroke-width="3.0" stroke-opacity="1.0"/><circle cx="14" cy="32" r="2.0" fill="none" stroke="#ffffff" stroke-width="3.0" stroke-opacity="1.0"/>
+  </g>
+</svg>

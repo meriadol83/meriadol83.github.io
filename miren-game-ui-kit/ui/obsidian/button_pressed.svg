@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 56" width="192" height="56" role="img" aria-label="button — pressed">
+<title>button — pressed</title>
+<defs><linearGradient id="obsidian-button_pressed-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#161122"/><stop offset="1" stop-color="#2a2044"/></linearGradient></defs>
+<g id="button-body"><path d="M13,4 H179 L188,13 V43 L179,52 H13 L4,43 V13 Z" fill="url(#obsidian-button_pressed-bg)" stroke="#6d5423" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g id="inner-trim"><path d="M15,9 H177 L183,15 V41 L177,47 H15 L9,41 V15 Z" fill="none" stroke="#6d5423" stroke-width="1.1" opacity="0.45" stroke-linejoin="round"/></g>
+<g id="inner-shadow"><path d="M16 10 H176" stroke="#07050d" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/></g>
+<g id="side-studs"><path d="M18,24.5 L22.5,29 L18,33.5 L13.5,29 Z" fill="#f3d98b" stroke="#6d5423" stroke-width="0.9"/><path d="M174,24.5 L178.5,29 L174,33.5 L169.5,29 Z" fill="#f3d98b" stroke="#6d5423" stroke-width="0.9"/></g>
+</svg>

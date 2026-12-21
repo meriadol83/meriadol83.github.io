@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 80" width="260" height="80" role="img" aria-label="tooltip frame">
+<title>tooltip frame</title>
+<defs><linearGradient id="parchment-tooltip_frame-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf0d8"/><stop offset="1" stop-color="#d9b980"/></linearGradient></defs>
+<g id="frame"><path d="M12,4 H248 Q256,4 256,12 V48 Q256,56 248,56 H12 Q4,56 4,48 V12 Q4,4 12,4 Z" fill="url(#parchment-tooltip_frame-bg)" stroke="#6f4a2c" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g id="pointer"><path d="M116.0 56 H144.0 L130.0 74 Z" fill="#eed7a8" stroke="#6f4a2c" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g id="inner-trim"><path d="M15,10 H245 Q250,10 250,15 V45 Q250,50 245,50 H15 Q10,50 10,45 V15 Q10,10 15,10 Z" fill="none" stroke="#a97a4c" stroke-width="1.1" opacity="0.45" stroke-linejoin="round"/></g>
+<g id="corner-ornaments"><circle cx="15" cy="15" r="2.4" fill="#a97a4c" stroke="#6f4a2c" stroke-width="1"/><circle cx="15" cy="15" r="4.6" fill="none" stroke="#c39a68" stroke-width="1" opacity="0.8"/><circle cx="245" cy="15" r="2.4" fill="#a97a4c" stroke="#6f4a2c" stroke-width="1"/><circle cx="245" cy="15" r="4.6" fill="none" stroke="#c39a68" stroke-width="1" opacity="0.8"/><circle cx="15" cy="65" r="2.4" fill="#a97a4c" stroke="#6f4a2c" stroke-width="1"/><circle cx="15" cy="65" r="4.6" fill="none" stroke="#c39a68" stroke-width="1" opacity="0.8"/><circle cx="245" cy="65" r="2.4" fill="#a97a4c" stroke="#6f4a2c" stroke-width="1"/><circle cx="245" cy="65" r="4.6" fill="none" stroke="#c39a68" stroke-width="1" opacity="0.8"/></g>
+</svg>

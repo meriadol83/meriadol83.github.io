@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="minimap frame (transparent center)">
+<title>minimap frame (transparent center)</title>
+<defs><linearGradient id="obsidian-minimap_frame-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a74"/><stop offset="1" stop-color="#1b142c"/></linearGradient></defs>
+<g id="frame-ring"><path d="M18,4 H202 L216,18 V202 L202,216 H18 L4,202 V18 Z M30,22 H190 L198,30 V190 L190,198 H30 L22,190 V30 Z" fill="url(#obsidian-minimap_frame-bg)" fill-rule="evenodd" stroke="#c9a24a" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g id="inner-line"><path d="M28,18 H192 L202,28 V192 L192,202 H28 L18,192 V28 Z" fill="none" stroke="#f3d98b" stroke-width="1.2" opacity="0.5" stroke-linejoin="round"/></g>
+<g id="compass-marks"><path d="M110 0 l9 14 h-18 Z" fill="#f3d98b" stroke="#6d5423" stroke-width="1"/><path d="M110 220 l9 -14 h-18 Z" fill="#c9a24a"/><path d="M0 110 l14 9 v-18 Z" fill="#c9a24a"/><path d="M220 110 l-14 9 v-18 Z" fill="#c9a24a"/></g>
+<g id="corner-brackets"><path d="M14,9.8 L18.2,14 L14,18.2 L9.8,14 Z" fill="#f3d98b" stroke="#6d5423" stroke-width="1"/><circle cx="14" cy="14" r="1.5" fill="#9b7bff"/><path d="M206,9.8 L210.2,14 L206,18.2 L201.8,14 Z" fill="#f3d98b" stroke="#6d5423" stroke-width="1"/><circle cx="206" cy="14" r="1.5" fill="#9b7bff"/><path d="M14,201.8 L18.2,206 L14,210.2 L9.8,206 Z" fill="#f3d98b" stroke="#6d5423" stroke-width="1"/><circle cx="14" cy="206" r="1.5" fill="#9b7bff"/><path d="M206,201.8 L210.2,206 L206,210.2 L201.8,206 Z" fill="#f3d98b" stroke="#6d5423" stroke-width="1"/><circle cx="206" cy="206" r="1.5" fill="#9b7bff"/></g>
+<g id="tick-marks"><path d="M96 22 h28 M96 198 h28 M22 96 v28 M198 96 v28" stroke="#f3d98b" stroke-width="2" opacity="0.5"/></g>
+</svg>

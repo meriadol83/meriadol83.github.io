@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Taunt skill icon">
+  <title>Miren Studio — Taunt (Skills &amp; Abilities)</title>
+  <defs>
+    <linearGradient id="gdm-ic-taunt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d98a1f"/>
+      <stop offset="1" stop-color="#7a4608"/>
+    </linearGradient>
+  </defs>
+  <g id="tile">
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="url(#gdm-ic-taunt)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"/>
+    <rect x="5" y="5" width="54" height="22" rx="10" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="none" stroke="#000000" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+  <g id="glyph" transform="translate(0 0)">
+    <path d="M12 20 H36 V40 H22 L14 48 V40 H12 Z" fill="none" stroke="#ffffff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1.0" /><path d="M41 17 C48 22 48 38 41 43" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.9" /><path d="M47 11 C57 20 57 40 47 49" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.65" /><path d="M20 30 H28" fill="none" stroke="#ffffff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1.0" /><circle cx="21" cy="25" r="1.6" fill="none" stroke="#ffffff" stroke-width="3.0" stroke-opacity="1.0"/><circle cx="27" cy="25" r="1.6" fill="none" stroke="#ffffff" stroke-width="3.0" stroke-opacity="1.0"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Quiver skill icon">
+  <title>Miren Studio — Quiver (Armor &amp; Gear)</title>
+  <defs>
+    <linearGradient id="gdm-ic-quiver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f6fb5"/>
+      <stop offset="1" stop-color="#163a6b"/>
+    </linearGradient>
+  </defs>
+  <g id="tile">
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="url(#gdm-ic-quiver)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"/>
+    <rect x="5" y="5" width="54" height="22" rx="10" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="none" stroke="#000000" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+  <g id="glyph" transform="translate(0 0)">
+    <path d="M24 27 H42 L40 54 H26 Z" fill="none" stroke="#ffffff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1.0" /><path d="M27 22 V12 M33 22 V9 M39 22 V13" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.9" /><path d="M27 12 L23 16 L27 19 L31 16 Z" fill="#ffffff" fill-opacity="0.92"/><path d="M33 9 L29 14 L33 17 L37 14 Z" fill="#ffffff" fill-opacity="0.92"/><path d="M39 13 L35 17 L39 20 L43 17 Z" fill="#ffffff" fill-opacity="0.92"/><path d="M33 31 V48" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.4" /><path d="M24 35 H42" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.55" />
+  </g>
+</svg>

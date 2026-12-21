@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 80" width="420" height="80" role="img" aria-label="title banner ribbon">
+<title>title banner ribbon</title>
+<defs><linearGradient id="cyber-title_banner-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a5575"/><stop offset="1" stop-color="#071824"/></linearGradient></defs>
+<g id="ribbon-tails"><path d="M14 18 L62 12 V64 L14 70 L26 44 Z" fill="#0b2436" stroke="#27d3e6" stroke-width="2.5" stroke-linejoin="round"/><path d="M406 18 L358 12 V64 L406 70 L394 44 Z" fill="#0b2436" stroke="#27d3e6" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g id="banner-body"><path d="M62,10 H358 L368,20 V60 L358,70 H62 L52,60 V20 Z" fill="url(#cyber-title_banner-bg)" stroke="#27d3e6" stroke-width="3" stroke-linejoin="round"/></g>
+<g id="banner-inner"><path d="M66,18 H354 L360,24 V56 L354,62 H66 L60,56 V24 Z" fill="none" stroke="#b5f4ff" stroke-width="1.2" opacity="0.5" stroke-linejoin="round"/></g>
+<g id="banner-gems"><path d="M76 40 l7 -7 l7 7 l-7 7 Z" fill="#b5f4ff"/><path d="M330 40 l7 -7 l7 7 l-7 7 Z" fill="#b5f4ff"/></g>
+</svg>

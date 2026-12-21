@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Tome skill icon">
+  <title>Miren Studio — Tome (Potions &amp; Consumables)</title>
+  <defs>
+    <linearGradient id="gdm-ic-tome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e9e6b"/>
+      <stop offset="1" stop-color="#13553a"/>
+    </linearGradient>
+  </defs>
+  <g id="tile">
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="url(#gdm-ic-tome)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"/>
+    <rect x="5" y="5" width="54" height="22" rx="10" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="none" stroke="#000000" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+  <g id="glyph" transform="translate(0 0)">
+    <rect x="16" y="12" width="32" height="40" rx="3.5" fill="none" fill-opacity="1.0" stroke="#ffffff" stroke-width="3.0"/><line x1="24" y1="12" x2="24" y2="52" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.85"/><path d="M32 20 H42 M32 27 H42 M32 34 H39" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" /><polygon points="40,12 40,26 36,22 32,26 32,12" fill="#ffffff" fill-opacity="0.9"/>
+  </g>
+</svg>

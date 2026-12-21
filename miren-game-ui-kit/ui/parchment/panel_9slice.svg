@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="9-slice panel frame (margin 24px)">
+<title>9-slice panel frame (margin 24px)</title>
+<defs><linearGradient id="parchment-panel_9slice-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf0d8"/><stop offset="1" stop-color="#d9b980"/></linearGradient></defs>
+<g id="panel-body"><path d="M15,3 H81 Q93,3 93,15 V81 Q93,93 81,93 H15 Q3,93 3,81 V15 Q3,3 15,3 Z" fill="url(#parchment-panel_9slice-bg)" stroke="#6f4a2c" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g id="inner-trim"><path d="M17,8 H79 Q88,8 88,17 V79 Q88,88 79,88 H17 Q8,88 8,79 V17 Q8,8 17,8 Z" fill="none" stroke="#a97a4c" stroke-width="1.2" opacity="0.55" stroke-linejoin="round"/></g>
+<g id="stitch"><path d="M21,13 H75 Q83,13 83,21 V75 Q83,83 75,83 H21 Q13,83 13,75 V21 Q13,13 21,13 Z" fill="none" stroke="#6f4a2c" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/></g>
+<g id="corner-ornaments"><circle cx="13" cy="13" r="2.4" fill="#a97a4c" stroke="#6f4a2c" stroke-width="1"/><circle cx="13" cy="13" r="4.6" fill="none" stroke="#c39a68" stroke-width="1" opacity="0.8"/><circle cx="83" cy="13" r="2.4" fill="#a97a4c" stroke="#6f4a2c" stroke-width="1"/><circle cx="83" cy="13" r="4.6" fill="none" stroke="#c39a68" stroke-width="1" opacity="0.8"/><circle cx="13" cy="83" r="2.4" fill="#a97a4c" stroke="#6f4a2c" stroke-width="1"/><circle cx="13" cy="83" r="4.6" fill="none" stroke="#c39a68" stroke-width="1" opacity="0.8"/><circle cx="83" cy="83" r="2.4" fill="#a97a4c" stroke="#6f4a2c" stroke-width="1"/><circle cx="83" cy="83" r="4.6" fill="none" stroke="#c39a68" stroke-width="1" opacity="0.8"/></g>
+<g id="edge-ornaments"><path d="M41.0 11 C44.0 6 52.0 6 55.0 11" fill="none" stroke="#a97a4c" stroke-width="2" stroke-linecap="round"/></g>
+<g id="gloss"><path d="M16 10 H80" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"/></g>
+</svg>

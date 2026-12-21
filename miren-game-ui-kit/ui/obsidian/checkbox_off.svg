@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="checkbox unchecked">
+<title>checkbox unchecked</title>
+<defs><linearGradient id="obsidian-checkbox_off-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2044"/><stop offset="1" stop-color="#161122"/></linearGradient></defs>
+<g id="box"><path d="M8,3 H24 L29,8 V24 L24,29 H8 L3,24 V8 Z" fill="url(#obsidian-checkbox_off-bg)" stroke="#c9a24a" stroke-width="2.2" stroke-linejoin="round"/></g>
+</svg>

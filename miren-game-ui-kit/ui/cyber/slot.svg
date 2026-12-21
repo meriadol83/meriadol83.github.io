@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72" role="img" aria-label="inventory slot">
+<title>inventory slot</title>
+<defs><linearGradient id="cyber-slot-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123a52"/><stop offset="1" stop-color="#071824"/></linearGradient></defs>
+<g id="slot-body"><path d="M13,4 H59 L68,13 V59 L59,68 H13 L4,59 V13 Z" fill="url(#cyber-slot-bg)" stroke="#27d3e6" stroke-width="2.3" stroke-linejoin="round"/></g>
+<g id="slot-inset"><path d="M17,10 H55 L62,17 V55 L55,62 H17 L10,55 V17 Z" fill="#02070d" opacity="0.35" stroke-linejoin="round"/></g>
+<g id="corner-brackets"><path d="M7 17.2 V7 H17.2" fill="none" stroke="#b5f4ff" stroke-width="2.0" stroke-linecap="square" opacity="0.9"/><rect x="10.5" y="10.5" width="3" height="3" fill="#7cffcb" opacity="0.95"/><path d="M65 17.2 V7 H54.8" fill="none" stroke="#b5f4ff" stroke-width="2.0" stroke-linecap="square" opacity="0.9"/><rect x="58.5" y="10.5" width="3" height="3" fill="#7cffcb" opacity="0.95"/><path d="M7 54.8 V65 H17.2" fill="none" stroke="#b5f4ff" stroke-width="2.0" stroke-linecap="square" opacity="0.9"/><rect x="10.5" y="58.5" width="3" height="3" fill="#7cffcb" opacity="0.95"/><path d="M65 54.8 V65 H54.8" fill="none" stroke="#b5f4ff" stroke-width="2.0" stroke-linecap="square" opacity="0.9"/><rect x="58.5" y="58.5" width="3" height="3" fill="#7cffcb" opacity="0.95"/></g>
+</svg>

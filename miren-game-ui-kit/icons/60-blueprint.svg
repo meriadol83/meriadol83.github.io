@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Blueprint skill icon">
+  <title>Miren Studio — Blueprint (Resources &amp; Crafting)</title>
+  <defs>
+    <linearGradient id="gdm-ic-blueprint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b6b3f"/>
+      <stop offset="1" stop-color="#4a3418"/>
+    </linearGradient>
+  </defs>
+  <g id="tile">
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="url(#gdm-ic-blueprint)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"/>
+    <rect x="5" y="5" width="54" height="22" rx="10" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="none" stroke="#000000" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+  <g id="glyph" transform="translate(0 0)">
+    <rect x="12" y="14" width="40" height="36" rx="3" fill="none" fill-opacity="1.0" stroke="#ffffff" stroke-width="3.0"/><path d="M12 26 H52 M12 38 H52 M24 14 V50 M36 14 V50" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" /><circle cx="32" cy="32" r="7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-opacity="1.0"/><path d="M32 25 V39 M25 32 H39" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6" />
+  </g>
+</svg>

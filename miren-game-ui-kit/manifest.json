@@ -1,0 +1,2283 @@
+{
+  "name": "Miren Modular RPG & Sci-Fi 2D GUI + 80 Vector Skill Icons Kit",
+  "short_name": "Miren Game UI Kit",
+  "version": "1.0.0",
+  "author": "MirenStudio",
+  "license": "Commercial royalty-free (see LICENSE.txt)",
+  "summary": "3 complete 2D game UI themes (23 components each, 9-slice ready) + 80 vector skill icons. Editable SVG + transparent PNG at 128/256/512 px.",
+  "production": {
+    "method": "Procedural vector geometry defined in source code (deterministic path/polygon data); no raster source art; no third-party or scraped assets; no generative image model used.",
+    "tooling": "Source geometry authored with AI coding assistance; all shapes are explicit vector primitives in the included editable SVG files.",
+    "note": "Assets are 100% vector — recolour, rescale, or edit layer groups directly (each SVG has named groups: tile/gloss/glyph or frame/trim/ornaments)."
+  },
+  "counts": {
+    "themes": 3,
+    "ui_components_per_theme": 23,
+    "ui_svg": 69,
+    "icons": 80,
+    "svg_total": 149,
+    "png_total": 447,
+    "png_sizes_px": [
+      128,
+      256,
+      512
+    ]
+  },
+  "themes": [
+    {
+      "key": "obsidian",
+      "title": "Obsidian Fantasy",
+      "slug": "obsidian-fantasy",
+      "palette": {
+        "bg0": "#161122",
+        "bg1": "#2a2044",
+        "bg2": "#3d2f62",
+        "hi": "#4a3a74",
+        "lo": "#1b142c",
+        "stroke": "#c9a24a",
+        "stroke_hi": "#f3d98b",
+        "accent": "#9b7bff",
+        "accent2": "#e05fa8",
+        "text": "#f7eeda",
+        "muted": "#b9a888",
+        "hp": [
+          "#ff5f73",
+          "#a11c3c"
+        ],
+        "mp": [
+          "#5ea8ff",
+          "#1c44a6"
+        ],
+        "xp": [
+          "#ffd166",
+          "#c08410"
+        ]
+      },
+      "description": "Dark obsidian plates with antique-gold trim and arcane violet glow."
+    },
+    {
+      "key": "cyber",
+      "title": "Cyber HUD",
+      "slug": "cyber-hud",
+      "palette": {
+        "bg0": "#05121d",
+        "bg1": "#0b2436",
+        "bg2": "#123a52",
+        "hi": "#1a5575",
+        "lo": "#071824",
+        "stroke": "#27d3e6",
+        "stroke_hi": "#b5f4ff",
+        "accent": "#ff5fa2",
+        "accent2": "#7cffcb",
+        "text": "#e6fbff",
+        "muted": "#7fa6b8",
+        "hp": [
+          "#ff4f7e",
+          "#a30f42"
+        ],
+        "mp": [
+          "#38d6ff",
+          "#0e6c9e"
+        ],
+        "xp": [
+          "#9dff6b",
+          "#2f8f1d"
+        ]
+      },
+      "description": "Deep navy glass panels with neon cyan lines, HUD ticks and magenta accents."
+    },
+    {
+      "key": "parchment",
+      "title": "Cozy Parchment",
+      "slug": "cozy-parchment",
+      "palette": {
+        "bg0": "#f4e4c4",
+        "bg1": "#eed7a8",
+        "bg2": "#e3c689",
+        "hi": "#fbf0d8",
+        "lo": "#d9b980",
+        "stroke": "#6f4a2c",
+        "stroke_hi": "#a97a4c",
+        "accent": "#4f8f5a",
+        "accent2": "#c96f3b",
+        "text": "#3b2716",
+        "muted": "#8a6a48",
+        "hp": [
+          "#e2564f",
+          "#9c2620"
+        ],
+        "mp": [
+          "#4a8fd6",
+          "#245a99"
+        ],
+        "xp": [
+          "#e9a93a",
+          "#a66a12"
+        ]
+      },
+      "description": "Warm parchment sheets with hand-inked brown borders and moss/terracotta accents."
+    }
+  ],
+  "ui_components": [
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "panel_9slice",
+      "width": 96,
+      "height": 96,
+      "slice_margin_px": 24,
+      "svg": "ui/obsidian-fantasy/svg/panel_9slice.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/panel_9slice_128.png",
+        "256": "ui/obsidian-fantasy/png/panel_9slice_256.png",
+        "512": "ui/obsidian-fantasy/png/panel_9slice_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "button_normal",
+      "width": 192,
+      "height": 56,
+      "slice_margin_px": 24,
+      "svg": "ui/obsidian-fantasy/svg/button_normal.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/button_normal_128.png",
+        "256": "ui/obsidian-fantasy/png/button_normal_256.png",
+        "512": "ui/obsidian-fantasy/png/button_normal_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "button_hover",
+      "width": 192,
+      "height": 56,
+      "slice_margin_px": 24,
+      "svg": "ui/obsidian-fantasy/svg/button_hover.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/button_hover_128.png",
+        "256": "ui/obsidian-fantasy/png/button_hover_256.png",
+        "512": "ui/obsidian-fantasy/png/button_hover_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "button_pressed",
+      "width": 192,
+      "height": 56,
+      "slice_margin_px": 24,
+      "svg": "ui/obsidian-fantasy/svg/button_pressed.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/button_pressed_128.png",
+        "256": "ui/obsidian-fantasy/png/button_pressed_256.png",
+        "512": "ui/obsidian-fantasy/png/button_pressed_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "button_disabled",
+      "width": 192,
+      "height": 56,
+      "slice_margin_px": 24,
+      "svg": "ui/obsidian-fantasy/svg/button_disabled.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/button_disabled_128.png",
+        "256": "ui/obsidian-fantasy/png/button_disabled_256.png",
+        "512": "ui/obsidian-fantasy/png/button_disabled_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "bar_frame",
+      "width": 256,
+      "height": 36,
+      "slice_margin_px": 24,
+      "svg": "ui/obsidian-fantasy/svg/bar_frame.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/bar_frame_128.png",
+        "256": "ui/obsidian-fantasy/png/bar_frame_256.png",
+        "512": "ui/obsidian-fantasy/png/bar_frame_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "bar_fill_hp",
+      "width": 240,
+      "height": 20,
+      "slice_margin_px": 0,
+      "svg": "ui/obsidian-fantasy/svg/bar_fill_hp.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/bar_fill_hp_128.png",
+        "256": "ui/obsidian-fantasy/png/bar_fill_hp_256.png",
+        "512": "ui/obsidian-fantasy/png/bar_fill_hp_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "bar_fill_mp",
+      "width": 240,
+      "height": 20,
+      "slice_margin_px": 0,
+      "svg": "ui/obsidian-fantasy/svg/bar_fill_mp.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/bar_fill_mp_128.png",
+        "256": "ui/obsidian-fantasy/png/bar_fill_mp_256.png",
+        "512": "ui/obsidian-fantasy/png/bar_fill_mp_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "bar_fill_xp",
+      "width": 240,
+      "height": 20,
+      "slice_margin_px": 0,
+      "svg": "ui/obsidian-fantasy/svg/bar_fill_xp.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/bar_fill_xp_128.png",
+        "256": "ui/obsidian-fantasy/png/bar_fill_xp_256.png",
+        "512": "ui/obsidian-fantasy/png/bar_fill_xp_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "slot",
+      "width": 72,
+      "height": 72,
+      "slice_margin_px": 20,
+      "svg": "ui/obsidian-fantasy/svg/slot.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/slot_128.png",
+        "256": "ui/obsidian-fantasy/png/slot_256.png",
+        "512": "ui/obsidian-fantasy/png/slot_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "slot_selected",
+      "width": 72,
+      "height": 72,
+      "slice_margin_px": 20,
+      "svg": "ui/obsidian-fantasy/svg/slot_selected.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/slot_selected_128.png",
+        "256": "ui/obsidian-fantasy/png/slot_selected_256.png",
+        "512": "ui/obsidian-fantasy/png/slot_selected_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "quest_frame",
+      "width": 420,
+      "height": 300,
+      "slice_margin_px": 28,
+      "svg": "ui/obsidian-fantasy/svg/quest_frame.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/quest_frame_128.png",
+        "256": "ui/obsidian-fantasy/png/quest_frame_256.png",
+        "512": "ui/obsidian-fantasy/png/quest_frame_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "shop_frame",
+      "width": 480,
+      "height": 320,
+      "slice_margin_px": 28,
+      "svg": "ui/obsidian-fantasy/svg/shop_frame.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/shop_frame_128.png",
+        "256": "ui/obsidian-fantasy/png/shop_frame_256.png",
+        "512": "ui/obsidian-fantasy/png/shop_frame_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "dialogue_box",
+      "width": 560,
+      "height": 140,
+      "slice_margin_px": 28,
+      "svg": "ui/obsidian-fantasy/svg/dialogue_box.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/dialogue_box_128.png",
+        "256": "ui/obsidian-fantasy/png/dialogue_box_256.png",
+        "512": "ui/obsidian-fantasy/png/dialogue_box_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "tooltip_frame",
+      "width": 260,
+      "height": 80,
+      "slice_margin_px": 20,
+      "svg": "ui/obsidian-fantasy/svg/tooltip_frame.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/tooltip_frame_128.png",
+        "256": "ui/obsidian-fantasy/png/tooltip_frame_256.png",
+        "512": "ui/obsidian-fantasy/png/tooltip_frame_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "minimap_frame",
+      "width": 220,
+      "height": 220,
+      "slice_margin_px": 0,
+      "svg": "ui/obsidian-fantasy/svg/minimap_frame.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/minimap_frame_128.png",
+        "256": "ui/obsidian-fantasy/png/minimap_frame_256.png",
+        "512": "ui/obsidian-fantasy/png/minimap_frame_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "slider_track",
+      "width": 220,
+      "height": 24,
+      "slice_margin_px": 0,
+      "svg": "ui/obsidian-fantasy/svg/slider_track.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/slider_track_128.png",
+        "256": "ui/obsidian-fantasy/png/slider_track_256.png",
+        "512": "ui/obsidian-fantasy/png/slider_track_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "slider_thumb",
+      "width": 28,
+      "height": 36,
+      "slice_margin_px": 0,
+      "svg": "ui/obsidian-fantasy/svg/slider_thumb.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/slider_thumb_128.png",
+        "256": "ui/obsidian-fantasy/png/slider_thumb_256.png",
+        "512": "ui/obsidian-fantasy/png/slider_thumb_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "checkbox_off",
+      "width": 32,
+      "height": 32,
+      "slice_margin_px": 0,
+      "svg": "ui/obsidian-fantasy/svg/checkbox_off.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/checkbox_off_128.png",
+        "256": "ui/obsidian-fantasy/png/checkbox_off_256.png",
+        "512": "ui/obsidian-fantasy/png/checkbox_off_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "checkbox_on",
+      "width": 32,
+      "height": 32,
+      "slice_margin_px": 0,
+      "svg": "ui/obsidian-fantasy/svg/checkbox_on.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/checkbox_on_128.png",
+        "256": "ui/obsidian-fantasy/png/checkbox_on_256.png",
+        "512": "ui/obsidian-fantasy/png/checkbox_on_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "tab_active",
+      "width": 150,
+      "height": 44,
+      "slice_margin_px": 24,
+      "svg": "ui/obsidian-fantasy/svg/tab_active.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/tab_active_128.png",
+        "256": "ui/obsidian-fantasy/png/tab_active_256.png",
+        "512": "ui/obsidian-fantasy/png/tab_active_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "tab_inactive",
+      "width": 150,
+      "height": 44,
+      "slice_margin_px": 24,
+      "svg": "ui/obsidian-fantasy/svg/tab_inactive.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/tab_inactive_128.png",
+        "256": "ui/obsidian-fantasy/png/tab_inactive_256.png",
+        "512": "ui/obsidian-fantasy/png/tab_inactive_512.png"
+      }
+    },
+    {
+      "theme": "obsidian",
+      "theme_title": "Obsidian Fantasy",
+      "id": "title_banner",
+      "width": 420,
+      "height": 80,
+      "slice_margin_px": 40,
+      "svg": "ui/obsidian-fantasy/svg/title_banner.svg",
+      "png": {
+        "128": "ui/obsidian-fantasy/png/title_banner_128.png",
+        "256": "ui/obsidian-fantasy/png/title_banner_256.png",
+        "512": "ui/obsidian-fantasy/png/title_banner_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "panel_9slice",
+      "width": 96,
+      "height": 96,
+      "slice_margin_px": 24,
+      "svg": "ui/cyber-hud/svg/panel_9slice.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/panel_9slice_128.png",
+        "256": "ui/cyber-hud/png/panel_9slice_256.png",
+        "512": "ui/cyber-hud/png/panel_9slice_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "button_normal",
+      "width": 192,
+      "height": 56,
+      "slice_margin_px": 24,
+      "svg": "ui/cyber-hud/svg/button_normal.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/button_normal_128.png",
+        "256": "ui/cyber-hud/png/button_normal_256.png",
+        "512": "ui/cyber-hud/png/button_normal_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "button_hover",
+      "width": 192,
+      "height": 56,
+      "slice_margin_px": 24,
+      "svg": "ui/cyber-hud/svg/button_hover.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/button_hover_128.png",
+        "256": "ui/cyber-hud/png/button_hover_256.png",
+        "512": "ui/cyber-hud/png/button_hover_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "button_pressed",
+      "width": 192,
+      "height": 56,
+      "slice_margin_px": 24,
+      "svg": "ui/cyber-hud/svg/button_pressed.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/button_pressed_128.png",
+        "256": "ui/cyber-hud/png/button_pressed_256.png",
+        "512": "ui/cyber-hud/png/button_pressed_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "button_disabled",
+      "width": 192,
+      "height": 56,
+      "slice_margin_px": 24,
+      "svg": "ui/cyber-hud/svg/button_disabled.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/button_disabled_128.png",
+        "256": "ui/cyber-hud/png/button_disabled_256.png",
+        "512": "ui/cyber-hud/png/button_disabled_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "bar_frame",
+      "width": 256,
+      "height": 36,
+      "slice_margin_px": 24,
+      "svg": "ui/cyber-hud/svg/bar_frame.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/bar_frame_128.png",
+        "256": "ui/cyber-hud/png/bar_frame_256.png",
+        "512": "ui/cyber-hud/png/bar_frame_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "bar_fill_hp",
+      "width": 240,
+      "height": 20,
+      "slice_margin_px": 0,
+      "svg": "ui/cyber-hud/svg/bar_fill_hp.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/bar_fill_hp_128.png",
+        "256": "ui/cyber-hud/png/bar_fill_hp_256.png",
+        "512": "ui/cyber-hud/png/bar_fill_hp_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "bar_fill_mp",
+      "width": 240,
+      "height": 20,
+      "slice_margin_px": 0,
+      "svg": "ui/cyber-hud/svg/bar_fill_mp.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/bar_fill_mp_128.png",
+        "256": "ui/cyber-hud/png/bar_fill_mp_256.png",
+        "512": "ui/cyber-hud/png/bar_fill_mp_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "bar_fill_xp",
+      "width": 240,
+      "height": 20,
+      "slice_margin_px": 0,
+      "svg": "ui/cyber-hud/svg/bar_fill_xp.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/bar_fill_xp_128.png",
+        "256": "ui/cyber-hud/png/bar_fill_xp_256.png",
+        "512": "ui/cyber-hud/png/bar_fill_xp_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "slot",
+      "width": 72,
+      "height": 72,
+      "slice_margin_px": 20,
+      "svg": "ui/cyber-hud/svg/slot.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/slot_128.png",
+        "256": "ui/cyber-hud/png/slot_256.png",
+        "512": "ui/cyber-hud/png/slot_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "slot_selected",
+      "width": 72,
+      "height": 72,
+      "slice_margin_px": 20,
+      "svg": "ui/cyber-hud/svg/slot_selected.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/slot_selected_128.png",
+        "256": "ui/cyber-hud/png/slot_selected_256.png",
+        "512": "ui/cyber-hud/png/slot_selected_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "quest_frame",
+      "width": 420,
+      "height": 300,
+      "slice_margin_px": 28,
+      "svg": "ui/cyber-hud/svg/quest_frame.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/quest_frame_128.png",
+        "256": "ui/cyber-hud/png/quest_frame_256.png",
+        "512": "ui/cyber-hud/png/quest_frame_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "shop_frame",
+      "width": 480,
+      "height": 320,
+      "slice_margin_px": 28,
+      "svg": "ui/cyber-hud/svg/shop_frame.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/shop_frame_128.png",
+        "256": "ui/cyber-hud/png/shop_frame_256.png",
+        "512": "ui/cyber-hud/png/shop_frame_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "dialogue_box",
+      "width": 560,
+      "height": 140,
+      "slice_margin_px": 28,
+      "svg": "ui/cyber-hud/svg/dialogue_box.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/dialogue_box_128.png",
+        "256": "ui/cyber-hud/png/dialogue_box_256.png",
+        "512": "ui/cyber-hud/png/dialogue_box_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "tooltip_frame",
+      "width": 260,
+      "height": 80,
+      "slice_margin_px": 20,
+      "svg": "ui/cyber-hud/svg/tooltip_frame.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/tooltip_frame_128.png",
+        "256": "ui/cyber-hud/png/tooltip_frame_256.png",
+        "512": "ui/cyber-hud/png/tooltip_frame_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "minimap_frame",
+      "width": 220,
+      "height": 220,
+      "slice_margin_px": 0,
+      "svg": "ui/cyber-hud/svg/minimap_frame.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/minimap_frame_128.png",
+        "256": "ui/cyber-hud/png/minimap_frame_256.png",
+        "512": "ui/cyber-hud/png/minimap_frame_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "slider_track",
+      "width": 220,
+      "height": 24,
+      "slice_margin_px": 0,
+      "svg": "ui/cyber-hud/svg/slider_track.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/slider_track_128.png",
+        "256": "ui/cyber-hud/png/slider_track_256.png",
+        "512": "ui/cyber-hud/png/slider_track_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "slider_thumb",
+      "width": 28,
+      "height": 36,
+      "slice_margin_px": 0,
+      "svg": "ui/cyber-hud/svg/slider_thumb.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/slider_thumb_128.png",
+        "256": "ui/cyber-hud/png/slider_thumb_256.png",
+        "512": "ui/cyber-hud/png/slider_thumb_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "checkbox_off",
+      "width": 32,
+      "height": 32,
+      "slice_margin_px": 0,
+      "svg": "ui/cyber-hud/svg/checkbox_off.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/checkbox_off_128.png",
+        "256": "ui/cyber-hud/png/checkbox_off_256.png",
+        "512": "ui/cyber-hud/png/checkbox_off_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "checkbox_on",
+      "width": 32,
+      "height": 32,
+      "slice_margin_px": 0,
+      "svg": "ui/cyber-hud/svg/checkbox_on.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/checkbox_on_128.png",
+        "256": "ui/cyber-hud/png/checkbox_on_256.png",
+        "512": "ui/cyber-hud/png/checkbox_on_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "tab_active",
+      "width": 150,
+      "height": 44,
+      "slice_margin_px": 24,
+      "svg": "ui/cyber-hud/svg/tab_active.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/tab_active_128.png",
+        "256": "ui/cyber-hud/png/tab_active_256.png",
+        "512": "ui/cyber-hud/png/tab_active_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "tab_inactive",
+      "width": 150,
+      "height": 44,
+      "slice_margin_px": 24,
+      "svg": "ui/cyber-hud/svg/tab_inactive.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/tab_inactive_128.png",
+        "256": "ui/cyber-hud/png/tab_inactive_256.png",
+        "512": "ui/cyber-hud/png/tab_inactive_512.png"
+      }
+    },
+    {
+      "theme": "cyber",
+      "theme_title": "Cyber HUD",
+      "id": "title_banner",
+      "width": 420,
+      "height": 80,
+      "slice_margin_px": 40,
+      "svg": "ui/cyber-hud/svg/title_banner.svg",
+      "png": {
+        "128": "ui/cyber-hud/png/title_banner_128.png",
+        "256": "ui/cyber-hud/png/title_banner_256.png",
+        "512": "ui/cyber-hud/png/title_banner_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "panel_9slice",
+      "width": 96,
+      "height": 96,
+      "slice_margin_px": 24,
+      "svg": "ui/cozy-parchment/svg/panel_9slice.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/panel_9slice_128.png",
+        "256": "ui/cozy-parchment/png/panel_9slice_256.png",
+        "512": "ui/cozy-parchment/png/panel_9slice_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "button_normal",
+      "width": 192,
+      "height": 56,
+      "slice_margin_px": 24,
+      "svg": "ui/cozy-parchment/svg/button_normal.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/button_normal_128.png",
+        "256": "ui/cozy-parchment/png/button_normal_256.png",
+        "512": "ui/cozy-parchment/png/button_normal_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "button_hover",
+      "width": 192,
+      "height": 56,
+      "slice_margin_px": 24,
+      "svg": "ui/cozy-parchment/svg/button_hover.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/button_hover_128.png",
+        "256": "ui/cozy-parchment/png/button_hover_256.png",
+        "512": "ui/cozy-parchment/png/button_hover_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "button_pressed",
+      "width": 192,
+      "height": 56,
+      "slice_margin_px": 24,
+      "svg": "ui/cozy-parchment/svg/button_pressed.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/button_pressed_128.png",
+        "256": "ui/cozy-parchment/png/button_pressed_256.png",
+        "512": "ui/cozy-parchment/png/button_pressed_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "button_disabled",
+      "width": 192,
+      "height": 56,
+      "slice_margin_px": 24,
+      "svg": "ui/cozy-parchment/svg/button_disabled.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/button_disabled_128.png",
+        "256": "ui/cozy-parchment/png/button_disabled_256.png",
+        "512": "ui/cozy-parchment/png/button_disabled_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "bar_frame",
+      "width": 256,
+      "height": 36,
+      "slice_margin_px": 24,
+      "svg": "ui/cozy-parchment/svg/bar_frame.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/bar_frame_128.png",
+        "256": "ui/cozy-parchment/png/bar_frame_256.png",
+        "512": "ui/cozy-parchment/png/bar_frame_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "bar_fill_hp",
+      "width": 240,
+      "height": 20,
+      "slice_margin_px": 0,
+      "svg": "ui/cozy-parchment/svg/bar_fill_hp.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/bar_fill_hp_128.png",
+        "256": "ui/cozy-parchment/png/bar_fill_hp_256.png",
+        "512": "ui/cozy-parchment/png/bar_fill_hp_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "bar_fill_mp",
+      "width": 240,
+      "height": 20,
+      "slice_margin_px": 0,
+      "svg": "ui/cozy-parchment/svg/bar_fill_mp.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/bar_fill_mp_128.png",
+        "256": "ui/cozy-parchment/png/bar_fill_mp_256.png",
+        "512": "ui/cozy-parchment/png/bar_fill_mp_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "bar_fill_xp",
+      "width": 240,
+      "height": 20,
+      "slice_margin_px": 0,
+      "svg": "ui/cozy-parchment/svg/bar_fill_xp.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/bar_fill_xp_128.png",
+        "256": "ui/cozy-parchment/png/bar_fill_xp_256.png",
+        "512": "ui/cozy-parchment/png/bar_fill_xp_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "slot",
+      "width": 72,
+      "height": 72,
+      "slice_margin_px": 20,
+      "svg": "ui/cozy-parchment/svg/slot.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/slot_128.png",
+        "256": "ui/cozy-parchment/png/slot_256.png",
+        "512": "ui/cozy-parchment/png/slot_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "slot_selected",
+      "width": 72,
+      "height": 72,
+      "slice_margin_px": 20,
+      "svg": "ui/cozy-parchment/svg/slot_selected.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/slot_selected_128.png",
+        "256": "ui/cozy-parchment/png/slot_selected_256.png",
+        "512": "ui/cozy-parchment/png/slot_selected_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "quest_frame",
+      "width": 420,
+      "height": 300,
+      "slice_margin_px": 28,
+      "svg": "ui/cozy-parchment/svg/quest_frame.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/quest_frame_128.png",
+        "256": "ui/cozy-parchment/png/quest_frame_256.png",
+        "512": "ui/cozy-parchment/png/quest_frame_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "shop_frame",
+      "width": 480,
+      "height": 320,
+      "slice_margin_px": 28,
+      "svg": "ui/cozy-parchment/svg/shop_frame.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/shop_frame_128.png",
+        "256": "ui/cozy-parchment/png/shop_frame_256.png",
+        "512": "ui/cozy-parchment/png/shop_frame_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "dialogue_box",
+      "width": 560,
+      "height": 140,
+      "slice_margin_px": 28,
+      "svg": "ui/cozy-parchment/svg/dialogue_box.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/dialogue_box_128.png",
+        "256": "ui/cozy-parchment/png/dialogue_box_256.png",
+        "512": "ui/cozy-parchment/png/dialogue_box_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "tooltip_frame",
+      "width": 260,
+      "height": 80,
+      "slice_margin_px": 20,
+      "svg": "ui/cozy-parchment/svg/tooltip_frame.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/tooltip_frame_128.png",
+        "256": "ui/cozy-parchment/png/tooltip_frame_256.png",
+        "512": "ui/cozy-parchment/png/tooltip_frame_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "minimap_frame",
+      "width": 220,
+      "height": 220,
+      "slice_margin_px": 0,
+      "svg": "ui/cozy-parchment/svg/minimap_frame.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/minimap_frame_128.png",
+        "256": "ui/cozy-parchment/png/minimap_frame_256.png",
+        "512": "ui/cozy-parchment/png/minimap_frame_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "slider_track",
+      "width": 220,
+      "height": 24,
+      "slice_margin_px": 0,
+      "svg": "ui/cozy-parchment/svg/slider_track.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/slider_track_128.png",
+        "256": "ui/cozy-parchment/png/slider_track_256.png",
+        "512": "ui/cozy-parchment/png/slider_track_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "slider_thumb",
+      "width": 28,
+      "height": 36,
+      "slice_margin_px": 0,
+      "svg": "ui/cozy-parchment/svg/slider_thumb.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/slider_thumb_128.png",
+        "256": "ui/cozy-parchment/png/slider_thumb_256.png",
+        "512": "ui/cozy-parchment/png/slider_thumb_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "checkbox_off",
+      "width": 32,
+      "height": 32,
+      "slice_margin_px": 0,
+      "svg": "ui/cozy-parchment/svg/checkbox_off.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/checkbox_off_128.png",
+        "256": "ui/cozy-parchment/png/checkbox_off_256.png",
+        "512": "ui/cozy-parchment/png/checkbox_off_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "checkbox_on",
+      "width": 32,
+      "height": 32,
+      "slice_margin_px": 0,
+      "svg": "ui/cozy-parchment/svg/checkbox_on.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/checkbox_on_128.png",
+        "256": "ui/cozy-parchment/png/checkbox_on_256.png",
+        "512": "ui/cozy-parchment/png/checkbox_on_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "tab_active",
+      "width": 150,
+      "height": 44,
+      "slice_margin_px": 24,
+      "svg": "ui/cozy-parchment/svg/tab_active.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/tab_active_128.png",
+        "256": "ui/cozy-parchment/png/tab_active_256.png",
+        "512": "ui/cozy-parchment/png/tab_active_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "tab_inactive",
+      "width": 150,
+      "height": 44,
+      "slice_margin_px": 24,
+      "svg": "ui/cozy-parchment/svg/tab_inactive.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/tab_inactive_128.png",
+        "256": "ui/cozy-parchment/png/tab_inactive_256.png",
+        "512": "ui/cozy-parchment/png/tab_inactive_512.png"
+      }
+    },
+    {
+      "theme": "parchment",
+      "theme_title": "Cozy Parchment",
+      "id": "title_banner",
+      "width": 420,
+      "height": 80,
+      "slice_margin_px": 40,
+      "svg": "ui/cozy-parchment/svg/title_banner.svg",
+      "png": {
+        "128": "ui/cozy-parchment/png/title_banner_128.png",
+        "256": "ui/cozy-parchment/png/title_banner_256.png",
+        "512": "ui/cozy-parchment/png/title_banner_512.png"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "num": 1,
+      "id": "sword",
+      "title": "Sword",
+      "category": "weapons",
+      "category_title": "Weapons",
+      "color": "#c0392b",
+      "svg": "icons/svg/01-sword.svg",
+      "png": {
+        "128": "icons/png/01-sword_128.png",
+        "256": "icons/png/01-sword_256.png",
+        "512": "icons/png/01-sword_512.png"
+      }
+    },
+    {
+      "num": 2,
+      "id": "greatsword",
+      "title": "Greatsword",
+      "category": "weapons",
+      "category_title": "Weapons",
+      "color": "#c0392b",
+      "svg": "icons/svg/02-greatsword.svg",
+      "png": {
+        "128": "icons/png/02-greatsword_128.png",
+        "256": "icons/png/02-greatsword_256.png",
+        "512": "icons/png/02-greatsword_512.png"
+      }
+    },
+    {
+      "num": 3,
+      "id": "dagger",
+      "title": "Dagger",
+      "category": "weapons",
+      "category_title": "Weapons",
+      "color": "#c0392b",
+      "svg": "icons/svg/03-dagger.svg",
+      "png": {
+        "128": "icons/png/03-dagger_128.png",
+        "256": "icons/png/03-dagger_256.png",
+        "512": "icons/png/03-dagger_512.png"
+      }
+    },
+    {
+      "num": 4,
+      "id": "axe",
+      "title": "Axe",
+      "category": "weapons",
+      "category_title": "Weapons",
+      "color": "#c0392b",
+      "svg": "icons/svg/04-axe.svg",
+      "png": {
+        "128": "icons/png/04-axe_128.png",
+        "256": "icons/png/04-axe_256.png",
+        "512": "icons/png/04-axe_512.png"
+      }
+    },
+    {
+      "num": 5,
+      "id": "bow",
+      "title": "Bow",
+      "category": "weapons",
+      "category_title": "Weapons",
+      "color": "#c0392b",
+      "svg": "icons/svg/05-bow.svg",
+      "png": {
+        "128": "icons/png/05-bow_128.png",
+        "256": "icons/png/05-bow_256.png",
+        "512": "icons/png/05-bow_512.png"
+      }
+    },
+    {
+      "num": 6,
+      "id": "arrow",
+      "title": "Arrow",
+      "category": "weapons",
+      "category_title": "Weapons",
+      "color": "#c0392b",
+      "svg": "icons/svg/06-arrow.svg",
+      "png": {
+        "128": "icons/png/06-arrow_128.png",
+        "256": "icons/png/06-arrow_256.png",
+        "512": "icons/png/06-arrow_512.png"
+      }
+    },
+    {
+      "num": 7,
+      "id": "staff",
+      "title": "Staff",
+      "category": "weapons",
+      "category_title": "Weapons",
+      "color": "#c0392b",
+      "svg": "icons/svg/07-staff.svg",
+      "png": {
+        "128": "icons/png/07-staff_128.png",
+        "256": "icons/png/07-staff_256.png",
+        "512": "icons/png/07-staff_512.png"
+      }
+    },
+    {
+      "num": 8,
+      "id": "wand",
+      "title": "Wand",
+      "category": "weapons",
+      "category_title": "Weapons",
+      "color": "#c0392b",
+      "svg": "icons/svg/08-wand.svg",
+      "png": {
+        "128": "icons/png/08-wand_128.png",
+        "256": "icons/png/08-wand_256.png",
+        "512": "icons/png/08-wand_512.png"
+      }
+    },
+    {
+      "num": 9,
+      "id": "spear",
+      "title": "Spear",
+      "category": "weapons",
+      "category_title": "Weapons",
+      "color": "#c0392b",
+      "svg": "icons/svg/09-spear.svg",
+      "png": {
+        "128": "icons/png/09-spear_128.png",
+        "256": "icons/png/09-spear_256.png",
+        "512": "icons/png/09-spear_512.png"
+      }
+    },
+    {
+      "num": 10,
+      "id": "hammer",
+      "title": "Hammer",
+      "category": "weapons",
+      "category_title": "Weapons",
+      "color": "#c0392b",
+      "svg": "icons/svg/10-hammer.svg",
+      "png": {
+        "128": "icons/png/10-hammer_128.png",
+        "256": "icons/png/10-hammer_256.png",
+        "512": "icons/png/10-hammer_512.png"
+      }
+    },
+    {
+      "num": 11,
+      "id": "shield",
+      "title": "Shield",
+      "category": "armor",
+      "category_title": "Armor & Gear",
+      "color": "#2f6fb5",
+      "svg": "icons/svg/11-shield.svg",
+      "png": {
+        "128": "icons/png/11-shield_128.png",
+        "256": "icons/png/11-shield_256.png",
+        "512": "icons/png/11-shield_512.png"
+      }
+    },
+    {
+      "num": 12,
+      "id": "helmet",
+      "title": "Helmet",
+      "category": "armor",
+      "category_title": "Armor & Gear",
+      "color": "#2f6fb5",
+      "svg": "icons/svg/12-helmet.svg",
+      "png": {
+        "128": "icons/png/12-helmet_128.png",
+        "256": "icons/png/12-helmet_256.png",
+        "512": "icons/png/12-helmet_512.png"
+      }
+    },
+    {
+      "num": 13,
+      "id": "chestplate",
+      "title": "Chestplate",
+      "category": "armor",
+      "category_title": "Armor & Gear",
+      "color": "#2f6fb5",
+      "svg": "icons/svg/13-chestplate.svg",
+      "png": {
+        "128": "icons/png/13-chestplate_128.png",
+        "256": "icons/png/13-chestplate_256.png",
+        "512": "icons/png/13-chestplate_512.png"
+      }
+    },
+    {
+      "num": 14,
+      "id": "gauntlets",
+      "title": "Gauntlets",
+      "category": "armor",
+      "category_title": "Armor & Gear",
+      "color": "#2f6fb5",
+      "svg": "icons/svg/14-gauntlets.svg",
+      "png": {
+        "128": "icons/png/14-gauntlets_128.png",
+        "256": "icons/png/14-gauntlets_256.png",
+        "512": "icons/png/14-gauntlets_512.png"
+      }
+    },
+    {
+      "num": 15,
+      "id": "boots",
+      "title": "Boots",
+      "category": "armor",
+      "category_title": "Armor & Gear",
+      "color": "#2f6fb5",
+      "svg": "icons/svg/15-boots.svg",
+      "png": {
+        "128": "icons/png/15-boots_128.png",
+        "256": "icons/png/15-boots_256.png",
+        "512": "icons/png/15-boots_512.png"
+      }
+    },
+    {
+      "num": 16,
+      "id": "ring",
+      "title": "Ring",
+      "category": "armor",
+      "category_title": "Armor & Gear",
+      "color": "#2f6fb5",
+      "svg": "icons/svg/16-ring.svg",
+      "png": {
+        "128": "icons/png/16-ring_128.png",
+        "256": "icons/png/16-ring_256.png",
+        "512": "icons/png/16-ring_512.png"
+      }
+    },
+    {
+      "num": 17,
+      "id": "amulet",
+      "title": "Amulet",
+      "category": "armor",
+      "category_title": "Armor & Gear",
+      "color": "#2f6fb5",
+      "svg": "icons/svg/17-amulet.svg",
+      "png": {
+        "128": "icons/png/17-amulet_128.png",
+        "256": "icons/png/17-amulet_256.png",
+        "512": "icons/png/17-amulet_512.png"
+      }
+    },
+    {
+      "num": 18,
+      "id": "cloak",
+      "title": "Cloak",
+      "category": "armor",
+      "category_title": "Armor & Gear",
+      "color": "#2f6fb5",
+      "svg": "icons/svg/18-cloak.svg",
+      "png": {
+        "128": "icons/png/18-cloak_128.png",
+        "256": "icons/png/18-cloak_256.png",
+        "512": "icons/png/18-cloak_512.png"
+      }
+    },
+    {
+      "num": 19,
+      "id": "belt",
+      "title": "Belt",
+      "category": "armor",
+      "category_title": "Armor & Gear",
+      "color": "#2f6fb5",
+      "svg": "icons/svg/19-belt.svg",
+      "png": {
+        "128": "icons/png/19-belt_128.png",
+        "256": "icons/png/19-belt_256.png",
+        "512": "icons/png/19-belt_512.png"
+      }
+    },
+    {
+      "num": 20,
+      "id": "quiver",
+      "title": "Quiver",
+      "category": "armor",
+      "category_title": "Armor & Gear",
+      "color": "#2f6fb5",
+      "svg": "icons/svg/20-quiver.svg",
+      "png": {
+        "128": "icons/png/20-quiver_128.png",
+        "256": "icons/png/20-quiver_256.png",
+        "512": "icons/png/20-quiver_512.png"
+      }
+    },
+    {
+      "num": 21,
+      "id": "health_potion",
+      "title": "Health Potion",
+      "category": "potions",
+      "category_title": "Potions & Consumables",
+      "color": "#2e9e6b",
+      "svg": "icons/svg/21-health_potion.svg",
+      "png": {
+        "128": "icons/png/21-health_potion_128.png",
+        "256": "icons/png/21-health_potion_256.png",
+        "512": "icons/png/21-health_potion_512.png"
+      }
+    },
+    {
+      "num": 22,
+      "id": "mana_potion",
+      "title": "Mana Potion",
+      "category": "potions",
+      "category_title": "Potions & Consumables",
+      "color": "#2e9e6b",
+      "svg": "icons/svg/22-mana_potion.svg",
+      "png": {
+        "128": "icons/png/22-mana_potion_128.png",
+        "256": "icons/png/22-mana_potion_256.png",
+        "512": "icons/png/22-mana_potion_512.png"
+      }
+    },
+    {
+      "num": 23,
+      "id": "elixir",
+      "title": "Elixir",
+      "category": "potions",
+      "category_title": "Potions & Consumables",
+      "color": "#2e9e6b",
+      "svg": "icons/svg/23-elixir.svg",
+      "png": {
+        "128": "icons/png/23-elixir_128.png",
+        "256": "icons/png/23-elixir_256.png",
+        "512": "icons/png/23-elixir_512.png"
+      }
+    },
+    {
+      "num": 24,
+      "id": "scroll",
+      "title": "Scroll",
+      "category": "potions",
+      "category_title": "Potions & Consumables",
+      "color": "#2e9e6b",
+      "svg": "icons/svg/24-scroll.svg",
+      "png": {
+        "128": "icons/png/24-scroll_128.png",
+        "256": "icons/png/24-scroll_256.png",
+        "512": "icons/png/24-scroll_512.png"
+      }
+    },
+    {
+      "num": 25,
+      "id": "tome",
+      "title": "Tome",
+      "category": "potions",
+      "category_title": "Potions & Consumables",
+      "color": "#2e9e6b",
+      "svg": "icons/svg/25-tome.svg",
+      "png": {
+        "128": "icons/png/25-tome_128.png",
+        "256": "icons/png/25-tome_256.png",
+        "512": "icons/png/25-tome_512.png"
+      }
+    },
+    {
+      "num": 26,
+      "id": "ration",
+      "title": "Ration",
+      "category": "potions",
+      "category_title": "Potions & Consumables",
+      "color": "#2e9e6b",
+      "svg": "icons/svg/26-ration.svg",
+      "png": {
+        "128": "icons/png/26-ration_128.png",
+        "256": "icons/png/26-ration_256.png",
+        "512": "icons/png/26-ration_512.png"
+      }
+    },
+    {
+      "num": 27,
+      "id": "bomb",
+      "title": "Bomb",
+      "category": "potions",
+      "category_title": "Potions & Consumables",
+      "color": "#2e9e6b",
+      "svg": "icons/svg/27-bomb.svg",
+      "png": {
+        "128": "icons/png/27-bomb_128.png",
+        "256": "icons/png/27-bomb_256.png",
+        "512": "icons/png/27-bomb_512.png"
+      }
+    },
+    {
+      "num": 28,
+      "id": "key",
+      "title": "Key",
+      "category": "potions",
+      "category_title": "Potions & Consumables",
+      "color": "#2e9e6b",
+      "svg": "icons/svg/28-key.svg",
+      "png": {
+        "128": "icons/png/28-key_128.png",
+        "256": "icons/png/28-key_256.png",
+        "512": "icons/png/28-key_512.png"
+      }
+    },
+    {
+      "num": 29,
+      "id": "coin_pouch",
+      "title": "Coin Pouch",
+      "category": "potions",
+      "category_title": "Potions & Consumables",
+      "color": "#2e9e6b",
+      "svg": "icons/svg/29-coin_pouch.svg",
+      "png": {
+        "128": "icons/png/29-coin_pouch_128.png",
+        "256": "icons/png/29-coin_pouch_256.png",
+        "512": "icons/png/29-coin_pouch_512.png"
+      }
+    },
+    {
+      "num": 30,
+      "id": "gem",
+      "title": "Gem",
+      "category": "potions",
+      "category_title": "Potions & Consumables",
+      "color": "#2e9e6b",
+      "svg": "icons/svg/30-gem.svg",
+      "png": {
+        "128": "icons/png/30-gem_128.png",
+        "256": "icons/png/30-gem_256.png",
+        "512": "icons/png/30-gem_512.png"
+      }
+    },
+    {
+      "num": 31,
+      "id": "fireball",
+      "title": "Fireball",
+      "category": "magic",
+      "category_title": "Magic & Spells",
+      "color": "#7b4fd6",
+      "svg": "icons/svg/31-fireball.svg",
+      "png": {
+        "128": "icons/png/31-fireball_128.png",
+        "256": "icons/png/31-fireball_256.png",
+        "512": "icons/png/31-fireball_512.png"
+      }
+    },
+    {
+      "num": 32,
+      "id": "ice_shard",
+      "title": "Ice Shard",
+      "category": "magic",
+      "category_title": "Magic & Spells",
+      "color": "#7b4fd6",
+      "svg": "icons/svg/32-ice_shard.svg",
+      "png": {
+        "128": "icons/png/32-ice_shard_128.png",
+        "256": "icons/png/32-ice_shard_256.png",
+        "512": "icons/png/32-ice_shard_512.png"
+      }
+    },
+    {
+      "num": 33,
+      "id": "lightning",
+      "title": "Lightning",
+      "category": "magic",
+      "category_title": "Magic & Spells",
+      "color": "#7b4fd6",
+      "svg": "icons/svg/33-lightning.svg",
+      "png": {
+        "128": "icons/png/33-lightning_128.png",
+        "256": "icons/png/33-lightning_256.png",
+        "512": "icons/png/33-lightning_512.png"
+      }
+    },
+    {
+      "num": 34,
+      "id": "arcane_orb",
+      "title": "Arcane Orb",
+      "category": "magic",
+      "category_title": "Magic & Spells",
+      "color": "#7b4fd6",
+      "svg": "icons/svg/34-arcane_orb.svg",
+      "png": {
+        "128": "icons/png/34-arcane_orb_128.png",
+        "256": "icons/png/34-arcane_orb_256.png",
+        "512": "icons/png/34-arcane_orb_512.png"
+      }
+    },
+    {
+      "num": 35,
+      "id": "heal",
+      "title": "Heal",
+      "category": "magic",
+      "category_title": "Magic & Spells",
+      "color": "#7b4fd6",
+      "svg": "icons/svg/35-heal.svg",
+      "png": {
+        "128": "icons/png/35-heal_128.png",
+        "256": "icons/png/35-heal_256.png",
+        "512": "icons/png/35-heal_512.png"
+      }
+    },
+    {
+      "num": 36,
+      "id": "poison_cloud",
+      "title": "Poison Cloud",
+      "category": "magic",
+      "category_title": "Magic & Spells",
+      "color": "#7b4fd6",
+      "svg": "icons/svg/36-poison_cloud.svg",
+      "png": {
+        "128": "icons/png/36-poison_cloud_128.png",
+        "256": "icons/png/36-poison_cloud_256.png",
+        "512": "icons/png/36-poison_cloud_512.png"
+      }
+    },
+    {
+      "num": 37,
+      "id": "earth_spike",
+      "title": "Earth Spike",
+      "category": "magic",
+      "category_title": "Magic & Spells",
+      "color": "#7b4fd6",
+      "svg": "icons/svg/37-earth_spike.svg",
+      "png": {
+        "128": "icons/png/37-earth_spike_128.png",
+        "256": "icons/png/37-earth_spike_256.png",
+        "512": "icons/png/37-earth_spike_512.png"
+      }
+    },
+    {
+      "num": 38,
+      "id": "wind_slash",
+      "title": "Wind Slash",
+      "category": "magic",
+      "category_title": "Magic & Spells",
+      "color": "#7b4fd6",
+      "svg": "icons/svg/38-wind_slash.svg",
+      "png": {
+        "128": "icons/png/38-wind_slash_128.png",
+        "256": "icons/png/38-wind_slash_256.png",
+        "512": "icons/png/38-wind_slash_512.png"
+      }
+    },
+    {
+      "num": 39,
+      "id": "holy_light",
+      "title": "Holy Light",
+      "category": "magic",
+      "category_title": "Magic & Spells",
+      "color": "#7b4fd6",
+      "svg": "icons/svg/39-holy_light.svg",
+      "png": {
+        "128": "icons/png/39-holy_light_128.png",
+        "256": "icons/png/39-holy_light_256.png",
+        "512": "icons/png/39-holy_light_512.png"
+      }
+    },
+    {
+      "num": 40,
+      "id": "shadow_bolt",
+      "title": "Shadow Bolt",
+      "category": "magic",
+      "category_title": "Magic & Spells",
+      "color": "#7b4fd6",
+      "svg": "icons/svg/40-shadow_bolt.svg",
+      "png": {
+        "128": "icons/png/40-shadow_bolt_128.png",
+        "256": "icons/png/40-shadow_bolt_256.png",
+        "512": "icons/png/40-shadow_bolt_512.png"
+      }
+    },
+    {
+      "num": 41,
+      "id": "dash",
+      "title": "Dash",
+      "category": "skills",
+      "category_title": "Skills & Abilities",
+      "color": "#d98a1f",
+      "svg": "icons/svg/41-dash.svg",
+      "png": {
+        "128": "icons/png/41-dash_128.png",
+        "256": "icons/png/41-dash_256.png",
+        "512": "icons/png/41-dash_512.png"
+      }
+    },
+    {
+      "num": 42,
+      "id": "stealth",
+      "title": "Stealth",
+      "category": "skills",
+      "category_title": "Skills & Abilities",
+      "color": "#d98a1f",
+      "svg": "icons/svg/42-stealth.svg",
+      "png": {
+        "128": "icons/png/42-stealth_128.png",
+        "256": "icons/png/42-stealth_256.png",
+        "512": "icons/png/42-stealth_512.png"
+      }
+    },
+    {
+      "num": 43,
+      "id": "shield_bash",
+      "title": "Shield Bash",
+      "category": "skills",
+      "category_title": "Skills & Abilities",
+      "color": "#d98a1f",
+      "svg": "icons/svg/43-shield_bash.svg",
+      "png": {
+        "128": "icons/png/43-shield_bash_128.png",
+        "256": "icons/png/43-shield_bash_256.png",
+        "512": "icons/png/43-shield_bash_512.png"
+      }
+    },
+    {
+      "num": 44,
+      "id": "taunt",
+      "title": "Taunt",
+      "category": "skills",
+      "category_title": "Skills & Abilities",
+      "color": "#d98a1f",
+      "svg": "icons/svg/44-taunt.svg",
+      "png": {
+        "128": "icons/png/44-taunt_128.png",
+        "256": "icons/png/44-taunt_256.png",
+        "512": "icons/png/44-taunt_512.png"
+      }
+    },
+    {
+      "num": 45,
+      "id": "berserk",
+      "title": "Berserk",
+      "category": "skills",
+      "category_title": "Skills & Abilities",
+      "color": "#d98a1f",
+      "svg": "icons/svg/45-berserk.svg",
+      "png": {
+        "128": "icons/png/45-berserk_128.png",
+        "256": "icons/png/45-berserk_256.png",
+        "512": "icons/png/45-berserk_512.png"
+      }
+    },
+    {
+      "num": 46,
+      "id": "time_slow",
+      "title": "Time Slow",
+      "category": "skills",
+      "category_title": "Skills & Abilities",
+      "color": "#d98a1f",
+      "svg": "icons/svg/46-time_slow.svg",
+      "png": {
+        "128": "icons/png/46-time_slow_128.png",
+        "256": "icons/png/46-time_slow_256.png",
+        "512": "icons/png/46-time_slow_512.png"
+      }
+    },
+    {
+      "num": 47,
+      "id": "summon",
+      "title": "Summon",
+      "category": "skills",
+      "category_title": "Skills & Abilities",
+      "color": "#d98a1f",
+      "svg": "icons/svg/47-summon.svg",
+      "png": {
+        "128": "icons/png/47-summon_128.png",
+        "256": "icons/png/47-summon_256.png",
+        "512": "icons/png/47-summon_512.png"
+      }
+    },
+    {
+      "num": 48,
+      "id": "charge",
+      "title": "Charge",
+      "category": "skills",
+      "category_title": "Skills & Abilities",
+      "color": "#d98a1f",
+      "svg": "icons/svg/48-charge.svg",
+      "png": {
+        "128": "icons/png/48-charge_128.png",
+        "256": "icons/png/48-charge_256.png",
+        "512": "icons/png/48-charge_512.png"
+      }
+    },
+    {
+      "num": 49,
+      "id": "combo",
+      "title": "Combo",
+      "category": "skills",
+      "category_title": "Skills & Abilities",
+      "color": "#d98a1f",
+      "svg": "icons/svg/49-combo.svg",
+      "png": {
+        "128": "icons/png/49-combo_128.png",
+        "256": "icons/png/49-combo_256.png",
+        "512": "icons/png/49-combo_512.png"
+      }
+    },
+    {
+      "num": 50,
+      "id": "sprint",
+      "title": "Sprint",
+      "category": "skills",
+      "category_title": "Skills & Abilities",
+      "color": "#d98a1f",
+      "svg": "icons/svg/50-sprint.svg",
+      "png": {
+        "128": "icons/png/50-sprint_128.png",
+        "256": "icons/png/50-sprint_256.png",
+        "512": "icons/png/50-sprint_512.png"
+      }
+    },
+    {
+      "num": 51,
+      "id": "wood",
+      "title": "Wood",
+      "category": "resources",
+      "category_title": "Resources & Crafting",
+      "color": "#8b6b3f",
+      "svg": "icons/svg/51-wood.svg",
+      "png": {
+        "128": "icons/png/51-wood_128.png",
+        "256": "icons/png/51-wood_256.png",
+        "512": "icons/png/51-wood_512.png"
+      }
+    },
+    {
+      "num": 52,
+      "id": "iron_ore",
+      "title": "Iron Ore",
+      "category": "resources",
+      "category_title": "Resources & Crafting",
+      "color": "#8b6b3f",
+      "svg": "icons/svg/52-iron_ore.svg",
+      "png": {
+        "128": "icons/png/52-iron_ore_128.png",
+        "256": "icons/png/52-iron_ore_256.png",
+        "512": "icons/png/52-iron_ore_512.png"
+      }
+    },
+    {
+      "num": 53,
+      "id": "crystal",
+      "title": "Crystal",
+      "category": "resources",
+      "category_title": "Resources & Crafting",
+      "color": "#8b6b3f",
+      "svg": "icons/svg/53-crystal.svg",
+      "png": {
+        "128": "icons/png/53-crystal_128.png",
+        "256": "icons/png/53-crystal_256.png",
+        "512": "icons/png/53-crystal_512.png"
+      }
+    },
+    {
+      "num": 54,
+      "id": "gold_coin",
+      "title": "Gold Coin",
+      "category": "resources",
+      "category_title": "Resources & Crafting",
+      "color": "#8b6b3f",
+      "svg": "icons/svg/54-gold_coin.svg",
+      "png": {
+        "128": "icons/png/54-gold_coin_128.png",
+        "256": "icons/png/54-gold_coin_256.png",
+        "512": "icons/png/54-gold_coin_512.png"
+      }
+    },
+    {
+      "num": 55,
+      "id": "herb",
+      "title": "Herb",
+      "category": "resources",
+      "category_title": "Resources & Crafting",
+      "color": "#8b6b3f",
+      "svg": "icons/svg/55-herb.svg",
+      "png": {
+        "128": "icons/png/55-herb_128.png",
+        "256": "icons/png/55-herb_256.png",
+        "512": "icons/png/55-herb_512.png"
+      }
+    },
+    {
+      "num": 56,
+      "id": "leather",
+      "title": "Leather",
+      "category": "resources",
+      "category_title": "Resources & Crafting",
+      "color": "#8b6b3f",
+      "svg": "icons/svg/56-leather.svg",
+      "png": {
+        "128": "icons/png/56-leather_128.png",
+        "256": "icons/png/56-leather_256.png",
+        "512": "icons/png/56-leather_512.png"
+      }
+    },
+    {
+      "num": 57,
+      "id": "stone",
+      "title": "Stone",
+      "category": "resources",
+      "category_title": "Resources & Crafting",
+      "color": "#8b6b3f",
+      "svg": "icons/svg/57-stone.svg",
+      "png": {
+        "128": "icons/png/57-stone_128.png",
+        "256": "icons/png/57-stone_256.png",
+        "512": "icons/png/57-stone_512.png"
+      }
+    },
+    {
+      "num": 58,
+      "id": "cloth",
+      "title": "Cloth",
+      "category": "resources",
+      "category_title": "Resources & Crafting",
+      "color": "#8b6b3f",
+      "svg": "icons/svg/58-cloth.svg",
+      "png": {
+        "128": "icons/png/58-cloth_128.png",
+        "256": "icons/png/58-cloth_256.png",
+        "512": "icons/png/58-cloth_512.png"
+      }
+    },
+    {
+      "num": 59,
+      "id": "mana_crystal",
+      "title": "Mana Crystal",
+      "category": "resources",
+      "category_title": "Resources & Crafting",
+      "color": "#8b6b3f",
+      "svg": "icons/svg/59-mana_crystal.svg",
+      "png": {
+        "128": "icons/png/59-mana_crystal_128.png",
+        "256": "icons/png/59-mana_crystal_256.png",
+        "512": "icons/png/59-mana_crystal_512.png"
+      }
+    },
+    {
+      "num": 60,
+      "id": "blueprint",
+      "title": "Blueprint",
+      "category": "resources",
+      "category_title": "Resources & Crafting",
+      "color": "#8b6b3f",
+      "svg": "icons/svg/60-blueprint.svg",
+      "png": {
+        "128": "icons/png/60-blueprint_128.png",
+        "256": "icons/png/60-blueprint_256.png",
+        "512": "icons/png/60-blueprint_512.png"
+      }
+    },
+    {
+      "num": 61,
+      "id": "burn",
+      "title": "Burn",
+      "category": "status",
+      "category_title": "Status Effects",
+      "color": "#1f9aa8",
+      "svg": "icons/svg/61-burn.svg",
+      "png": {
+        "128": "icons/png/61-burn_128.png",
+        "256": "icons/png/61-burn_256.png",
+        "512": "icons/png/61-burn_512.png"
+      }
+    },
+    {
+      "num": 62,
+      "id": "freeze",
+      "title": "Freeze",
+      "category": "status",
+      "category_title": "Status Effects",
+      "color": "#1f9aa8",
+      "svg": "icons/svg/62-freeze.svg",
+      "png": {
+        "128": "icons/png/62-freeze_128.png",
+        "256": "icons/png/62-freeze_256.png",
+        "512": "icons/png/62-freeze_512.png"
+      }
+    },
+    {
+      "num": 63,
+      "id": "poison",
+      "title": "Poison",
+      "category": "status",
+      "category_title": "Status Effects",
+      "color": "#1f9aa8",
+      "svg": "icons/svg/63-poison.svg",
+      "png": {
+        "128": "icons/png/63-poison_128.png",
+        "256": "icons/png/63-poison_256.png",
+        "512": "icons/png/63-poison_512.png"
+      }
+    },
+    {
+      "num": 64,
+      "id": "stun",
+      "title": "Stun",
+      "category": "status",
+      "category_title": "Status Effects",
+      "color": "#1f9aa8",
+      "svg": "icons/svg/64-stun.svg",
+      "png": {
+        "128": "icons/png/64-stun_128.png",
+        "256": "icons/png/64-stun_256.png",
+        "512": "icons/png/64-stun_512.png"
+      }
+    },
+    {
+      "num": 65,
+      "id": "bleed",
+      "title": "Bleed",
+      "category": "status",
+      "category_title": "Status Effects",
+      "color": "#1f9aa8",
+      "svg": "icons/svg/65-bleed.svg",
+      "png": {
+        "128": "icons/png/65-bleed_128.png",
+        "256": "icons/png/65-bleed_256.png",
+        "512": "icons/png/65-bleed_512.png"
+      }
+    },
+    {
+      "num": 66,
+      "id": "barrier",
+      "title": "Barrier",
+      "category": "status",
+      "category_title": "Status Effects",
+      "color": "#1f9aa8",
+      "svg": "icons/svg/66-barrier.svg",
+      "png": {
+        "128": "icons/png/66-barrier_128.png",
+        "256": "icons/png/66-barrier_256.png",
+        "512": "icons/png/66-barrier_512.png"
+      }
+    },
+    {
+      "num": 67,
+      "id": "regen",
+      "title": "Regen",
+      "category": "status",
+      "category_title": "Status Effects",
+      "color": "#1f9aa8",
+      "svg": "icons/svg/67-regen.svg",
+      "png": {
+        "128": "icons/png/67-regen_128.png",
+        "256": "icons/png/67-regen_256.png",
+        "512": "icons/png/67-regen_512.png"
+      }
+    },
+    {
+      "num": 68,
+      "id": "haste",
+      "title": "Haste",
+      "category": "status",
+      "category_title": "Status Effects",
+      "color": "#1f9aa8",
+      "svg": "icons/svg/68-haste.svg",
+      "png": {
+        "128": "icons/png/68-haste_128.png",
+        "256": "icons/png/68-haste_256.png",
+        "512": "icons/png/68-haste_512.png"
+      }
+    },
+    {
+      "num": 69,
+      "id": "slow",
+      "title": "Slow",
+      "category": "status",
+      "category_title": "Status Effects",
+      "color": "#1f9aa8",
+      "svg": "icons/svg/69-slow.svg",
+      "png": {
+        "128": "icons/png/69-slow_128.png",
+        "256": "icons/png/69-slow_256.png",
+        "512": "icons/png/69-slow_512.png"
+      }
+    },
+    {
+      "num": 70,
+      "id": "curse",
+      "title": "Curse",
+      "category": "status",
+      "category_title": "Status Effects",
+      "color": "#1f9aa8",
+      "svg": "icons/svg/70-curse.svg",
+      "png": {
+        "128": "icons/png/70-curse_128.png",
+        "256": "icons/png/70-curse_256.png",
+        "512": "icons/png/70-curse_512.png"
+      }
+    },
+    {
+      "num": 71,
+      "id": "heart",
+      "title": "Heart",
+      "category": "ui",
+      "category_title": "UI Symbols",
+      "color": "#4a5b8c",
+      "svg": "icons/svg/71-heart.svg",
+      "png": {
+        "128": "icons/png/71-heart_128.png",
+        "256": "icons/png/71-heart_256.png",
+        "512": "icons/png/71-heart_512.png"
+      }
+    },
+    {
+      "num": 72,
+      "id": "star",
+      "title": "Star",
+      "category": "ui",
+      "category_title": "UI Symbols",
+      "color": "#4a5b8c",
+      "svg": "icons/svg/72-star.svg",
+      "png": {
+        "128": "icons/png/72-star_128.png",
+        "256": "icons/png/72-star_256.png",
+        "512": "icons/png/72-star_512.png"
+      }
+    },
+    {
+      "num": 73,
+      "id": "coin",
+      "title": "Coin",
+      "category": "ui",
+      "category_title": "UI Symbols",
+      "color": "#4a5b8c",
+      "svg": "icons/svg/73-coin.svg",
+      "png": {
+        "128": "icons/png/73-coin_128.png",
+        "256": "icons/png/73-coin_256.png",
+        "512": "icons/png/73-coin_512.png"
+      }
+    },
+    {
+      "num": 74,
+      "id": "gear",
+      "title": "Gear",
+      "category": "ui",
+      "category_title": "UI Symbols",
+      "color": "#4a5b8c",
+      "svg": "icons/svg/74-gear.svg",
+      "png": {
+        "128": "icons/png/74-gear_128.png",
+        "256": "icons/png/74-gear_256.png",
+        "512": "icons/png/74-gear_512.png"
+      }
+    },
+    {
+      "num": 75,
+      "id": "lock",
+      "title": "Lock",
+      "category": "ui",
+      "category_title": "UI Symbols",
+      "color": "#4a5b8c",
+      "svg": "icons/svg/75-lock.svg",
+      "png": {
+        "128": "icons/png/75-lock_128.png",
+        "256": "icons/png/75-lock_256.png",
+        "512": "icons/png/75-lock_512.png"
+      }
+    },
+    {
+      "num": 76,
+      "id": "plus",
+      "title": "Plus",
+      "category": "ui",
+      "category_title": "UI Symbols",
+      "color": "#4a5b8c",
+      "svg": "icons/svg/76-plus.svg",
+      "png": {
+        "128": "icons/png/76-plus_128.png",
+        "256": "icons/png/76-plus_256.png",
+        "512": "icons/png/76-plus_512.png"
+      }
+    },
+    {
+      "num": 77,
+      "id": "check",
+      "title": "Check",
+      "category": "ui",
+      "category_title": "UI Symbols",
+      "color": "#4a5b8c",
+      "svg": "icons/svg/77-check.svg",
+      "png": {
+        "128": "icons/png/77-check_128.png",
+        "256": "icons/png/77-check_256.png",
+        "512": "icons/png/77-check_512.png"
+      }
+    },
+    {
+      "num": 78,
+      "id": "arrow",
+      "title": "Arrow",
+      "category": "ui",
+      "category_title": "UI Symbols",
+      "color": "#4a5b8c",
+      "svg": "icons/svg/78-arrow.svg",
+      "png": {
+        "128": "icons/png/78-arrow_128.png",
+        "256": "icons/png/78-arrow_256.png",
+        "512": "icons/png/78-arrow_512.png"
+      }
+    },
+    {
+      "num": 79,
+      "id": "bag",
+      "title": "Bag",
+      "category": "ui",
+      "category_title": "UI Symbols",
+      "color": "#4a5b8c",
+      "svg": "icons/svg/79-bag.svg",
+      "png": {
+        "128": "icons/png/79-bag_128.png",
+        "256": "icons/png/79-bag_256.png",
+        "512": "icons/png/79-bag_512.png"
+      }
+    },
+    {
+      "num": 80,
+      "id": "exclamation",
+      "title": "Exclamation",
+      "category": "ui",
+      "category_title": "UI Symbols",
+      "color": "#4a5b8c",
+      "svg": "icons/svg/80-exclamation.svg",
+      "png": {
+        "128": "icons/png/80-exclamation_128.png",
+        "256": "icons/png/80-exclamation_256.png",
+        "512": "icons/png/80-exclamation_512.png"
+      }
+    }
+  ],
+  "icon_categories": [
+    {
+      "key": "weapons",
+      "title": "Weapons",
+      "color": "#c0392b",
+      "count": 10
+    },
+    {
+      "key": "armor",
+      "title": "Armor & Gear",
+      "color": "#2f6fb5",
+      "count": 10
+    },
+    {
+      "key": "potions",
+      "title": "Potions & Consumables",
+      "color": "#2e9e6b",
+      "count": 10
+    },
+    {
+      "key": "magic",
+      "title": "Magic & Spells",
+      "color": "#7b4fd6",
+      "count": 10
+    },
+    {
+      "key": "skills",
+      "title": "Skills & Abilities",
+      "color": "#d98a1f",
+      "count": 10
+    },
+    {
+      "key": "resources",
+      "title": "Resources & Crafting",
+      "color": "#8b6b3f",
+      "count": 10
+    },
+    {
+      "key": "status",
+      "title": "Status Effects",
+      "color": "#1f9aa8",
+      "count": 10
+    },
+    {
+      "key": "ui",
+      "title": "UI Symbols",
+      "color": "#4a5b8c",
+      "count": 10
+    }
+  ],
+  "previews": {
+    "contact_sheet_80_icons.png": "preview/contact_sheet_80_icons.png",
+    "scene_obsidian-fantasy_1600x900.png": "preview/scene_obsidian-fantasy_1600x900.png",
+    "scene_cyber-hud_1600x900.png": "preview/scene_cyber-hud_1600x900.png",
+    "scene_cozy-parchment_1600x900.png": "preview/scene_cozy-parchment_1600x900.png",
+    "components_obsidian-fantasy.png": "preview/components_obsidian-fantasy.png",
+    "components_cyber-hud.png": "preview/components_cyber-hud.png",
+    "components_cozy-parchment.png": "preview/components_cozy-parchment.png",
+    "cover_1600x900.png": "preview/cover_1600x900.png"
+  },
+  "nine_slice_notes": {
+    "panel_9slice": "96×96, slice margin 24px on all sides — stretch the 48×48 centre region",
+    "quest_frame": "420×300, slice margin 28px",
+    "shop_frame": "480×320, slice margin 28px",
+    "dialogue_box": "560×140, slice margin 28px",
+    "tooltip_frame": "260×80, slice margin 20px",
+    "bar_frame": "256×36, slice margin 24px (end caps)",
+    "button_*": "192×56, slice margin 24px",
+    "slot / slot_selected": "72×72, slice margin 20px",
+    "title_banner": "420×80, slice margin 40px",
+    "tab_active / tab_inactive": "150×44, slice margin 24px"
+  }
+}

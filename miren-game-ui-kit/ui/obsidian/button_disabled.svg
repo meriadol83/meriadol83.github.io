@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 56" width="192" height="56" role="img" aria-label="button — disabled">
+<title>button — disabled</title>
+<defs><linearGradient id="obsidian-button_disabled-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7280"/><stop offset="1" stop-color="#454b58"/></linearGradient></defs>
+<g id="button-body"><path d="M13,4 H179 L188,13 V43 L179,52 H13 L4,43 V13 Z" fill="url(#obsidian-button_disabled-bg)" stroke="#9aa3b2" stroke-width="2.0" opacity="0.95" stroke-linejoin="round"/></g>
+<g id="inner-trim"><path d="M15,9 H177 L183,15 V41 L177,47 H15 L9,41 V15 Z" fill="none" stroke="#9aa3b2" stroke-width="1.1" opacity="0.45" stroke-linejoin="round"/></g>
+<g id="side-studs"><path d="M18,24 L22,28 L18,32 L14,28 Z" fill="#8f98a8"/><path d="M174,24 L178,28 L174,32 L170,28 Z" fill="#8f98a8"/></g>
+</svg>

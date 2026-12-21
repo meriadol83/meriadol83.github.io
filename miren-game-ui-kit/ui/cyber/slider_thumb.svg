@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 36" width="28" height="36" role="img" aria-label="slider thumb">
+<title>slider thumb</title>
+<defs><linearGradient id="cyber-slider_thumb-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8df3ff"/><stop offset="1" stop-color="#1c9fbd"/></linearGradient></defs>
+<g id="thumb-body"><path d="M14 2 L26 10 V26 L14 34 L2 26 V10 Z" fill="url(#cyber-slider_thumb-bg)" stroke="#b5f4ff" stroke-width="2.2" stroke-linejoin="round"/></g>
+<g id="thumb-grip"><path d="M14 11 V25 M10 14 V22 M18 14 V22" stroke="#27d3e6" stroke-width="2" stroke-linecap="round" opacity="0.85"/></g>
+</svg>

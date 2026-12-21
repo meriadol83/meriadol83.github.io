@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Lock skill icon">
+  <title>Miren Studio — Lock (UI Symbols)</title>
+  <defs>
+    <linearGradient id="gdm-ic-lock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a5b8c"/>
+      <stop offset="1" stop-color="#232c4c"/>
+    </linearGradient>
+  </defs>
+  <g id="tile">
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="url(#gdm-ic-lock)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"/>
+    <rect x="5" y="5" width="54" height="22" rx="10" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="none" stroke="#000000" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+  <g id="glyph" transform="translate(0 0)">
+    <path d="M22 28 V21 C22 14 26 10 32 10 C38 10 42 14 42 21 V28" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1.0" /><rect x="16" y="28" width="32" height="25" rx="4" fill="none" fill-opacity="1.0" stroke="#ffffff" stroke-width="3.0"/><circle cx="32" cy="38" r="3.2" fill="none" stroke="#ffffff" stroke-width="3.0" stroke-opacity="1.0"/><path d="M32 41 V46" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1.0" />
+  </g>
+</svg>

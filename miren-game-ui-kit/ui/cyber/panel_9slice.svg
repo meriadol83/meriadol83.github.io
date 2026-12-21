@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="9-slice panel frame (margin 24px)">
+<title>9-slice panel frame (margin 24px)</title>
+<defs><linearGradient id="cyber-panel_9slice-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a5575"/><stop offset="1" stop-color="#071824"/></linearGradient></defs>
+<g id="panel-body"><path d="M13,3 H83 L93,13 V83 L83,93 H13 L3,83 V13 Z" fill="url(#cyber-panel_9slice-bg)" stroke="#27d3e6" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g id="inner-trim"><path d="M15,8 H81 L88,15 V81 L81,88 H15 L8,81 V15 Z" fill="none" stroke="#b5f4ff" stroke-width="1.2" opacity="0.55" stroke-linejoin="round"/></g>
+<g id="corner-ornaments"><path d="M8 20.0 V8 H20.0" fill="none" stroke="#b5f4ff" stroke-width="2.0" stroke-linecap="square" opacity="0.9"/><rect x="11.5" y="11.5" width="3" height="3" fill="#7cffcb" opacity="0.95"/><path d="M88 20.0 V8 H76.0" fill="none" stroke="#b5f4ff" stroke-width="2.0" stroke-linecap="square" opacity="0.9"/><rect x="81.5" y="11.5" width="3" height="3" fill="#7cffcb" opacity="0.95"/><path d="M8 76.0 V88 H20.0" fill="none" stroke="#b5f4ff" stroke-width="2.0" stroke-linecap="square" opacity="0.9"/><rect x="11.5" y="81.5" width="3" height="3" fill="#7cffcb" opacity="0.95"/><path d="M88 76.0 V88 H76.0" fill="none" stroke="#b5f4ff" stroke-width="2.0" stroke-linecap="square" opacity="0.9"/><rect x="81.5" y="81.5" width="3" height="3" fill="#7cffcb" opacity="0.95"/></g>
+<g id="edge-ornaments"><rect x="34.0" y="8" width="10" height="2" fill="#b5f4ff" opacity="0.85"/><rect x="52.0" y="8" width="10" height="2" fill="#b5f4ff" opacity="0.85"/><rect x="46.5" y="6" width="3" height="6" fill="#ff5fa2"/></g>
+<g id="gloss"><path d="M16 10 H80" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"/></g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Fireball skill icon">
+  <title>Miren Studio — Fireball (Magic &amp; Spells)</title>
+  <defs>
+    <linearGradient id="gdm-ic-fireball" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7b4fd6"/>
+      <stop offset="1" stop-color="#3a2178"/>
+    </linearGradient>
+  </defs>
+  <g id="tile">
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="url(#gdm-ic-fireball)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"/>
+    <rect x="5" y="5" width="54" height="22" rx="10" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="none" stroke="#000000" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+  <g id="glyph" transform="translate(0 0)">
+    <path d="M32 8 C39 18 48 25 44 39 C42 49 37 55 32 55 C27 55 22 49 20 39 C16 27 25 22 27 15 C29 19 30 12 32 8 Z" fill="none" stroke="#ffffff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1.0" /><path d="M32 30 C36 36 38 41 35 47 C34 50 33 51 32 51 C30 51 28 49 27 46 C25 40 30 36 32 30 Z" fill="#ffffff" fill-opacity="0.92"/>
+  </g>
+</svg>
