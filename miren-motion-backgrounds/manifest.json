@@ -1,0 +1,270 @@
+{
+ "product": "Miren Seamless Loop Motion Backgrounds & Clean Alpha Transitions Pack",
+ "version": "1.0",
+ "channels": {
+  "gumroad": "https://meriadol.gumroad.com/l/miren-motion-backgrounds",
+  "itch": "https://meriadol83.itch.io/miren-motion-backgrounds"
+ },
+ "files": [
+  {
+   "path": "index.html",
+   "bytes": 37290,
+   "sha256": "3dc12f50eb36ed83b9bd8f0cbe3997ec5f54a9119c9936db7eb6b5e16cdfab15"
+  },
+  {
+   "path": "assets/app.js",
+   "bytes": 4163,
+   "sha256": "80139441c8238f95b0e1b40963ed358e4bf9627accc30451cc404611e16926d1"
+  },
+  {
+   "path": "assets/style.css",
+   "bytes": 12233,
+   "sha256": "6bcbc78147ee55d17fdb77372e417350f9aee03399c46d5a66a0e1ba5b64f6c5"
+  },
+  {
+   "path": "assets/fonts/Poppins-Bold.woff2",
+   "bytes": 50944,
+   "sha256": "cdbb18000229984122e1f1be705c0d54cf7b4685df1e14334daac3f156b55895"
+  },
+  {
+   "path": "assets/fonts/Poppins-ExtraBold.woff2",
+   "bytes": 50992,
+   "sha256": "4bc6db1169702608a154121a07b4218e1c59ee656ae8f5facdd0e9232ce3b0c7"
+  },
+  {
+   "path": "assets/fonts/Poppins-Medium.woff2",
+   "bytes": 50820,
+   "sha256": "cf3204878d587a099574e3903be0ae42e5a5461fded6d81788bad4c1c897ed8b"
+  },
+  {
+   "path": "assets/fonts/Poppins-Regular.woff2",
+   "bytes": 51556,
+   "sha256": "11b63a921cafb80ec48d7080abd20e7c7967df3ee5fca0dc72a44359cc855787"
+  },
+  {
+   "path": "assets/fonts/Poppins-SemiBold.woff2",
+   "bytes": 51372,
+   "sha256": "07ac3846b602cb8f8c322fb0836ce3f42773dc94ad62cd288b5791f3f91dc21d"
+  },
+  {
+   "path": "img/cover_1280x720.png",
+   "bytes": 512337,
+   "sha256": "99543edbf08804673fca9d3efb75dd8e165090bf4a05da35a9dfa3104b639c7a"
+  },
+  {
+   "path": "img/gumroad_thumb_600x600.png",
+   "bytes": 267427,
+   "sha256": "19c8c75169ffab858856f36ed29b797c6e283374838f7e74c927ff95bc006349"
+  },
+  {
+   "path": "img/itch_shot_1_loops_gallery.png",
+   "bytes": 613119,
+   "sha256": "3065d4d9199c7ecf9645297ec2da0765c75c805b7d88fc6d1dc8c8027747131b"
+  },
+  {
+   "path": "img/itch_shot_2_alpha_transitions.png",
+   "bytes": 328874,
+   "sha256": "38e0f2e73551072ae61ded6c3f6d1d862ab76e7e6b7a020f5a9022a08fc2ca49"
+  },
+  {
+   "path": "img/itch_shot_3_whats_inside.png",
+   "bytes": 143714,
+   "sha256": "993185f6b8e2e7a51b9b13fb156d7ca39d524b16f8caac561f708ff341599548"
+  },
+  {
+   "path": "img/itch_shot_4_workflow.png",
+   "bytes": 116174,
+   "sha256": "62720c2275f308767ce10967e0f3c618e5876d84151f8a8a2a3631f2ee99797a"
+  },
+  {
+   "path": "img/itch_shot_5_style_families.png",
+   "bytes": 572905,
+   "sha256": "4205dc42cc4a6003e42d4b25fea571f77bc6b05ee6de5310b1c3ff3ebdcb227f"
+  },
+  {
+   "path": "img/og_1200x630.png",
+   "bytes": 447811,
+   "sha256": "4b0b869378828b0b700b3242f2fc7ac2cf8c23a44a4fb716d97f6871c6d937d8"
+  },
+  {
+   "path": "posters/loop_01_neon-aurora-grid.jpg",
+   "bytes": 187202,
+   "sha256": "147d756c681184489d7d8f9e4c1aea4fc34c199d6bc2aa788ed0d245a341eed1"
+  },
+  {
+   "path": "posters/loop_02_cyber-horizon.jpg",
+   "bytes": 179783,
+   "sha256": "b3d7748f94cbd4d47d7c0a4ace4d20ea041566b0de900ce5c490d65968492450"
+  },
+  {
+   "path": "posters/loop_03_circuit-pulse.jpg",
+   "bytes": 153740,
+   "sha256": "6dca79ce0e2311ab65da50445dd4f676db022febd8cd2c26394575e305cdcd61"
+  },
+  {
+   "path": "posters/loop_04_deep-space-drift.jpg",
+   "bytes": 40004,
+   "sha256": "89d1c95d9bb63b36a6ded28aa35756a6239ec7de6dd3c23ae3c4566d041d1c7e"
+  },
+  {
+   "path": "posters/loop_05_digital-rain.jpg",
+   "bytes": 187313,
+   "sha256": "2c5ba72aebf23bb9d159f7851f524f042be2b0b1a0980a5102ee5d596de16146"
+  },
+  {
+   "path": "posters/loop_06_sunset-silk.jpg",
+   "bytes": 36044,
+   "sha256": "3539b6489f3a2858f1d4b645df3628fde785695f9c4ff582fe11c190079a15cb"
+  },
+  {
+   "path": "posters/loop_07_golden-dunes.jpg",
+   "bytes": 50725,
+   "sha256": "4ecaa5b9c190966972f4c3ffceea86c59dd13b1b1038d5f1ebcf97a5a817ecb9"
+  },
+  {
+   "path": "posters/loop_08_amber-bokeh.jpg",
+   "bytes": 89461,
+   "sha256": "a3a4d3d2bc727aec202ac0207fade5b4e93c1635f2d27c7a27a274349cb39d14"
+  },
+  {
+   "path": "posters/loop_09_peach-mesh.jpg",
+   "bytes": 16101,
+   "sha256": "d400897ff728524f2dd51b4f1b794117b06b442a6facc346eb0d98adef0895fc"
+  },
+  {
+   "path": "posters/loop_10_copper-ripples.jpg",
+   "bytes": 89191,
+   "sha256": "d90c0ad16cd253ad51e69d044d9a0e5340787c4ebcf8f2f71504fb438ae9cedf"
+  },
+  {
+   "path": "posters/loop_11_prism-shards.jpg",
+   "bytes": 89981,
+   "sha256": "f732c7803c4c469f3a61bb4381f62f8235beb0e74f1099a404ec921a03ce2a0b"
+  },
+  {
+   "path": "posters/loop_12_orbital-rings.jpg",
+   "bytes": 86618,
+   "sha256": "0b73fd0aef1f31c5515643c8cd3a093658ff5b6387279d989e76d89ec79e8897"
+  },
+  {
+   "path": "posters/loop_13_particle-bloom.jpg",
+   "bytes": 126041,
+   "sha256": "fb863bae25d2c1692d8893e7a42ae0a833920221cf251013e13eefc0fb139440"
+  },
+  {
+   "path": "posters/loop_14_fluid-marble.jpg",
+   "bytes": 73035,
+   "sha256": "c5b84bcfefbdb8d183e728ff50e3984adeef8abe6a46ca8f370e3c38835c9780"
+  },
+  {
+   "path": "posters/loop_15_isometric-pulse.jpg",
+   "bytes": 293384,
+   "sha256": "6588e6d2d1bd5c810570fbbbddc42f825dfdc048a76738db61d0b4652f4cf9e8"
+  },
+  {
+   "path": "preview/loop_01_neon-aurora-grid.mp4",
+   "bytes": 289984,
+   "sha256": "1ac9bd611271f33f84f29310e5e7562b534e9bebd2ecd6b2f9f39e74fd1a6be2"
+  },
+  {
+   "path": "preview/loop_02_cyber-horizon.mp4",
+   "bytes": 178953,
+   "sha256": "df6d6c816cf249a68aa731e63ea110c83e8a5659dc5c32ccd7ac0fb427eb5632"
+  },
+  {
+   "path": "preview/loop_03_circuit-pulse.mp4",
+   "bytes": 517190,
+   "sha256": "0f30f72639b963ad999cf16ef39aece663371fcfce191107448b39f9b9183fd8"
+  },
+  {
+   "path": "preview/loop_04_deep-space-drift.mp4",
+   "bytes": 242957,
+   "sha256": "847696fc2904ea3f2723f071b1dd97939f28280a2bfb6d7955c40027a9c46bda"
+  },
+  {
+   "path": "preview/loop_05_digital-rain.mp4",
+   "bytes": 636316,
+   "sha256": "9127342368fe6b9d458e8aa0b388d6c929a2cae5786e50803a082dfeacd74f2d"
+  },
+  {
+   "path": "preview/loop_06_sunset-silk.mp4",
+   "bytes": 254802,
+   "sha256": "4937bac017cbb9190b76f55583cc566b93a87996291e0e30c2e6d8078d16b9ff"
+  },
+  {
+   "path": "preview/loop_07_golden-dunes.mp4",
+   "bytes": 130124,
+   "sha256": "ee3521b262cfa9e6c1279d12423bbb934ccf2e1880f7f4c021c575d464b423fc"
+  },
+  {
+   "path": "preview/loop_08_amber-bokeh.mp4",
+   "bytes": 418070,
+   "sha256": "ce67b38b1b95993e81df78df096c656802c9c361abd22532b8f1b742c0f0fa11"
+  },
+  {
+   "path": "preview/loop_09_peach-mesh.mp4",
+   "bytes": 297743,
+   "sha256": "75a78de844e7ff929ead5d18a27015d6710c217ce4d0a357e68f45c928316bb3"
+  },
+  {
+   "path": "preview/loop_10_copper-ripples.mp4",
+   "bytes": 609311,
+   "sha256": "fba702ffc01a83b67527cb062922cfaf0641bccd3cf75726472e69171c464a1a"
+  },
+  {
+   "path": "preview/loop_11_prism-shards.mp4",
+   "bytes": 719009,
+   "sha256": "b1b8fc839eb8e50a72577fd18d14f2dc070388bbe3aacf30062133b0d34ec569"
+  },
+  {
+   "path": "preview/loop_12_orbital-rings.mp4",
+   "bytes": 441534,
+   "sha256": "59cce12035dfd9d1a0d10dcdab9f7b03af2b22da6f07f91995b328a1d96ad8eb"
+  },
+  {
+   "path": "preview/loop_13_particle-bloom.mp4",
+   "bytes": 1458413,
+   "sha256": "de102f3a8330d9291c1a69b3916d765807034e44c9b88e52870b5cca488da703"
+  },
+  {
+   "path": "preview/loop_14_fluid-marble.mp4",
+   "bytes": 458061,
+   "sha256": "9504d2d0097a2a1a6bfb4690f3870a40afdff2aef0e9cc0d7a6abf86e03d9037"
+  },
+  {
+   "path": "preview/loop_15_isometric-pulse.mp4",
+   "bytes": 743915,
+   "sha256": "f51022ff608cbde5ae5a7438c92a5069a9e5c7832ab16529169c1d244ed1b25e"
+  },
+  {
+   "path": "preview/trans_t1.webm",
+   "bytes": 22023,
+   "sha256": "495dfebd88ec6687794e6defde41b111c0790fbe842ebe6cdc6a2f56056fcae9"
+  },
+  {
+   "path": "preview/trans_t2.webm",
+   "bytes": 94919,
+   "sha256": "fb6baf274604299ff0654126f1edda226f46c149070340188429cadba369b46b"
+  },
+  {
+   "path": "preview/trans_t3.webm",
+   "bytes": 50521,
+   "sha256": "f060541a5b6b353099245d43e058a601ad13b61604f85e336f27c8b08a5f31a7"
+  },
+  {
+   "path": "preview/trans_t4.webm",
+   "bytes": 18767,
+   "sha256": "7a1adb4d1de2c30126800b461b3964cdd7b48c25e33748bb21576cc31f107204"
+  },
+  {
+   "path": "preview/trans_t5.webm",
+   "bytes": 85526,
+   "sha256": "d36984bdfafa1948845d2d0d2e1739ad056ab55badd84d6dfd58efb9d6ceae40"
+  },
+  {
+   "path": "preview/trans_t6.webm",
+   "bytes": 119438,
+   "sha256": "4a67e0993a69388985869d90c59a858175aec11e8ebf2e13de7060e112a7c7ff"
+  }
+ ]
+}
