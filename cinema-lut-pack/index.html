@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miren Cinematic LUT Pack — 50 Film-Emulation &amp; Log-Conversion 3D LUTs (.cube 33³)</title>
+<meta name="description" content="50 cinematic 3D LUTs (.cube 33×33×33) for DaVinci Resolve, Premiere Pro, Final Cut Pro and CapCut: 15 film emulations, 10 commercial/vlog looks, 10 documentary &amp; monochrome, 10 S-Log3 / LogC3 / V-Log → Rec.709 conversions and 5 wedding, architecture &amp; product grades. Compare every LUT with the interactive before/after studio. 100% procedural colour science · zero AI assets · $19 Gumroad / $14 itch.io.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/cinema-lut-pack/">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Miren Cinematic LUT Pack — 50 Film-Emulation &amp; Log 3D LUTs">
+<meta property="og:description" content="50 cinematic .cube LUTs with a live before/after studio: film emulation, creator looks, monochrome, S-Log3 / LogC3 / V-Log → Rec.709. DaVinci Resolve, Premiere Pro, Final Cut Pro, CapCut.">
+<meta property="og:url" content="https://meriadol83.github.io/cinema-lut-pack/">
+<meta property="og:image" content="https://meriadol83.github.io/cinema-lut-pack/og_cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "Miren Cinematic LUT Pack — 50 Film-Emulation & Log-Conversion 3D LUTs",
+ "description": "50 standard 33x33x33 .cube 3D LUTs: 15 cinematic film emulations, 10 commercial & vlog looks, 10 documentary & monochrome, 10 S-Log3 / LogC3 / V-Log to Rec.709 conversions and 5 wedding, architecture & product grades. Individually previewed on this page. Works in DaVinci Resolve, Premiere Pro, Final Cut Pro, CapCut, Photoshop and OBS.",
+ "image": "https://meriadol83.github.io/cinema-lut-pack/og_cover.jpg",
+ "brand": { "@type": "Brand", "name": "MirenStudio" },
+ "sku": "MIREN-CINEMA-LUT-50",
+ "offers": [
+  { "@type": "Offer", "url": "https://meriadol.gumroad.com/l/cinematic-lut-pack", "price": "19.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "seller": { "@type": "Organization", "name": "MirenStudio" } },
+  { "@type": "Offer", "url": "https://meriadol83.itch.io/miren-cinematic-lut-pack", "price": "14.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "seller": { "@type": "Organization", "name": "MirenStudio" } }
+ ]
+}
+</script>
+<style>
+:root{--bg:#08090d;--bg2:#0e1118;--panel:#12151d;--panel2:#171b25;--line:rgba(255,255,255,.085);--txt:#e9eef7;--mut:#97a4ba;--amber:#ffb052;--amber2:#ff8a3d;--cyan:#5cd6e8;--ok:#4ade80;--rad:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.top{position:sticky;top:0;z-index:50;background:rgba(8,9,13,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;font-size:13px;color:#fff;white-space:nowrap}
+.brand i{display:block;width:7px;height:22px;background:var(--amber);border-radius:2px}
+.brand small{display:block;font-weight:500;color:var(--mut);letter-spacing:.1em;font-size:10px}
+.nav{margin-left:auto;display:flex;gap:20px;font-size:13.5px;overflow-x:auto;scrollbar-width:none}
+.nav a{color:#cbd4e3;white-space:nowrap}
+.nav a:hover{color:#fff;text-decoration:none}
+.nav .navget{color:#111;background:var(--amber);padding:5px 12px;border-radius:99px;font-weight:700}
+section{padding:74px 0;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--amber);font-weight:800;letter-spacing:.16em;font-size:12px;text-transform:uppercase}
+h1,h2,h3{line-height:1.1;margin:0}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);letter-spacing:-.02em;margin-bottom:12px}
+.lead{color:var(--mut);font-size:1.06rem;max-width:760px}
+.hero{padding:56px 0 60px;border-bottom:1px solid var(--line);background:radial-gradient(1100px 520px at 85% -10%,rgba(255,176,82,.10),transparent 60%),radial-gradient(900px 500px at -10% 40%,rgba(92,214,232,.07),transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.04fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.3rem);letter-spacing:-.035em;margin:12px 0 14px}
+.hero h1 span{background:linear-gradient(100deg,#ffd08a,var(--amber) 45%,var(--amber2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:1.13rem;color:#c7d1e2;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-size:12.5px;color:#d7deeb;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:99px;padding:5px 12px;white-space:nowrap}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:13px;font-weight:800;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(180deg,#ffbf6e,#ff9c45);color:#141008;box-shadow:0 10px 28px -10px rgba(255,160,70,.55)}
+.btn-ghost{border-color:rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.03)}
+.btn-cyan{border-color:rgba(92,214,232,.45);color:var(--cyan);background:rgba(92,214,232,.06)}
+.btn small{font-weight:600;opacity:.7;font-size:12px}
+.meta-line{margin-top:16px;color:var(--mut);font-size:13px}
+.hero .preview{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,0,0,.8);background:#000}
+.hero .preview img{width:100%;height:auto}
+.hero .preview .tag{position:absolute;left:14px;bottom:12px;background:rgba(8,9,13,.78);border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:12.5px;color:#dfe6f2}
+/* ---- Before/After viewer ---- */
+.viewer{position:relative;aspect-ratio:16/9;border-radius:var(--rad);overflow:hidden;background:#000;border:1px solid var(--line);user-select:none;touch-action:pan-y}
+.viewer .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.viewer .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.viewer .bar{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:rgba(255,255,255,.9);transform:translateX(-1px);pointer-events:none;box-shadow:0 0 14px rgba(0,0,0,.7)}
+.viewer .handle{position:absolute;top:50%;left:var(--pos,50%);transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:rgba(10,12,17,.86);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.viewer .lbl{position:absolute;top:12px;font-size:11.5px;font-weight:800;letter-spacing:.1em;background:rgba(8,9,13,.78);border:1px solid var(--line);padding:4px 9px;border-radius:7px;pointer-events:none}
+.viewer .lbl.b{left:12px;color:#dfe6f2}
+.viewer .lbl.a{right:12px;color:var(--amber)}
+.viewer input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.viewer:focus-within{outline:2px solid rgba(255,176,82,.65);outline-offset:2px}
+/* studio */
+.studio-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.studio-layout{display:grid;grid-template-columns:1.5fr .8fr;gap:22px;align-items:start}
+.scene-chips{display:flex;gap:8px;overflow-x:auto;padding:3px 2px 12px;scrollbar-width:thin}
+.scene-chip{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);color:#c7d1e2;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.scene-chip[aria-pressed=true]{border-color:rgba(255,176,82,.8);color:#fff;background:rgba(255,176,82,.14)}
+.lut-pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.lut-chip{border:1px solid var(--line);background:rgba(255,255,255,.03);color:#d7deeb;border-radius:11px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;text-align:left}
+.lut-chip b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mut);font-weight:600;margin-right:6px;font-size:12px}
+.lut-chip[aria-pressed=true]{border-color:rgba(92,214,232,.75);background:rgba(92,214,232,.12);color:#fff}
+.info-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:22px}
+.info-card .num{font-family:ui-monospace,monospace;color:var(--amber);font-size:13px;font-weight:700}
+.info-card h3{font-size:1.42rem;margin:6px 0 10px;letter-spacing:-.01em}
+.info-card p{color:#c3cddd;font-size:.95rem;margin:0 0 12px}
+.info-card .bf{font-size:.86rem;color:var(--mut);border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.info-card .bf b{color:#dfe6f2}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:11.5px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.hint{color:var(--mut);font-size:12.5px;margin-top:10px}
+/* gallery */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 22px}
+.filter{border:1px solid var(--line);background:var(--panel);color:#c7d1e2;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.filter[aria-pressed=true]{background:var(--amber);color:#141008;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(222px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s;text-align:left;padding:0;color:inherit;font:inherit}
+.card:hover{transform:translateY(-2px);border-color:rgba(255,176,82,.55)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.card .body{padding:11px 12px 13px}
+.card .topline{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;color:var(--mut);margin-bottom:4px}
+.card .topline .n{font-family:ui-monospace,monospace;color:var(--amber);font-weight:700}
+.card h3{font-size:.97rem;font-weight:700;letter-spacing:-.005em;line-height:1.28}
+.card .desc{color:var(--mut);font-size:12.3px;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hidden{display:none!important}
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(3,4,7,.86);backdrop-filter:blur(6px)}
+.modal[hidden]{display:none}
+.modal-box{width:min(1080px,100%);max-height:94vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.modal-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.modal-top .count{color:var(--mut);font-size:13px;font-family:ui-monospace,monospace}
+.modal-top .x{margin-left:auto;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;border-radius:10px;padding:6px 11px;cursor:pointer;font-size:14px}
+.modal-info{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-top:14px}
+.modal-info h3{margin:6px 0 8px;font-size:1.3rem}
+.modal-info p{color:#c3cddd;font-size:.92rem;margin:0 0 8px}
+.modal-nav{display:flex;justify-content:space-between;gap:10px;margin-top:11px}
+.modal-nav button{background:rgba(255,255,255,.05);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600}
+/* generic sections */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:22px}
+.panel h3{font-size:1.08rem;margin-bottom:8px}
+.panel p{color:#bcc7d8;font-size:.93rem;margin:0}
+.panel .k{font-family:ui-monospace,monospace;color:var(--amber);font-weight:700;font-size:12px;letter-spacing:.06em}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.stat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:1.55rem;letter-spacing:-.02em;color:#fff}
+.stat span{color:var(--mut);font-size:12.5px}
+.coll{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:24px}
+.coll .panel{padding:18px}
+.coll ul{margin:8px 0 0;padding:0;list-style:none;font-size:12.6px;color:#b8c3d5}
+.coll li{padding:3px 0;border-top:1px dashed rgba(255,255,255,.07)}
+.coll li:first-child{border-top:0}
+.coll li b{color:var(--mut);font-family:ui-monospace,monospace;font-weight:600;margin-right:5px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:22px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:16px;right:18px;font-size:2.3rem;font-weight:900;color:rgba(255,176,82,.22);font-family:ui-monospace,monospace}
+.step h3{font-size:1.02rem;margin-bottom:6px}
+.step p{color:#bcc7d8;font-size:.9rem;margin:0}
+.compat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.compat div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.2px;color:#c7d1e2}
+.compat b{display:block;color:#fff;font-size:14px;margin-bottom:3px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-top:10px}
+.faq summary{cursor:pointer;padding:15px 0;font-weight:700;font-size:.98rem}
+.faq details p{color:#bcc7d8;font-size:.92rem;padding:0 0 16px;margin:0}
+.buy{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.buy .panel.display{position:relative;border-color:rgba(255,176,82,.55);background:linear-gradient(180deg,rgba(255,176,82,.09),var(--panel) 55%)}
+.buy .price{font-size:2.2rem;font-weight:900;letter-spacing:-.03em;margin:8px 0 2px}
+.buy .price small{font-size:.85rem;color:var(--mut);font-weight:600}
+.buy .btn{width:100%;justify-content:center;margin-top:14px}
+.buy .note{color:var(--mut);font-size:12.5px;margin-top:10px}
+.buy .badge{position:absolute;top:16px;right:16px;font-size:11px;font-weight:800;background:var(--amber);color:#141008;padding:3px 9px;border-radius:99px}
+.buy .badge.soon{background:rgba(255,255,255,.1);color:#c7d1e2}
+.buy .badge.live{background:var(--ok);color:#06210f}
+.incl{columns:2;column-gap:26px;margin-top:20px;padding:0;list-style:none}
+.incl li{color:#c3cddd;font-size:.93rem;padding:4px 0;break-inside:avoid}
+.incl li:before{content:"✓";color:var(--ok);font-weight:800;margin-right:8px}
+footer{padding:34px 0 46px;color:var(--mut);font-size:13px}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
+footer .links a{color:#c7d1e2}
+@media (max-width:980px){
+ .hero-grid{grid-template-columns:1fr;gap:30px}
+ .studio-layout{grid-template-columns:1fr}
+ .cards3,.steps,.compat,.buy{grid-template-columns:1fr 1fr}
+ .coll{grid-template-columns:repeat(2,1fr)}
+ .stats{grid-template-columns:1fr 1fr}
+ .modal-info{grid-template-columns:1fr}
+ .nav{gap:14px}
+}
+@media (max-width:620px){
+ .cards3,.steps,.compat,.buy,.coll,.cards2{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .card h3{font-size:.86rem}
+ .card .desc{display:none}
+ .incl{columns:1}
+ .nav a:not(.navget){display:none}
+ section{padding:54px 0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#top" style="text-decoration:none"><i></i><span>MIREN STUDIO<small>CINEMA COLOR TOOLS</small></span></a>
+  <nav class="nav" aria-label="Page sections">
+   <a href="#studio">Studio</a>
+   <a href="#gallery">All 50 LUTs</a>
+   <a href="#inside">What's inside</a>
+   <a href="#guide">Install</a>
+   <a href="#faq">FAQ</a>
+   <a class="navget" href="#get">Get the pack</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow">Miren Studio · 3D LUT Pack v1.0</div>
+   <h1>CINEMATIC <span>LUT PACK</span></h1>
+   <p class="sub"><b>50 film-emulation, creator &amp; log-conversion 3D LUTs</b> — standard <b>.cube 33×33×33</b>, built from pure colour science. Drag the slider, pick any of the 50 looks, and see them on real reference scenes before you buy.</p>
+   <div class="chips">
+    <span class="chip">50 × .cube (33³)</span>
+    <span class="chip">S-Log3 · LogC3 · V-Log → Rec.709</span>
+    <span class="chip">Resolve · Premiere Pro · FCP · CapCut</span>
+    <span class="chip">PDF install guide</span>
+    <span class="chip">Royalty-free commercial license</span>
+    <span class="chip">Zero AI / zero third-party assets</span>
+   </div>
+   <div class="cta-row">
+    <a class="btn btn-primary" href="https://meriadol.gumroad.com/l/cinematic-lut-pack" target="_blank" rel="noopener">Get on Gumroad — $19 <small>ZIP · 20.7 MB</small></a>
+    <a class="btn btn-ghost" href="https://meriadol83.itch.io/miren-cinematic-lut-pack" target="_blank" rel="noopener">Get on itch.io — $14</a>
+    <a class="btn btn-cyan" href="#studio">Try the before/after studio ↓</a>
+   </div>
+   <div class="meta-line">Instant download · 50 before/after previews · 12-page PDF guide · License included · FilterGrade store application under review</div>
+  </div>
+  <div class="preview">
+   <img id="heroImg" src="assets/studio/night_before.jpg" alt="Neon night city before grading" width="1280" height="720">
+   <div class="tag" id="heroTag">BEFORE → AFTER · 08 Vision3 500T — Teal &amp; Orange</div>
+  </div>
+ </div>
+</section>
+
+<section id="studio">
+ <div class="wrap">
+  <div class="studio-head">
+   <div>
+    <div class="eyebrow">Interactive Before / After Studio</div>
+    <h2>See every look before you commit</h2>
+    <p class="lead">Pick a scene on the left, choose one of its looks, then drag the divider (or use ← → keys). The camera-log row shows the one-step S-Log3 / LogC3 / V-Log conversions on flat log footage.</p>
+   </div>
+  </div>
+  <div class="scene-chips" id="sceneChips" role="group" aria-label="Choose a scene"></div>
+  <div class="studio-layout">
+   <div>
+    <div class="viewer" id="studioViewer" style="--pos:50%">
+     <img class="layer before" id="studioBefore" alt="Before image" width="1280" height="720">
+     <img class="layer after" id="studioAfter" alt="After image" width="1280" height="720" loading="lazy">
+     <div class="bar"></div><div class="handle">‹›</div>
+     <span class="lbl b" id="studioLblBefore">BEFORE</span>
+     <span class="lbl a">AFTER</span>
+     <input type="range" id="studioRange" min="0" max="100" value="50" step="0.5" aria-label="Before/after reveal slider">
+    </div>
+    <div class="lut-pick" id="lutPick" role="group" aria-label="Choose a LUT for this scene"></div>
+    <div class="hint" id="studioHint">Drag the divider to compare · keyboard ← → works when the viewer is focused</div>
+   </div>
+   <aside class="info-card" aria-live="polite">
+    <div class="num" id="infoNum">08 / 50</div>
+    <h3 id="infoName">Vision3 500T — Teal &amp; Orange</h3>
+    <p id="infoDesc"></p>
+    <div class="bf"><b>Best for:</b> <span id="infoBest"></span></div>
+    <div class="tags" id="infoTags"></div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section id="gallery">
+ <div class="wrap">
+  <div class="eyebrow">The full lineup</div>
+  <h2>All 50 LUTs — split before/after previews</h2>
+  <p class="lead">Every card is a real render of that LUT applied to one of seven synthetic reference scenes (portrait, sunset lake, neon night city, studio product, golden-hour wedding, architecture, 24-patch colour chart). Click any card to open a draggable before/after comparison.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filter LUTs by collection"></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section id="inside">
+ <div class="wrap">
+  <div class="eyebrow">What's inside</div>
+  <h2>A complete, honest colour toolkit</h2>
+  <p class="lead">Not just a folder of looks: every LUT is individually validated and previewed, with a PDF guide and a text manifest so you know exactly what each one does.</p>
+  <div class="stats">
+   <div class="stat"><b>50 / 50</b><span>LUTs passed static validation (header, 35,937 rows each, finite, 0–1 range, unique SHA-256)</span></div>
+   <div class="stat"><b>1,796,850</b><span>validated RGB output rows across the 50 cubes</span></div>
+   <div class="stat"><b>0.029 – 0.038</b><span>mean error of neutral log conversions vs the original display scene</span></div>
+   <div class="stat"><b>0 %</b><span>third-party or generative-AI assets — 100 % procedural NumPy/SciPy colour science</span></div>
+  </div>
+  <div class="coll" id="collCards"></div>
+  <div class="cards3">
+   <div class="panel"><div class="k">PACKAGE</div><h3>50 × .cube 33×33×33</h3><p>Adobe Cube LUT, LUT_3D_SIZE 33, DOMAIN_MIN 0 0 0, DOMAIN_MAX 1 1 1, 35,937 rows, 6-decimal precision. Folder-sorted into 5 collections with numbered filenames.</p></div>
+   <div class="panel"><div class="k">PREVIEWS</div><h3>50 before/after JPEGs + overview</h3><p>One 1280×720 split before/after preview per LUT plus a 50-tile overview contact sheet — perfect for picking a look fast or sharing with a client.</p></div>
+   <div class="panel"><div class="k">DOCS &amp; LICENCE</div><h3>12-page PDF guide + README + CSV</h3><p>Install steps for DaVinci Resolve, Premiere Pro, Final Cut Pro, CapCut, Photoshop and OBS; log-conversion notes; full LUT list (CSV / JSON) and royalty-free commercial license.</p></div>
+   <div class="panel"><div class="k">FILM EMULATION</div><h3>Portra, Gold, Ektar, CineStill, Vision3, Velvia…</h3><p>15 recognisable film-stock signatures with soft highlight roll-off and lifted film blacks — Portra 400/800, Gold 200, Ektar 100, Pro 400H, Superia 400, CineStill 800T, Vision3 500T/250D/200T, Eterna 500T, Velvia 50, Kodachrome 64, Reala 100, Print Film 2383.</p></div>
+   <div class="panel"><div class="k">LOG CONVERSION</div><h3>S-Log3 · LogC3 · V-Log → Rec.709</h3><p>Published camera transfer functions and primary matrices: S-Log3 with S-Gamut3.Cine or S-Gamut3, ARRI LogC3 (EI 800) / AWG3, Panasonic V-Log / V-Gamut — neutral, film, high-contrast, soft-skin and punchy variants.</p></div>
+   <div class="panel"><div class="k">QUALITY</div><h3>Smooth, banding-free transforms</h3><p>OKLab perceptual tone curves and soft gamut compression keep every cube continuous (max neighbour step 0.28) with no hard clipping — designed to leave room for grain, glow and halation in your NLE.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="guide">
+ <div class="wrap">
+  <div class="eyebrow">Install &amp; workflow</div>
+  <h2>Working in under a minute</h2>
+  <div class="steps">
+   <div class="step"><h3>Balance first</h3><p>Set exposure and white balance on your clip, then apply a creative LUT at 100 % and trim its intensity to taste (50–80 % on already-graded footage).</p></div>
+   <div class="step"><h3>Log? Convert first</h3><p>For S-Log3, LogC3 or V-Log footage, pick a conversion LUT from collection 04 as your Input LUT / first node, then optionally stack a creative look on top at 30–70 %.</p></div>
+   <div class="step"><h3>Finish in your NLE</h3><p>Add grain, glow or vignette after the LUT — a 3D LUT is a pure colour transform, so those spatial effects stay under your control.</p></div>
+  </div>
+  <div class="compat">
+   <div><b>DaVinci Resolve</b>Color page → right-click LUTs panel → <i>Open LUT Folder</i> → copy the collection folders → <i>Update List</i>.</div>
+   <div><b>Adobe Premiere Pro</b>Lumetri Color → Basic Correction → <i>Input LUT → Browse…</i> (or copy to <code>Lumetri/LUTs/Creative</code>).</div>
+   <div><b>Final Cut Pro</b>Copy .cube files to <code>~/Movies/Motion Templates/Effects/Custom LUTs</code> → Effects → Color → <i>Custom LUT</i>.</div>
+   <div><b>CapCut Desktop</b>Filters / Adjust → <i>LUT → Import</i> → choose a .cube file. Works on 33-point .cube LUTs.</div>
+   <div><b>Photoshop · Camera Raw</b>Image → Adjustments → <i>Color Lookup</i> → 3DLUT File (.cube).</div>
+   <div><b>OBS · on-set monitors</b>OBS: Filters → <i>Apply LUT</i>. Atomos / SmallHD: load the 33³ .cube in the monitor’s LUT manager.</div>
+  </div>
+ </div>
+</section>
+
+<section id="get">
+ <div class="wrap">
+  <div class="eyebrow">Get the pack</div>
+  <h2>One pack, three storefronts</h2>
+  <p class="lead">The same 50-LUT ZIP everywhere. Gumroad includes the full 20.7 MB bundle; itch.io is the lowest price for grabbing it alongside your other creative assets.</p>
+  <div class="buy">
+   <div class="panel display">
+    <span class="badge live">Recommended</span>
+    <div class="k">GUMROAD</div>
+    <div class="price">$19 <small>USD · one-time</small></div>
+    <p>50 % of every sale goes to Miren Studio. Instant download of <code>MirenStudio_Cinematic_LUT_Pack_v1.0.zip</code> (20.7 MB).</p>
+    <a class="btn btn-primary" href="https://meriadol.gumroad.com/l/cinematic-lut-pack" target="_blank" rel="noopener">Buy on Gumroad — $19</a>
+    <div class="note">Card, PayPal &amp; regional payment options · VAT handled at checkout</div>
+   </div>
+   <div class="panel">
+    <div class="k">ITCH.IO</div>
+    <div class="price">$14 <small>USD · pay what you want</small></div>
+    <p>Same ZIP, same licence — the best price if you already use itch.io for your creative tools and game assets.</p>
+    <a class="btn btn-ghost" href="https://meriadol83.itch.io/miren-cinematic-lut-pack" target="_blank" rel="noopener">Buy on itch.io — $14</a>
+    <div class="note">Instant download · itch.io supports optional extra support</div>
+   </div>
+   <div class="panel">
+    <span class="badge soon">Under review</span>
+    <div class="k">FILTERGRADE</div>
+    <div class="price">$19 <small>planned · marketplace listing</small></div>
+    <p>FilterGrade seller application submitted 2026-12-21. Once approved, the pack will list on FilterGrade’s video-LUT marketplace (25万+ members).</p>
+    <a class="btn btn-ghost" href="https://filtergrade.com/sell/video-luts/" target="_blank" rel="noopener">About FilterGrade video LUTs</a>
+    <div class="note">Review usually takes 5–10 business days.</div>
+   </div>
+  </div>
+  <ul class="incl">
+   <li>50 × standard <code>.cube</code> 33×33×33 LUTs in 5 sorted folders</li>
+   <li>15 cinematic film emulations · 10 commercial &amp; vlog looks</li>
+   <li>10 documentary &amp; monochrome looks (incl. Noir, Tri-X, Selenium, Sepia)</li>
+   <li>10 log → Rec.709 conversions (S-Log3, LogC3, V-Log)</li>
+   <li>5 wedding · architecture · product grades</li>
+   <li>50 before/after preview JPEGs (1280×720) + 50-tile overview sheet</li>
+   <li>12-page PDF install guide + README.md</li>
+   <li>LUT_LIST.csv + lut_manifest.json (SHA-256 per LUT)</li>
+   <li>Royalty-free commercial licence — client work, YouTube, broadcast, weddings</li>
+   <li>100 % procedural colour science · no third-party or AI assets</li>
+  </ul>
+ </div>
+</section>
+
+<section id="faq" class="faq">
+ <div class="wrap">
+  <div class="eyebrow">FAQ</div>
+  <h2>Questions, answered straight</h2>
+  <details><summary>Are these scans of real film stocks or camera profiles?</summary><p>No — every LUT is a procedural mathematical emulation built from published colour-science transfer functions and an OKLab perceptual grade model, tuned to the colour signature of each film stock or commercial style. That also means there are zero third-party photographs, film scans or AI-generated assets inside the pack.</p></details>
+  <details><summary>Which apps are supported?</summary><p>Any app that loads standard Adobe .cube 3D LUTs: DaVinci Resolve, Premiere Pro, After Effects, Final Cut Pro 10.6+, CapCut Desktop, Photoshop, OBS, Atomos and SmallHD monitors, and many LUT-capable phones. Format: LUT_3D_SIZE 33, full 0–1 domain.</p></details>
+  <details><summary>Do the log LUTs work with my camera?</summary><p>Collection 04 includes S-Log3 (for Sony cameras set to S-Gamut3.Cine/S-Log3 or S-Gamut3/S-Log3), ARRI LogC3 EI 800 (ALEXA, AMIRA, ALEXA Mini — not ALEXA 35 LogC4) and Panasonic V-Log / V-Log L (Lumix GH5/GH6/S5/S1, Varicam). Make sure your NLE interprets the footage as full-range log, then apply the matching LUT as an Input LUT / first node.</p></details>
+  <details><summary>Can I use them in paid client work?</summary><p>Yes. The licence is royalty-free for unlimited personal and commercial projects — client videos, weddings, ads, YouTube, broadcast and social. You just can’t resell or redistribute the .cube files themselves or bundle them into another LUT product.</p></details>
+  <details><summary>How were the LUTs validated?</summary><p>Every cube passed static checks (33³ header, 35,937 rows, all values finite and within 0.0–1.0, unique SHA-256) and was applied to synthetic reference scenes to measure clipping, colour shift and smoothness. The neutral log conversions rebuild the original display scene with a mean absolute error of 0.029–0.038 (out of 1.0). The full validation data is written into lut_manifest.json inside the ZIP.</p></details>
+  <details><summary>Do the LUTs add grain, glow or halation?</summary><p>No. A 3D LUT is a pure colour transform — grain, bloom, halation and vignette are spatial effects you add in your NLE after the LUT. The looks are deliberately built with soft highlight roll-off so they leave headroom for those finishing touches.</p></details>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><b style="color:#fff">Miren Studio</b> · Cinema color tools · <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a> · © 2026 Miren Studio</div>
+  <div class="links">
+   <a href="/">Miren Studio home</a>
+   <a href="/threejs-shader-pack/">Three.js &amp; R3F Shaders Pack</a>
+   <a href="/clean-lottie-ui-pack/">Clean Lottie UI Pack</a>
+   <a href="/clean-ui-sfx-pack/">Clean UI SFX Pack</a>
+   <a href="/homelab-rack-kit/">10-Inch HomeLab Rack Kit</a>
+   <a href="https://meriadol.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a>
+   <a href="https://meriadol83.itch.io/" target="_blank" rel="noopener">itch.io studio</a>
+  </div>
+ </div>
+</footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalName">
+ <div class="modal-box">
+  <div class="modal-top">
+   <span class="count" id="modalCount">08 / 50</span>
+   <button class="x" id="modalClose" aria-label="Close">✕ Close</button>
+  </div>
+  <div class="viewer" id="modalViewer" style="--pos:50%">
+   <img class="layer before" id="modalBefore" alt="" width="1280" height="720">
+   <img class="layer after" id="modalAfter" alt="" width="1280" height="720">
+   <div class="bar"></div><div class="handle">‹›</div>
+   <span class="lbl b" id="modalLblB">BEFORE</span><span class="lbl a">AFTER</span>
+   <input type="range" id="modalRange" min="0" max="100" value="50" step="0.5" aria-label="Before/after reveal slider">
+  </div>
+  <div class="modal-info">
+   <div>
+    <h3 id="modalName"></h3>
+    <p id="modalDesc"></p>
+    <div class="tags" id="modalTags"></div>
+   </div>
+   <div>
+    <div class="bf" style="font-size:.88rem;color:var(--mut)"><b style="color:#dfe6f2">Best for:</b> <span id="modalBest"></span></div>
+    <div class="modal-nav">
+     <button id="modalPrev">← Prev</button>
+     <button id="modalNext">Next →</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<script>
+const LUTS = [{"n": 1, "file": "01_Portra_400_Warm_Skin.cube", "name": "Portra 400 — Warm Skin", "cat": "01_Cinematic_Film", "cat_short": "Film Emulation", "desc": "Soft, creamy colour negative look with warm golden skin tones, gentle contrast and delicately lifted shadows.", "best_for": "Portraits, couples, interviews, golden-hour people shots", "tags": ["film", "portrait", "warm", "pastel", "skin"], "log": null, "before": "assets/luts/01_before.jpg", "after": "assets/luts/01_after.jpg", "thumb": "assets/thumbs/01.jpg"}, {"n": 2, "file": "02_Portra_800_Golden_Hour.cube", "name": "Portra 800 — Golden Hour", "cat": "01_Cinematic_Film", "cat_short": "Film Emulation", "desc": "Richer, warmer take on colour negative film: glowing amber highlights, creamy midtones and slightly deeper contrast for late-afternoon light.", "best_for": "Golden hour, travel portraits, lifestyle", "tags": ["film", "warm", "golden hour", "portrait"], "log": null, "before": "assets/luts/02_before.jpg", "after": "assets/luts/02_after.jpg", "thumb": "assets/thumbs/02.jpg"}, {"n": 3, "file": "03_Gold_200_Nostalgia.cube", "name": "Gold 200 — Nostalgia", "cat": "01_Cinematic_Film", "cat_short": "Film Emulation", "desc": "Sun-washed consumer film colour with a yellow-green cast in the highlights, cyan-leaning shadows and a dreamy, faded black point.", "best_for": "Summer memories, street snapshots, vintage vlogs", "tags": ["film", "nostalgia", "warm", "vintage"], "log": null, "before": "assets/luts/03_before.jpg", "after": "assets/luts/03_after.jpg", "thumb": "assets/thumbs/03.jpg"}, {"n": 4, "file": "04_Ektar_100_Vivid_Landscape.cube", "name": "Ektar 100 — Vivid Landscape", "cat": "01_Cinematic_Film", "cat_short": "Film Emulation", "desc": "The crispest, most saturated colour negative: deep blues, vivid greens and bold reds with fine contrast and clean highlights.", "best_for": "Landscapes, travel, nature, architecture exteriors", "tags": ["film", "vivid", "landscape", "saturated"], "log": null, "before": "assets/luts/04_before.jpg", "after": "assets/luts/04_after.jpg", "thumb": "assets/thumbs/04.jpg"}, {"n": 5, "file": "05_Pro_400H_Airy_Pastel.cube", "name": "Pro 400H — Airy Pastel", "cat": "01_Cinematic_Film", "cat_short": "Film Emulation", "desc": "Airy, cool pastel film render with minty greens, milky shadows and a bright, breathable highlight roll-off.", "best_for": "Bright portraits, weddings, fashion, overcast days", "tags": ["film", "pastel", "airy", "cool", "portrait"], "log": null, "before": "assets/luts/05_before.jpg", "after": "assets/luts/05_after.jpg", "thumb": "assets/thumbs/05.jpg"}, {"n": 6, "file": "06_Superia_400_Tokyo_Streets.cube", "name": "Superia 400 — Tokyo Streets", "cat": "01_Cinematic_Film", "cat_short": "Film Emulation", "desc": "Punchy Japanese consumer film look with green-tinted shadows, lively blues and energetic contrast for neon-lit streets.", "best_for": "Night streets, city walks, vlogs, urban photography", "tags": ["film", "city", "street", "night", "green"], "log": null, "before": "assets/luts/06_before.jpg", "after": "assets/luts/06_after.jpg", "thumb": "assets/thumbs/06.jpg"}, {"n": 7, "file": "07_CineStill_800T_Neon_Night.cube", "name": "CineStill 800T — Neon Night", "cat": "01_Cinematic_Film", "cat_short": "Film Emulation", "desc": "Tungsten-balanced cinema film for night neon: teal-cyan shadows, saturated reds and magenta signs, and a warm halation-style glow on highlights.", "best_for": "Neon night scenes, concerts, city night portraits, automotive", "tags": ["film", "night", "neon", "teal", "cinematic"], "log": null, "before": "assets/luts/07_before.jpg", "after": "assets/luts/07_after.jpg", "thumb": "assets/thumbs/07.jpg"}, {"n": 8, "file": "08_Vision3_500T_Teal_Orange.cube", "name": "Vision3 500T — Teal & Orange", "cat": "01_Cinematic_Film", "cat_short": "Film Emulation", "desc": "The modern blockbuster night grade: deep teal shadows, warm orange skin and practical lights, with a slightly crushed black point and glossy contrast.", "best_for": "Narrative night scenes, action, trailers, music videos", "tags": ["film", "cinematic", "teal orange", "night", "blockbuster"], "log": null, "before": "assets/luts/08_before.jpg", "after": "assets/luts/08_after.jpg", "thumb": "assets/thumbs/08.jpg"}, {"n": 9, "file": "09_Vision3_250D_Daylight_Cinema.cube", "name": "Vision3 250D — Daylight Cinema", "cat": "01_Cinematic_Film", "cat_short": "Film Emulation", "desc": "Balanced daylight motion-picture negative: natural skin, restrained greens and gently glowing highlights for an understated filmic finish.", "best_for": "Daylight narrative, interviews, corporate film, documentary", "tags": ["film", "daylight", "cinematic", "natural"], "log": null, "before": "assets/luts/09_before.jpg", "after": "assets/luts/09_after.jpg", "thumb": "assets/thumbs/09.jpg"}, {"n": 10, "file": "10_Vision3_200T_Warm_Film.cube", "name": "Vision3 200T — Warm Film", "cat": "01_Cinematic_Film", "cat_short": "Film Emulation", "desc": "Warm tungsten-daylight hybrid film emulation with amber skin tones, honey highlights and softened blues.", "best_for": "Romantic scenes, interiors, sunset portraits", "tags": ["film", "warm", "cinematic", "interior"], "log": null, "before": "assets/luts/10_before.jpg", "after": "assets/luts/10_after.jpg", "thumb": "assets/thumbs/10.jpg"}, {"n": 11, "file": "11_Eterna_500T_Muted_Cinema.cube", "name": "Eterna 500T — Muted Cinema", "cat": "01_Cinematic_Film", "cat_short": "Film Emulation", "desc": "Low-saturation, cool-green cinema stock with milky shadows and a quiet, restrained palette — the classic art-house look.", "best_for": "Drama, documentary, moody interiors, Asian cinema style", "tags": ["film", "muted", "desaturated", "cinematic", "drama"], "log": null, "before": "assets/luts/11_before.jpg", "after": "assets/luts/11_after.jpg", "thumb": "assets/thumbs/11.jpg"}, {"n": 12, "file": "12_Velvia_50_Vivid_Nature.cube", "name": "Velvia 50 — Vivid Nature", "cat": "01_Cinematic_Film", "cat_short": "Film Emulation", "desc": "Slide-film intensity: hyper-saturated greens and blues, bold contrast and dense blacks for maximum colour impact.", "best_for": "Nature, mountains, flowers, travel landscapes", "tags": ["film", "vivid", "landscape", "saturated", "slide"], "log": null, "before": "assets/luts/12_before.jpg", "after": "assets/luts/12_after.jpg", "thumb": "assets/thumbs/12.jpg"}, {"n": 13, "file": "13_Kodachrome_64_Classic_Slide.cube", "name": "Kodachrome 64 — Classic Slide", "cat": "01_Cinematic_Film", "cat_short": "Film Emulation", "desc": "Classic slide-film palette with rich reds, deep blues, warm skin and fine-grained contrast that feels unmistakably mid-century.", "best_for": "Portraits, architecture, Americana, retro editorial", "tags": ["film", "slide", "classic", "vivid", "retro"], "log": null, "before": "assets/luts/13_before.jpg", "after": "assets/luts/13_after.jpg", "thumb": "assets/thumbs/13.jpg"}, {"n": 14, "file": "14_Reala_100_Balanced_Portrait.cube", "name": "Reala 100 — Balanced Portrait", "cat": "01_Cinematic_Film", "cat_short": "Film Emulation", "desc": "True-to-life colour negative rendition: faithful skin tones, restrained cyan-greens and gentle, even contrast across the frame.", "best_for": "Portraits, editorial, family, product-free people shots", "tags": ["film", "balanced", "portrait", "natural"], "log": null, "before": "assets/luts/14_before.jpg", "after": "assets/luts/14_after.jpg", "thumb": "assets/thumbs/14.jpg"}, {"n": 15, "file": "15_Print_Film_2383_Blockbuster.cube", "name": "Print Film 2383 — Blockbuster", "cat": "01_Cinematic_Film", "cat_short": "Film Emulation", "desc": "Theatrical print-film contrast: deep glossy blacks, creamy highlight roll-off and a confident teal-and-amber colour separation.", "best_for": "Trailers, action, commercials, cinematic montage", "tags": ["film", "cinematic", "contrast", "blockbuster", "print"], "log": null, "before": "assets/luts/15_before.jpg", "after": "assets/luts/15_after.jpg", "thumb": "assets/thumbs/15.jpg"}, {"n": 16, "file": "16_Vlog_Bright_Airy.cube", "name": "Vlog Bright & Airy", "cat": "02_Commercial_Vlog", "cat_short": "Commercial & Vlog", "desc": "Clean, bright and instantly shareable: lifted midtones, open shadows and a fresh warm-cool balance that flatters skin and skies.", "best_for": "YouTube vlogs, lifestyle, talking head, daytime content", "tags": ["vlog", "bright", "airy", "clean", "youtube"], "log": null, "before": "assets/luts/16_before.jpg", "after": "assets/luts/16_after.jpg", "thumb": "assets/thumbs/16.jpg"}, {"n": 17, "file": "17_Vlog_Clean_Skin.cube", "name": "Vlog Clean Skin", "cat": "02_Commercial_Vlog", "cat_short": "Commercial & Vlog", "desc": "Neutral, skin-first grade that keeps complexions even and natural while calming busy greens and blues in the background.", "best_for": "Talking head, beauty vlogs, tutorials, webcam", "tags": ["vlog", "skin", "clean", "natural", "creator"], "log": null, "before": "assets/luts/17_before.jpg", "after": "assets/luts/17_after.jpg", "thumb": "assets/thumbs/17.jpg"}, {"n": 18, "file": "18_Commercial_Punch.cube", "name": "Commercial Punch", "cat": "02_Commercial_Vlog", "cat_short": "Commercial & Vlog", "desc": "Crisp high-impact commercial grade with vivid but controlled colour, clean whites and a firm contrast curve built for advertising.", "best_for": "Ads, product promos, social reels, brand films", "tags": ["commercial", "punch", "contrast", "vivid", "advertising"], "log": null, "before": "assets/luts/18_before.jpg", "after": "assets/luts/18_after.jpg", "thumb": "assets/thumbs/18.jpg"}, {"n": 19, "file": "19_Beauty_Soft_Glow.cube", "name": "Beauty Soft Glow", "cat": "02_Commercial_Vlog", "cat_short": "Commercial & Vlog", "desc": "Luminous skin-focused look with soft contrast, peachy highlights and a subtle pink-warm bloom that mimics flattering fill light.", "best_for": "Beauty, skincare, makeup, bridal portraits", "tags": ["beauty", "glow", "soft", "portrait", "skincare"], "log": null, "before": "assets/luts/19_before.jpg", "after": "assets/luts/19_after.jpg", "thumb": "assets/thumbs/19.jpg"}, {"n": 20, "file": "20_Food_Pop.cube", "name": "Food Pop", "cat": "02_Commercial_Vlog", "cat_short": "Commercial & Vlog", "desc": "Appetite-driven grade that pushes warm reds, oranges and yellows while keeping greens fresh — food looks cooked, glossy and delicious.", "best_for": "Food videos, restaurant promos, recipe reels", "tags": ["food", "commercial", "warm", "pop", "restaurant"], "log": null, "before": "assets/luts/20_before.jpg", "after": "assets/luts/20_after.jpg", "thumb": "assets/thumbs/20.jpg"}, {"n": 21, "file": "21_Travel_Vivid.cube", "name": "Travel Vivid", "cat": "02_Commercial_Vlog", "cat_short": "Commercial & Vlog", "desc": "Postcard-ready travel grade: saturated skies and turquoise water, lively greens, warm sunlight and crisp, inviting contrast.", "best_for": "Travel vlogs, drone footage, holiday reels", "tags": ["travel", "vivid", "vlog", "landscape", "sky"], "log": null, "before": "assets/luts/21_before.jpg", "after": "assets/luts/21_after.jpg", "thumb": "assets/thumbs/21.jpg"}, {"n": 22, "file": "22_Urban_Gritty_Street.cube", "name": "Urban Gritty Street", "cat": "02_Commercial_Vlog", "cat_short": "Commercial & Vlog", "desc": "Hard-edged city grade with strong contrast, desaturated yellows, steely blue shadows and a raw documentary attitude.", "best_for": "Street photography, skate, hip-hop videos, urban b-roll", "tags": ["urban", "street", "gritty", "contrast", "cool"], "log": null, "before": "assets/luts/22_before.jpg", "after": "assets/luts/22_after.jpg", "thumb": "assets/thumbs/22.jpg"}, {"n": 23, "file": "23_Ocean_Fresh.cube", "name": "Ocean Fresh", "cat": "02_Commercial_Vlog", "cat_short": "Commercial & Vlog", "desc": "Cool, clean coastal palette built around aqua and deep blue with crisp whites and a gentle green shift in foliage.", "best_for": "Beach, pool, coastal travel, summer content", "tags": ["ocean", "cool", "travel", "summer", "cyan"], "log": null, "before": "assets/luts/23_before.jpg", "after": "assets/luts/23_after.jpg", "thumb": "assets/thumbs/23.jpg"}, {"n": 24, "file": "24_Golden_Creator.cube", "name": "Golden Creator", "cat": "02_Commercial_Vlog", "cat_short": "Commercial & Vlog", "desc": "Sun-drenched creator look with honeyed middays, peach skin and warm glowing highlights that sell the feeling of endless summer.", "best_for": "Lifestyle vlogs, sunset content, influencer reels", "tags": ["golden", "creator", "warm", "lifestyle", "sunset"], "log": null, "before": "assets/luts/24_before.jpg", "after": "assets/luts/24_after.jpg", "thumb": "assets/thumbs/24.jpg"}, {"n": 25, "file": "25_Minimal_Matte.cube", "name": "Minimal Matte", "cat": "02_Commercial_Vlog", "cat_short": "Commercial & Vlog", "desc": "Faded matte editorial look with lifted blacks, low saturation and compressed whites — quiet, minimal and modern.", "best_for": "Minimal branding, lookbooks, moody feeds, backgrounds", "tags": ["matte", "minimal", "faded", "editorial", "commercial"], "log": null, "before": "assets/luts/25_before.jpg", "after": "assets/luts/25_after.jpg", "thumb": "assets/thumbs/25.jpg"}, {"n": 26, "file": "26_Doc_Daylight_Natural.cube", "name": "Doc Daylight — Natural", "cat": "03_Documentary_Monochrome", "cat_short": "Doc & Mono", "desc": "Honest, unobtrusive daylight grade that keeps skin believable, greens understated and highlights safe for long-form viewing.", "best_for": "Documentary, interviews, news, educational", "tags": ["documentary", "natural", "neutral", "interview"], "log": null, "before": "assets/luts/26_before.jpg", "after": "assets/luts/26_after.jpg", "thumb": "assets/thumbs/26.jpg"}, {"n": 27, "file": "27_Doc_Overcast_Neutral.cube", "name": "Doc Overcast — Neutral", "cat": "03_Documentary_Monochrome", "cat_short": "Doc & Mono", "desc": "Cool, soft overcast-day correction with gently lifted shadows and lowered saturation to keep flat grey light calm and readable.", "best_for": "Overcast interviews, corporate film, case studies", "tags": ["documentary", "overcast", "neutral", "soft"], "log": null, "before": "assets/luts/27_before.jpg", "after": "assets/luts/27_after.jpg", "thumb": "assets/thumbs/27.jpg"}, {"n": 28, "file": "28_Interview_Warm_Skin.cube", "name": "Interview Warm Skin", "cat": "03_Documentary_Monochrome", "cat_short": "Doc & Mono", "desc": "Flattering sit-down interview grade: warm healthy skin, calm green backgrounds and a soft, confident contrast curve.", "best_for": "Interviews, podcasts on video, testimonials", "tags": ["interview", "documentary", "warm", "skin", "talk"], "log": null, "before": "assets/luts/28_before.jpg", "after": "assets/luts/28_after.jpg", "thumb": "assets/thumbs/28.jpg"}, {"n": 29, "file": "29_Handheld_Grit.cube", "name": "Handheld Grit", "cat": "03_Documentary_Monochrome", "cat_short": "Doc & Mono", "desc": "Raw reportage look with strong contrast, muted colour and slightly cool shadows for an on-the-ground, handheld energy.", "best_for": "Reportage, run-and-gun, verite documentary", "tags": ["documentary", "gritty", "reportage", "contrast"], "log": null, "before": "assets/luts/29_before.jpg", "after": "assets/luts/29_after.jpg", "thumb": "assets/thumbs/29.jpg"}, {"n": 30, "file": "30_Noir_High_Contrast.cube", "name": "Noir — High Contrast", "cat": "03_Documentary_Monochrome", "cat_short": "Doc & Mono", "desc": "Hard black-and-white noir grade with dramatic contrast, crushed blacks and bright sculpted highlights.", "best_for": "Noir sequences, music videos, dramatic stills", "tags": ["monochrome", "noir", "high contrast", "black and white"], "log": null, "before": "assets/luts/30_before.jpg", "after": "assets/luts/30_after.jpg", "thumb": "assets/thumbs/30.jpg"}, {"n": 31, "file": "31_Silver_Gelatin.cube", "name": "Silver Gelatin", "cat": "03_Documentary_Monochrome", "cat_short": "Doc & Mono", "desc": "Classic darkroom silver print: smooth tonal gradation, rich midtones and gentle contrast with a natural paper-like highlight.", "best_for": "Fine-art portrait, editorial black and white, stills", "tags": ["monochrome", "silver gelatin", "classic", "portrait"], "log": null, "before": "assets/luts/31_before.jpg", "after": "assets/luts/31_after.jpg", "thumb": "assets/thumbs/31.jpg"}, {"n": 32, "file": "32_TriX_400_Grit.cube", "name": "Tri-X 400 — Grit", "cat": "03_Documentary_Monochrome", "cat_short": "Doc & Mono", "desc": "Gritty high-contrast reportage black and white with deep shadows, punchy midtones and a visceral street-photography bite.", "best_for": "Street, documentary, gritty portraits, zine editorial", "tags": ["monochrome", "tri-x", "gritty", "street"], "log": null, "before": "assets/luts/32_before.jpg", "after": "assets/luts/32_after.jpg", "thumb": "assets/thumbs/32.jpg"}, {"n": 33, "file": "33_HP5_Plus_Soft.cube", "name": "HP5 Plus — Soft", "cat": "03_Documentary_Monochrome", "cat_short": "Doc & Mono", "desc": "Softer black-and-white film response with lifted shadows and forgiving highlights — ideal for high-dynamic-range days.", "best_for": "Documentary, overcast days, candid portraits", "tags": ["monochrome", "hp5", "soft", "documentary"], "log": null, "before": "assets/luts/33_before.jpg", "after": "assets/luts/33_after.jpg", "thumb": "assets/thumbs/33.jpg"}, {"n": 34, "file": "34_Selenium_Split_Tone.cube", "name": "Selenium — Split Tone", "cat": "03_Documentary_Monochrome", "cat_short": "Doc & Mono", "desc": "Selenium-toned black and white: cool blue-violet shadows against warm creamy highlights for a gallery-print depth.", "best_for": "Fine-art prints, editorial portraits, wedding albums", "tags": ["monochrome", "selenium", "split tone", "fine art"], "log": null, "before": "assets/luts/34_before.jpg", "after": "assets/luts/34_after.jpg", "thumb": "assets/thumbs/34.jpg"}, {"n": 35, "file": "35_Sepia_Archive.cube", "name": "Sepia — Archive", "cat": "03_Documentary_Monochrome", "cat_short": "Doc & Mono", "desc": "Warm archival sepia duotone with faded blacks and paper-white highlights for a timeless historical feel.", "best_for": "Archival, heritage, historical documentary, prints", "tags": ["monochrome", "sepia", "archive", "warm", "vintage"], "log": null, "before": "assets/luts/35_before.jpg", "after": "assets/luts/35_after.jpg", "thumb": "assets/thumbs/35.jpg"}, {"n": 36, "file": "36_SLog3_SGamut3Cine_to_Rec709_Standard.cube", "name": "S-Log3 / S-Gamut3.Cine → Rec.709 Standard", "cat": "04_Log_Conversion", "cat_short": "Log → Rec.709", "desc": "Clean, neutral technical conversion from Sony S-Log3 / S-Gamut3.Cine to Rec.709 with accurate greys and natural colour.", "best_for": "Sony A7S III, FX3, FX6, A7 IV, ZV-E1, Venice (S-Log3)", "tags": ["slog3", "sony", "log conversion", "rec709", "neutral"], "log": "slog3", "before": "assets/luts/36_before.jpg", "after": "assets/luts/36_after.jpg", "thumb": "assets/thumbs/36.jpg"}, {"n": 37, "file": "37_SLog3_SGamut3Cine_to_Rec709_Cinematic_Film.cube", "name": "S-Log3 / S-Gamut3.Cine → Rec.709 Cinematic Film", "cat": "04_Log_Conversion", "cat_short": "Log → Rec.709", "desc": "One-step S-Log3 conversion with a filmic print look: warm highlights, teal-leaning shadows and gently rolled contrast.", "best_for": "Sony log footage for narrative, music videos, weddings", "tags": ["slog3", "sony", "log conversion", "cinematic", "film"], "log": "slog3", "before": "assets/luts/37_before.jpg", "after": "assets/luts/37_after.jpg", "thumb": "assets/thumbs/37.jpg"}, {"n": 38, "file": "38_SLog3_SGamut3Cine_to_Rec709_High_Contrast.cube", "name": "S-Log3 / S-Gamut3.Cine → Rec.709 High Contrast", "cat": "04_Log_Conversion", "cat_short": "Log → Rec.709", "desc": "Punchy S-Log3 conversion with deeper blacks, a firmer shoulder roll-off and livelier colour for bright outdoor footage.", "best_for": "Sony log footage for sports, action, bright daylight", "tags": ["slog3", "sony", "log conversion", "high contrast", "vivid"], "log": "slog3", "before": "assets/luts/38_before.jpg", "after": "assets/luts/38_after.jpg", "thumb": "assets/thumbs/38.jpg"}, {"n": 39, "file": "39_SLog3_SGamut3Cine_to_Rec709_Soft_Skin.cube", "name": "S-Log3 / S-Gamut3.Cine → Rec.709 Soft Skin", "cat": "04_Log_Conversion", "cat_short": "Log → Rec.709", "desc": "Gentle S-Log3 conversion tuned for faces: soft contrast, creamy skin and calm greens, with highlight headroom kept intact.", "best_for": "Sony log footage for interviews, weddings, beauty", "tags": ["slog3", "sony", "log conversion", "skin", "soft", "wedding"], "log": "slog3", "before": "assets/luts/39_before.jpg", "after": "assets/luts/39_after.jpg", "thumb": "assets/thumbs/39.jpg"}, {"n": 40, "file": "40_SLog3_SGamut3_to_Rec709_Neutral.cube", "name": "S-Log3 / S-Gamut3 → Rec.709 Neutral", "cat": "04_Log_Conversion", "cat_short": "Log → Rec.709", "desc": "Technical conversion for the wider S-Gamut3 colour space (S-Gamut3/S-Log3 mode) to Rec.709 with accurate, neutral colour.", "best_for": "Sony cameras set to S-Gamut3/S-Log3 (not .Cine)", "tags": ["slog3", "s-gamut3", "sony", "log conversion", "neutral"], "log": "slog3_full", "before": "assets/luts/40_before.jpg", "after": "assets/luts/40_after.jpg", "thumb": "assets/thumbs/40.jpg"}, {"n": 41, "file": "41_SLog3_SGamut3_to_Rec709_Warm_Documentary.cube", "name": "S-Log3 / S-Gamut3 → Rec.709 Warm Documentary", "cat": "04_Log_Conversion", "cat_short": "Log → Rec.709", "desc": "Warm, natural S-Gamut3 conversion with restrained contrast and flattering skin — made for long-form documentary and interviews.", "best_for": "Sony S-Gamut3/S-Log3 documentary and interview footage", "tags": ["slog3", "s-gamut3", "sony", "log conversion", "documentary", "warm"], "log": "slog3_full", "before": "assets/luts/41_before.jpg", "after": "assets/luts/41_after.jpg", "thumb": "assets/thumbs/41.jpg"}, {"n": 42, "file": "42_LogC3_AWG3_to_Rec709_Neutral.cube", "name": "ARRI LogC3 / AWG3 → Rec.709 Neutral", "cat": "04_Log_Conversion", "cat_short": "Log → Rec.709", "desc": "Technical ARRI LogC3 (EI 800) conversion from ARRI Wide Gamut 3 to Rec.709 with faithful greys and clean, accurate colour.", "best_for": "ARRI ALEXA, AMIRA, ALEXA Mini (LogC3)", "tags": ["logc3", "arri", "alexa", "log conversion", "neutral"], "log": "logc3", "before": "assets/luts/42_before.jpg", "after": "assets/luts/42_after.jpg", "thumb": "assets/thumbs/42.jpg"}, {"n": 43, "file": "43_LogC3_AWG3_to_Rec709_Film_Warm.cube", "name": "ARRI LogC3 / AWG3 → Rec.709 Film Warm", "cat": "04_Log_Conversion", "cat_short": "Log → Rec.709", "desc": "ARRI LogC3 conversion with a warm film finish: creamy skin, glowing highlights and softly teal shadows.", "best_for": "ARRI LogC3 narrative, commercials, weddings", "tags": ["logc3", "arri", "alexa", "log conversion", "warm", "film"], "log": "logc3", "before": "assets/luts/43_before.jpg", "after": "assets/luts/43_after.jpg", "thumb": "assets/thumbs/43.jpg"}, {"n": 44, "file": "44_VLog_VGamut_to_Rec709_Neutral.cube", "name": "V-Log / V-Gamut → Rec.709 Neutral", "cat": "04_Log_Conversion", "cat_short": "Log → Rec.709", "desc": "Technical Panasonic V-Log / V-Gamut to Rec.709 conversion with accurate neutral colour and a smooth highlight shoulder.", "best_for": "Panasonic Lumix GH5/GH6/S5/S1, Varicam (V-Log / V-Log L)", "tags": ["vlog", "panasonic", "lumix", "log conversion", "neutral"], "log": "vlog", "before": "assets/luts/44_before.jpg", "after": "assets/luts/44_after.jpg", "thumb": "assets/thumbs/44.jpg"}, {"n": 45, "file": "45_VLog_VGamut_to_Rec709_Punchy_Cinema.cube", "name": "V-Log / V-Gamut → Rec.709 Punchy Cinema", "cat": "04_Log_Conversion", "cat_short": "Log → Rec.709", "desc": "Panasonic V-Log conversion with a bold teal-and-orange cinematic grade — deep contrast and rich colour straight out of camera.", "best_for": "Lumix V-Log travel, narrative, music videos", "tags": ["vlog", "panasonic", "lumix", "log conversion", "cinematic", "teal orange"], "log": "vlog", "before": "assets/luts/45_before.jpg", "after": "assets/luts/45_after.jpg", "thumb": "assets/thumbs/45.jpg"}, {"n": 46, "file": "46_Wedding_Soft_Pastel.cube", "name": "Wedding Soft Pastel", "cat": "05_Wedding_Architecture_Product", "cat_short": "Wedding · Arch · Product", "desc": "Romantic pastel grade with airy skin tones, champagne highlights and soft mint-peach harmony for bright, timeless wedding imagery.", "best_for": "Weddings, engagements, bridal portraits, stationery", "tags": ["wedding", "pastel", "soft", "romantic", "bright"], "log": null, "before": "assets/luts/46_before.jpg", "after": "assets/luts/46_after.jpg", "thumb": "assets/thumbs/46.jpg"}, {"n": 47, "file": "47_Wedding_Golden_Hour.cube", "name": "Wedding Golden Hour", "cat": "05_Wedding_Architecture_Product", "cat_short": "Wedding · Arch · Product", "desc": "Warm sunset wedding grade with honeyed light, peachy skin and lifted shadow detail that glows without blowing out the dress.", "best_for": "Golden-hour weddings, couple sessions, receptions", "tags": ["wedding", "golden hour", "warm", "romantic"], "log": null, "before": "assets/luts/47_before.jpg", "after": "assets/luts/47_after.jpg", "thumb": "assets/thumbs/47.jpg"}, {"n": 48, "file": "48_Architecture_Clean_Lines.cube", "name": "Architecture Clean Lines", "cat": "05_Wedding_Architecture_Product", "cat_short": "Wedding · Arch · Product", "desc": "Crisp architectural grade: clean whites, defined lines, cool blue skies and restrained greens for precise, editorial real-estate and facade imagery.", "best_for": "Architecture, real estate, interiors, drone exteriors", "tags": ["architecture", "clean", "crisp", "real estate", "commercial"], "log": null, "before": "assets/luts/48_before.jpg", "after": "assets/luts/48_after.jpg", "thumb": "assets/thumbs/48.jpg"}, {"n": 49, "file": "49_Architecture_Blue_Hour.cube", "name": "Architecture Blue Hour", "cat": "05_Wedding_Architecture_Product", "cat_short": "Wedding · Arch · Product", "desc": "Blue-hour architectural look with deep sapphire skies, cool concrete and warm glowing windows for dramatic dusk exteriors.", "best_for": "Blue-hour cityscape, architecture, real estate twilight", "tags": ["architecture", "blue hour", "twilight", "city", "cool"], "log": null, "before": "assets/luts/49_before.jpg", "after": "assets/luts/49_after.jpg", "thumb": "assets/thumbs/49.jpg"}, {"n": 50, "file": "50_Product_Studio_Neutral.cube", "name": "Product Studio Neutral", "cat": "05_Wedding_Architecture_Product", "cat_short": "Wedding · Arch · Product", "desc": "Precise, near-neutral studio grade: true-to-life product colour, clean whites, subtle crispness and no colour cast on packaging.", "best_for": "E-commerce, product photography, packshots, unboxing", "tags": ["product", "studio", "neutral", "ecommerce", "accurate"], "log": null, "before": "assets/luts/50_before.jpg", "after": "assets/luts/50_after.jpg", "thumb": "assets/thumbs/50.jpg"}];
+const GROUPS = [{"key": "portrait", "label": "Portrait · studio", "kind": "creative", "log": null, "before": "assets/studio/portrait_before.jpg", "luts": [1, 5, 19, 30]}, {"key": "sunset", "label": "Landscape · sunset", "kind": "creative", "log": null, "before": "assets/studio/sunset_before.jpg", "luts": [12, 4, 15, 25]}, {"key": "night", "label": "Night city · neon", "kind": "creative", "log": null, "before": "assets/studio/night_before.jpg", "luts": [7, 8, 22, 30]}, {"key": "product", "label": "Product · studio", "kind": "creative", "log": null, "before": "assets/studio/product_before.jpg", "luts": [18, 20, 50, 16]}, {"key": "wedding", "label": "Wedding · golden hour", "kind": "creative", "log": null, "before": "assets/studio/wedding_before.jpg", "luts": [46, 47, 28, 2]}, {"key": "architecture", "label": "Architecture · day", "kind": "creative", "log": null, "before": "assets/studio/architecture_before.jpg", "luts": [48, 49, 13, 27]}, {"key": "log_slog3", "label": "S-Log3 / S-Gamut3.Cine", "kind": "log", "log": "slog3", "before": "assets/studio/log_slog3_before.jpg", "luts": [36, 37, 38, 39]}, {"key": "log_slog3_full", "label": "S-Log3 / S-Gamut3", "kind": "log", "log": "slog3_full", "before": "assets/studio/log_slog3_full_before.jpg", "luts": [40, 41]}, {"key": "log_logc3", "label": "ARRI LogC3 / AWG3", "kind": "log", "log": "logc3", "before": "assets/studio/log_logc3_before.jpg", "luts": [42, 43]}, {"key": "log_vlog", "label": "Panasonic V-Log", "kind": "log", "log": "vlog", "before": "assets/studio/log_vlog_before.jpg", "luts": [44, 45]}];
+const CAT_SHORT = {"01_Cinematic_Film": "Film Emulation", "02_Commercial_Vlog": "Commercial & Vlog", "03_Documentary_Monochrome": "Doc & Mono", "04_Log_Conversion": "Log → Rec.709", "05_Wedding_Architecture_Product": "Wedding · Arch · Product"};
+const byId = id => LUTS.find(l => l.n === id);
+
+/* ---------- Before/after slider wiring ---------- */
+function wireSlider(viewerEl, rangeEl){
+  const set = v => { viewerEl.style.setProperty('--pos', v + '%'); };
+  rangeEl.addEventListener('input', () => set(parseFloat(rangeEl.value)));
+  set(parseFloat(rangeEl.value));
+  return { set(v){ rangeEl.value = v; set(v); } };
+}
+
+/* ---------- Studio ---------- */
+const state = { g: 0, l: 0 };
+const sceneChips = document.getElementById('sceneChips');
+const lutPick = document.getElementById('lutPick');
+const studioViewer = document.getElementById('studioViewer');
+const studioRange = document.getElementById('studioRange');
+const studioSlider = wireSlider(studioViewer, studioRange);
+
+function renderSceneChips(){
+  sceneChips.innerHTML = '';
+  GROUPS.forEach((g, i) => {
+    const b = document.createElement('button');
+    b.className = 'scene-chip'; b.type = 'button'; b.textContent = g.label;
+    b.setAttribute('aria-pressed', i === state.g ? 'true' : 'false');
+    b.addEventListener('click', () => { state.g = i; state.l = 0; renderStudio(); });
+    sceneChips.appendChild(b);
+  });
+}
+function renderStudio(){
+  const g = GROUPS[state.g];
+  const lutId = g.luts[state.l];
+  const l = byId(lutId);
+  renderSceneChips();
+  document.getElementById('studioBefore').src = g.before;
+  document.getElementById('studioAfter').src = g.before.replace('_before.jpg', '_' + lutId + '.jpg');
+  document.getElementById('studioLblBefore').textContent = g.kind === 'log' ? 'LOG INPUT (' + (g.log || '').replace('_', ' ') + ')' : 'BEFORE';
+  document.getElementById('infoNum').textContent = String(l.n).padStart(2,'0') + ' / 50 · ' + l.cat_short;
+  document.getElementById('infoName').textContent = l.name;
+  document.getElementById('infoDesc').textContent = l.desc;
+  document.getElementById('infoBest').textContent = l.best_for;
+  document.getElementById('infoTags').innerHTML = l.tags.map(t => '<span class="tag">' + t + '</span>').join('');
+  lutPick.innerHTML = '';
+  g.luts.forEach((id, i) => {
+    const x = byId(id);
+    const b = document.createElement('button');
+    b.className = 'lut-chip'; b.type = 'button';
+    b.innerHTML = '<b>' + String(x.n).padStart(2,'0') + '</b>' + x.name;
+    b.setAttribute('aria-pressed', i === state.l ? 'true' : 'false');
+    b.addEventListener('click', () => { state.l = i; renderStudio(); });
+    lutPick.appendChild(b);
+  });
+  studioSlider.set(50);
+}
+renderStudio();
+
+/* hero image cycling between 3 iconic looks every 3.5s */
+const heroPairs = [
+  ['assets/studio/night_8.jpg', 'BEFORE → AFTER · 08 Vision3 500T — Teal &amp; Orange'],
+  ['assets/studio/portrait_1.jpg', 'BEFORE → AFTER · 01 Portra 400 — Warm Skin'],
+  ['assets/studio/sunset_12.jpg', 'BEFORE → AFTER · 12 Velvia 50 — Vivid Nature']
+];
+(function heroCycle(){
+  const img = document.getElementById('heroImg');
+  const tag = document.getElementById('heroTag');
+  let i = 0;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { img.src = heroPairs[0][0]; tag.innerHTML = heroPairs[0][1]; return; }
+  img.src = heroPairs[0][0]; tag.innerHTML = heroPairs[0][1];
+  setInterval(() => { i = (i + 1) % heroPairs.length; img.src = heroPairs[i][0]; tag.innerHTML = heroPairs[i][1]; }, 3500);
+})();
+
+/* ---------- Gallery ---------- */
+const grid = document.getElementById('grid');
+const filtersEl = document.getElementById('filters');
+let activeFilter = 'all';
+let visibleIds = LUTS.map(l => l.n);
+
+function renderFilters(){
+  filtersEl.innerHTML = '';
+  FILTERS.forEach(([key, label]) => {
+    const b = document.createElement('button');
+    b.className = 'filter'; b.type = 'button'; b.textContent = label;
+    b.setAttribute('aria-pressed', key === activeFilter ? 'true' : 'false');
+    b.addEventListener('click', () => { activeFilter = key; renderFilters(); renderGrid(); });
+    filtersEl.appendChild(b);
+  });
+}
+function renderGrid(){
+  grid.innerHTML = '';
+  visibleIds = [];
+  LUTS.filter(l => activeFilter === 'all' || l.cat === activeFilter).forEach(l => {
+    visibleIds.push(l.n);
+    const b = document.createElement('button');
+    b.className = 'card'; b.type = 'button';
+    b.setAttribute('aria-label', 'Open before/after for ' + l.name);
+    b.innerHTML = '<img src="' + l.thumb + '" alt="' + l.name + ' before and after" width="480" height="270" loading="lazy">' +
+      '<div class="body"><div class="topline"><span class="n">' + String(l.n).padStart(2,'0') + '</span><span>' + l.cat_short + '</span></div>' +
+      '<h3>' + l.name + '</h3><div class="desc">' + l.desc + '</div></div>';
+    b.addEventListener('click', () => openModal(l.n));
+    grid.appendChild(b);
+  });
+}
+const FILTERS = [["all", "All 50"], ["01_Cinematic_Film", "01 · Film Emulation"], ["02_Commercial_Vlog", "02 · Commercial & Vlog"], ["03_Documentary_Monochrome", "03 · Doc & Monochrome"], ["04_Log_Conversion", "04 · Log → Rec.709"], ["05_Wedding_Architecture_Product", "05 · Wedding · Arch · Product"]];
+renderFilters(); renderGrid();
+
+/* ---------- Modal ---------- */
+const modal = document.getElementById('modal');
+const modalSlider = wireSlider(document.getElementById('modalViewer'), document.getElementById('modalRange'));
+let modalId = null;
+function openModal(id){
+  modalId = id;
+  const l = byId(id);
+  const g = GROUPS.find(x => x.luts.includes(id));
+  const pos = visibleIds.indexOf(id);
+  document.getElementById('modalCount').textContent = String(l.n).padStart(2,'0') + ' / 50 · ' + (pos + 1) + ' of ' + visibleIds.length;
+  document.getElementById('modalBefore').src = l.before;
+  document.getElementById('modalAfter').src = l.after;
+  document.getElementById('modalBefore').alt = l.name + ' before';
+  document.getElementById('modalAfter').alt = l.name + ' after';
+  document.getElementById('modalLblB').textContent = l.log ? 'LOG INPUT (' + l.log.replace('_',' ') + ')' : 'BEFORE';
+  document.getElementById('modalName').textContent = l.name;
+  document.getElementById('modalDesc').textContent = l.desc;
+  document.getElementById('modalBest').textContent = l.best_for;
+  document.getElementById('modalTags').innerHTML = l.tags.map(t => '<span class="tag">' + t + '</span>').join('');
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  modalSlider.set(50);
+  document.getElementById('modalClose').focus();
+}
+function closeModal(){
+  modal.hidden = true; modalId = null; document.body.style.overflow = '';
+}
+function stepModal(dir){
+  if (modalId == null) return;
+  const i = visibleIds.indexOf(modalId);
+  if (i < 0) return;
+  const n = (i + dir + visibleIds.length) % visibleIds.length;
+  openModal(visibleIds[n]);
+}
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalPrev').addEventListener('click', () => stepModal(-1));
+document.getElementById('modalNext').addEventListener('click', () => stepModal(1));
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => {
+  if (modal.hidden) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.target && e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowLeft') stepModal(-1);
+  if (e.key === 'ArrowRight') stepModal(1);
+});
+</script>
+</body>
+</html>

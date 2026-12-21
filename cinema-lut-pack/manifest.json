@@ -1,0 +1,1135 @@
+{
+ "name": "Miren Cinematic LUT Pack v1.0",
+ "brand": "Miren Studio",
+ "lut_count": 50,
+ "lut_size": 33,
+ "studio_groups": [
+  {
+   "key": "portrait",
+   "label": "Portrait · studio",
+   "kind": "creative",
+   "log": null,
+   "before": "assets/studio/portrait_before.jpg",
+   "luts": [
+    1,
+    5,
+    19,
+    30
+   ]
+  },
+  {
+   "key": "sunset",
+   "label": "Landscape · sunset",
+   "kind": "creative",
+   "log": null,
+   "before": "assets/studio/sunset_before.jpg",
+   "luts": [
+    12,
+    4,
+    15,
+    25
+   ]
+  },
+  {
+   "key": "night",
+   "label": "Night city · neon",
+   "kind": "creative",
+   "log": null,
+   "before": "assets/studio/night_before.jpg",
+   "luts": [
+    7,
+    8,
+    22,
+    30
+   ]
+  },
+  {
+   "key": "product",
+   "label": "Product · studio",
+   "kind": "creative",
+   "log": null,
+   "before": "assets/studio/product_before.jpg",
+   "luts": [
+    18,
+    20,
+    50,
+    16
+   ]
+  },
+  {
+   "key": "wedding",
+   "label": "Wedding · golden hour",
+   "kind": "creative",
+   "log": null,
+   "before": "assets/studio/wedding_before.jpg",
+   "luts": [
+    46,
+    47,
+    28,
+    2
+   ]
+  },
+  {
+   "key": "architecture",
+   "label": "Architecture · day",
+   "kind": "creative",
+   "log": null,
+   "before": "assets/studio/architecture_before.jpg",
+   "luts": [
+    48,
+    49,
+    13,
+    27
+   ]
+  },
+  {
+   "key": "log_slog3",
+   "label": "S-Log3 / S-Gamut3.Cine",
+   "kind": "log",
+   "log": "slog3",
+   "before": "assets/studio/log_slog3_before.jpg",
+   "luts": [
+    36,
+    37,
+    38,
+    39
+   ]
+  },
+  {
+   "key": "log_slog3_full",
+   "label": "S-Log3 / S-Gamut3",
+   "kind": "log",
+   "log": "slog3_full",
+   "before": "assets/studio/log_slog3_full_before.jpg",
+   "luts": [
+    40,
+    41
+   ]
+  },
+  {
+   "key": "log_logc3",
+   "label": "ARRI LogC3 / AWG3",
+   "kind": "log",
+   "log": "logc3",
+   "before": "assets/studio/log_logc3_before.jpg",
+   "luts": [
+    42,
+    43
+   ]
+  },
+  {
+   "key": "log_vlog",
+   "label": "Panasonic V-Log",
+   "kind": "log",
+   "log": "vlog",
+   "before": "assets/studio/log_vlog_before.jpg",
+   "luts": [
+    44,
+    45
+   ]
+  }
+ ],
+ "luts": [
+  {
+   "n": 1,
+   "file": "01_Portra_400_Warm_Skin.cube",
+   "name": "Portra 400 — Warm Skin",
+   "cat": "01_Cinematic_Film",
+   "cat_short": "Film Emulation",
+   "desc": "Soft, creamy colour negative look with warm golden skin tones, gentle contrast and delicately lifted shadows.",
+   "best_for": "Portraits, couples, interviews, golden-hour people shots",
+   "tags": [
+    "film",
+    "portrait",
+    "warm",
+    "pastel",
+    "skin"
+   ],
+   "log": null,
+   "before": "assets/luts/01_before.jpg",
+   "after": "assets/luts/01_after.jpg",
+   "thumb": "assets/thumbs/01.jpg"
+  },
+  {
+   "n": 2,
+   "file": "02_Portra_800_Golden_Hour.cube",
+   "name": "Portra 800 — Golden Hour",
+   "cat": "01_Cinematic_Film",
+   "cat_short": "Film Emulation",
+   "desc": "Richer, warmer take on colour negative film: glowing amber highlights, creamy midtones and slightly deeper contrast for late-afternoon light.",
+   "best_for": "Golden hour, travel portraits, lifestyle",
+   "tags": [
+    "film",
+    "warm",
+    "golden hour",
+    "portrait"
+   ],
+   "log": null,
+   "before": "assets/luts/02_before.jpg",
+   "after": "assets/luts/02_after.jpg",
+   "thumb": "assets/thumbs/02.jpg"
+  },
+  {
+   "n": 3,
+   "file": "03_Gold_200_Nostalgia.cube",
+   "name": "Gold 200 — Nostalgia",
+   "cat": "01_Cinematic_Film",
+   "cat_short": "Film Emulation",
+   "desc": "Sun-washed consumer film colour with a yellow-green cast in the highlights, cyan-leaning shadows and a dreamy, faded black point.",
+   "best_for": "Summer memories, street snapshots, vintage vlogs",
+   "tags": [
+    "film",
+    "nostalgia",
+    "warm",
+    "vintage"
+   ],
+   "log": null,
+   "before": "assets/luts/03_before.jpg",
+   "after": "assets/luts/03_after.jpg",
+   "thumb": "assets/thumbs/03.jpg"
+  },
+  {
+   "n": 4,
+   "file": "04_Ektar_100_Vivid_Landscape.cube",
+   "name": "Ektar 100 — Vivid Landscape",
+   "cat": "01_Cinematic_Film",
+   "cat_short": "Film Emulation",
+   "desc": "The crispest, most saturated colour negative: deep blues, vivid greens and bold reds with fine contrast and clean highlights.",
+   "best_for": "Landscapes, travel, nature, architecture exteriors",
+   "tags": [
+    "film",
+    "vivid",
+    "landscape",
+    "saturated"
+   ],
+   "log": null,
+   "before": "assets/luts/04_before.jpg",
+   "after": "assets/luts/04_after.jpg",
+   "thumb": "assets/thumbs/04.jpg"
+  },
+  {
+   "n": 5,
+   "file": "05_Pro_400H_Airy_Pastel.cube",
+   "name": "Pro 400H — Airy Pastel",
+   "cat": "01_Cinematic_Film",
+   "cat_short": "Film Emulation",
+   "desc": "Airy, cool pastel film render with minty greens, milky shadows and a bright, breathable highlight roll-off.",
+   "best_for": "Bright portraits, weddings, fashion, overcast days",
+   "tags": [
+    "film",
+    "pastel",
+    "airy",
+    "cool",
+    "portrait"
+   ],
+   "log": null,
+   "before": "assets/luts/05_before.jpg",
+   "after": "assets/luts/05_after.jpg",
+   "thumb": "assets/thumbs/05.jpg"
+  },
+  {
+   "n": 6,
+   "file": "06_Superia_400_Tokyo_Streets.cube",
+   "name": "Superia 400 — Tokyo Streets",
+   "cat": "01_Cinematic_Film",
+   "cat_short": "Film Emulation",
+   "desc": "Punchy Japanese consumer film look with green-tinted shadows, lively blues and energetic contrast for neon-lit streets.",
+   "best_for": "Night streets, city walks, vlogs, urban photography",
+   "tags": [
+    "film",
+    "city",
+    "street",
+    "night",
+    "green"
+   ],
+   "log": null,
+   "before": "assets/luts/06_before.jpg",
+   "after": "assets/luts/06_after.jpg",
+   "thumb": "assets/thumbs/06.jpg"
+  },
+  {
+   "n": 7,
+   "file": "07_CineStill_800T_Neon_Night.cube",
+   "name": "CineStill 800T — Neon Night",
+   "cat": "01_Cinematic_Film",
+   "cat_short": "Film Emulation",
+   "desc": "Tungsten-balanced cinema film for night neon: teal-cyan shadows, saturated reds and magenta signs, and a warm halation-style glow on highlights.",
+   "best_for": "Neon night scenes, concerts, city night portraits, automotive",
+   "tags": [
+    "film",
+    "night",
+    "neon",
+    "teal",
+    "cinematic"
+   ],
+   "log": null,
+   "before": "assets/luts/07_before.jpg",
+   "after": "assets/luts/07_after.jpg",
+   "thumb": "assets/thumbs/07.jpg"
+  },
+  {
+   "n": 8,
+   "file": "08_Vision3_500T_Teal_Orange.cube",
+   "name": "Vision3 500T — Teal & Orange",
+   "cat": "01_Cinematic_Film",
+   "cat_short": "Film Emulation",
+   "desc": "The modern blockbuster night grade: deep teal shadows, warm orange skin and practical lights, with a slightly crushed black point and glossy contrast.",
+   "best_for": "Narrative night scenes, action, trailers, music videos",
+   "tags": [
+    "film",
+    "cinematic",
+    "teal orange",
+    "night",
+    "blockbuster"
+   ],
+   "log": null,
+   "before": "assets/luts/08_before.jpg",
+   "after": "assets/luts/08_after.jpg",
+   "thumb": "assets/thumbs/08.jpg"
+  },
+  {
+   "n": 9,
+   "file": "09_Vision3_250D_Daylight_Cinema.cube",
+   "name": "Vision3 250D — Daylight Cinema",
+   "cat": "01_Cinematic_Film",
+   "cat_short": "Film Emulation",
+   "desc": "Balanced daylight motion-picture negative: natural skin, restrained greens and gently glowing highlights for an understated filmic finish.",
+   "best_for": "Daylight narrative, interviews, corporate film, documentary",
+   "tags": [
+    "film",
+    "daylight",
+    "cinematic",
+    "natural"
+   ],
+   "log": null,
+   "before": "assets/luts/09_before.jpg",
+   "after": "assets/luts/09_after.jpg",
+   "thumb": "assets/thumbs/09.jpg"
+  },
+  {
+   "n": 10,
+   "file": "10_Vision3_200T_Warm_Film.cube",
+   "name": "Vision3 200T — Warm Film",
+   "cat": "01_Cinematic_Film",
+   "cat_short": "Film Emulation",
+   "desc": "Warm tungsten-daylight hybrid film emulation with amber skin tones, honey highlights and softened blues.",
+   "best_for": "Romantic scenes, interiors, sunset portraits",
+   "tags": [
+    "film",
+    "warm",
+    "cinematic",
+    "interior"
+   ],
+   "log": null,
+   "before": "assets/luts/10_before.jpg",
+   "after": "assets/luts/10_after.jpg",
+   "thumb": "assets/thumbs/10.jpg"
+  },
+  {
+   "n": 11,
+   "file": "11_Eterna_500T_Muted_Cinema.cube",
+   "name": "Eterna 500T — Muted Cinema",
+   "cat": "01_Cinematic_Film",
+   "cat_short": "Film Emulation",
+   "desc": "Low-saturation, cool-green cinema stock with milky shadows and a quiet, restrained palette — the classic art-house look.",
+   "best_for": "Drama, documentary, moody interiors, Asian cinema style",
+   "tags": [
+    "film",
+    "muted",
+    "desaturated",
+    "cinematic",
+    "drama"
+   ],
+   "log": null,
+   "before": "assets/luts/11_before.jpg",
+   "after": "assets/luts/11_after.jpg",
+   "thumb": "assets/thumbs/11.jpg"
+  },
+  {
+   "n": 12,
+   "file": "12_Velvia_50_Vivid_Nature.cube",
+   "name": "Velvia 50 — Vivid Nature",
+   "cat": "01_Cinematic_Film",
+   "cat_short": "Film Emulation",
+   "desc": "Slide-film intensity: hyper-saturated greens and blues, bold contrast and dense blacks for maximum colour impact.",
+   "best_for": "Nature, mountains, flowers, travel landscapes",
+   "tags": [
+    "film",
+    "vivid",
+    "landscape",
+    "saturated",
+    "slide"
+   ],
+   "log": null,
+   "before": "assets/luts/12_before.jpg",
+   "after": "assets/luts/12_after.jpg",
+   "thumb": "assets/thumbs/12.jpg"
+  },
+  {
+   "n": 13,
+   "file": "13_Kodachrome_64_Classic_Slide.cube",
+   "name": "Kodachrome 64 — Classic Slide",
+   "cat": "01_Cinematic_Film",
+   "cat_short": "Film Emulation",
+   "desc": "Classic slide-film palette with rich reds, deep blues, warm skin and fine-grained contrast that feels unmistakably mid-century.",
+   "best_for": "Portraits, architecture, Americana, retro editorial",
+   "tags": [
+    "film",
+    "slide",
+    "classic",
+    "vivid",
+    "retro"
+   ],
+   "log": null,
+   "before": "assets/luts/13_before.jpg",
+   "after": "assets/luts/13_after.jpg",
+   "thumb": "assets/thumbs/13.jpg"
+  },
+  {
+   "n": 14,
+   "file": "14_Reala_100_Balanced_Portrait.cube",
+   "name": "Reala 100 — Balanced Portrait",
+   "cat": "01_Cinematic_Film",
+   "cat_short": "Film Emulation",
+   "desc": "True-to-life colour negative rendition: faithful skin tones, restrained cyan-greens and gentle, even contrast across the frame.",
+   "best_for": "Portraits, editorial, family, product-free people shots",
+   "tags": [
+    "film",
+    "balanced",
+    "portrait",
+    "natural"
+   ],
+   "log": null,
+   "before": "assets/luts/14_before.jpg",
+   "after": "assets/luts/14_after.jpg",
+   "thumb": "assets/thumbs/14.jpg"
+  },
+  {
+   "n": 15,
+   "file": "15_Print_Film_2383_Blockbuster.cube",
+   "name": "Print Film 2383 — Blockbuster",
+   "cat": "01_Cinematic_Film",
+   "cat_short": "Film Emulation",
+   "desc": "Theatrical print-film contrast: deep glossy blacks, creamy highlight roll-off and a confident teal-and-amber colour separation.",
+   "best_for": "Trailers, action, commercials, cinematic montage",
+   "tags": [
+    "film",
+    "cinematic",
+    "contrast",
+    "blockbuster",
+    "print"
+   ],
+   "log": null,
+   "before": "assets/luts/15_before.jpg",
+   "after": "assets/luts/15_after.jpg",
+   "thumb": "assets/thumbs/15.jpg"
+  },
+  {
+   "n": 16,
+   "file": "16_Vlog_Bright_Airy.cube",
+   "name": "Vlog Bright & Airy",
+   "cat": "02_Commercial_Vlog",
+   "cat_short": "Commercial & Vlog",
+   "desc": "Clean, bright and instantly shareable: lifted midtones, open shadows and a fresh warm-cool balance that flatters skin and skies.",
+   "best_for": "YouTube vlogs, lifestyle, talking head, daytime content",
+   "tags": [
+    "vlog",
+    "bright",
+    "airy",
+    "clean",
+    "youtube"
+   ],
+   "log": null,
+   "before": "assets/luts/16_before.jpg",
+   "after": "assets/luts/16_after.jpg",
+   "thumb": "assets/thumbs/16.jpg"
+  },
+  {
+   "n": 17,
+   "file": "17_Vlog_Clean_Skin.cube",
+   "name": "Vlog Clean Skin",
+   "cat": "02_Commercial_Vlog",
+   "cat_short": "Commercial & Vlog",
+   "desc": "Neutral, skin-first grade that keeps complexions even and natural while calming busy greens and blues in the background.",
+   "best_for": "Talking head, beauty vlogs, tutorials, webcam",
+   "tags": [
+    "vlog",
+    "skin",
+    "clean",
+    "natural",
+    "creator"
+   ],
+   "log": null,
+   "before": "assets/luts/17_before.jpg",
+   "after": "assets/luts/17_after.jpg",
+   "thumb": "assets/thumbs/17.jpg"
+  },
+  {
+   "n": 18,
+   "file": "18_Commercial_Punch.cube",
+   "name": "Commercial Punch",
+   "cat": "02_Commercial_Vlog",
+   "cat_short": "Commercial & Vlog",
+   "desc": "Crisp high-impact commercial grade with vivid but controlled colour, clean whites and a firm contrast curve built for advertising.",
+   "best_for": "Ads, product promos, social reels, brand films",
+   "tags": [
+    "commercial",
+    "punch",
+    "contrast",
+    "vivid",
+    "advertising"
+   ],
+   "log": null,
+   "before": "assets/luts/18_before.jpg",
+   "after": "assets/luts/18_after.jpg",
+   "thumb": "assets/thumbs/18.jpg"
+  },
+  {
+   "n": 19,
+   "file": "19_Beauty_Soft_Glow.cube",
+   "name": "Beauty Soft Glow",
+   "cat": "02_Commercial_Vlog",
+   "cat_short": "Commercial & Vlog",
+   "desc": "Luminous skin-focused look with soft contrast, peachy highlights and a subtle pink-warm bloom that mimics flattering fill light.",
+   "best_for": "Beauty, skincare, makeup, bridal portraits",
+   "tags": [
+    "beauty",
+    "glow",
+    "soft",
+    "portrait",
+    "skincare"
+   ],
+   "log": null,
+   "before": "assets/luts/19_before.jpg",
+   "after": "assets/luts/19_after.jpg",
+   "thumb": "assets/thumbs/19.jpg"
+  },
+  {
+   "n": 20,
+   "file": "20_Food_Pop.cube",
+   "name": "Food Pop",
+   "cat": "02_Commercial_Vlog",
+   "cat_short": "Commercial & Vlog",
+   "desc": "Appetite-driven grade that pushes warm reds, oranges and yellows while keeping greens fresh — food looks cooked, glossy and delicious.",
+   "best_for": "Food videos, restaurant promos, recipe reels",
+   "tags": [
+    "food",
+    "commercial",
+    "warm",
+    "pop",
+    "restaurant"
+   ],
+   "log": null,
+   "before": "assets/luts/20_before.jpg",
+   "after": "assets/luts/20_after.jpg",
+   "thumb": "assets/thumbs/20.jpg"
+  },
+  {
+   "n": 21,
+   "file": "21_Travel_Vivid.cube",
+   "name": "Travel Vivid",
+   "cat": "02_Commercial_Vlog",
+   "cat_short": "Commercial & Vlog",
+   "desc": "Postcard-ready travel grade: saturated skies and turquoise water, lively greens, warm sunlight and crisp, inviting contrast.",
+   "best_for": "Travel vlogs, drone footage, holiday reels",
+   "tags": [
+    "travel",
+    "vivid",
+    "vlog",
+    "landscape",
+    "sky"
+   ],
+   "log": null,
+   "before": "assets/luts/21_before.jpg",
+   "after": "assets/luts/21_after.jpg",
+   "thumb": "assets/thumbs/21.jpg"
+  },
+  {
+   "n": 22,
+   "file": "22_Urban_Gritty_Street.cube",
+   "name": "Urban Gritty Street",
+   "cat": "02_Commercial_Vlog",
+   "cat_short": "Commercial & Vlog",
+   "desc": "Hard-edged city grade with strong contrast, desaturated yellows, steely blue shadows and a raw documentary attitude.",
+   "best_for": "Street photography, skate, hip-hop videos, urban b-roll",
+   "tags": [
+    "urban",
+    "street",
+    "gritty",
+    "contrast",
+    "cool"
+   ],
+   "log": null,
+   "before": "assets/luts/22_before.jpg",
+   "after": "assets/luts/22_after.jpg",
+   "thumb": "assets/thumbs/22.jpg"
+  },
+  {
+   "n": 23,
+   "file": "23_Ocean_Fresh.cube",
+   "name": "Ocean Fresh",
+   "cat": "02_Commercial_Vlog",
+   "cat_short": "Commercial & Vlog",
+   "desc": "Cool, clean coastal palette built around aqua and deep blue with crisp whites and a gentle green shift in foliage.",
+   "best_for": "Beach, pool, coastal travel, summer content",
+   "tags": [
+    "ocean",
+    "cool",
+    "travel",
+    "summer",
+    "cyan"
+   ],
+   "log": null,
+   "before": "assets/luts/23_before.jpg",
+   "after": "assets/luts/23_after.jpg",
+   "thumb": "assets/thumbs/23.jpg"
+  },
+  {
+   "n": 24,
+   "file": "24_Golden_Creator.cube",
+   "name": "Golden Creator",
+   "cat": "02_Commercial_Vlog",
+   "cat_short": "Commercial & Vlog",
+   "desc": "Sun-drenched creator look with honeyed middays, peach skin and warm glowing highlights that sell the feeling of endless summer.",
+   "best_for": "Lifestyle vlogs, sunset content, influencer reels",
+   "tags": [
+    "golden",
+    "creator",
+    "warm",
+    "lifestyle",
+    "sunset"
+   ],
+   "log": null,
+   "before": "assets/luts/24_before.jpg",
+   "after": "assets/luts/24_after.jpg",
+   "thumb": "assets/thumbs/24.jpg"
+  },
+  {
+   "n": 25,
+   "file": "25_Minimal_Matte.cube",
+   "name": "Minimal Matte",
+   "cat": "02_Commercial_Vlog",
+   "cat_short": "Commercial & Vlog",
+   "desc": "Faded matte editorial look with lifted blacks, low saturation and compressed whites — quiet, minimal and modern.",
+   "best_for": "Minimal branding, lookbooks, moody feeds, backgrounds",
+   "tags": [
+    "matte",
+    "minimal",
+    "faded",
+    "editorial",
+    "commercial"
+   ],
+   "log": null,
+   "before": "assets/luts/25_before.jpg",
+   "after": "assets/luts/25_after.jpg",
+   "thumb": "assets/thumbs/25.jpg"
+  },
+  {
+   "n": 26,
+   "file": "26_Doc_Daylight_Natural.cube",
+   "name": "Doc Daylight — Natural",
+   "cat": "03_Documentary_Monochrome",
+   "cat_short": "Doc & Mono",
+   "desc": "Honest, unobtrusive daylight grade that keeps skin believable, greens understated and highlights safe for long-form viewing.",
+   "best_for": "Documentary, interviews, news, educational",
+   "tags": [
+    "documentary",
+    "natural",
+    "neutral",
+    "interview"
+   ],
+   "log": null,
+   "before": "assets/luts/26_before.jpg",
+   "after": "assets/luts/26_after.jpg",
+   "thumb": "assets/thumbs/26.jpg"
+  },
+  {
+   "n": 27,
+   "file": "27_Doc_Overcast_Neutral.cube",
+   "name": "Doc Overcast — Neutral",
+   "cat": "03_Documentary_Monochrome",
+   "cat_short": "Doc & Mono",
+   "desc": "Cool, soft overcast-day correction with gently lifted shadows and lowered saturation to keep flat grey light calm and readable.",
+   "best_for": "Overcast interviews, corporate film, case studies",
+   "tags": [
+    "documentary",
+    "overcast",
+    "neutral",
+    "soft"
+   ],
+   "log": null,
+   "before": "assets/luts/27_before.jpg",
+   "after": "assets/luts/27_after.jpg",
+   "thumb": "assets/thumbs/27.jpg"
+  },
+  {
+   "n": 28,
+   "file": "28_Interview_Warm_Skin.cube",
+   "name": "Interview Warm Skin",
+   "cat": "03_Documentary_Monochrome",
+   "cat_short": "Doc & Mono",
+   "desc": "Flattering sit-down interview grade: warm healthy skin, calm green backgrounds and a soft, confident contrast curve.",
+   "best_for": "Interviews, podcasts on video, testimonials",
+   "tags": [
+    "interview",
+    "documentary",
+    "warm",
+    "skin",
+    "talk"
+   ],
+   "log": null,
+   "before": "assets/luts/28_before.jpg",
+   "after": "assets/luts/28_after.jpg",
+   "thumb": "assets/thumbs/28.jpg"
+  },
+  {
+   "n": 29,
+   "file": "29_Handheld_Grit.cube",
+   "name": "Handheld Grit",
+   "cat": "03_Documentary_Monochrome",
+   "cat_short": "Doc & Mono",
+   "desc": "Raw reportage look with strong contrast, muted colour and slightly cool shadows for an on-the-ground, handheld energy.",
+   "best_for": "Reportage, run-and-gun, verite documentary",
+   "tags": [
+    "documentary",
+    "gritty",
+    "reportage",
+    "contrast"
+   ],
+   "log": null,
+   "before": "assets/luts/29_before.jpg",
+   "after": "assets/luts/29_after.jpg",
+   "thumb": "assets/thumbs/29.jpg"
+  },
+  {
+   "n": 30,
+   "file": "30_Noir_High_Contrast.cube",
+   "name": "Noir — High Contrast",
+   "cat": "03_Documentary_Monochrome",
+   "cat_short": "Doc & Mono",
+   "desc": "Hard black-and-white noir grade with dramatic contrast, crushed blacks and bright sculpted highlights.",
+   "best_for": "Noir sequences, music videos, dramatic stills",
+   "tags": [
+    "monochrome",
+    "noir",
+    "high contrast",
+    "black and white"
+   ],
+   "log": null,
+   "before": "assets/luts/30_before.jpg",
+   "after": "assets/luts/30_after.jpg",
+   "thumb": "assets/thumbs/30.jpg"
+  },
+  {
+   "n": 31,
+   "file": "31_Silver_Gelatin.cube",
+   "name": "Silver Gelatin",
+   "cat": "03_Documentary_Monochrome",
+   "cat_short": "Doc & Mono",
+   "desc": "Classic darkroom silver print: smooth tonal gradation, rich midtones and gentle contrast with a natural paper-like highlight.",
+   "best_for": "Fine-art portrait, editorial black and white, stills",
+   "tags": [
+    "monochrome",
+    "silver gelatin",
+    "classic",
+    "portrait"
+   ],
+   "log": null,
+   "before": "assets/luts/31_before.jpg",
+   "after": "assets/luts/31_after.jpg",
+   "thumb": "assets/thumbs/31.jpg"
+  },
+  {
+   "n": 32,
+   "file": "32_TriX_400_Grit.cube",
+   "name": "Tri-X 400 — Grit",
+   "cat": "03_Documentary_Monochrome",
+   "cat_short": "Doc & Mono",
+   "desc": "Gritty high-contrast reportage black and white with deep shadows, punchy midtones and a visceral street-photography bite.",
+   "best_for": "Street, documentary, gritty portraits, zine editorial",
+   "tags": [
+    "monochrome",
+    "tri-x",
+    "gritty",
+    "street"
+   ],
+   "log": null,
+   "before": "assets/luts/32_before.jpg",
+   "after": "assets/luts/32_after.jpg",
+   "thumb": "assets/thumbs/32.jpg"
+  },
+  {
+   "n": 33,
+   "file": "33_HP5_Plus_Soft.cube",
+   "name": "HP5 Plus — Soft",
+   "cat": "03_Documentary_Monochrome",
+   "cat_short": "Doc & Mono",
+   "desc": "Softer black-and-white film response with lifted shadows and forgiving highlights — ideal for high-dynamic-range days.",
+   "best_for": "Documentary, overcast days, candid portraits",
+   "tags": [
+    "monochrome",
+    "hp5",
+    "soft",
+    "documentary"
+   ],
+   "log": null,
+   "before": "assets/luts/33_before.jpg",
+   "after": "assets/luts/33_after.jpg",
+   "thumb": "assets/thumbs/33.jpg"
+  },
+  {
+   "n": 34,
+   "file": "34_Selenium_Split_Tone.cube",
+   "name": "Selenium — Split Tone",
+   "cat": "03_Documentary_Monochrome",
+   "cat_short": "Doc & Mono",
+   "desc": "Selenium-toned black and white: cool blue-violet shadows against warm creamy highlights for a gallery-print depth.",
+   "best_for": "Fine-art prints, editorial portraits, wedding albums",
+   "tags": [
+    "monochrome",
+    "selenium",
+    "split tone",
+    "fine art"
+   ],
+   "log": null,
+   "before": "assets/luts/34_before.jpg",
+   "after": "assets/luts/34_after.jpg",
+   "thumb": "assets/thumbs/34.jpg"
+  },
+  {
+   "n": 35,
+   "file": "35_Sepia_Archive.cube",
+   "name": "Sepia — Archive",
+   "cat": "03_Documentary_Monochrome",
+   "cat_short": "Doc & Mono",
+   "desc": "Warm archival sepia duotone with faded blacks and paper-white highlights for a timeless historical feel.",
+   "best_for": "Archival, heritage, historical documentary, prints",
+   "tags": [
+    "monochrome",
+    "sepia",
+    "archive",
+    "warm",
+    "vintage"
+   ],
+   "log": null,
+   "before": "assets/luts/35_before.jpg",
+   "after": "assets/luts/35_after.jpg",
+   "thumb": "assets/thumbs/35.jpg"
+  },
+  {
+   "n": 36,
+   "file": "36_SLog3_SGamut3Cine_to_Rec709_Standard.cube",
+   "name": "S-Log3 / S-Gamut3.Cine → Rec.709 Standard",
+   "cat": "04_Log_Conversion",
+   "cat_short": "Log → Rec.709",
+   "desc": "Clean, neutral technical conversion from Sony S-Log3 / S-Gamut3.Cine to Rec.709 with accurate greys and natural colour.",
+   "best_for": "Sony A7S III, FX3, FX6, A7 IV, ZV-E1, Venice (S-Log3)",
+   "tags": [
+    "slog3",
+    "sony",
+    "log conversion",
+    "rec709",
+    "neutral"
+   ],
+   "log": "slog3",
+   "before": "assets/luts/36_before.jpg",
+   "after": "assets/luts/36_after.jpg",
+   "thumb": "assets/thumbs/36.jpg"
+  },
+  {
+   "n": 37,
+   "file": "37_SLog3_SGamut3Cine_to_Rec709_Cinematic_Film.cube",
+   "name": "S-Log3 / S-Gamut3.Cine → Rec.709 Cinematic Film",
+   "cat": "04_Log_Conversion",
+   "cat_short": "Log → Rec.709",
+   "desc": "One-step S-Log3 conversion with a filmic print look: warm highlights, teal-leaning shadows and gently rolled contrast.",
+   "best_for": "Sony log footage for narrative, music videos, weddings",
+   "tags": [
+    "slog3",
+    "sony",
+    "log conversion",
+    "cinematic",
+    "film"
+   ],
+   "log": "slog3",
+   "before": "assets/luts/37_before.jpg",
+   "after": "assets/luts/37_after.jpg",
+   "thumb": "assets/thumbs/37.jpg"
+  },
+  {
+   "n": 38,
+   "file": "38_SLog3_SGamut3Cine_to_Rec709_High_Contrast.cube",
+   "name": "S-Log3 / S-Gamut3.Cine → Rec.709 High Contrast",
+   "cat": "04_Log_Conversion",
+   "cat_short": "Log → Rec.709",
+   "desc": "Punchy S-Log3 conversion with deeper blacks, a firmer shoulder roll-off and livelier colour for bright outdoor footage.",
+   "best_for": "Sony log footage for sports, action, bright daylight",
+   "tags": [
+    "slog3",
+    "sony",
+    "log conversion",
+    "high contrast",
+    "vivid"
+   ],
+   "log": "slog3",
+   "before": "assets/luts/38_before.jpg",
+   "after": "assets/luts/38_after.jpg",
+   "thumb": "assets/thumbs/38.jpg"
+  },
+  {
+   "n": 39,
+   "file": "39_SLog3_SGamut3Cine_to_Rec709_Soft_Skin.cube",
+   "name": "S-Log3 / S-Gamut3.Cine → Rec.709 Soft Skin",
+   "cat": "04_Log_Conversion",
+   "cat_short": "Log → Rec.709",
+   "desc": "Gentle S-Log3 conversion tuned for faces: soft contrast, creamy skin and calm greens, with highlight headroom kept intact.",
+   "best_for": "Sony log footage for interviews, weddings, beauty",
+   "tags": [
+    "slog3",
+    "sony",
+    "log conversion",
+    "skin",
+    "soft",
+    "wedding"
+   ],
+   "log": "slog3",
+   "before": "assets/luts/39_before.jpg",
+   "after": "assets/luts/39_after.jpg",
+   "thumb": "assets/thumbs/39.jpg"
+  },
+  {
+   "n": 40,
+   "file": "40_SLog3_SGamut3_to_Rec709_Neutral.cube",
+   "name": "S-Log3 / S-Gamut3 → Rec.709 Neutral",
+   "cat": "04_Log_Conversion",
+   "cat_short": "Log → Rec.709",
+   "desc": "Technical conversion for the wider S-Gamut3 colour space (S-Gamut3/S-Log3 mode) to Rec.709 with accurate, neutral colour.",
+   "best_for": "Sony cameras set to S-Gamut3/S-Log3 (not .Cine)",
+   "tags": [
+    "slog3",
+    "s-gamut3",
+    "sony",
+    "log conversion",
+    "neutral"
+   ],
+   "log": "slog3_full",
+   "before": "assets/luts/40_before.jpg",
+   "after": "assets/luts/40_after.jpg",
+   "thumb": "assets/thumbs/40.jpg"
+  },
+  {
+   "n": 41,
+   "file": "41_SLog3_SGamut3_to_Rec709_Warm_Documentary.cube",
+   "name": "S-Log3 / S-Gamut3 → Rec.709 Warm Documentary",
+   "cat": "04_Log_Conversion",
+   "cat_short": "Log → Rec.709",
+   "desc": "Warm, natural S-Gamut3 conversion with restrained contrast and flattering skin — made for long-form documentary and interviews.",
+   "best_for": "Sony S-Gamut3/S-Log3 documentary and interview footage",
+   "tags": [
+    "slog3",
+    "s-gamut3",
+    "sony",
+    "log conversion",
+    "documentary",
+    "warm"
+   ],
+   "log": "slog3_full",
+   "before": "assets/luts/41_before.jpg",
+   "after": "assets/luts/41_after.jpg",
+   "thumb": "assets/thumbs/41.jpg"
+  },
+  {
+   "n": 42,
+   "file": "42_LogC3_AWG3_to_Rec709_Neutral.cube",
+   "name": "ARRI LogC3 / AWG3 → Rec.709 Neutral",
+   "cat": "04_Log_Conversion",
+   "cat_short": "Log → Rec.709",
+   "desc": "Technical ARRI LogC3 (EI 800) conversion from ARRI Wide Gamut 3 to Rec.709 with faithful greys and clean, accurate colour.",
+   "best_for": "ARRI ALEXA, AMIRA, ALEXA Mini (LogC3)",
+   "tags": [
+    "logc3",
+    "arri",
+    "alexa",
+    "log conversion",
+    "neutral"
+   ],
+   "log": "logc3",
+   "before": "assets/luts/42_before.jpg",
+   "after": "assets/luts/42_after.jpg",
+   "thumb": "assets/thumbs/42.jpg"
+  },
+  {
+   "n": 43,
+   "file": "43_LogC3_AWG3_to_Rec709_Film_Warm.cube",
+   "name": "ARRI LogC3 / AWG3 → Rec.709 Film Warm",
+   "cat": "04_Log_Conversion",
+   "cat_short": "Log → Rec.709",
+   "desc": "ARRI LogC3 conversion with a warm film finish: creamy skin, glowing highlights and softly teal shadows.",
+   "best_for": "ARRI LogC3 narrative, commercials, weddings",
+   "tags": [
+    "logc3",
+    "arri",
+    "alexa",
+    "log conversion",
+    "warm",
+    "film"
+   ],
+   "log": "logc3",
+   "before": "assets/luts/43_before.jpg",
+   "after": "assets/luts/43_after.jpg",
+   "thumb": "assets/thumbs/43.jpg"
+  },
+  {
+   "n": 44,
+   "file": "44_VLog_VGamut_to_Rec709_Neutral.cube",
+   "name": "V-Log / V-Gamut → Rec.709 Neutral",
+   "cat": "04_Log_Conversion",
+   "cat_short": "Log → Rec.709",
+   "desc": "Technical Panasonic V-Log / V-Gamut to Rec.709 conversion with accurate neutral colour and a smooth highlight shoulder.",
+   "best_for": "Panasonic Lumix GH5/GH6/S5/S1, Varicam (V-Log / V-Log L)",
+   "tags": [
+    "vlog",
+    "panasonic",
+    "lumix",
+    "log conversion",
+    "neutral"
+   ],
+   "log": "vlog",
+   "before": "assets/luts/44_before.jpg",
+   "after": "assets/luts/44_after.jpg",
+   "thumb": "assets/thumbs/44.jpg"
+  },
+  {
+   "n": 45,
+   "file": "45_VLog_VGamut_to_Rec709_Punchy_Cinema.cube",
+   "name": "V-Log / V-Gamut → Rec.709 Punchy Cinema",
+   "cat": "04_Log_Conversion",
+   "cat_short": "Log → Rec.709",
+   "desc": "Panasonic V-Log conversion with a bold teal-and-orange cinematic grade — deep contrast and rich colour straight out of camera.",
+   "best_for": "Lumix V-Log travel, narrative, music videos",
+   "tags": [
+    "vlog",
+    "panasonic",
+    "lumix",
+    "log conversion",
+    "cinematic",
+    "teal orange"
+   ],
+   "log": "vlog",
+   "before": "assets/luts/45_before.jpg",
+   "after": "assets/luts/45_after.jpg",
+   "thumb": "assets/thumbs/45.jpg"
+  },
+  {
+   "n": 46,
+   "file": "46_Wedding_Soft_Pastel.cube",
+   "name": "Wedding Soft Pastel",
+   "cat": "05_Wedding_Architecture_Product",
+   "cat_short": "Wedding · Arch · Product",
+   "desc": "Romantic pastel grade with airy skin tones, champagne highlights and soft mint-peach harmony for bright, timeless wedding imagery.",
+   "best_for": "Weddings, engagements, bridal portraits, stationery",
+   "tags": [
+    "wedding",
+    "pastel",
+    "soft",
+    "romantic",
+    "bright"
+   ],
+   "log": null,
+   "before": "assets/luts/46_before.jpg",
+   "after": "assets/luts/46_after.jpg",
+   "thumb": "assets/thumbs/46.jpg"
+  },
+  {
+   "n": 47,
+   "file": "47_Wedding_Golden_Hour.cube",
+   "name": "Wedding Golden Hour",
+   "cat": "05_Wedding_Architecture_Product",
+   "cat_short": "Wedding · Arch · Product",
+   "desc": "Warm sunset wedding grade with honeyed light, peachy skin and lifted shadow detail that glows without blowing out the dress.",
+   "best_for": "Golden-hour weddings, couple sessions, receptions",
+   "tags": [
+    "wedding",
+    "golden hour",
+    "warm",
+    "romantic"
+   ],
+   "log": null,
+   "before": "assets/luts/47_before.jpg",
+   "after": "assets/luts/47_after.jpg",
+   "thumb": "assets/thumbs/47.jpg"
+  },
+  {
+   "n": 48,
+   "file": "48_Architecture_Clean_Lines.cube",
+   "name": "Architecture Clean Lines",
+   "cat": "05_Wedding_Architecture_Product",
+   "cat_short": "Wedding · Arch · Product",
+   "desc": "Crisp architectural grade: clean whites, defined lines, cool blue skies and restrained greens for precise, editorial real-estate and facade imagery.",
+   "best_for": "Architecture, real estate, interiors, drone exteriors",
+   "tags": [
+    "architecture",
+    "clean",
+    "crisp",
+    "real estate",
+    "commercial"
+   ],
+   "log": null,
+   "before": "assets/luts/48_before.jpg",
+   "after": "assets/luts/48_after.jpg",
+   "thumb": "assets/thumbs/48.jpg"
+  },
+  {
+   "n": 49,
+   "file": "49_Architecture_Blue_Hour.cube",
+   "name": "Architecture Blue Hour",
+   "cat": "05_Wedding_Architecture_Product",
+   "cat_short": "Wedding · Arch · Product",
+   "desc": "Blue-hour architectural look with deep sapphire skies, cool concrete and warm glowing windows for dramatic dusk exteriors.",
+   "best_for": "Blue-hour cityscape, architecture, real estate twilight",
+   "tags": [
+    "architecture",
+    "blue hour",
+    "twilight",
+    "city",
+    "cool"
+   ],
+   "log": null,
+   "before": "assets/luts/49_before.jpg",
+   "after": "assets/luts/49_after.jpg",
+   "thumb": "assets/thumbs/49.jpg"
+  },
+  {
+   "n": 50,
+   "file": "50_Product_Studio_Neutral.cube",
+   "name": "Product Studio Neutral",
+   "cat": "05_Wedding_Architecture_Product",
+   "cat_short": "Wedding · Arch · Product",
+   "desc": "Precise, near-neutral studio grade: true-to-life product colour, clean whites, subtle crispness and no colour cast on packaging.",
+   "best_for": "E-commerce, product photography, packshots, unboxing",
+   "tags": [
+    "product",
+    "studio",
+    "neutral",
+    "ecommerce",
+    "accurate"
+   ],
+   "log": null,
+   "before": "assets/luts/50_before.jpg",
+   "after": "assets/luts/50_after.jpg",
+   "thumb": "assets/thumbs/50.jpg"
+  }
+ ],
+ "offers": [
+  {
+   "channel": "Gumroad",
+   "price": "19.00",
+   "url": "https://meriadol.gumroad.com/l/cinematic-lut-pack"
+  },
+  {
+   "channel": "itch.io",
+   "price": "14.00",
+   "url": "https://meriadol83.itch.io/miren-cinematic-lut-pack"
+  }
+ ]
+}
