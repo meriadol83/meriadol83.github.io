@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Miren Freelancer & Agency Business OS — offline client CRM & project payment tracker">
+<title>Miren Freelancer OS — Client CRM & Payment Tracker</title>
+<style>
+:root{
+  --bg:#f3f5f9; --panel:#ffffff; --ink:#111827; --muted:#64748b; --line:#e2e8f0;
+  --brand:#1e3a8a; --brand2:#2563eb; --teal:#0d9488; --amber:#d97706; --red:#dc2626; --green:#16a34a;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
+  --radius:14px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", "Nanum Gothic", "Noto Sans KR", sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1480px;margin:0 auto;padding:0 20px 48px}
+/* ---------- top ---------- */
+.topbar{background:linear-gradient(135deg,#0f1e4a 0%,#1e3a8a 55%,#1d4ed8 100%);color:#fff;padding:18px 0 20px}
+.topbar .wrap{padding-bottom:0}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:36px;height:36px;border-radius:10px;background:#fff;color:#1e3a8a;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;letter-spacing:-.5px;flex:0 0 auto}
+.brand h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+.brand small{display:block;font-weight:500;font-size:11.5px;opacity:.78;letter-spacing:.2px}
+.topactions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid transparent;border-radius:10px;padding:8px 13px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap}
+.btn:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn-white{background:#fff;color:#1e3a8a}
+.btn-white:hover{background:#e0e7ff}
+.btn-primary{background:#1d4ed8;color:#fff}
+.btn-primary:hover{background:#1e40af}
+.btn-soft{background:#eef2ff;color:#1e3a8a;border-color:#c7d2fe}
+.btn-soft:hover{background:#e0e7ff}
+.btn-danger{background:#fee2e2;color:#b91c1c;border-color:#fecaca}
+.btn-danger:hover{background:#fecaca}
+.btn-sm{padding:5px 9px;font-size:12px;border-radius:8px}
+.lang-switch{display:inline-flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:2px}
+.lang-switch button{background:transparent;border:0;color:#fff;padding:6px 11px;border-radius:8px;font-weight:700;font-size:12.5px;opacity:.75}
+.lang-switch button.on{background:#fff;color:#1e3a8a;opacity:1}
+.heroline{margin-top:16px;display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
+.heroline p{margin:0;font-size:13px;opacity:.85;max-width:680px}
+.heroline .tag{font-size:11.5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:4px 9px;border-radius:999px;margin-right:6px;display:inline-block;margin-top:6px}
+/* ---------- kpis ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.kpi .k{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.2px}
+.kpi .v{font-size:22px;font-weight:800;margin-top:4px;letter-spacing:-.4px;word-break:keep-all}
+.kpi .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+.kpi.acc .v{color:var(--brand2)}
+.kpi.warn .v{color:var(--amber)}
+.kpi.ok .v{color:var(--green)}
+/* ---------- toolbar ---------- */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.searchbox{position:relative;flex:1 1 240px;max-width:380px}
+.searchbox input{width:100%;padding:9px 12px 9px 34px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none}
+.searchbox input:focus{border-color:#93c5fd;box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.searchbox svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.45}
+.toolinfo{font-size:12px;color:var(--muted)}
+/* ---------- board ---------- */
+.board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:14px;padding-bottom:8px;align-items:start}
+.col{background:#e9edf5;border:1px solid #dde4ef;border-radius:var(--radius);padding:8px;min-height:180px;display:flex;flex-direction:column;gap:7px;transition:.15s;min-width:0}
+.col.dragover{background:#dbeafe;border-color:#60a5fa;box-shadow:inset 0 0 0 2px #93c5fd}
+.colhead{display:flex;align-items:center;gap:6px;padding:2px 2px 4px;flex-wrap:wrap}
+.dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.colhead .cname{font-weight:800;font-size:12px;letter-spacing:0;white-space:nowrap}
+.colhead .ccount{background:#fff;border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:700;padding:1px 7px;color:var(--muted)}
+.colsum{margin-left:auto;font-size:11px;font-weight:800;color:#334155;white-space:nowrap}
+.colbody{display:flex;flex-direction:column;gap:8px;min-height:60px}
+.empty{border:1px dashed #cbd5e1;border-radius:10px;padding:14px 8px;text-align:center;font-size:11.5px;color:#94a3b8}
+.card{background:#fff;border:1px solid #dbe3ef;border-left:4px solid #94a3b8;border-radius:11px;padding:9px 10px;box-shadow:0 1px 2px rgba(15,23,42,.05);cursor:grab;transition:.12s;min-width:0}
+.card:hover{box-shadow:0 4px 14px rgba(15,23,42,.1);transform:translateY(-1px)}
+.card:active{cursor:grabbing}
+.card .co{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.2px;display:flex;justify-content:space-between;gap:4px;min-width:0}
+.card .co>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.card .co .cat{font-weight:700;color:#475569;background:#f1f5f9;border-radius:6px;padding:1px 5px;font-size:10px;white-space:nowrap;max-width:88px;overflow:hidden;text-overflow:ellipsis}
+.card .tt{font-size:13.5px;font-weight:800;margin:4px 0 6px;line-height:1.3;word-break:keep-all}
+.card .amt{font-size:13px;font-weight:800;color:var(--brand)}
+.card .meta{display:flex;justify-content:space-between;align-items:center;gap:4px 8px;margin-top:6px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.card .meta span{white-space:nowrap}
+.card .meta .due.late{color:var(--red);font-weight:800}
+.card .note{margin-top:6px;font-size:11.5px;color:#475569;background:#f8fafc;border-radius:7px;padding:5px 7px;line-height:1.35;word-break:break-word}
+.prog{height:4px;border-radius:99px;background:#e2e8f0;margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#0d9488);border-radius:99px}
+.card .move{display:flex;gap:4px;margin-top:8px}
+.card .move button{flex:1;border:1px solid var(--line);background:#f8fafc;border-radius:7px;font-size:11px;font-weight:700;padding:4px 0;color:#334155}
+.card .move button:hover{background:#eef2ff;border-color:#bfdbfe;color:#1d4ed8}
+.card .move button:disabled{opacity:.35;cursor:default}
+/* ---------- modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:50;backdrop-filter:blur(2px)}
+.overlay.on{display:flex}
+.modal{background:#fff;border-radius:16px;width:min(620px,100%);max-height:92vh;overflow:auto;box-shadow:0 24px 64px rgba(15,23,42,.35)}
+.modal header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+.modal header h2{margin:0;font-size:16px;font-weight:800}
+.xbtn{border:0;background:#f1f5f9;border-radius:8px;width:32px;height:32px;font-size:18px;line-height:1;color:#475569}
+.xbtn:hover{background:#e2e8f0}
+.form{padding:18px 20px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:800;color:#334155}
+.field input,.field select,.field textarea{border:1px solid #cbd5e1;border-radius:9px;padding:9px 10px;background:#fff;outline:none;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.field textarea{min-height:74px;resize:vertical}
+.hint{font-size:11px;color:var(--muted)}
+.formfoot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;flex-wrap:wrap}
+.formfoot .right{display:flex;gap:8px;margin-left:auto}
+.req{color:var(--red)}
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:80;box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.footnote{margin-top:18px;font-size:11.5px;color:#94a3b8;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* ---------- responsive ---------- */
+@media (max-width:1280px){
+  .board{grid-template-columns:repeat(7,minmax(215px,1fr));overflow-x:auto}
+  .colhead .cname{font-size:12px}
+  .colsum{font-size:11px}
+}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:760px){
+  .wrap{padding:0 12px 36px}
+  .topbar{padding:14px 0 16px}
+  .brand h1{font-size:15px}
+  .topactions{width:100%;justify-content:space-between;gap:6px}
+  .topactions .btn{padding:7px 10px;font-size:12px}
+  .kpis{grid-template-columns:repeat(2,1fr);gap:8px}
+  .kpi{padding:11px 12px}
+  .kpi .v{font-size:17px}
+  .board{grid-template-columns:repeat(7,78vw);scroll-snap-type:x mandatory;margin-left:-12px;margin-right:-12px;padding:0 12px 10px}
+  .col{scroll-snap-align:center}
+  .form{grid-template-columns:1fr}
+  .modal{max-height:94vh}
+}
+@media print{.topactions,.toolbar,.card .move,.overlay{display:none!important}.board{grid-template-columns:repeat(4,1fr)}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="toprow">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">M</div>
+        <div>
+          <h1 data-i18n="appName">Miren Freelancer &amp; Agency Business OS</h1>
+          <small data-i18n="appSub">Client CRM · 프로젝트 &amp; 수금 트래커 · 오프라인 단일 파일</small>
+        </div>
+      </div>
+      <div class="topactions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="langKo" onclick="setLang('ko')">한국어</button>
+          <button type="button" id="langEn" onclick="setLang('en')">EN</button>
+        </div>
+        <button type="button" class="btn btn-ghost" onclick="loadSample()" data-i18n="btnSample">샘플 데이터</button>
+        <button type="button" class="btn btn-ghost" onclick="exportJSON()" data-i18n="btnExport">JSON 내보내기</button>
+        <button type="button" class="btn btn-ghost" onclick="document.getElementById('importFile').click()" data-i18n="btnImport">JSON 불러오기</button>
+        <button type="button" class="btn btn-ghost" onclick="resetAll()" data-i18n="btnReset">초기화</button>
+        <button type="button" class="btn btn-white" id="btnAdd" onclick="openModal()">＋ <span data-i18n="btnAdd">새 프로젝트</span></button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden onchange="importJSON(event)">
+      </div>
+    </div>
+    <div class="heroline">
+      <p data-i18n="heroLine">리드부터 세금계산서·수금 완료까지 — 프리랜서와 소규모 에이전시의 계약·제안·정산 현황을 한 화면에서 관리하세요. 모든 데이터는 이 브라우저에만 저장됩니다.</p>
+      <div>
+        <span class="tag" data-i18n="tagOffline">오프라인 · 외부 CDN 0%</span>
+        <span class="tag" data-i18n="tagLocal">LocalStorage 저장</span>
+        <span class="tag" data-i18n="tagJson">JSON 백업/복원</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis" aria-label="Summary">
+    <div class="kpi acc"><div class="k" data-i18n="kActive">진행 중 프로젝트</div><div class="v" id="kActive">0</div><div class="s" id="kActiveSub"></div></div>
+    <div class="kpi"><div class="k" data-i18n="kPipeline">파이프라인 금액</div><div class="v" id="kPipeline">₩0</div><div class="s" data-i18n="kPipelineSub">완료 제외 · 현재 진행 중</div></div>
+    <div class="kpi warn"><div class="k" data-i18n="kOutstanding">미수금</div><div class="v" id="kOutstanding">₩0</div><div class="s" data-i18n="kOutstandingSub">계약 금액 − 입금 완료액</div></div>
+    <div class="kpi ok"><div class="k" data-i18n="kCollected">수금 완료 누계</div><div class="v" id="kCollected">₩0</div><div class="s" data-i18n="kCollectedSub">입금 확인된 금액</div></div>
+  </section>
+
+  <div class="toolbar">
+    <div class="searchbox">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input type="search" id="search" oninput="render()" autocomplete="off">
+    </div>
+    <div class="toolinfo" id="toolinfo"></div>
+  </div>
+
+  <section class="board" id="board" aria-label="Project status board"></section>
+
+  <div class="footnote">
+    <span data-i18n="footLeft">데이터는 이 브라우저(LocalStorage)에만 저장됩니다. 기기를 바꾸기 전에 JSON 내보내기로 백업하세요.</span>
+    <span>Miren Studio · Freelancer &amp; Agency Business OS v1.0</span>
+  </div>
+</main>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this) closeModal()" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <header>
+      <h2 id="mTitle" data-i18n="mAdd">새 프로젝트</h2>
+      <button type="button" class="xbtn" onclick="closeModal()" aria-label="Close">×</button>
+    </header>
+    <form class="form" id="editForm" onsubmit="event.preventDefault(); saveProject()">
+      <input type="hidden" id="fId">
+      <div class="field">
+        <label for="fCompany" data-i18n="fCompany">회사 / 클라이언트</label>
+        <input id="fCompany" maxlength="80" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="fClient" data-i18n="fClient">담당자 이름</label>
+        <input id="fClient" maxlength="60" autocomplete="off">
+      </div>
+      <div class="field full">
+        <label for="fTitle"><span data-i18n="fTitle">프로젝트명</span> <span class="req">*</span></label>
+        <input id="fTitle" maxlength="120" required autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="fCategory" data-i18n="fCategory">프로젝트 유형</label>
+        <select id="fCategory">
+          <option value="design" data-i18n="catDesign">브랜드·디자인</option>
+          <option value="web" data-i18n="catWeb">웹·앱 개발</option>
+          <option value="video" data-i18n="catVideo">영상·모션</option>
+          <option value="marketing" data-i18n="catMarketing">마케팅·콘텐츠</option>
+          <option value="consulting" data-i18n="catConsulting">컨설팅·자문</option>
+          <option value="maintenance" data-i18n="catMaintenance">유지보수·리테이너</option>
+          <option value="other" data-i18n="catOther">기타</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fStatus" data-i18n="fStatus">진행 상태</label>
+        <select id="fStatus"></select>
+      </div>
+      <div class="field">
+        <label for="fAmount" data-i18n="fAmount">계약 금액 (KRW)</label>
+        <input id="fAmount" type="number" min="0" step="1000" inputmode="numeric" placeholder="0">
+      </div>
+      <div class="field">
+        <label for="fPaid" data-i18n="fPaid">입금 완료액 (KRW)</label>
+        <input id="fPaid" type="number" min="0" step="1000" inputmode="numeric" placeholder="0">
+      </div>
+      <div class="field">
+        <label for="fDue" data-i18n="fDue">마감일 · 입금 예정일</label>
+        <input id="fDue" type="date">
+      </div>
+      <div class="field">
+        <label for="fInvoice" data-i18n="fInvoice">세금계산서 / 인보이스 번호</label>
+        <input id="fInvoice" maxlength="40" placeholder="2026-0001" autocomplete="off">
+      </div>
+      <div class="field full">
+        <label for="fNote" data-i18n="fNote">메모 · 다음 액션</label>
+        <textarea id="fNote" maxlength="400"></textarea>
+        <span class="hint" data-i18n="fNoteHint">예: 제안서 v2 회신 대기 / 선금 30% 입금 확인 필요</span>
+      </div>
+      <div class="formfoot">
+        <button type="button" class="btn btn-danger" id="btnDelete" onclick="deleteProject()" data-i18n="btnDelete">삭제</button>
+        <div class="right">
+          <button type="button" class="btn btn-soft" onclick="closeModal()" data-i18n="btnCancel">취소</button>
+          <button type="submit" class="btn btn-primary" data-i18n="btnSave">저장</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var STORE_KEY='miren_freelance_os_v1';
+var LANG_KEY='miren_freelance_os_lang';
+
+var STATUSES=[
+  {id:'lead',     kr:'리드',       en:'Lead',       color:'#64748b'},
+  {id:'proposal', kr:'제안',       en:'Proposal',   color:'#0ea5e9'},
+  {id:'contract', kr:'계약',       en:'Contract',   color:'#6366f1'},
+  {id:'deposit',  kr:'선금',       en:'Deposit',    color:'#8b5cf6'},
+  {id:'balance',  kr:'잔금',       en:'Balance',    color:'#f59e0b'},
+  {id:'invoice',  kr:'세금계산서', en:'Invoice',    color:'#0d9488'},
+  {id:'done',     kr:'완료',       en:'Done',       color:'#16a34a'}
+];
+
+var I18N={
+  ko:{
+    appName:'Miren Freelancer & Agency Business OS',
+    appSub:'Client CRM · 프로젝트 & 수금 트래커 · 오프라인 단일 파일',
+    heroLine:'리드부터 세금계산서·수금 완료까지 — 프리랜서와 소규모 에이전시의 계약·제안·정산 현황을 한 화면에서 관리하세요. 모든 데이터는 이 브라우저에만 저장됩니다.',
+    tagOffline:'오프라인 · 외부 CDN 0%', tagLocal:'LocalStorage 저장', tagJson:'JSON 백업/복원',
+    btnSample:'샘플 데이터', btnExport:'JSON 내보내기', btnImport:'JSON 불러오기', btnReset:'초기화', btnAdd:'새 프로젝트',
+    kActive:'진행 중 프로젝트', kPipeline:'파이프라인 금액', kPipelineSub:'완료 제외 · 현재 진행 중', kOutstanding:'미수금', kOutstandingSub:'계약 금액 − 입금 완료액', kCollected:'수금 완료 누계', kCollectedSub:'입금 확인된 금액',
+    searchPh:'프로젝트 · 클라이언트 검색', toolInfo:function(n,total){return '표시 '+n+'건 / 전체 '+total+'건';},
+    empty:'여기에 카드를 끌어다 놓으세요', next:'다음 →', prev:'← 이전',
+    mAdd:'새 프로젝트', mEdit:'프로젝트 수정', fCompany:'회사 / 클라이언트', fClient:'담당자 이름', fTitle:'프로젝트명', fCategory:'프로젝트 유형', fStatus:'진행 상태', fAmount:'계약 금액 (KRW)', fPaid:'입금 완료액 (KRW)', fDue:'마감일 · 입금 예정일', fInvoice:'세금계산서 / 인보이스 번호', fNote:'메모 · 다음 액션', fNoteHint:'예: 제안서 v2 회신 대기 / 선금 30% 입금 확인 필요', btnDelete:'삭제', btnCancel:'취소', btnSave:'저장',
+    catDesign:'브랜드·디자인', catWeb:'웹·앱 개발', catVideo:'영상·모션', catMarketing:'마케팅·콘텐츠', catConsulting:'컨설팅·자문', catMaintenance:'유지보수·리테이너', catOther:'기타',
+    footLeft:'데이터는 이 브라우저(LocalStorage)에만 저장됩니다. 기기를 바꾸기 전에 JSON 내보내기로 백업하세요.',
+    saved:'저장되었습니다', deleted:'삭제되었습니다', moved:'상태가 변경되었습니다', sampleLoaded:'샘플 데이터 7건을 불러왔습니다', resetDone:'모든 데이터를 초기화했습니다', exported:'JSON 파일을 내보냈습니다', imported:function(n){return n+'건을 불러왔습니다';}, importErr:'올바른 백업 파일이 아닙니다', confirmReset:'모든 프로젝트 데이터를 삭제할까요? 되돌릴 수 없습니다.', confirmSample:'현재 데이터를 샘플 데이터로 바꿀까요?', confirmDelete:'이 프로젝트를 삭제할까요?',
+    duePrefix:'마감', noSearch:'검색 결과가 없습니다', overpaid:'완납', paidWord:'입금', colUnit:'건',
+    kActiveSub:function(n,done){return '완료 '+done+'건 포함 전체 '+(n+done)+'건';},
+    sampleNote:'샘플 데이터 — 자유롭게 수정·삭제하세요', toastTitle:'제목을 입력하세요'
+  },
+  en:{
+    appName:'Miren Freelancer & Agency Business OS',
+    appSub:'Client CRM · Project & Payment Tracker · Offline single file',
+    heroLine:'From first lead to paid invoice — track proposals, contracts, deposits and payments in one offline board. Every record stays in this browser only.',
+    tagOffline:'Offline · zero external CDN', tagLocal:'Saved in LocalStorage', tagJson:'JSON backup / restore',
+    btnSample:'Sample data', btnExport:'Export JSON', btnImport:'Import JSON', btnReset:'Reset', btnAdd:'New project',
+    kActive:'Active projects', kPipeline:'Pipeline value', kPipelineSub:'Excl. done · currently open', kOutstanding:'Outstanding', kOutstandingSub:'Contract amount − collected', kCollected:'Collected to date', kCollectedSub:'Confirmed payments',
+    searchPh:'Search projects or clients', toolInfo:function(n,total){return 'Showing '+n+' of '+total;},
+    empty:'Drop cards here', next:'Next →', prev:'← Prev',
+    mAdd:'New project', mEdit:'Edit project', fCompany:'Company / Client', fClient:'Contact name', fTitle:'Project title', fCategory:'Project type', fStatus:'Status', fAmount:'Contract amount (KRW)', fPaid:'Collected (KRW)', fDue:'Due / payment date', fInvoice:'Invoice number', fNote:'Notes / next action', fNoteHint:'e.g. Waiting on proposal v2 / confirm 30% deposit', btnDelete:'Delete', btnCancel:'Cancel', btnSave:'Save',
+    catDesign:'Brand & Design', catWeb:'Web & App Dev', catVideo:'Video & Motion', catMarketing:'Marketing & Content', catConsulting:'Consulting', catMaintenance:'Maintenance / Retainer', catOther:'Other',
+    footLeft:'All data is stored in this browser only (LocalStorage). Export JSON before switching devices.',
+    saved:'Saved', deleted:'Deleted', moved:'Status updated', sampleLoaded:'Loaded 7 sample projects', resetDone:'All data cleared', exported:'JSON file exported', imported:function(n){return 'Imported '+n+' records';}, importErr:'Not a valid backup file', confirmReset:'Delete every project? This cannot be undone.', confirmSample:'Replace current data with sample data?', confirmDelete:'Delete this project?',
+    duePrefix:'Due', noSearch:'No matching projects', overpaid:'Paid', paidWord:'collected', colUnit:'items',
+    kActiveSub:function(n,done){return (n+done)+' total including '+done+' done';},
+    sampleNote:'Sample data — edit or delete freely', toastTitle:'Please enter a title'
+  }
+};
+
+var lang=localStorage.getItem(LANG_KEY)==='en'?'en':'ko';
+var state=[];
+var editId=null;
+
+function T(k){var v=I18N[lang][k];return v===undefined?k:v;}
+function $(id){return document.getElementById(id);}
+function uid(){return 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+
+function load(){
+  try{var raw=localStorage.getItem(STORE_KEY);if(raw){var d=JSON.parse(raw);if(Array.isArray(d)){state=normalize(d);return;}}}catch(e){}
+  state=[];save();
+}
+function normalize(arr){
+  return arr.filter(function(x){return x&&typeof x==='object'&&x.title;}).map(function(x){
+    return {
+      id:String(x.id||uid()), company:String(x.company||''), client:String(x.client||''),
+      title:String(x.title||''), category:String(x.category||'other'),
+      status:STATUSES.some(function(s){return s.id===x.status;})?x.status:'lead',
+      amount:Math.max(0,Number(x.amount)||0), paid:Math.max(0,Number(x.paid)||0),
+      due:String(x.due||''), invoice:String(x.invoice||''), note:String(x.note||''),
+      updatedAt:x.updatedAt||new Date().toISOString()
+    };
+  });
+}
+function save(){
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}
+}
+function money(n){
+  n=Math.round(Number(n)||0);
+  var s=String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  return (n<0?'-':'')+'₩'+s;
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function catLabel(c){var m={design:'catDesign',web:'catWeb',video:'catVideo',marketing:'catMarketing',consulting:'catConsulting',maintenance:'catMaintenance',other:'catOther'};return T(m[c]||'catOther');}
+function statusById(id){for(var i=0;i<STATUSES.length;i++)if(STATUSES[i].id===id)return STATUSES[i];return STATUSES[0];}
+function statusLabel(id){var s=statusById(id);return lang==='ko'?s.kr:s.en;}
+
+var toastTimer=null;
+function toast(msg){var el=$('toast');el.textContent=msg;el.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('on');},2200);}
+
+function applyI18n(){
+  document.documentElement.lang=lang;
+  document.title='Miren Freelancer OS — '+(lang==='ko'?'Client CRM & 수금 트래커':'Client CRM & Payment Tracker');
+  var els=document.querySelectorAll('[data-i18n]');
+  for(var i=0;i<els.length;i++){
+    var k=els[i].getAttribute('data-i18n');
+    if(k==='appName'){els[i].textContent=T('appName');}
+    else if(k==='mAdd'){els[i].textContent=T(editId?'mEdit':'mAdd');}
+    else{els[i].textContent=T(k);}
+  }
+  $('search').placeholder=T('searchPh');
+  $('langKo').classList.toggle('on',lang==='ko');
+  $('langEn').classList.toggle('on',lang==='en');
+  document.getElementById('btnAdd').setAttribute('aria-label',T('btnAdd'));
+  var sel=$('fStatus');
+  sel.innerHTML=STATUSES.map(function(s){return '<option value="'+s.id+'">'+(lang==='ko'?s.kr:s.en)+'</option>';}).join('');
+  $('toolinfo').textContent='';
+  render();
+}
+function setLang(l){lang=l;localStorage.setItem(LANG_KEY,l);applyI18n();}
+
+function filtered(){
+  var q=($('search').value||'').trim().toLowerCase();
+  if(!q)return state.slice();
+  return state.filter(function(p){
+    return (p.title+' '+p.company+' '+p.client+' '+p.note+' '+p.invoice).toLowerCase().indexOf(q)>=0;
+  });
+}
+
+function render(){
+  var list=filtered();
+  var active=state.filter(function(p){return p.status!=='done';});
+  var done=state.filter(function(p){return p.status==='done';});
+  var pipeline=active.reduce(function(a,p){return a+p.amount;},0);
+  var collected=state.reduce(function(a,p){return a+p.paid;},0);
+  var outstanding=state.reduce(function(a,p){return a+Math.max(0,p.amount-p.paid);},0);
+  $('kActive').textContent=active.length+'';
+  $('kActiveSub').textContent=T('kActiveSub')(active.length,done.length);
+  $('kPipeline').textContent=money(pipeline);
+  $('kOutstanding').textContent=money(outstanding);
+  $('kCollected').textContent=money(collected);
+  $('toolinfo').textContent=T('toolInfo')(list.length,state.length);
+
+  var board=$('board');board.innerHTML='';
+  var today=new Date();today.setHours(0,0,0,0);
+  STATUSES.forEach(function(st,idx){
+    var items=list.filter(function(p){return p.status===st.id;});
+    var sum=items.reduce(function(a,p){return a+p.amount;},0);
+    var col=document.createElement('div');
+    col.className='col';col.setAttribute('data-status',st.id);
+    var head=document.createElement('div');head.className='colhead';
+    head.innerHTML='<span class="dot" style="background:'+st.color+'"></span><span class="cname">'+(lang==='ko'?st.kr:st.en)+'</span><span class="ccount">'+items.length+'</span><span class="colsum">'+money(sum)+'</span>';
+    col.appendChild(head);
+    var body=document.createElement('div');body.className='colbody';
+    body.setAttribute('data-drop',st.id);
+    if(!items.length){
+      var emp=document.createElement('div');emp.className='empty';emp.textContent=state.length&&!list.length?T('noSearch'):T('empty');body.appendChild(emp);
+    }
+    items.forEach(function(p){
+      var card=document.createElement('article');
+      card.className='card';card.draggable=true;card.setAttribute('data-id',p.id);card.setAttribute('tabindex','0');
+      card.style.borderLeftColor=st.color;
+      var pct=p.amount>0?Math.min(100,Math.round(p.paid/p.amount*100)):0;
+      var late=false;
+      if(p.due&&p.status!=='done'){var d=new Date(p.due+'T00:00:00');if(!isNaN(d)&&d<today)late=true;}
+      var h='';
+      h+='<div class="co"><span>'+esc(p.company||p.client||'—')+'</span><span class="cat">'+esc(catLabel(p.category))+'</span></div>';
+      h+='<div class="tt">'+esc(p.title)+'</div>';
+      h+='<div class="amt">'+money(p.amount)+'</div>';
+      h+='<div class="meta"><span>'+T('paidWord')+' '+money(p.paid)+'</span>'+(p.due?'<span class="due'+(late?' late':'')+'">'+T('duePrefix')+' '+esc(p.due)+'</span>':'')+'</div>';
+      if(p.amount>0){h+='<div class="prog" title="'+pct+'%"><i style="width:'+pct+'%"></i></div>';}
+      if(p.note){h+='<div class="note">'+esc(p.note)+'</div>';}
+      h+='<div class="move"><button type="button" data-mv="-1" '+(idx===0?'disabled':'')+' aria-label="'+T('prev')+'">'+T('prev')+'</button><button type="button" data-mv="1" '+(idx===STATUSES.length-1?'disabled':'')+' aria-label="'+T('next')+'">'+T('next')+'</button></div>';
+      card.innerHTML=h;
+      card.addEventListener('click',function(ev){
+        if(ev.target.closest('[data-mv]'))return;
+        openModal(p.id);
+      });
+      card.addEventListener('keydown',function(ev){if(ev.key==='Enter'){openModal(p.id);}});
+      card.addEventListener('dragstart',function(ev){ev.dataTransfer.setData('text/plain',p.id);ev.dataTransfer.effectAllowed='move';});
+      var mv=card.querySelectorAll('[data-mv]');
+      for(var j=0;j<mv.length;j++){
+        mv[j].addEventListener('click',function(ev){
+          ev.stopPropagation();
+          var dir=Number(this.getAttribute('data-mv'));
+          var target=STATUSES[idx+dir];
+          if(target){p.status=target.id;p.updatedAt=new Date().toISOString();save();render();toast(T('moved')+' · '+statusLabel(target.id));}
+        });
+      }
+      body.appendChild(card);
+    });
+    col.appendChild(body);
+    col.addEventListener('dragover',function(ev){ev.preventDefault();ev.dataTransfer.dropEffect='move';col.classList.add('dragover');});
+    col.addEventListener('dragleave',function(ev){if(!col.contains(ev.relatedTarget))col.classList.remove('dragover');});
+    col.addEventListener('drop',function(ev){
+      ev.preventDefault();col.classList.remove('dragover');
+      var id=ev.dataTransfer.getData('text/plain');
+      var p=null;for(var k=0;k<state.length;k++){if(state[k].id===id){p=state[k];break;}}
+      if(p&&p.status!==st.id){p.status=st.id;p.updatedAt=new Date().toISOString();save();render();toast(T('moved')+' · '+statusLabel(st.id));}
+    });
+    board.appendChild(col);
+  });
+}
+
+function openModal(id){
+  editId=id||null;
+  var p=null;
+  if(id){for(var i=0;i<state.length;i++){if(state[i].id===id){p=state[i];break;}}}
+  $('mTitle').textContent=T(p?'mEdit':'mAdd');
+  $('fId').value=p?p.id:'';
+  $('fCompany').value=p?p.company:'';
+  $('fClient').value=p?p.client:'';
+  $('fTitle').value=p?p.title:'';
+  $('fCategory').value=p?p.category:'design';
+  $('fStatus').value=p?p.status:'lead';
+  $('fAmount').value=p&&p.amount?p.amount:'';
+  $('fPaid').value=p&&p.paid?p.paid:'';
+  $('fDue').value=p?p.due:'';
+  $('fInvoice').value=p?p.invoice:'';
+  $('fNote').value=p?p.note:'';
+  $('btnDelete').style.display=p?'':'none';
+  $('overlay').classList.add('on');
+  setTimeout(function(){$('fTitle').focus();},30);
+}
+function closeModal(){$('overlay').classList.remove('on');editId=null;}
+function saveProject(){
+  var title=$('fTitle').value.trim();
+  if(!title){toast(T('toastTitle'));$('fTitle').focus();return;}
+  var obj={
+    id:$('fId').value||uid(),
+    company:$('fCompany').value.trim(), client:$('fClient').value.trim(), title:title,
+    category:$('fCategory').value, status:$('fStatus').value,
+    amount:Math.max(0,Number($('fAmount').value)||0), paid:Math.max(0,Number($('fPaid').value)||0),
+    due:$('fDue').value, invoice:$('fInvoice').value.trim(), note:$('fNote').value.trim(),
+    updatedAt:new Date().toISOString()
+  };
+  if(!obj.company&&!obj.client){obj.company=obj.client='';}
+  var found=false;
+  for(var i=0;i<state.length;i++){if(state[i].id===obj.id){state[i]=obj;found=true;break;}}
+  if(!found)state.push(obj);
+  save();closeModal();render();toast(T('saved'));
+}
+function deleteProject(){
+  if(!editId)return;
+  if(!confirm(T('confirmDelete')))return;
+  state=state.filter(function(p){return p.id!==editId;});
+  save();closeModal();render();toast(T('deleted'));
+}
+function resetAll(){
+  if(!state.length){toast(T('resetDone'));return;}
+  if(!confirm(T('confirmReset')))return;
+  state=[];save();render();toast(T('resetDone'));
+}
+function exportJSON(){
+  var payload={app:'miren-freelance-os',version:1,exportedAt:new Date().toISOString(),projects:state};
+  var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  var d=new Date();var stamp=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  a.download='miren-freelance-crm-backup-'+stamp+'.json';
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+  toast(T('exported'));
+}
+function importJSON(ev){
+  var file=ev.target.files&&ev.target.files[0];
+  if(!file)return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var data=JSON.parse(r.result);
+      var arr=Array.isArray(data)?data:(data&&Array.isArray(data.projects)?data.projects:null);
+      if(!arr)throw new Error('bad');
+      if(state.length&&!confirm(T('confirmSample'))){ev.target.value='';return;}
+      state=normalize(arr);save();render();toast(T('imported')(state.length));
+    }catch(e){toast(T('importErr'));}
+    ev.target.value='';
+  };
+  r.readAsText(file);
+}
+
+function loadSample(){
+  if(state.length&&!confirm(T('confirmSample')))return;
+  var now=new Date();
+  function dt(plusDays){var d=new Date(now.getTime()+plusDays*86400000);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  state=normalize([
+    {company:'Mirae Logistics',client:'이서준',title:'사내 물류 대시보드 UI 감사',category:'consulting',status:'lead',amount:2400000,paid:0,due:dt(30),invoice:'',note:'인터뷰 일정 조율 중'},
+    {company:'Orbit Fitness',client:'김하늘',title:'브랜드 아이덴티티 리뉴얼',category:'design',status:'proposal',amount:8500000,paid:0,due:dt(9),invoice:'',note:'제안서 v2 회신 대기'},
+    {company:'Hanbit Coffee',client:'박지우',title:'시그니처 원두 상세페이지 6종',category:'design',status:'contract',amount:3200000,paid:0,due:dt(18),invoice:'',note:'계약서 서명본 수령 완료'},
+    {company:'Lumen Interactive',client:'정민서',title:'SaaS 랜딩 페이지 리뉴얼',category:'web',status:'deposit',amount:12000000,paid:3600000,due:dt(25),invoice:'2026-0142',note:'선금 30% 입금 완료 · 킥오프 미팅 완료'},
+    {company:'Nova Studio',client:'최유진',title:'2027년 1월 유지보수 리테이너',category:'maintenance',status:'balance',amount:1800000,paid:900000,due:dt(5),invoice:'2026-0147',note:'잔금 입금 예정일 확인 필요'},
+    {company:'Seorin Clinic',client:'오세린',title:'예약 페이지 개선 프로젝트',category:'web',status:'invoice',amount:4500000,paid:2250000,due:dt(3),invoice:'2026-0150',note:'세금계산서 발행 완료 · 잔금 회수 중'},
+    {company:'Pathfinder Edu',client:'윤도현',title:'2027 캠페인 모션그래픽 15초',category:'video',status:'done',amount:6000000,paid:6000000,due:dt(-9),invoice:'2026-0138',note:'검수 확인서 수령 · 완납'}
+  ]);
+  save();render();toast(T('sampleLoaded'));
+}
+
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('overlay').classList.contains('on'))closeModal();});
+window.setLang=setLang;window.render=render;window.openModal=openModal;window.closeModal=closeModal;
+window.saveProject=saveProject;window.deleteProject=deleteProject;window.resetAll=resetAll;
+window.exportJSON=exportJSON;window.importJSON=importJSON;window.loadSample=loadSample;
+load();applyI18n();
+})();
+</script>
+</body>
+</html>

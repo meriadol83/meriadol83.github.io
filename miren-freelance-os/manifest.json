@@ -1,0 +1,22 @@
+{
+  "name": "Miren Freelancer & Agency Business OS 2027",
+  "version": "1.0",
+  "templates_kr": 10,
+  "templates_en": 10,
+  "formats": [
+    "DOCX",
+    "MD",
+    "PDF"
+  ],
+  "crm": "app.html",
+  "editions": {
+    "ko": {
+      "price": "19000 KRW",
+      "url": "https://ctee.kr/place/mirenstudio"
+    },
+    "en": {
+      "price": "12.99 USD",
+      "url": "https://meriadol83.itch.io/miren-freelancer-os"
+    }
+  }
+}
