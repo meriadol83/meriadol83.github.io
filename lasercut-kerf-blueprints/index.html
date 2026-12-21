@@ -311,7 +311,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
           <span class="g-num">06</span>
           <h3>Smartphone Angle Stand</h3>
           <p>70° slotted-rail stand: two side panels + three lock-in rails (60 mm bay)</p>
-          <span class="g-meta">5 parts · 0 joints · fits 300×200 mm</span>
+          <span class="g-meta">5 parts · no joints · fits 300×200 mm</span>
         </div>
       </button>
 <button class="g-card" type="button" data-key="07_tablet_stand" aria-label="Preview Tablet Angle Stand">
@@ -320,7 +320,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
           <span class="g-num">07</span>
           <h3>Tablet Angle Stand</h3>
           <p>65° two-position tablet stand: 110 mm bay, two lip-notch heights for two viewing angles</p>
-          <span class="g-meta">5 parts · 0 joints · fits 300×200 mm</span>
+          <span class="g-meta">5 parts · no joints · fits 300×200 mm</span>
         </div>
       </button>
 <button class="g-card" type="button" data-key="08_gear_coaster" aria-label="Preview Gear Coaster">
@@ -329,7 +329,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
           <span class="g-num">08</span>
           <h3>Gear Coaster</h3>
           <p>Ø100 mm 24-tooth spur-gear coaster with 6 lightening windows</p>
-          <span class="g-meta">1 parts · 0 joints · fits 300×200 mm</span>
+          <span class="g-meta">1 part · no joints · fits 300×200 mm</span>
         </div>
       </button>
 <button class="g-card" type="button" data-key="09_gear_bookend" aria-label="Preview Gear Bookend">
@@ -347,7 +347,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
           <span class="g-num">10</span>
           <h3>Kerf & Fit Calibration Coupon</h3>
           <p>20 mm square hole + 20 mm tab to measure kerf, 5-slot clearance ladder 20.0–20.4 mm</p>
-          <span class="g-meta">1 parts · 0 joints · fits 300×200 mm</span>
+          <span class="g-meta">1 part · no joints · fits 300×200 mm</span>
         </div>
       </button>
     </div>
@@ -584,7 +584,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
       '<span class="kpi">tab depth <b>'+th.tabD.toFixed(1)+' mm</b></span>'+
       '<span class="kpi">slot cut <b>'+th.slotW.toFixed(2)+'</b> / tab cut <b>'+th.tabW.toFixed(2)+' mm</b></span>';
     $('vDims').textContent = p.dims;
-    $('vTab').textContent = p.tab + (p.joints > 0 ? ' · fit 0.00 mm' : '');
+    $('vTab').textContent = p.tab + (p.joints > 0 && !p.tab.includes('fit 0.00') ? ' · fit 0.00 mm' : '');
     $('vFeat').textContent = p.features;
     $('vFiles').innerHTML = p.files.map(f=>'<li><code>'+f+'</code><span class="tick">✓</span></li>').join('')
       + '<li><code>assembly_guide.pdf</code><span class="tick">✓</span></li>';
