@@ -2,6 +2,14 @@
 
 한국 생활·세금·금융 무료 계산기 허브. 정적 사이트(HTML/CSS/JS)이며 GitHub Pages로 배포하도록 만들어졌습니다.
 
+## 개발자 도구 · 유료 툴킷 (Miren Studio)
+
+- **EnvGuard** — JetBrains IDE 시크릿 유출 방지 플러그인 (무료, JUnit 18/18 검증) · 랜딩 [`/envguard/`](https://meriadol83.github.io/envguard/) · [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/com.meriadol.envguard)
+- **AbilityGuard** ($24) — WordPress 7.1+ Abilities API AI 에이전트 접근제어·승인큐·CSV 감사 로그 · [Gumroad](https://meriadol.gumroad.com/l/abilityguard)
+- **Three.js & R3F Production Shaders Pack** ($24) — 24종 GLSL 셰이더 + 라이브 프리뷰 스튜디오 · [Gumroad](https://meriadol.gumroad.com/l/threejs-shaders-pack)
+- **AI Context Guard Pro** ($15) — VS Code/Cursor/Windsurf AI 컨텍스트 시크릿 차단 Pro · [Gumroad](https://meriadol.gumroad.com/l/ai-context-guard-pro)
+- **ContainerPilot Pro** ($14) — Firefox 컨테이너 탭 자동 라우팅 Pro · [Gumroad](https://meriadol.gumroad.com/l/containerpilot-pro)
+
 ## 무엇이 들어 있나
 
 | 파일 | 내용 |
