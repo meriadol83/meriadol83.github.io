@@ -51,7 +51,7 @@
         <a class="btn pink" href="https://meriadol83.itch.io/miren-motion-backgrounds" target="_blank" rel="noopener">Get on itch.io — $9.99</a>
         <a class="btn ghost" href="#loops">Watch all 15 loops ↓</a>
       </div>
-      <p class="note">Instant download · 62 MB ZIP · 15 MP4 loops + 6 WebM alpha transitions + 15 posters + PDF guide · personal &amp; commercial license</p>
+      <p class="note">Instant download · 17 MB ZIP · 15 MP4 loops + 6 WebM alpha transitions + 15 posters + PDF guide · personal &amp; commercial license</p>
     </div>
     <div class="heroCard" title="Click to preview the next loop">
       <span class="tick">● LIVE PREVIEW · LOOPING NOW</span>
@@ -353,7 +353,7 @@
 
 <section id="inside">
   <div class="wrap">
-    <div class="secHead"><div><h2>What's inside the ZIP</h2><p>62 MB · 40 files · everything is offline, DRM-free and yours to keep.</p></div></div>
+    <div class="secHead"><div><h2>What's inside the ZIP</h2><p>17 MB · 40 files · everything is offline, DRM-free and yours to keep.</p></div></div>
     <div class="inside">
       <pre class="tree">Miren_SeamlessLoop_MotionBackgrounds_Transitions_v1.0/
 ├── <b>loops/</b>                    <em>15 × MP4 · H.264 High · 1920×1080 · 30 fps · 10.000 s · 300 frames</em>
@@ -367,7 +367,7 @@
 │   ├── miren_t1_chroma-wipe_1080p60_alpha.webm
 │   ├── … t2 glitch-slice · t3 ink-silk-wipe
 │   └── … t4 minimal-slide · t5 radial-bloom · t6 blinds-blink
-├── <b>posters/</b>                  <em>15 × JPG stills (960×540) for your media library</em>
+├── <b>posters/</b>                  <em>15 × JPG stills (480×270) for your media library</em>
 ├── <b>guide/</b>                    <em>PDF usage guide: Premiere Pro · DaVinci Resolve · CapCut · OBS · After Effects · Final Cut</em>
 ├── README.md · LICENSE.txt
 └── manifest.json               <em>per-file specs, SHA-256 hashes and loop-closure verification</em></pre>
@@ -442,14 +442,14 @@
     <details><summary>My editor shows the transition with a black background — what do I do?</summary><p>Your editor is ignoring VP9 alpha (common in older Premiere / CapCut builds). Convert the WebM once with ffmpeg — <code>-c:v libvpx-vp9 -i in.webm -c:v prores_ks -profile:v 4444 -pix_fmt yuva444p10le -vendor apl0 out.mov</code> — and import the ProRes 4444 MOV; transparency is preserved. The guide PDF and the section above include the exact command and a batch loop.</p></details>
     <details><summary>Can I use them in monetized YouTube videos, client work or streams?</summary><p>Yes — the Miren Studio Standard License covers personal and commercial use in unlimited videos, streams, presentations, films, ads and client projects, with no attribution required. You may crop, grade, retime and composite them. You may not resell or redistribute the source files as-is or inside another asset pack, template or stock library.</p></details>
     <details><summary>Is this AI-generated footage?</summary><p>No generative image or video models were used, and no third-party or stock assets are included. Every frame comes from original deterministic procedural code (Python + NumPy + FFmpeg math) — waves, orbits, particles, grids and glows are formulas. AI code assistance was used to write the generator scripts.</p></details>
-    <details><summary>What resolution and formats do I get?</summary><p>Loops: 1920×1080, 30 fps, 10.000 s, H.264 High / yuv420p MP4 (~2–15 MB each). Transitions: 1920×1080, 60 fps, 1.000 s, VP9 + alpha WebM. Plus 15 JPG posters (960×540), a 11-page PDF guide and a manifest with SHA-256 hashes. All files are DRM-free; the ZIP is about 62 MB.</p></details>
+    <details><summary>What resolution and formats do I get?</summary><p>Loops: 1920×1080, 30 fps, 10.000 s, H.264 High / yuv420p MP4 (~0.3–3.4 MB each, x264 CRF 32–34 tuned for compact download). Transitions: 1920×1080, 60 fps, 1.000 s, VP9 + alpha WebM. Plus 15 JPG posters (480×270), an 11-page PDF guide and a manifest with SHA-256 hashes. All files are DRM-free; the ZIP is about 17 MB.</p></details>
     <details><summary>Can I make them 4K or vertical?</summary><p>Yes. They are native 1080p; upscale to 3840×2160 in your editor (Lanczos/bicubic) — the smooth gradient families scale especially cleanly. For 9:16 crop the centre 608×1080 and scale to 1080×1920; for 1:1 centre-crop 1080×1080.</p></details>
   </div>
 </section>
 
 <section id="buy">
   <div class="wrap">
-    <div class="secHead"><div><h2>Get the pack</h2><p>Instant download · same 62 MB ZIP on both stores · choose the store you already use.</p></div></div>
+    <div class="secHead"><div><h2>Get the pack</h2><p>Instant download · same 17 MB ZIP on both stores · choose the store you already use.</p></div></div>
     <div class="buy">
       <div class="buyCard">
         <div class="eyebrow" style="color:var(--cyan)">GUMROAD</div>

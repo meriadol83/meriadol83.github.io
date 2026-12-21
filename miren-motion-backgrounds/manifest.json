@@ -8,8 +8,8 @@
  "files": [
   {
    "path": "index.html",
-   "bytes": 37290,
-   "sha256": "3dc12f50eb36ed83b9bd8f0cbe3997ec5f54a9119c9936db7eb6b5e16cdfab15"
+   "bytes": 37339,
+   "sha256": "5790fbb19e201cbf73f2ec3de3e917536b888c04bf79dd0cd3cd4ed8d5a884e5"
   },
   {
    "path": "assets/app.js",
@@ -68,8 +68,8 @@
   },
   {
    "path": "img/itch_shot_3_whats_inside.png",
-   "bytes": 143714,
-   "sha256": "993185f6b8e2e7a51b9b13fb156d7ca39d524b16f8caac561f708ff341599548"
+   "bytes": 143177,
+   "sha256": "c98a6dd534cc8616696f8b2eed318aab9957aec7df33b7f80fd50c08db468901"
   },
   {
    "path": "img/itch_shot_4_workflow.png",
