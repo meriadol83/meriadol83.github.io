@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="300mm" height="200mm" viewBox="0 0 300 200" version="1.1">
+<title>10 · Kerf &amp; Fit Calibration Coupon</title>
+<desc>MirenStudio · Laser Cut Kerf-Fit Blueprints v1.0 · t=3.0 mm · preset kerf 0.12 mm (offset ±0.060) · finger 16 mm · scale 1:1 mm</desc>
+<!-- Units: 1 user unit = 1 mm. CUT layer = red closed paths (laser cut). ENGRAVE layer = blue optional labels. Delete ENGRAVE layer before cutting if not wanted. -->
+<g id="CUT" inkscape:groupmode="layer" inkscape:label="CUT" fill="none" stroke="#FF0000" stroke-width="0.10" stroke-linejoin="round" stroke-linecap="round">
+  <path id="cut_p00_outer" d="M 176.06 77 L 176.059 77.012 L 176.055 77.023 L 176.05 77.033 L 176.042 77.042 L 176.033 77.05 L 176.023 77.055 L 176.012 77.059 L 176 77.06 L 6 77.06 L 5.988 77.059 L 5.977 77.055 L 5.967 77.05 L 5.958 77.042 L 5.95 77.033 L 5.945 77.023 L 5.941 77.012 L 5.94 77 L 5.94 31 L 5.941 30.988 L 5.945 30.977 L 5.95 30.967 L 5.958 30.958 L 5.967 30.95 L 5.977 30.945 L 5.988 30.941 L 6 30.94 L 23.94 30.94 L 23.94 11 L 23.941 10.988 L 23.945 10.977 L 23.95 10.967 L 23.958 10.958 L 23.967 10.95 L 23.977 10.945 L 23.988 10.941 L 24 10.94 L 44 10.94 L 44.012 10.941 L 44.023 10.945 L 44.033 10.95 L 44.042 10.958 L 44.05 10.967 L 44.055 10.977 L 44.059 10.988 L 44.06 11 L 44.06 30.94 L 176 30.94 L 176.012 30.941 L 176.023 30.945 L 176.033 30.95 L 176.042 30.958 L 176.05 30.967 L 176.055 30.977 L 176.059 30.988 L 176.06 31 Z"/>
+  <path id="cut_p00_hole0" d="M 148.66 44.06 L 148.66 63.94 L 168.94 63.94 L 168.94 44.06 Z"/>
+  <path id="cut_p00_hole1" d="M 125.86 44.06 L 125.86 63.94 L 146.04 63.94 L 146.04 44.06 Z"/>
+  <path id="cut_p00_hole2" d="M 103.16 63.94 L 123.24 63.94 L 123.24 44.06 L 103.16 44.06 Z"/>
+  <path id="cut_p00_hole3" d="M 80.56 44.06 L 80.56 63.94 L 100.54 63.94 L 100.54 44.06 Z"/>
+  <path id="cut_p00_hole4" d="M 58.06 44.06 L 58.06 63.94 L 77.94 63.94 L 77.94 44.06 Z"/>
+  <path id="cut_p00_hole5" d="M 24.06 63.94 L 43.94 63.94 L 43.94 44.06 L 24.06 44.06 Z"/>
+</g>
+<g id="ENGRAVE" inkscape:groupmode="layer" inkscape:label="ENGRAVE" fill="#0000FF" stroke="#0000FF" stroke-width="0.10" font-family="Helvetica, Arial, sans-serif">
+  <text x="4" y="4.2" font-size="3.2" font-weight="bold">10 · Kerf &amp; Fit Calibration Coupon</text>
+  <text x="4" y="8.4" font-size="2.4">MirenStudio · Laser Cut Kerf-Fit Blueprints v1.0 · t=3.0 mm · preset kerf 0.12 mm (offset ±0.060) · finger 16 mm · scale 1:1 mm</text>
+  <path d="M 8 196 L 58 196" fill="none" stroke-width="0.35"/>
+  <path d="M 8 197 L 8 195" fill="none" stroke-width="0.2"/>
+  <path d="M 13 196.55 L 13 195.45" fill="none" stroke-width="0.2"/>
+  <path d="M 18 196.55 L 18 195.45" fill="none" stroke-width="0.2"/>
+  <path d="M 23 196.55 L 23 195.45" fill="none" stroke-width="0.2"/>
+  <path d="M 28 196.55 L 28 195.45" fill="none" stroke-width="0.2"/>
+  <path d="M 33 197 L 33 195" fill="none" stroke-width="0.2"/>
+  <path d="M 38 196.55 L 38 195.45" fill="none" stroke-width="0.2"/>
+  <path d="M 43 196.55 L 43 195.45" fill="none" stroke-width="0.2"/>
+  <path d="M 48 196.55 L 48 195.45" fill="none" stroke-width="0.2"/>
+  <path d="M 53 196.55 L 53 195.45" fill="none" stroke-width="0.2"/>
+  <path d="M 58 197 L 58 195" fill="none" stroke-width="0.2"/>
+  <text x="61" y="197.2" font-size="2.2">50 mm calibration bar — print at 100% (no scaling)</text>
+  <text x="6" y="80.6" font-size="2.4">01 Kerf &amp; fit coupon</text>
+</g>
+</svg>

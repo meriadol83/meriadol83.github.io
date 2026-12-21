@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laser Cut Kerf-Fit Blueprints v1.0 — 10 Parametric SVG/DXF/PDF Designs (3/4/6 mm) | MirenStudio</title>
+<meta name="description" content="10 parametric laser-cut designs — living-hinge box, 4 modular finger-jointed desk trays, phone & tablet stands, gear coaster, gear bookend and kerf coupon. Kerf-compensated SVG, DXF, 1:1 A4/Letter PDF and assembly guides for 3 mm, 4 mm and 6 mm sheets. 277 joints verified to 0.00 mm fit.">
+<link rel="canonical" href="https://meriadol83.github.io/lasercut-kerf-blueprints/">
+<meta property="og:title" content="Laser Cut Kerf-Fit Blueprints v1.0 — MirenStudio">
+<meta property="og:description" content="10 parametric laser-cut designs × 3 thickness sets (3/4/6 mm) — kerf-compensated SVG, DXF, 1:1 PDF + assembly guides.">
+<meta property="og:image" content="https://meriadol83.github.io/lasercut-kerf-blueprints/assets/cover_1600x900.png">
+<meta property="og:type" content="product">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+
+@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+@font-face{font-family:'JetBrainsMono';src:url('assets/fonts/JetBrainsMono-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+
+:root{
+  --bg:#071627;--bg2:#0b2238;--card:#0d243a;--card2:#102c46;--line:#1e4a70;--line2:#2a6090;
+  --ink:#f2f7fc;--mut:#9db8d3;--cyan:#57a8e8;--gold:#f2b84b;--green:#4fd1a5;--red:#ff6b6b;
+  --radius:18px;--maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);
+  background:radial-gradient(1200px 600px at 80% -10%,#123a5c 0%,transparent 60%),linear-gradient(180deg,#071627 0%,#081a2d 60%,#06121f 100%);
+  line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.mono{font-family:'JetBrainsMono',ui-monospace,monospace;letter-spacing:.02em}
+nav{position:sticky;top:0;z-index:50;background:rgba(7,22,39,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{font-family:'JetBrainsMono',monospace;font-weight:800;font-size:15px;color:var(--ink);letter-spacing:.04em;white-space:nowrap}
+.brand b{color:var(--cyan)}
+.navlinks{display:flex;gap:16px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.navlinks a{color:var(--mut);font-size:13.5px;font-weight:500}
+.navlinks a:hover{color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:600;font-size:14.5px;border:1px solid transparent;cursor:pointer;transition:.15s ease;text-decoration:none!important}
+.btn-sm{padding:8px 14px;font-size:13px;border-radius:10px}
+.btn-primary{background:linear-gradient(180deg,#69b6f2,#3a8fd6);color:#04121f;box-shadow:0 6px 20px rgba(58,143,214,.35)}
+.btn-primary:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn-ghost{background:transparent;border-color:var(--line2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--cyan);background:rgba(87,168,232,.08)}
+.btn-gold{background:linear-gradient(180deg,#f7c768,#e3a434);color:#1d1300}
+header.hero{padding:58px 0 26px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:36px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrainsMono',monospace;font-size:12px;color:var(--cyan);border:1px solid var(--line2);padding:6px 12px;border-radius:100px;background:rgba(87,168,232,.07)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.05;font-weight:800;margin:18px 0 14px;letter-spacing:-.02em}
+h1 span{color:var(--cyan)}
+.lede{color:var(--mut);font-size:clamp(15px,1.5vw,18px);max-width:600px;margin:0 0 22px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.stat{background:rgba(13,36,58,.75);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:21px;font-weight:800;color:var(--ink);line-height:1.15}
+.stat span{font-size:11.5px;color:var(--mut);letter-spacing:.01em}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:20px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.hero-tag{position:absolute;bottom:-14px;left:18px;background:#0c2a44;border:1px solid var(--line2);border-radius:12px;padding:9px 14px;font-size:12.5px;color:var(--mut);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.hero-tag b{color:var(--gold)}
+section{padding:52px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(24px,3vw,34px);margin:0;font-weight:800;letter-spacing:-.01em}
+.sec-head p{margin:6px 0 0;color:var(--mut);font-size:14.5px;max-width:720px}
+.kicker{font-family:'JetBrainsMono',monospace;font-size:12px;color:var(--cyan);letter-spacing:.06em;display:block;margin-bottom:8px}
+/* previewer */
+.viewer{display:grid;grid-template-columns:250px minmax(0,1fr) 320px;gap:16px;background:linear-gradient(180deg,#0c243a,#0a1e32);border:1px solid var(--line);border-radius:22px;padding:16px}
+.v-head{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:4px 6px 10px;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;background:#081b2e;border:1px solid var(--line2);border-radius:12px;padding:4px;gap:4px}
+.seg button{background:transparent;border:0;color:var(--mut);font:inherit;font-weight:600;font-size:13.5px;padding:8px 14px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.seg button.active{background:linear-gradient(180deg,#69b6f2,#3a8fd6);color:#04121f}
+.seg button small{display:block;font-size:10.5px;font-weight:500;opacity:.8}
+.kpi-strip{display:flex;gap:8px;flex-wrap:wrap}
+.kpi{background:#081b2e;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;color:var(--mut)}
+.kpi b{color:var(--ink);font-family:'JetBrainsMono',monospace;font-size:12.5px}
+.dlist{display:flex;flex-direction:column;gap:6px;max-height:560px;overflow:auto;padding-right:4px}
+.dlist button{display:flex;gap:10px;align-items:center;text-align:left;background:transparent;border:1px solid transparent;border-radius:12px;padding:8px 10px;color:var(--mut);font:inherit;font-size:13px;cursor:pointer;line-height:1.25}
+.dlist button span.n{font-family:'JetBrainsMono',monospace;font-size:12px;color:var(--cyan);min-width:22px}
+.dlist button:hover{background:rgba(87,168,232,.07);color:var(--ink)}
+.dlist button.active{background:rgba(87,168,232,.14);border-color:var(--line2);color:var(--ink);font-weight:600}
+.v-stage,.v-info{min-width:0}
+.v-stage{background:#08182a;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;min-height:420px;overflow:hidden}
+.v-stage .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut);gap:10px;flex-wrap:wrap}
+.v-stage .bar b{color:var(--ink)}
+.v-stage .imgbox{flex:1;display:flex;align-items:center;justify-content:center;padding:12px;min-height:320px}
+.v-stage img{max-height:470px;width:auto;max-width:100%;object-fit:contain;border-radius:8px}
+.v-stage .legend{display:flex;gap:16px;padding:10px 14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mut);flex-wrap:wrap}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.v-info{display:flex;flex-direction:column;gap:10px}
+.v-info .box{background:#081b2e;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.v-info h4{margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);font-family:'JetBrainsMono',monospace}
+.v-info p{margin:0;font-size:13.2px;color:var(--ink)}
+.v-info p.small{color:var(--mut);font-size:12.5px;margin-top:4px}
+.filelist{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:12.5px;color:var(--mut)}
+.filelist li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #173a58;padding-bottom:4px}
+.filelist code{color:var(--ink);font-size:12px;word-break:break-all}
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.g-card{display:flex;flex-direction:column;text-align:left;padding:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;color:inherit;font:inherit;transition:.16s ease}
+.g-card:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.g-img{background:#08182a;padding:10px;display:flex;align-items:center;justify-content:center;height:210px;border-bottom:1px solid var(--line)}
+.g-img img{max-height:190px;width:auto;max-width:100%;object-fit:contain}
+.g-body{padding:14px 16px 16px;position:relative}
+.g-num{font-family:'JetBrainsMono',monospace;font-size:12px;color:var(--cyan)}
+.g-body h3{margin:4px 0 6px;font-size:17px;font-weight:700}
+.g-body p{margin:0 0 10px;color:var(--mut);font-size:13px;line-height:1.45}
+.g-meta{font-size:11.5px;color:var(--gold);font-family:'JetBrainsMono',monospace}
+/* contents */
+.cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px}
+.cols>*{min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0;overflow-x:auto}
+.panel h3{margin:0 0 12px;font-size:18px}
+.panel ul{margin:0;padding-left:18px;color:var(--mut);font-size:14px;display:grid;gap:7px}
+.panel ul b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--cyan);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td b{color:var(--ink)}
+.mono-cell{font-family:'JetBrainsMono',monospace;font-size:12.5px}
+.tick{color:var(--green);font-weight:700}
+/* validation */
+.valgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.val{background:linear-gradient(180deg,#0e2b45,#0b2238);border:1px solid var(--line);border-radius:14px;padding:14px}
+.val b{display:block;font-size:24px;font-weight:800;color:var(--green);font-family:'JetBrainsMono',monospace}
+.val span{font-size:12px;color:var(--mut)}
+/* pricing */
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.price{background:linear-gradient(180deg,#0e2b45,#0a2036);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px;position:relative}
+.price.featured{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(87,168,232,.35),0 20px 60px rgba(0,0,0,.35)}
+.price .tag{position:absolute;top:-12px;right:18px;background:var(--gold);color:#1f1400;font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px}
+.price h3{margin:0;font-size:17px}
+.price .amt{font-size:36px;font-weight:800;line-height:1.1}
+.price .amt small{font-size:13px;color:var(--mut);font-weight:500}
+.price p{margin:0;color:var(--mut);font-size:13px;flex:1}
+.price .btn{justify-content:center;margin-top:8px}
+.sample{margin-top:16px;background:rgba(79,209,165,.08);border:1px dashed #2d8a73;border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;font-size:13.5px}
+/* faq */
+.faq{display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+summary{cursor:pointer;font-weight:600;font-size:15px}
+details p{color:var(--mut);font-size:13.5px;margin:10px 0 2px}
+footer.site{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:13px}
+footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:1040px){
+  .viewer{grid-template-columns:minmax(0,1fr)}
+  .dlist{flex-direction:row;flex-wrap:wrap;max-height:none}
+  .dlist button{flex:1 1 44%}
+  .hero-grid{grid-template-columns:1fr}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .pricing{grid-template-columns:1fr}
+  .valgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .navlinks a:not(.btn){display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .h1{} h1{font-size:34px}
+  section{padding:38px 0}
+  .v-stage img{max-height:260px}
+  .gallery{grid-template-columns:1fr}
+  .g-img{height:170px}.g-img img{max-height:150px}
+  .panel{padding:16px;border-radius:14px}
+  table{font-size:12px}
+  th,td{padding:6px 5px}
+  .mono-cell{font-size:11.5px}
+  .filelist code{font-size:11px}
+  .brand{font-size:13px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">MIREN<b>STUDIO</b> · KERF-FIT</a>
+    <div class="navlinks">
+      <a href="#preview">Interactive preview</a>
+      <a href="#designs">10 designs</a>
+      <a href="#inside">What's inside</a>
+      <a href="#kerf">Kerf &amp; validation</a>
+      <a href="#get">Get the pack</a>
+      <a class="btn btn-primary btn-sm" id="nav-buy" href="https://cults3d.com/en/users/MirenStudio/creations" target="_blank" rel="noopener">Buy $6.99</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><i></i> v1.0 · 10 designs × 3 thickness sets · 30 file sets</span>
+      <h1>Laser Cut <span>Kerf-Fit</span> Blueprints</h1>
+      <p class="lede">10 parametric desk-organizer &amp; living-hinge box designs engineered as real drawings: finger joints and slots computed in Python, kerf-compensated for <b>3&nbsp;/&nbsp;4&nbsp;/&nbsp;6&nbsp;mm</b> sheets and verified to a <b>0.00&nbsp;mm</b> tab-to-slot fit. SVG · DXF · 1:1 A4/Letter PDF · assembly guides.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#get">Get the 4-channel pack</a>
+        <a class="btn btn-ghost" href="#preview">Try the thickness previewer ↓</a>
+        <a class="btn btn-ghost" href="assets/MirenStudio_Kerf_Coupon_3mm_sample.svg" download>Free sample SVG (kerf coupon)</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>10</b><span>parametric designs</span></div>
+        <div class="stat"><b>3</b><span>thickness sets · 3/4/6&nbsp;mm</span></div>
+        <div class="stat"><b>277</b><span>joints verified · 0.00&nbsp;mm</span></div>
+        <div class="stat"><b>300×200</b><span>mm single sheet each</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="assets/previews/3mm/01_living_hinge_box.png" alt="Living-Hinge Curved Box — 3 mm laser cut layout: hinge wall strip with 4 living-hinge corners, base plate and lid plate with slot patterns" width="1400" height="700">
+      <div class="hero-tag">Design 01 · Living-Hinge Box (3 mm set) — <b>procedural Python CAD</b>, no generative AI images · 332 closed cut paths</div>
+    </div>
+  </div>
+</header>
+
+<section id="preview">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">INTERACTIVE PREVIEWER</span>
+        <h2>See every drawing — switch thickness, see the kerf change</h2>
+        <p>Pick a sheet thickness (3&nbsp;mm / 4&nbsp;mm / 6&nbsp;mm) and any of the 10 designs. The preview and the compensated dimensions below update live: same design rules, different tab depth and kerf offset per sheet.</p>
+      </div>
+    </div>
+    <div class="viewer" id="viewer">
+      <div class="v-head">
+        <div class="seg" role="tablist" aria-label="Sheet thickness">
+          <button type="button" class="active" data-tk="3mm" role="tab" aria-selected="true">3 mm<small>kerf 0.12</small></button>
+          <button type="button" data-tk="4mm" role="tab" aria-selected="false">4 mm<small>kerf 0.15</small></button>
+          <button type="button" data-tk="6mm" role="tab" aria-selected="false">6 mm<small>kerf 0.20</small></button>
+        </div>
+        <div class="kpi-strip" id="kpiStrip"></div>
+      </div>
+      <div class="dlist" id="dlist" aria-label="Designs"></div>
+      <div class="v-stage">
+        <div class="bar"><span id="vTitle"><b>01 · Living-Hinge Curved Box</b></span><span id="vSheet" class="mono">300×200 mm</span></div>
+        <div class="imgbox"><img id="vImg" src="assets/previews/3mm/01_living_hinge_box.png" alt="Design preview"></div>
+        <div class="legend"><span><i style="background:#e7f0fa"></i>CUT contour (red in SVG/DXF)</span><span><i style="background:#57a8e8"></i>optional ENGRAVE labels</span><span>1 unit = 1 mm · scale 1:1</span></div>
+      </div>
+      <div class="v-info">
+        <div class="box"><h4>Thickness &amp; kerf (live)</h4><p id="vDims"></p><p class="small" id="vTab"></p></div>
+        <div class="box"><h4>Design features</h4><p class="small" id="vFeat" style="color:var(--ink)"></p></div>
+        <div class="box"><h4>Files in this thickness set</h4>
+          <ul class="filelist" id="vFiles"></ul>
+          <p class="small" id="vStats" style="margin-top:8px"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="designs">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">THE 10 DESIGNS</span>
+        <h2>One sheet, one design — cut, press, done</h2>
+        <p>Click any card to open it in the previewer above. Every design is a complete set of parts with finger-jointed corners, base slots and 0.00&nbsp;mm fits at 3, 4 and 6&nbsp;mm.</p>
+      </div>
+    </div>
+    <div class="gallery" id="gallery">
+<button class="g-card" type="button" data-key="01_living_hinge_box" aria-label="Preview Living-Hinge Curved Box">
+        <div class="g-img"><img src="assets/previews/3mm/01_living_hinge_box_thumb.png" alt="Living-Hinge Curved Box laser cut layout" loading="lazy" width="520" height="340"></div>
+        <div class="g-body">
+          <span class="g-num">01</span>
+          <h3>Living-Hinge Curved Box</h3>
+          <p>Wrap-around curved wall with laser living-hinge corners, tabbed base & lid</p>
+          <span class="g-meta">3 parts · 12 joints · fits 300×200 mm</span>
+        </div>
+      </button>
+<button class="g-card" type="button" data-key="02_pen_tray" aria-label="Preview Modular Pen Tray">
+        <div class="g-img"><img src="assets/previews/3mm/02_pen_tray_thumb.png" alt="Modular Pen Tray laser cut layout" loading="lazy" width="520" height="340"></div>
+        <div class="g-body">
+          <span class="g-num">02</span>
+          <h3>Modular Pen Tray</h3>
+          <p>70 × 70 mm tall pen cup with front finger scoop — finger-jointed box</p>
+          <span class="g-meta">5 parts · 22 joints · fits 300×200 mm</span>
+        </div>
+      </button>
+<button class="g-card" type="button" data-key="03_cable_tray" aria-label="Preview Modular Cable Tray">
+        <div class="g-img"><img src="assets/previews/3mm/03_cable_tray_thumb.png" alt="Modular Cable Tray laser cut layout" loading="lazy" width="520" height="340"></div>
+        <div class="g-body">
+          <span class="g-num">03</span>
+          <h3>Modular Cable Tray</h3>
+          <p>100 × 70 mm cable & charger tray with 4 front cable notches, handle slots and tie-downs</p>
+          <span class="g-meta">5 parts · 20 joints · fits 300×200 mm</span>
+        </div>
+      </button>
+<button class="g-card" type="button" data-key="04_sd_card_tray" aria-label="Preview Modular SD Card Tray">
+        <div class="g-img"><img src="assets/previews/3mm/04_sd_card_tray_thumb.png" alt="Modular SD Card Tray laser cut layout" loading="lazy" width="520" height="340"></div>
+        <div class="g-body">
+          <span class="g-num">04</span>
+          <h3>Modular SD Card Tray</h3>
+          <p>70 × 70 mm card tray with 6 SD + 6 microSD stand-up slots and finger-jointed walls</p>
+          <span class="g-meta">5 parts · 16 joints · fits 300×200 mm</span>
+        </div>
+      </button>
+<button class="g-card" type="button" data-key="05_divider_tray" aria-label="Preview Modular Divider Tray">
+        <div class="g-img"><img src="assets/previews/3mm/05_divider_tray_thumb.png" alt="Modular Divider Tray laser cut layout" loading="lazy" width="520" height="340"></div>
+        <div class="g-body">
+          <span class="g-num">05</span>
+          <h3>Modular Divider Tray</h3>
+          <p>110 × 64 mm tray with two removable finger-jointed dividers — three compartments</p>
+          <span class="g-meta">7 parts · 24 joints · fits 300×200 mm</span>
+        </div>
+      </button>
+<button class="g-card" type="button" data-key="06_smartphone_stand" aria-label="Preview Smartphone Angle Stand">
+        <div class="g-img"><img src="assets/previews/3mm/06_smartphone_stand_thumb.png" alt="Smartphone Angle Stand laser cut layout" loading="lazy" width="520" height="340"></div>
+        <div class="g-body">
+          <span class="g-num">06</span>
+          <h3>Smartphone Angle Stand</h3>
+          <p>70° slotted-rail stand: two side panels + three lock-in rails (60 mm bay)</p>
+          <span class="g-meta">5 parts · 0 joints · fits 300×200 mm</span>
+        </div>
+      </button>
+<button class="g-card" type="button" data-key="07_tablet_stand" aria-label="Preview Tablet Angle Stand">
+        <div class="g-img"><img src="assets/previews/3mm/07_tablet_stand_thumb.png" alt="Tablet Angle Stand laser cut layout" loading="lazy" width="520" height="340"></div>
+        <div class="g-body">
+          <span class="g-num">07</span>
+          <h3>Tablet Angle Stand</h3>
+          <p>65° two-position tablet stand: 110 mm bay, two lip-notch heights for two viewing angles</p>
+          <span class="g-meta">5 parts · 0 joints · fits 300×200 mm</span>
+        </div>
+      </button>
+<button class="g-card" type="button" data-key="08_gear_coaster" aria-label="Preview Gear Coaster">
+        <div class="g-img"><img src="assets/previews/3mm/08_gear_coaster_thumb.png" alt="Gear Coaster laser cut layout" loading="lazy" width="520" height="340"></div>
+        <div class="g-body">
+          <span class="g-num">08</span>
+          <h3>Gear Coaster</h3>
+          <p>Ø100 mm 24-tooth spur-gear coaster with 6 lightening windows</p>
+          <span class="g-meta">1 parts · 0 joints · fits 300×200 mm</span>
+        </div>
+      </button>
+<button class="g-card" type="button" data-key="09_gear_bookend" aria-label="Preview Gear Bookend">
+        <div class="g-img"><img src="assets/previews/3mm/09_gear_bookend_thumb.png" alt="Gear Bookend laser cut layout" loading="lazy" width="520" height="340"></div>
+        <div class="g-body">
+          <span class="g-num">09</span>
+          <h3>Gear Bookend</h3>
+          <p>L-shaped gear-plate bookend: 22-tooth gear side plate + slotted base (80 × 110 mm footprint)</p>
+          <span class="g-meta">2 parts · 3 joints · fits 300×200 mm</span>
+        </div>
+      </button>
+<button class="g-card" type="button" data-key="10_kerf_coupon" aria-label="Preview Kerf & Fit Calibration Coupon">
+        <div class="g-img"><img src="assets/previews/3mm/10_kerf_coupon_thumb.png" alt="Kerf & Fit Calibration Coupon laser cut layout" loading="lazy" width="520" height="340"></div>
+        <div class="g-body">
+          <span class="g-num">10</span>
+          <h3>Kerf & Fit Calibration Coupon</h3>
+          <p>20 mm square hole + 20 mm tab to measure kerf, 5-slot clearance ladder 20.0–20.4 mm</p>
+          <span class="g-meta">1 parts · 0 joints · fits 300×200 mm</span>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="kicker">WHAT'S INSIDE</span><h2>Everything in the download</h2>
+      <p>A 2.6&nbsp;MB ZIP (162 files) with 3-page assembly guides, 1:1 printable PDFs and the Python generator so you can re-cut at your own kerf or thickness.</p></div></div>
+    <div class="cols">
+      <div class="panel">
+        <h3>30 file sets + guides</h3>
+        <table>
+          <thead><tr><th>Format</th><th>Per design</th><th>Use in</th></tr></thead>
+          <tbody>
+            <tr><td><b>SVG</b></td><td class="mono-cell">3mm · 4mm · 6mm</td><td>LightBurn, Inkscape, Cricut Design Space, RDWorks, xTool</td></tr>
+            <tr><td><b>DXF</b></td><td class="mono-cell">3mm · 4mm · 6mm</td><td>AutoCAD, RDWorks, CNC / router CAM</td></tr>
+            <tr><td><b>Print PDF</b></td><td class="mono-cell">A4 + Letter · 1:1 tiled</td><td>Paper template — 50 mm calibration bar on every page</td></tr>
+            <tr><td><b>Assembly guide</b></td><td class="mono-cell">3 pages / design</td><td>Parts table, numbered steps, layout, kerf calibration</td></tr>
+            <tr><td><b>Master guide</b></td><td class="mono-cell">00_START_HERE</td><td>Workflow, file map, kerf presets</td></tr>
+            <tr><td><b>Validation report</b></td><td class="mono-cell">TXT + JSON</td><td>277 joints, 332 paths — machine-checked</td></tr>
+            <tr><td><b>Python source</b></td><td class="mono-cell">core · designs · build · validate</td><td>Regenerate at any kerf / thickness</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>Layers, units &amp; the one-sheet rule</h3>
+        <ul>
+          <li><b>CUT layer</b> — red closed paths only (stroke 0.10 mm, no fill). Every path is closed (<code>Z</code>) and stays inside the canvas.</li>
+          <li><b>ENGRAVE layer</b> — blue optional part labels, title block and 50 mm scale bar. Delete it (or assign it to a score/engrave layer) if you don't want it burned.</li>
+          <li><b>Units</b> — SVG is physical <code>width="300mm"</code>, <code>viewBox="0 0 300 200"</code>: 1 user unit = 1 mm. DXF is R2010 with <code>$INSUNITS = 4</code> (millimetres).</li>
+          <li><b>Single-sheet packing</b> — all parts of a design fit one <b>300 × 200 mm</b> sheet with 4 mm gaps, at every thickness. 01 Living-Hinge Box uses the full 286.5 mm strip length.</li>
+          <li><b>Finger module</b> — 16.00 mm finger width for all thicknesses; corner rows = round(H / 16) equal rows; alternating corner ownership on all four corners.</li>
+          <li><b>Dry-fit by design</b> — no hardware, no glue required; add wood glue on base tabs only for a permanent build.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kerf">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="kicker">KERF &amp; FIT ENGINEERING</span><h2>Why the joints fit the first time</h2>
+      <p>Each drawing is generated in nominal physical millimetres, then kerf-compensated once: outer contours &amp; tabs offset <b>+k/2</b>, slots/holes/notches offset <b>−k/2</b>. When the laser removes kerf k, the tab and slot both measure exactly the nominal dimension.</p></div></div>
+    <div class="cols">
+      <div class="panel">
+        <h3>Preset kerf table</h3>
+        <table>
+          <thead><tr><th>Sheet</th><th>Kerf k</th><th>Offset ±k/2</th><th>Tab depth</th><th>Slot cut</th><th>Tab cut</th></tr></thead>
+          <tbody>
+            <tr><td><b>3 mm</b> (1/8")</td><td class="mono-cell">0.12 mm</td><td class="mono-cell">±0.060 mm</td><td class="mono-cell">3.0 mm</td><td class="mono-cell">15.88 mm</td><td class="mono-cell">16.12 mm</td></tr>
+            <tr><td><b>4 mm</b></td><td class="mono-cell">0.15 mm</td><td class="mono-cell">±0.075 mm</td><td class="mono-cell">4.0 mm</td><td class="mono-cell">15.85 mm</td><td class="mono-cell">16.15 mm</td></tr>
+            <tr><td><b>6 mm</b> (1/4")</td><td class="mono-cell">0.20 mm</td><td class="mono-cell">±0.100 mm</td><td class="mono-cell">6.0 mm</td><td class="mono-cell">15.80 mm</td><td class="mono-cell">16.20 mm</td></tr>
+          </tbody>
+        </table>
+        <p style="color:var(--mut);font-size:13px;margin:14px 0 0">Measure your machine with design 10 — the <b>Kerf &amp; Fit Calibration Coupon</b> (20.00 mm hole + 20.00 mm tab + 20.0–20.4 mm clearance ladder). If your measured kerf differs, set your kerf offset to k′/2 or edit <code>THICKNESSES</code> in the included source and rebuild.</p>
+        <div class="sample">
+          <span><b>Free sample:</b> the full 3 mm Kerf &amp; Fit Coupon SVG — download, cut it, measure your laser.</span>
+          <a class="btn btn-gold btn-sm" href="assets/MirenStudio_Kerf_Coupon_3mm_sample.svg" download>Download sample SVG</a>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Machine-checked on the exported files</h3>
+        <ul>
+          <li><b>277 tab/slot joints</b> measured on the compensated geometry and after simulating the cut — worst fit error <b>0.00000 mm</b>.</li>
+          <li><b>332 closed cut paths</b> across 30 SVGs — every path ends with <code>Z</code>, in-bounds, no self-intersections.</li>
+          <li><b>30 DXF sets</b> re-read: all CUT polylines closed, millimetre units, ENGRAVE layer present.</li>
+          <li><b>Kerf round-trip</b> (compensated − k/2 vs nominal): area error ≤ 0.003 %, bbox error ≤ 0.0007 mm.</li>
+          <li><b>60 print PDFs</b> (A4 + Letter) verified for page size, print-at-100 % notice and 50 mm calibration bar.</li>
+          <li><b>0 issues</b> in <code>validation_report.txt</code> shipped inside the ZIP.</li>
+        </ul>
+        <div class="valgrid">
+          <div class="val"><b>0.00000</b><span>mm worst joint error</span></div>
+          <div class="val"><b>332</b><span>closed cut paths</span></div>
+          <div class="val"><b>277</b><span>joints measured</span></div>
+          <div class="val"><b>0</b><span>validation issues</span></div>
+        </div>
+        <p style="color:var(--mut);font-size:12.5px;margin-top:14px">Live knee-jerk check: open the free SVG above in Inkscape — the title block prints <span class="mono-cell">t=3.0 mm · preset kerf 0.12 mm (offset ±0.060) · finger 16 mm · scale 1:1 mm</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="get">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="kicker">GET THE PACK</span><h2>Same 162-file ZIP on three marketplaces</h2>
+      <p>Pick the store you already use — files, guides and validation report are identical. Prices in USD; local taxes/VAT may be added at checkout by the marketplace.</p></div></div>
+    <div class="pricing">
+      <div class="price featured">
+        <span class="tag">Cults3D</span>
+        <h3>Cults3D — Laser cutting / CNC</h3>
+        <div class="amt">$6.99 <small>USD</small></div>
+        <p>Instant download ZIP · Cults Private Use license (single maker).</p>
+        <a class="btn btn-primary" data-buy="cults" href="https://cults3d.com/en/users/MirenStudio/creations" target="_blank" rel="noopener">Buy on Cults3D →</a>
+      </div>
+      <div class="price">
+        <span class="tag" style="background:var(--cyan);color:#04121f">itch.io</span>
+        <h3>itch.io — Tools / Physical assets</h3>
+        <div class="amt">$6.99 <small>USD</small></div>
+        <p>Pay-what-you-want minimum $6.99 · downloadable ZIP asset pack.</p>
+        <a class="btn btn-ghost" data-buy="itch" href="https://meriadol83.itch.io/lasercut-kerf-blueprints" target="_blank" rel="noopener">Buy on itch.io →</a>
+      </div>
+      <div class="price">
+        <span class="tag" style="background:#c79bff;color:#1a0b33">Gumroad</span>
+        <h3>Gumroad — MirenStudio store</h3>
+        <div class="amt">$9.99 <small>USD</small></div>
+        <p>Instant download with lifetime updates · all MirenStudio packs in one library.</p>
+        <a class="btn btn-ghost" data-buy="gumroad" href="https://meriadol.gumroad.com/l/lasercut-kerf-blueprints" target="_blank" rel="noopener">Buy on Gumroad →</a>
+      </div>
+    </div>
+    <div class="sample" style="margin-top:20px">
+      <span><b>Not sure yet?</b> Download the free 3&nbsp;mm Kerf &amp; Fit Coupon SVG above, cut it and see the 0.00&nbsp;mm fit on your own machine before you buy.</span>
+      <a class="btn btn-ghost btn-sm" href="#preview">Back to the previewer ↑</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="kicker">FAQ</span><h2>Questions makers ask before cutting</h2></div></div>
+    <div class="faq">
+      <details><summary>Which machines and software is this for?</summary><p>Laser cutters (CO₂ / diode): LightBurn, RDWorks, Inkscape, Glowforge, xTool. Craft cutters: Cricut Design Space (SVG, 1:1). CNC / router: DXF in mm. Print-only: A4 or Letter PDF at 100 % actual size — verify the 50 mm bar on each page.</p></details>
+      <details><summary>What material and thickness do I need?</summary><p>3 mm (1/8"), 4 mm or 6 mm birch plywood, basswood, MDF or cast acrylic. Pick the matching thickness folder — the joints are only kerf-compensated for that sheet thickness; a 3 mm part will not fit a 6 mm slot.</p></details>
+      <details><summary>What if my laser's kerf is different from 0.12 / 0.15 / 0.20 mm?</summary><p>Cut design 10 (Kerf &amp; Fit Coupon), measure the 20.00 mm square hole and tab, and set your machine's kerf offset to k′/2 — or edit <code>THICKNESSES</code> in the included Python source and run <code>build_all.py</code> to regenerate all 30 sets at your exact kerf.</p></details>
+      <details><summary>Is the living hinge box really flexible plywood?</summary><p>Yes — design 01's wall strip has 20 alternating laser slits (5 per R14 corner, 0.30–0.45 mm wide depending on thickness) forming a living-hinge lattice. Bend the four corners into R14 curves and lock the wall's 12 tabs into the identical base and lid plates. Keep the hinge zones dry and un-glued.</p></details>
+      <details><summary>Do the designs include hardware, glue or electronics?</summary><p>No hardware at all: every joint is a laser-cut finger or rail-in-notch dry fit. The phone stand (70°, 60 mm bay) and tablet stand (65°, 110 mm bay, two lip-notch heights) each use 2 side panels + 3 lock-in rails. Add a drop of wood glue on base tabs only if you want a permanent build.</p></details>
+      <details><summary>Was AI used to generate the geometry or images?</summary><p>No generative AI geometry or images. Every contour is computed procedurally in Python from parametric design rules (Shapely booleans, gear outlines, kerf offsets); previews are renders of the actual exported SVGs. That is why the product meets strict marketplace AI-disclosure rules and why every joint is measurably 0.00 mm.</p></details>
+      <details><summary>What license do I get?</summary><p>Cults Private Use License (single maker): personal use unlimited, and you may make and sell the <b>physical</b> products you cut. You may not resell, share or redistribute the digital files. See LICENSE.txt inside the ZIP.</p></details>
+      <details><summary>Can I get a custom thickness or kerf?</summary><p>The ZIP includes the full generator (<code>source/core.py</code>, <code>designs.py</code>, <code>build_all.py</code>, <code>validate.py</code>) — set any thickness and kerf and rebuild. Questions: use the store contact / GitHub.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div>© 2026 MirenStudio · Laser Cut Kerf-Fit Blueprints v1.0 · updated 2026-12-21</div>
+    <div>Other MirenStudio products: <a href="/">생활계산소</a> · <a href="/en/">Tools for makers &amp; freelancers</a> · <a href="https://meriadol.gumroad.com" target="_blank" rel="noopener">Gumroad</a> · <a href="https://meriadol83.itch.io" target="_blank" rel="noopener">itch.io</a></div>
+  </div>
+</footer>
+
+<script id="pack-data" type="application/json">{"designs": [{"number": "01", "key": "01_living_hinge_box", "title": "Living-Hinge Curved Box", "subtitle": "Wrap-around curved wall with laser living-hinge corners, tabbed base & lid", "thumb": "assets/previews/3mm/01_living_hinge_box_thumb.png", "per": {"3mm": {"dims": "Box 96 × 64 mm, wall height 40 mm (outer 46 mm with base+lid)", "features": "Living-hinge lattice: 20 slits (5 per R14 corner, 0.30 mm wide, 50 % overlap); 6 bottom + 6 top tabs on the straight runs; identical base & lid plates (102 × 70 mm, R17)", "tab": "16 mm fingers, 3.0 mm tab depth, 6 tabs per plate, fit 0.00 mm", "parts": 3, "joints": 12, "paths": 15, "sheet": [300.0, 200.0], "files": ["01_living_hinge_box.svg", "01_living_hinge_box.dxf", "01_living_hinge_box_A4.pdf", "01_living_hinge_box_Letter.pdf"], "t": 3.0, "kerf": 0.12}, "4mm": {"dims": "Box 96 × 64 mm, wall height 40 mm (outer 48 mm with base+lid)", "features": "Living-hinge lattice: 20 slits (5 per R14 corner, 0.35 mm wide, 50 % overlap); 6 bottom + 6 top tabs on the straight runs; identical base & lid plates (102 × 70 mm, R17)", "tab": "16 mm fingers, 4.0 mm tab depth, 6 tabs per plate, fit 0.00 mm", "parts": 3, "joints": 12, "paths": 15, "sheet": [300.0, 200.0], "files": ["01_living_hinge_box.svg", "01_living_hinge_box.dxf", "01_living_hinge_box_A4.pdf", "01_living_hinge_box_Letter.pdf"], "t": 4.0, "kerf": 0.15}, "6mm": {"dims": "Box 96 × 64 mm, wall height 40 mm (outer 52 mm with base+lid)", "features": "Living-hinge lattice: 20 slits (5 per R14 corner, 0.45 mm wide, 50 % overlap); 6 bottom + 6 top tabs on the straight runs; identical base & lid plates (102 × 70 mm, R17)", "tab": "16 mm fingers, 6.0 mm tab depth, 6 tabs per plate, fit 0.00 mm", "parts": 3, "joints": 12, "paths": 15, "sheet": [300.0, 200.0], "files": ["01_living_hinge_box.svg", "01_living_hinge_box.dxf", "01_living_hinge_box_A4.pdf", "01_living_hinge_box_Letter.pdf"], "t": 6.0, "kerf": 0.2}}}, {"number": "02", "key": "02_pen_tray", "title": "Modular Pen Tray", "subtitle": "70 × 70 mm tall pen cup with front finger scoop — finger-jointed box", "thumb": "assets/previews/3mm/02_pen_tray_thumb.png", "per": {"3mm": {"dims": "70 × 70 mm footprint, 80 mm tall (base lip 3 mm → 76 × 76 mm)", "features": "Front scoop: 34 mm wide, 37 mm deep (R17); finger rows: 5 × 16.00 mm", "tab": "16 mm fingers, 3.0 mm tab depth", "parts": 5, "joints": 22, "paths": 17, "sheet": [300.0, 200.0], "files": ["02_pen_tray.svg", "02_pen_tray.dxf", "02_pen_tray_A4.pdf", "02_pen_tray_Letter.pdf"], "t": 3.0, "kerf": 0.12}, "4mm": {"dims": "70 × 70 mm footprint, 80 mm tall (base lip 3 mm → 76 × 76 mm)", "features": "Front scoop: 34 mm wide, 37 mm deep (R17); finger rows: 5 × 16.00 mm", "tab": "16 mm fingers, 4.0 mm tab depth", "parts": 5, "joints": 22, "paths": 17, "sheet": [300.0, 200.0], "files": ["02_pen_tray.svg", "02_pen_tray.dxf", "02_pen_tray_A4.pdf", "02_pen_tray_Letter.pdf"], "t": 4.0, "kerf": 0.15}, "6mm": {"dims": "70 × 70 mm footprint, 80 mm tall (base lip 3 mm → 76 × 76 mm)", "features": "Front scoop: 34 mm wide, 37 mm deep (R17); finger rows: 5 × 16.00 mm", "tab": "16 mm fingers, 6.0 mm tab depth", "parts": 5, "joints": 18, "paths": 13, "sheet": [300.0, 200.0], "files": ["02_pen_tray.svg", "02_pen_tray.dxf", "02_pen_tray_A4.pdf", "02_pen_tray_Letter.pdf"], "t": 6.0, "kerf": 0.2}}}, {"number": "03", "key": "03_cable_tray", "title": "Modular Cable Tray", "subtitle": "100 × 70 mm cable & charger tray with 4 front cable notches, handle slots and tie-downs", "thumb": "assets/previews/3mm/03_cable_tray_thumb.png", "per": {"3mm": {"dims": "100 × 70 mm footprint, 50 mm tall (base 106 × 76 mm)", "features": "Front: 4 × U-notch (10 mm wide, 15 mm deep) for cables; Back: 30 mm wide U-pass; Left/Right: 30 × 5 mm carry slot; Base: 2 × 14 mm cable-tie slots", "tab": "16 mm fingers, 3.0 mm tab depth", "parts": 5, "joints": 20, "paths": 23, "sheet": [300.0, 200.0], "files": ["03_cable_tray.svg", "03_cable_tray.dxf", "03_cable_tray_A4.pdf", "03_cable_tray_Letter.pdf"], "t": 3.0, "kerf": 0.12}, "4mm": {"dims": "100 × 70 mm footprint, 50 mm tall (base 106 × 76 mm)", "features": "Front: 4 × U-notch (10 mm wide, 15 mm deep) for cables; Back: 30 mm wide U-pass; Left/Right: 30 × 5 mm carry slot; Base: 2 × 14 mm cable-tie slots", "tab": "16 mm fingers, 4.0 mm tab depth", "parts": 5, "joints": 20, "paths": 23, "sheet": [300.0, 200.0], "files": ["03_cable_tray.svg", "03_cable_tray.dxf", "03_cable_tray_A4.pdf", "03_cable_tray_Letter.pdf"], "t": 4.0, "kerf": 0.15}, "6mm": {"dims": "100 × 70 mm footprint, 50 mm tall (base 106 × 76 mm)", "features": "Front: 4 × U-notch (10 mm wide, 15 mm deep) for cables; Back: 30 mm wide U-pass; Left/Right: 30 × 5 mm carry slot; Base: 2 × 14 mm cable-tie slots", "tab": "16 mm fingers, 6.0 mm tab depth", "parts": 5, "joints": 18, "paths": 21, "sheet": [300.0, 200.0], "files": ["03_cable_tray.svg", "03_cable_tray.dxf", "03_cable_tray_A4.pdf", "03_cable_tray_Letter.pdf"], "t": 6.0, "kerf": 0.2}}}, {"number": "04", "key": "04_sd_card_tray", "title": "Modular SD Card Tray", "subtitle": "70 × 70 mm card tray with 6 SD + 6 microSD stand-up slots and finger-jointed walls", "thumb": "assets/previews/3mm/04_sd_card_tray_thumb.png", "per": {"3mm": {"dims": "70 × 70 mm footprint, 36 mm tall (base 76 × 76 mm)", "features": "Base slots: 6 × SD (25.0 × 2.6 mm) + 6 × microSD (12.5 × 1.6 mm), 9 mm pitch", "tab": "16 mm fingers, 3.0 mm tab depth", "parts": 5, "joints": 16, "paths": 29, "sheet": [300.0, 200.0], "files": ["04_sd_card_tray.svg", "04_sd_card_tray.dxf", "04_sd_card_tray_A4.pdf", "04_sd_card_tray_Letter.pdf"], "t": 3.0, "kerf": 0.12}, "4mm": {"dims": "70 × 70 mm footprint, 36 mm tall (base 76 × 76 mm)", "features": "Base slots: 6 × SD (25.0 × 2.6 mm) + 6 × microSD (12.5 × 1.6 mm), 9 mm pitch", "tab": "16 mm fingers, 4.0 mm tab depth", "parts": 5, "joints": 16, "paths": 29, "sheet": [300.0, 200.0], "files": ["04_sd_card_tray.svg", "04_sd_card_tray.dxf", "04_sd_card_tray_A4.pdf", "04_sd_card_tray_Letter.pdf"], "t": 4.0, "kerf": 0.15}, "6mm": {"dims": "70 × 70 mm footprint, 36 mm tall (base 76 × 76 mm)", "features": "Base slots: 6 × SD (25.0 × 2.6 mm) + 6 × microSD (12.5 × 1.6 mm), 9 mm pitch", "tab": "16 mm fingers, 6.0 mm tab depth", "parts": 5, "joints": 12, "paths": 25, "sheet": [300.0, 200.0], "files": ["04_sd_card_tray.svg", "04_sd_card_tray.dxf", "04_sd_card_tray_A4.pdf", "04_sd_card_tray_Letter.pdf"], "t": 6.0, "kerf": 0.2}}}, {"number": "05", "key": "05_divider_tray", "title": "Modular Divider Tray", "subtitle": "110 × 64 mm tray with two removable finger-jointed dividers — three compartments", "thumb": "assets/previews/3mm/05_divider_tray_thumb.png", "per": {"3mm": {"dims": "110 × 64 mm footprint, 50 mm tall; dividers 36 mm tall (base 116 × 70 mm)", "features": "2 removable dividers at 36.7 and 73.3 mm → 3 compartments (~34 mm wide each); divider length 58.0 mm (butts between front/back walls)", "tab": "16 mm fingers, 3.0 mm tab depth", "parts": 7, "joints": 24, "paths": 25, "sheet": [300.0, 200.0], "files": ["05_divider_tray.svg", "05_divider_tray.dxf", "05_divider_tray_A4.pdf", "05_divider_tray_Letter.pdf"], "t": 3.0, "kerf": 0.12}, "4mm": {"dims": "110 × 64 mm footprint, 50 mm tall; dividers 36 mm tall (base 116 × 70 mm)", "features": "2 removable dividers at 36.7 and 73.3 mm → 3 compartments (~33 mm wide each); divider length 56.0 mm (butts between front/back walls)", "tab": "16 mm fingers, 4.0 mm tab depth", "parts": 7, "joints": 22, "paths": 23, "sheet": [300.0, 200.0], "files": ["05_divider_tray.svg", "05_divider_tray.dxf", "05_divider_tray_A4.pdf", "05_divider_tray_Letter.pdf"], "t": 4.0, "kerf": 0.15}, "6mm": {"dims": "110 × 64 mm footprint, 50 mm tall; dividers 36 mm tall (base 116 × 70 mm)", "features": "2 removable dividers at 36.7 and 73.3 mm → 3 compartments (~31 mm wide each); divider length 52.0 mm (butts between front/back walls)", "tab": "16 mm fingers, 6.0 mm tab depth", "parts": 7, "joints": 22, "paths": 23, "sheet": [300.0, 200.0], "files": ["05_divider_tray.svg", "05_divider_tray.dxf", "05_divider_tray_A4.pdf", "05_divider_tray_Letter.pdf"], "t": 6.0, "kerf": 0.2}}}, {"number": "06", "key": "06_smartphone_stand", "title": "Smartphone Angle Stand", "subtitle": "70° slotted-rail stand: two side panels + three lock-in rails (60 mm bay)", "thumb": "assets/previews/3mm/06_smartphone_stand_thumb.png", "per": {"3mm": {"dims": "Clear device bay 60 mm between panels (66 mm overall width), depth 75 mm, back height 100 mm", "features": "Rests back at 70° from horizontal; lip ledge 23 mm deep; rails 66 mm long (top tie 16 mm, bottom tie 14 mm)", "tab": "all rails are 3.0 mm thick sheet locked into 3.0 mm tall notches (0.00 mm fit)", "parts": 5, "joints": 0, "paths": 5, "sheet": [300.0, 200.0], "files": ["06_smartphone_stand.svg", "06_smartphone_stand.dxf", "06_smartphone_stand_A4.pdf", "06_smartphone_stand_Letter.pdf"], "t": 3.0, "kerf": 0.12}, "4mm": {"dims": "Clear device bay 60 mm between panels (68 mm overall width), depth 75 mm, back height 100 mm", "features": "Rests back at 70° from horizontal; lip ledge 23 mm deep; rails 68 mm long (top tie 16 mm, bottom tie 14 mm)", "tab": "all rails are 4.0 mm thick sheet locked into 4.0 mm tall notches (0.00 mm fit)", "parts": 5, "joints": 0, "paths": 5, "sheet": [300.0, 200.0], "files": ["06_smartphone_stand.svg", "06_smartphone_stand.dxf", "06_smartphone_stand_A4.pdf", "06_smartphone_stand_Letter.pdf"], "t": 4.0, "kerf": 0.15}, "6mm": {"dims": "Clear device bay 60 mm between panels (72 mm overall width), depth 75 mm, back height 100 mm", "features": "Rests back at 70° from horizontal; lip ledge 23 mm deep; rails 72 mm long (top tie 16 mm, bottom tie 14 mm)", "tab": "all rails are 6.0 mm thick sheet locked into 6.0 mm tall notches (0.00 mm fit)", "parts": 5, "joints": 0, "paths": 5, "sheet": [300.0, 200.0], "files": ["06_smartphone_stand.svg", "06_smartphone_stand.dxf", "06_smartphone_stand_A4.pdf", "06_smartphone_stand_Letter.pdf"], "t": 6.0, "kerf": 0.2}}}, {"number": "07", "key": "07_tablet_stand", "title": "Tablet Angle Stand", "subtitle": "65° two-position tablet stand: 110 mm bay, two lip-notch heights for two viewing angles", "thumb": "assets/previews/3mm/07_tablet_stand_thumb.png", "per": {"3mm": {"dims": "Clear device bay 110 mm between panels (116 mm overall width), depth 95 mm, back height 130 mm", "features": "Rests back at 65° from horizontal; lip ledge 23 mm deep; rails 116 mm long (top tie 16 mm, bottom tie 14 mm)", "tab": "all rails are 3.0 mm thick sheet locked into 3.0 mm tall notches (0.00 mm fit)", "parts": 5, "joints": 0, "paths": 5, "sheet": [300.0, 200.0], "files": ["07_tablet_stand.svg", "07_tablet_stand.dxf", "07_tablet_stand_A4.pdf", "07_tablet_stand_Letter.pdf"], "t": 3.0, "kerf": 0.12}, "4mm": {"dims": "Clear device bay 110 mm between panels (118 mm overall width), depth 95 mm, back height 130 mm", "features": "Rests back at 65° from horizontal; lip ledge 23 mm deep; rails 118 mm long (top tie 16 mm, bottom tie 14 mm)", "tab": "all rails are 4.0 mm thick sheet locked into 4.0 mm tall notches (0.00 mm fit)", "parts": 5, "joints": 0, "paths": 5, "sheet": [300.0, 200.0], "files": ["07_tablet_stand.svg", "07_tablet_stand.dxf", "07_tablet_stand_A4.pdf", "07_tablet_stand_Letter.pdf"], "t": 4.0, "kerf": 0.15}, "6mm": {"dims": "Clear device bay 110 mm between panels (122 mm overall width), depth 95 mm, back height 130 mm", "features": "Rests back at 65° from horizontal; lip ledge 23 mm deep; rails 122 mm long (top tie 16 mm, bottom tie 14 mm)", "tab": "all rails are 6.0 mm thick sheet locked into 6.0 mm tall notches (0.00 mm fit)", "parts": 5, "joints": 0, "paths": 5, "sheet": [300.0, 200.0], "files": ["07_tablet_stand.svg", "07_tablet_stand.dxf", "07_tablet_stand_A4.pdf", "07_tablet_stand_Letter.pdf"], "t": 6.0, "kerf": 0.2}}}, {"number": "08", "key": "08_gear_coaster", "title": "Gear Coaster", "subtitle": "Ø100 mm 24-tooth spur-gear coaster with 6 lightening windows", "thumb": "assets/previews/3mm/08_gear_coaster_thumb.png", "per": {"3mm": {"dims": "Ø100 mm (24 teeth, tip R50 / root R43), centre hole Ø9 mm, 6 arc windows (R18–R35, 34°)", "features": "Interlocking teeth: two coasters mesh at 15° tooth pitch — print/cut several to link them", "tab": "single piece — no joints", "parts": 1, "joints": 0, "paths": 8, "sheet": [300.0, 200.0], "files": ["08_gear_coaster.svg", "08_gear_coaster.dxf", "08_gear_coaster_A4.pdf", "08_gear_coaster_Letter.pdf"], "t": 3.0, "kerf": 0.12}, "4mm": {"dims": "Ø100 mm (24 teeth, tip R50 / root R43), centre hole Ø9 mm, 6 arc windows (R18–R35, 34°)", "features": "Interlocking teeth: two coasters mesh at 15° tooth pitch — print/cut several to link them", "tab": "single piece — no joints", "parts": 1, "joints": 0, "paths": 8, "sheet": [300.0, 200.0], "files": ["08_gear_coaster.svg", "08_gear_coaster.dxf", "08_gear_coaster_A4.pdf", "08_gear_coaster_Letter.pdf"], "t": 4.0, "kerf": 0.15}, "6mm": {"dims": "Ø100 mm (24 teeth, tip R50 / root R43), centre hole Ø9 mm, 6 arc windows (R18–R35, 34°)", "features": "Interlocking teeth: two coasters mesh at 15° tooth pitch — print/cut several to link them", "tab": "single piece — no joints", "parts": 1, "joints": 0, "paths": 8, "sheet": [300.0, 200.0], "files": ["08_gear_coaster.svg", "08_gear_coaster.dxf", "08_gear_coaster_A4.pdf", "08_gear_coaster_Letter.pdf"], "t": 6.0, "kerf": 0.2}}}, {"number": "09", "key": "09_gear_bookend", "title": "Gear Bookend", "subtitle": "L-shaped gear-plate bookend: 22-tooth gear side plate + slotted base (80 × 110 mm footprint)", "thumb": "assets/previews/3mm/09_gear_bookend_thumb.png", "per": {"3mm": {"dims": "Base 80 × 110 mm; gear plate Ø120 tooth ring, flat chord 71 mm, top 98 mm above the base", "features": "Gear plate inserted at y = 84 mm, leaving 84 mm of base under the books; 3 bottom tabs into base slots; 22 teeth mesh decoratively with design 08 coaster", "tab": "16 mm fingers, 3.0 mm tab depth", "parts": 2, "joints": 3, "paths": 5, "sheet": [300.0, 200.0], "files": ["09_gear_bookend.svg", "09_gear_bookend.dxf", "09_gear_bookend_A4.pdf", "09_gear_bookend_Letter.pdf"], "t": 3.0, "kerf": 0.12}, "4mm": {"dims": "Base 80 × 110 mm; gear plate Ø120 tooth ring, flat chord 71 mm, top 98 mm above the base", "features": "Gear plate inserted at y = 84 mm, leaving 84 mm of base under the books; 3 bottom tabs into base slots; 22 teeth mesh decoratively with design 08 coaster", "tab": "16 mm fingers, 4.0 mm tab depth", "parts": 2, "joints": 3, "paths": 5, "sheet": [300.0, 200.0], "files": ["09_gear_bookend.svg", "09_gear_bookend.dxf", "09_gear_bookend_A4.pdf", "09_gear_bookend_Letter.pdf"], "t": 4.0, "kerf": 0.15}, "6mm": {"dims": "Base 80 × 110 mm; gear plate Ø120 tooth ring, flat chord 71 mm, top 98 mm above the base", "features": "Gear plate inserted at y = 84 mm, leaving 84 mm of base under the books; 3 bottom tabs into base slots; 22 teeth mesh decoratively with design 08 coaster", "tab": "16 mm fingers, 6.0 mm tab depth", "parts": 2, "joints": 3, "paths": 5, "sheet": [300.0, 200.0], "files": ["09_gear_bookend.svg", "09_gear_bookend.dxf", "09_gear_bookend_A4.pdf", "09_gear_bookend_Letter.pdf"], "t": 6.0, "kerf": 0.2}}}, {"number": "10", "key": "10_kerf_coupon", "title": "Kerf & Fit Calibration Coupon", "subtitle": "20 mm square hole + 20 mm tab to measure kerf, 5-slot clearance ladder 20.0–20.4 mm", "thumb": "assets/previews/3mm/10_kerf_coupon_thumb.png", "per": {"3mm": {"dims": "170 × 46 mm coupon (+ 20 mm tab): 20.00 mm square hole & 20.00 mm tab for kerf measurement; fit slots 20.0 / 20.1 / 20.2 / 20.3 / 20.4 mm wide × 20 mm tall", "features": "Actual kerf K' = preset K + (hole measured − 20.00) = preset K + (20.00 − tab measured). Insert the 20 × 20 tab into the ladder slots to pick your preferred clearance (20.0 = snug / 20.2 = easy slide).", "tab": "calibration coupon", "parts": 1, "joints": 0, "paths": 7, "sheet": [300.0, 200.0], "files": ["10_kerf_coupon.svg", "10_kerf_coupon.dxf", "10_kerf_coupon_A4.pdf", "10_kerf_coupon_Letter.pdf"], "t": 3.0, "kerf": 0.12}, "4mm": {"dims": "170 × 46 mm coupon (+ 20 mm tab): 20.00 mm square hole & 20.00 mm tab for kerf measurement; fit slots 20.0 / 20.1 / 20.2 / 20.3 / 20.4 mm wide × 20 mm tall", "features": "Actual kerf K' = preset K + (hole measured − 20.00) = preset K + (20.00 − tab measured). Insert the 20 × 20 tab into the ladder slots to pick your preferred clearance (20.0 = snug / 20.2 = easy slide).", "tab": "calibration coupon", "parts": 1, "joints": 0, "paths": 7, "sheet": [300.0, 200.0], "files": ["10_kerf_coupon.svg", "10_kerf_coupon.dxf", "10_kerf_coupon_A4.pdf", "10_kerf_coupon_Letter.pdf"], "t": 4.0, "kerf": 0.15}, "6mm": {"dims": "170 × 46 mm coupon (+ 20 mm tab): 20.00 mm square hole & 20.00 mm tab for kerf measurement; fit slots 20.0 / 20.1 / 20.2 / 20.3 / 20.4 mm wide × 20 mm tall", "features": "Actual kerf K' = preset K + (hole measured − 20.00) = preset K + (20.00 − tab measured). Insert the 20 × 20 tab into the ladder slots to pick your preferred clearance (20.0 = snug / 20.2 = easy slide).", "tab": "calibration coupon", "parts": 1, "joints": 0, "paths": 7, "sheet": [300.0, 200.0], "files": ["10_kerf_coupon.svg", "10_kerf_coupon.dxf", "10_kerf_coupon_A4.pdf", "10_kerf_coupon_Letter.pdf"], "t": 6.0, "kerf": 0.2}}}], "thick": [{"id": "3mm", "label": "3 mm", "inch": "1/8\"", "t": 3.0, "kerf": 0.12, "offset": 0.06, "slotW": 15.88, "tabW": 16.12, "tabD": 3.0}, {"id": "4mm", "label": "4 mm", "inch": "5/32\"", "t": 4.0, "kerf": 0.15, "offset": 0.075, "slotW": 15.85, "tabW": 16.15, "tabD": 4.0}, {"id": "6mm", "label": "6 mm", "inch": "1/4\"", "t": 6.0, "kerf": 0.2, "offset": 0.1, "slotW": 15.8, "tabW": 16.2, "tabD": 6.0}], "links": {"cults": "https://cults3d.com/en/users/MirenStudio/creations", "gumroad": "https://meriadol.gumroad.com/l/lasercut-kerf-blueprints", "itch": "https://meriadol83.itch.io/lasercut-kerf-blueprints"}, "validation": {"joints": 277, "worst": 0.0, "paths": 403, "issues": 0}}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "Laser Cut Kerf-Fit Blueprints v1.0 — 10 Parametric Desk Organizer & Living-Hinge Box Designs (SVG/DXF/PDF, 3/4/6 mm)",
+ "description": "10 parametric laser-cut designs — living-hinge box, 4 modular finger-jointed desk trays, phone & tablet stands, gear coaster, gear bookend and kerf calibration coupon. Kerf-compensated SVG, DXF, 1:1 A4/Letter PDF and assembly guides for 3 mm, 4 mm and 6 mm sheets; 277 joints verified to 0.00 mm fit.",
+ "image": [
+  "https://meriadol83.github.io/lasercut-kerf-blueprints/assets/cover_1600x900.png"
+ ],
+ "brand": {
+  "@type": "Brand",
+  "name": "MirenStudio"
+ },
+ "sku": "MIREN-LASERCUT-KERFFIT-V1",
+ "offers": [
+  {
+   "@type": "Offer",
+   "url": "https://cults3d.com/en/users/MirenStudio/creations",
+   "price": "6.99",
+   "priceCurrency": "USD",
+   "availability": "https://schema.org/InStock",
+   "seller": {
+    "@type": "Organization",
+    "name": "MirenStudio (Cults3D)"
+   }
+  },
+  {
+   "@type": "Offer",
+   "url": "https://meriadol83.itch.io/lasercut-kerf-blueprints",
+   "price": "6.99",
+   "priceCurrency": "USD",
+   "availability": "https://schema.org/InStock",
+   "seller": {
+    "@type": "Organization",
+    "name": "MirenStudio (itch.io)"
+   }
+  },
+  {
+   "@type": "Offer",
+   "url": "https://meriadol.gumroad.com/l/lasercut-kerf-blueprints",
+   "price": "9.99",
+   "priceCurrency": "USD",
+   "availability": "https://schema.org/InStock",
+   "seller": {
+    "@type": "Organization",
+    "name": "MirenStudio (Gumroad)"
+   }
+  }
+ ]
+}</script>
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('pack-data').textContent);
+  const state = {tk:'3mm', idx:0};
+  const $ = id => document.getElementById(id);
+  const dlist = $('dlist'), gal = $('gallery');
+  // build design list
+  DATA.designs.forEach((d,i)=>{
+    const b = document.createElement('button');
+    b.type='button'; b.dataset.idx=i;
+    b.innerHTML = '<span class="n">'+d.number+'</span><span>'+d.title+'</span>';
+    b.addEventListener('click', ()=>selectDesign(i));
+    dlist.appendChild(b);
+  });
+  gal.querySelectorAll('.g-card').forEach(c=>{
+    c.addEventListener('click', ()=>{
+      const i = DATA.designs.findIndex(d=>d.key===c.dataset.key);
+      if(i>=0){ selectDesign(i); document.getElementById('preview').scrollIntoView({behavior:'smooth',block:'start'}); }
+    });
+  });
+  document.querySelectorAll('.seg button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      state.tk = b.dataset.tk;
+      document.querySelectorAll('.seg button').forEach(x=>{x.classList.toggle('active', x===b); x.setAttribute('aria-selected', x===b);});
+      render();
+    });
+  });
+  function selectDesign(i){ state.idx=i; render(); }
+  function render(){
+    const d = DATA.designs[state.idx];
+    const th = DATA.thick.find(t=>t.id===state.tk);
+    const p = d.per[state.tk];
+    document.querySelectorAll('#dlist button').forEach(b=>b.classList.toggle('active', +b.dataset.idx===state.idx));
+    $('vTitle').innerHTML = '<b>'+d.number+' · '+d.title+'</b>';
+    $('vSheet').textContent = 'sheet '+p.sheet[0]+' × '+p.sheet[1]+' mm';
+    const img = $('vImg');
+    img.src = 'assets/previews/'+state.tk+'/'+d.key+'.png';
+    img.alt = d.title+' — '+th.label+' laser cut layout';
+    $('kpiStrip').innerHTML =
+      '<span class="kpi">sheet <b>'+th.label+'</b></span>'+
+      '<span class="kpi">kerf <b>'+th.kerf.toFixed(2)+' mm</b></span>'+
+      '<span class="kpi">offset <b>±'+th.offset.toFixed(3)+' mm</b></span>'+
+      '<span class="kpi">tab depth <b>'+th.tabD.toFixed(1)+' mm</b></span>'+
+      '<span class="kpi">slot cut <b>'+th.slotW.toFixed(2)+'</b> / tab cut <b>'+th.tabW.toFixed(2)+' mm</b></span>';
+    $('vDims').textContent = p.dims;
+    $('vTab').textContent = p.tab + (p.joints > 0 ? ' · fit 0.00 mm' : '');
+    $('vFeat').textContent = p.features;
+    $('vFiles').innerHTML = p.files.map(f=>'<li><code>'+f+'</code><span class="tick">✓</span></li>').join('')
+      + '<li><code>assembly_guide.pdf</code><span class="tick">✓</span></li>';
+    $('vStats').textContent = p.parts+(p.parts===1?' part':' parts')+' · '+(p.joints>0 ? p.joints+' verified joints · ' : 'no joints · ')+p.paths+' closed cut paths · '+th.label+' set';
+  }
+  render();
+})();
+</script>
+</body>
+</html>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which machines and software is this for?", "acceptedAnswer": {"@type": "Answer", "text": "Laser cutters (CO2/diode): LightBurn, RDWorks, Inkscape, Glowforge, xTool. Craft cutters: Cricut Design Space (SVG, 1:1). CNC/router: DXF in mm. Print-only: A4 or Letter PDF at 100% actual size."}}, {"@type": "Question", "name": "What material and thickness do I need?", "acceptedAnswer": {"@type": "Answer", "text": "3 mm (1/8 inch), 4 mm or 6 mm birch plywood, basswood, MDF or cast acrylic. Use the matching thickness folder - the joints are kerf-compensated only for that sheet thickness."}}, {"@type": "Question", "name": "What if my laser's kerf is different from 0.12 / 0.15 / 0.20 mm?", "acceptedAnswer": {"@type": "Answer", "text": "Cut design 10 (Kerf & Fit Coupon), measure the 20.00 mm square hole and tab, and set your machine's kerf offset to k'/2 - or edit THICKNESSES in the included Python source and rebuild all 30 sets."}}]}</script>
