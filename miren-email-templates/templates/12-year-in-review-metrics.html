@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!--
+  Miren MailKit — Template 12 of 12 · Year-in-Review / Metrics Summary (Marketing)
+  Subject:   Your {{year}} in review, {{first_name}}
+  Preheader: Your hours saved, reports created and busiest month — all in one recap.
+  License:   Commercial single-team license (see LICENSE.txt)
+-->
+<html lang="en" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="x-apple-disable-message-reformatting">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>Your [[year]] in review — Aster</title>
+  <!--[if mso]>
+  <noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch><o:AllowPNG/></o:OfficeDocumentSettings></xml></noscript>
+  <![endif]-->
+  <style>
+    /* ============================================================
+       Miren MailKit · shared stylesheet (inlined into <head>)
+       1. Client reset          2. Mobile media query
+       3. Dark mode override   4. Outlook (MSO) helpers
+       ============================================================ */
+    /* 1. Client reset */
+    html, body { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+    body { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table { border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    td { mso-line-height-rule: exactly; }
+    img { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; }
+    a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font-size: inherit !important; font-family: inherit !important; font-weight: inherit !important; line-height: inherit !important; }
+
+    /* 2. Mobile — stack columns, shrink headlines, full-width buttons */
+    @media screen and (max-width: 620px) {
+      .px { padding-left: 22px !important; padding-right: 22px !important; }
+      .h1 { font-size: 26px !important; line-height: 33px !important; }
+      .h2 { font-size: 19px !important; line-height: 26px !important; }
+      .big { font-size: 36px !important; line-height: 42px !important; }
+      .stack { display: block !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; padding-left: 0 !important; padding-right: 0 !important; }
+      .stack-pb { padding-bottom: 14px !important; }
+      .hide-mobile { display: none !important; mso-hide: all !important; }
+      .mobile-center { text-align: center !important; }
+      .btn-table { width: 100% !important; }
+      .btn-link { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; }
+      .otp { font-size: 27px !important; line-height: 36px !important; letter-spacing: 4px !important; }
+      .otp-box { padding-left: 8px !important; padding-right: 8px !important; }
+      .px-tight { padding-left: 14px !important; padding-right: 14px !important; }
+      .card-pad { padding-left: 20px !important; padding-right: 20px !important; }
+    }
+
+    /* 3. Dark mode — prefers-color-scheme (Apple Mail, Outlook.com, iOS, Gmail app) */
+    @media (prefers-color-scheme: dark) {
+      .body-bg { background-color: #0b1220 !important; }
+      .card { background-color: #121b2c !important; border-color: #24324a !important; }
+      .text { color: #e8eef8 !important; }
+      .muted { color: #a3b3cb !important; }
+      .subtle { color: #8296b3 !important; }
+      .divider { border-color: #24324a !important; }
+      .panel { background-color: #17233a !important; border-color: #2a3a57 !important; }
+      .panel-accent { background-color: #1c2547 !important; border-color: #33417a !important; }
+      .badge { background-color: #1e2a4a !important; color: #b7c8ff !important; }
+      .accent-text { color: #a5b8ff !important; }
+      .logo-mark { background-color: #5b7cff !important; }
+      .btn-primary { background-color: #5b7cff !important; }
+      .btn-secondary { background-color: #1a2740 !important; border-color: #34466a !important; }
+      .sec-label { color: #e2eaf8 !important; }
+      .link { color: #8fb0ff !important; }
+      .footer-link { color: #8fb0ff !important; }
+      .preheader { color: #0b1220 !important; }
+      .step-num { background-color: #22345a !important; color: #c7d7ff !important; }
+      .warn { background-color: #33260f !important; border-color: #6b4b1c !important; }
+      .warn-text { color: #fbbf24 !important; }
+      .ok { background-color: #0f2c24 !important; border-color: #1f5245 !important; }
+      .ok-text { color: #34d399 !important; }
+      .danger { background-color: #351518 !important; border-color: #6b2b30 !important; }
+      .danger-text { color: #fca5a5 !important; }
+      .code-box { background-color: #0d1626 !important; border-color: #2f4368 !important; }
+      .code-text { color: #cfdcff !important; }
+      .thumb-tile { background-color: #1e2c4a !important; }
+      .progress-track { background-color: #24324a !important; }
+      .bar-soft { background-color: #2c3d6b !important; }
+      .bar-accent { background-color: #5b7cff !important; }
+      .avatar { background-color: #22345a !important; color: #c7d7ff !important; }
+    }
+  </style>
+</head>
+<body class="body-bg" style="margin:0; padding:0; background-color:#eef2f8; -webkit-font-smoothing:antialiased;">
+
+  <!-- Preheader: hidden preview text shown next to the subject in inbox lists -->
+  <div class="preheader" style="display:none; font-size:1px; line-height:1px; max-height:0; max-width:0; opacity:0; overflow:hidden; mso-hide:all; color:#eef2f8;">Your hours saved, reports created and busiest month — all in one recap.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+
+  <!-- Outer background table -->
+  <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="body-bg" bgcolor="#eef2f8" style="background-color:#eef2f8;">
+    <tr>
+      <td align="center" style="padding:28px 12px 36px 12px;">
+        <!--[if mso | IE]>
+        <table role="presentation" align="center" border="0" cellpadding="0" cellspacing="0" width="600" style="width:600px;">
+          <tr><td>
+        <![endif]-->
+        <!-- 600px card -->
+        <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="container card" style="width:100%; max-width:600px; margin:0 auto; background-color:#ffffff; border:1px solid #e2e8f2; border-radius:16px; border-collapse:separate; border-spacing:0;">
+
+  <!-- Header: brand lockup — swap the "A" mark and "Aster Cloud" for your own -->
+  <tr>
+    <td class="px" style="padding:26px 36px 0 36px;">
+      <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+        <tr>
+          <td width="38" height="38" align="center" valign="middle" class="logo-mark" bgcolor="#4f46e5" style="width:38px; height:38px; background-color:#4f46e5; border-radius:10px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:18px; font-weight:800; line-height:38px; color:#ffffff; text-align:center;">A</td>
+          <td class="text" style="padding-left:11px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:16px; font-weight:800; line-height:38px; letter-spacing:-0.02em; color:#14203a; white-space:nowrap;">Aster <span class="muted" style="font-weight:600; color:#5a6b85;">Cloud</span></td>
+          <td align="right" class="muted hide-mobile" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:12px; line-height:38px; color:#5a6b85; padding-left:12px; white-space:nowrap;">{{year}} in review</td>
+        </tr>
+      </table>
+    </td>
+  </tr>  <tr>
+    <td class="px" style="padding:28px 36px 0 36px;">
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0">
+            <tr>
+              <td class="badge accent-text" bgcolor="#eef0ff" style="background-color:#eef0ff; border-radius:99px; padding:6px 12px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:11px; line-height:16px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:#4f46e5; white-space:nowrap;">{{year}} wrapped</td>
+            </tr>
+          </table>
+    </td>
+  </tr>  <tr>
+    <td class="px" style="padding:14px 36px 0 36px;">
+      <h1 class="h1 text" style="margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:28px; line-height:36px; font-weight:800; letter-spacing:-0.02em; color:#14203a;">Your {{year}} in review, {{first_name}}.</h1>
+    </td>
+  </tr>  <tr>
+    <td class="px" style="padding:12px 36px 0 36px;">
+      <p class="text" style="margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:15px; line-height:24px; color:#14203a;">A look back at everything your team built with Aster this year.</p>
+    </td>
+  </tr>  <tr>
+    <td class="px" style="padding:24px 36px 0 36px;">
+      <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="panel panel-accent" bgcolor="#eef0ff" style="background-color:#eef0ff; border:1px solid #dfe4ff; border-radius:14px;">
+        <tr>
+          <td style="padding:16px 18px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+
+            <p class="subtle" style="margin:0 0 6px 0; font-size:11px; line-height:16px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#8494ab; text-align:center;">Hours saved by automated reporting</p>
+            <p class="big accent-text" style="margin:0; font-size:46px; line-height:52px; font-weight:800; letter-spacing:-0.03em; color:#4f46e5; text-align:center;">{{hours_saved}}</p>
+            <p class="muted" style="margin:8px 0 0 0; font-size:13px; line-height:20px; color:#5a6b85; text-align:center;">That is about <strong class="text" style="color:#14203a;">{{workdays}} full workdays</strong> back for your team.</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td class="px" style="padding:18px 36px 0 36px;">
+      <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+        <tr>
+          <td width="50%" valign="top" class="stack stack-pb" style="width:50%; padding-right:6px;">
+            <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="panel" bgcolor="#f6f8fc" style="background-color:#f6f8fc; border:1px solid #e2e8f2; border-radius:12px;">
+              <tr><td style="padding:16px 18px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+                <p class="text" style="margin:0; font-size:26px; line-height:32px; font-weight:800; letter-spacing:-0.02em; color:#14203a;">{{reports}}</p>
+                <p class="muted" style="margin:2px 0 0 0; font-size:13px; line-height:19px; color:#5a6b85;">Reports created</p>
+              </td></tr>
+            </table>
+          </td>
+          <td width="50%" valign="top" class="stack" style="width:50%; padding-left:6px;">
+            <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="panel" bgcolor="#f6f8fc" style="background-color:#f6f8fc; border:1px solid #e2e8f2; border-radius:12px;">
+              <tr><td style="padding:16px 18px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+                <p class="text" style="margin:0; font-size:26px; line-height:32px; font-weight:800; letter-spacing:-0.02em; color:#14203a;">{{dashboards}}</p>
+                <p class="muted" style="margin:2px 0 0 0; font-size:13px; line-height:19px; color:#5a6b85;">Dashboards shared</p>
+              </td></tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td width="50%" valign="top" class="stack stack-pb" style="width:50%; padding:12px 6px 0 0;">
+            <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="panel" bgcolor="#f6f8fc" style="background-color:#f6f8fc; border:1px solid #e2e8f2; border-radius:12px;">
+              <tr><td style="padding:16px 18px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+                <p class="text" style="margin:0; font-size:26px; line-height:32px; font-weight:800; letter-spacing:-0.02em; color:#14203a;">{{members}}</p>
+                <p class="muted" style="margin:2px 0 0 0; font-size:13px; line-height:19px; color:#5a6b85;">Team members</p>
+              </td></tr>
+            </table>
+          </td>
+          <td width="50%" valign="top" class="stack" style="width:50%; padding:12px 0 0 6px;">
+            <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="panel" bgcolor="#f6f8fc" style="background-color:#f6f8fc; border:1px solid #e2e8f2; border-radius:12px;">
+              <tr><td style="padding:16px 18px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+                <p class="text" style="margin:0; font-size:26px; line-height:32px; font-weight:800; letter-spacing:-0.02em; color:#14203a;">{{alerts}}</p>
+                <p class="muted" style="margin:2px 0 0 0; font-size:13px; line-height:19px; color:#5a6b85;">Alerts delivered</p>
+              </td></tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>  <tr>
+    <td class="px" style="padding:18px 36px 0 36px;">
+      <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="panel" bgcolor="#f6f8fc" style="background-color:#f6f8fc; border:1px solid #e2e8f2; border-radius:12px;">
+        <tr>
+          <td style="padding:16px 18px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+
+            <p class="text" style="margin:0; font-size:14px; line-height:22px; color:#14203a;">Your most active month was <strong>{{top_month}}</strong> — your team created <strong>{{top_month_reports}}</strong> reports and shared <strong>{{top_month_dashboards}}</strong> dashboards.</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>  <tr>
+    <td class="px" style="padding:20px 36px 0 36px;">
+      <p class="text" style="margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:15px; line-height:24px; color:#14203a;">Thank you for building with us this year. Here is to an even sharper {{next_year}}.</p>
+    </td>
+  </tr>  <tr>
+    <td class="px" align="left" style="padding:24px 36px 0px 36px;">
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="btn-table" align="left" style="border-collapse:separate;">
+          <tr>
+            <td align="center" class="btn-primary" bgcolor="#4f46e5" style="border-radius:10px; background-color:#4f46e5; border:0; mso-padding-alt:14px 26px;">
+              <!--[if mso]><i style="mso-font-width:320%; mso-text-raise:14pt;" hidden>&nbsp;</i><![endif]-->
+              <a href="{{report_url}}" target="_blank" class="btn-link" style="display:inline-block; padding:14px 26px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:15px; font-weight:700; line-height:18px; color:#ffffff; text-decoration:none; border-radius:10px;">See your full report &rarr;</a>
+              <!--[if mso]><i style="mso-font-width:320%;" hidden>&nbsp;</i><![endif]-->
+            </td>
+          </tr>
+        </table>
+    </td>
+  </tr>
+  <tr>
+    <td class="px" style="padding:14px 36px 0 36px;">
+      <p class="muted" style="margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:14px; line-height:22px; color:#5a6b85;">Proud of your numbers? <a href="{{share_url}}" class="link accent-text" style="color:#4f46e5; font-weight:600; text-decoration:underline;">Share your recap &rarr;</a></p>
+    </td>
+  </tr>
+
+  <!-- Footer -->
+  <tr>
+    <td class="px" style="padding:8px 36px 30px 36px;">
+      <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+        <tr>
+          <td class="divider" style="border-top:1px solid #e2e8f2; padding-top:20px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+            <p class="subtle" style="margin:0 0 10px 0; font-size:12px; line-height:19px; color:#8494ab;">You are receiving this email because you are a member of an Aster Cloud workspace.</p>
+            <p class="subtle" style="margin:0 0 10px 0; font-size:12px; line-height:19px; color:#8494ab;"><a href="{{web_url}}" class="footer-link" style="color:#5a6b85; text-decoration:underline;">View in browser</a> &nbsp;&middot;&nbsp; <a href="{{preferences_url}}" class="footer-link" style="color:#5a6b85; text-decoration:underline;">Email preferences</a> &nbsp;&middot;&nbsp; <a href="{{unsubscribe_url}}" class="footer-link" style="color:#5a6b85; text-decoration:underline;">Unsubscribe</a> &nbsp;&middot;&nbsp; <a href="{{help_url}}" class="footer-link" style="color:#5a6b85; text-decoration:underline;">Help center</a></p>
+            <p class="subtle" style="margin:0; font-size:12px; line-height:19px; color:#8494ab;">Aster Cloud, Inc. &nbsp;&middot;&nbsp; 228 Market Street, Suite 400, San Francisco, CA 94105</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+        </table>
+        <!--[if mso | IE]>
+          </td></tr>
+        </table>
+        <![endif]-->
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
