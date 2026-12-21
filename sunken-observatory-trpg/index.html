@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sunken Observatory — System-Agnostic One-Shot &amp; VTT Battlemap Pack | Miren Studio</title>
+<meta name="description" content="A 24-page system-agnostic TRPG one-shot with 6 VTT battlemaps (grid + gridless, 140 px/sq), 24 tokens, 5 player handouts and a stat-free rules toolkit. A drowned observatory. A bell beneath the tide. One night to set the stars right. $5.99 on itch.io, $7.99 on Gumroad.">
+<link rel="canonical" href="https://meriadol83.github.io/sunken-observatory-trpg/">
+<meta property="og:title" content="The Sunken Observatory — System-Agnostic One-Shot &amp; VTT Battlemap Pack">
+<meta property="og:description" content="24-page one-shot · 6 battlemaps (grid + gridless) · 24 tokens · 5 handouts. No AI-generated art. Any tabletop RPG.">
+<meta property="og:type" content="product">
+<meta property="og:url" content="https://meriadol83.github.io/sunken-observatory-trpg/">
+<meta property="og:image" content="https://meriadol83.github.io/sunken-observatory-trpg/assets/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+<style>
+:root { --bg:#071320; --bg2:#0b1d30; --panel:#0f263c; --panel2:#122e48; --line:#22435e; --gold:#e2bd68; --gold2:#f6e3ae; --cyan:#8fd6e2; --ivory:#efe8d8; --muted:#9fb4c4; --ink:#06101c; --radius:14px; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:radial-gradient(1200px 700px at 78% -10%, #163a54 0%, transparent 60%), radial-gradient(900px 700px at -10% 30%, #0e2a43 0%, transparent 55%), var(--bg); color:var(--ivory); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; line-height:1.62; -webkit-font-smoothing:antialiased; }
+img { max-width:100%; display:block; }
+a { color:var(--cyan); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { width:min(1160px, calc(100% - 40px)); margin:0 auto; }
+h1,h2,h3,.serif { font-family:Georgia,"Times New Roman",serif; font-weight:700; letter-spacing:.2px; }
+.kicker { font-size:.76rem; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); font-weight:700; margin:0 0 8px; }
+nav.top { position:sticky; top:0; z-index:40; background:rgba(6,16,28,.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+nav.top .wrap { display:flex; align-items:center; justify-content:space-between; height:58px; gap:14px; }
+.brand { font-family:Georgia,serif; letter-spacing:.18em; font-weight:700; color:var(--gold2); font-size:.92rem; }
+.nav-links { display:flex; gap:18px; font-size:.88rem; flex-wrap:wrap; }
+.nav-links a { color:var(--ivory); opacity:.86; }
+.nav-links a:hover { color:var(--gold2); opacity:1; }
+@media (max-width:720px) { .nav-links { display:none; } }
+.hero { padding:54px 0 36px; }
+.hero-grid { display:grid; grid-template-columns:1.08fr .92fr; gap:36px; align-items:center; }
+@media (max-width:900px) { .hero-grid { grid-template-columns:1fr; gap:22px; } }
+.hero h1 { font-size:clamp(2.5rem, 6vw, 4.35rem); line-height:1.02; margin:0 0 12px; color:var(--gold2); text-shadow:0 2px 28px rgba(0,0,0,.5); }
+.hero .sub { font-family:Georgia,serif; font-style:italic; font-size:clamp(1.1rem,2.2vw,1.42rem); color:var(--ivory); margin:0 0 14px; }
+.hero p.lead { color:var(--muted); font-size:1.02rem; max-width:60ch; margin:0 0 20px; }
+.cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:18px 0 18px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border-radius:10px; font-weight:700; font-size:.96rem; border:1px solid var(--gold); transition:transform .12s ease, box-shadow .12s ease; }
+.btn:hover { text-decoration:none; transform:translateY(-1px); box-shadow:0 8px 20px rgba(0,0,0,.35); }
+.btn-gold { background:linear-gradient(180deg,#f1d48a,#c79a40); color:#1b1406; }
+.btn-ghost { background:rgba(18,46,72,.6); color:var(--gold2); }
+.btn-cyan { background:linear-gradient(180deg,#a5e1ea,#4aa5b7); color:#06202a; border-color:#8fd6e2; }
+.btn[disabled] { opacity:.62; cursor:default; border-style:dashed; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:6px 0 0; }
+.chips li { border:1px solid var(--line); background:rgba(15,38,60,.7); padding:6px 11px; border-radius:999px; font-size:.78rem; color:#cfe2ea; }
+.cover-wrap { position:relative; }
+.cover-wrap img { border-radius:var(--radius); border:1px solid #32536e; box-shadow:0 24px 60px rgba(0,0,0,.55), 0 0 70px rgba(80,170,200,.14); width:100%; height:auto; }
+.cover-badge { position:absolute; left:14px; bottom:14px; background:rgba(6,16,28,.86); border:1px solid var(--gold); color:var(--gold2); font-size:.74rem; letter-spacing:.12em; padding:6px 10px; border-radius:6px; text-transform:uppercase; }
+section { padding:40px 0; }
+section h2 { font-size:clamp(1.65rem,3.2vw,2.3rem); margin:0 0 8px; color:var(--gold2); }
+section .intro { color:var(--muted); max-width:78ch; margin:0 0 22px; }
+.feature-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+@media (max-width:880px) { .feature-grid { grid-template-columns:repeat(2,1fr); } }
+@media (max-width:520px) { .feature-grid { grid-template-columns:1fr; } }
+.feat { background:linear-gradient(180deg, rgba(18,46,72,.86), rgba(11,28,45,.86)); border:1px solid var(--line); border-radius:var(--radius); padding:16px 16px 14px; }
+.feat .n { font-family:Georgia,serif; font-size:1.55rem; color:var(--gold); font-weight:700; }
+.feat h3 { margin:2px 0 4px; font-size:1.02rem; color:var(--ivory); }
+.feat p { margin:0; color:var(--muted); font-size:.86rem; }
+.chapter-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+@media (max-width:780px) { .chapter-grid { grid-template-columns:1fr; } }
+.chapter-card { position:relative; background:rgba(12,32,50,.86); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; padding:16px 16px 15px; }
+.chapter-num { position:absolute; top:22px; left:22px; background:rgba(6,16,28,.86); border:1px solid var(--gold); color:var(--gold2); font-family:Georgia,serif; font-weight:700; padding:2px 9px; border-radius:6px; font-size:.9rem; z-index:2; }
+.chapter-card img { border-radius:9px; border:1px solid #2a4b64; width:100%; height:auto; }
+.chapter-card h3 { margin:12px 0 4px; color:var(--gold2); font-size:1.16rem; }
+.chapter-card p { margin:0; color:var(--muted); font-size:.88rem; }
+/* ---- Interactive viewer ---- */
+.viewer { background:linear-gradient(180deg, rgba(14,38,60,.92), rgba(8,22,36,.92)); border:1px solid var(--line); border-radius:var(--radius); padding:14px; }
+.viewer-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.map-tabs { display:flex; flex-wrap:wrap; gap:6px; }
+.map-tab { background:rgba(9,25,40,.9); color:#cfe2ea; border:1px solid var(--line); border-radius:8px; padding:7px 11px; font-size:.8rem; cursor:pointer; }
+.map-tab:hover { border-color:var(--cyan); }
+.map-tab.active { background:linear-gradient(180deg,#f1d48a,#c79a40); color:#1b1406; border-color:var(--gold); font-weight:700; }
+.viewer-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.seg button { background:rgba(9,25,40,.9); color:#cfe2ea; border:0; padding:7px 12px; font-size:.8rem; cursor:pointer; }
+.seg button.active { background:#1d6a78; color:#fff; font-weight:700; }
+.zoom-btn { background:rgba(9,25,40,.9); color:#cfe2ea; border:1px solid var(--line); border-radius:8px; padding:7px 11px; font-size:.82rem; cursor:pointer; }
+.zoom-btn:hover { border-color:var(--cyan); }
+.viewer-stage { position:relative; height:min(64vh, 620px); min-height:320px; overflow:hidden; border-radius:10px; border:1px solid #2a4b64; background:#06121f; cursor:grab; touch-action:none; }
+.viewer-stage.dragging { cursor:grabbing; }
+.viewer-stage img { position:absolute; left:50%; top:50%; transform-origin:center center; user-select:none; pointer-events:none; max-width:none; will-change:transform; }
+.viewer-hint { position:absolute; left:10px; bottom:10px; background:rgba(6,16,28,.82); border:1px solid #2a4b64; border-radius:6px; padding:4px 9px; font-size:.74rem; color:#b9d3df; pointer-events:none; }
+.viewer-cap { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:9px; font-size:.8rem; color:var(--muted); }
+/* ---- Maps grid ---- */
+.maps-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+@media (max-width:760px) { .maps-grid { grid-template-columns:1fr; } }
+.map-card { background:rgba(12,32,50,.82); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
+.map-pick { position:relative; display:block; width:100%; padding:0; border:0; background:#06121f; cursor:pointer; }
+.map-pick img { width:100%; height:auto; transition:transform .25s ease; }
+.map-pick:hover img { transform:scale(1.025); }
+.map-tag { position:absolute; left:12px; top:12px; background:rgba(6,16,28,.86); border:1px solid var(--gold); color:var(--gold2); font-size:.72rem; letter-spacing:.12em; padding:3px 8px; border-radius:5px; }
+.map-meta { padding:11px 14px 12px; }
+.map-meta h3 { margin:0 0 2px; font-size:1.05rem; color:var(--gold2); }
+.map-meta p { margin:0; color:var(--muted); font-size:.82rem; }
+/* ---- Pack / tokens ---- */
+.pack-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:22px; align-items:start; }
+@media (max-width:860px) { .pack-grid { grid-template-columns:1fr; } }
+.pack-panel { background:rgba(12,32,50,.82); border:1px solid var(--line); border-radius:var(--radius); padding:16px; }
+.pack-panel img { border-radius:9px; border:1px solid #2a4b64; }
+.spec-list { list-style:none; padding:0; margin:0; }
+.spec-list li { padding:9px 0; border-bottom:1px solid rgba(34,67,94,.7); font-size:.9rem; color:#d8e4ea; }
+.spec-list li:last-child { border-bottom:0; }
+.spec-list b { color:var(--gold2); }
+.page-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px; }
+@media (max-width:700px) { .page-strip { grid-template-columns:repeat(2,1fr); } }
+.page-strip img { border-radius:8px; border:1px solid #2a4b64; }
+/* ---- Pricing ---- */
+.price-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+@media (max-width:860px) { .price-grid { grid-template-columns:1fr; } }
+.price-card { background:linear-gradient(180deg, rgba(20,52,80,.92), rgba(9,24,40,.92)); border:1px solid var(--line); border-radius:var(--radius); padding:20px 18px; display:flex; flex-direction:column; }
+.price-card.featured { border-color:var(--gold); box-shadow:0 0 0 1px rgba(226,189,104,.25), 0 16px 36px rgba(0,0,0,.35); }
+.store-name { font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; color:var(--cyan); font-weight:700; }
+.price { font-family:Georgia,serif; font-size:2.1rem; color:var(--gold2); font-weight:700; line-height:1.15; margin:6px 0 2px; }
+.price small { font-family:inherit; font-size:.9rem; color:var(--muted); font-weight:400; }
+.price-card p { color:var(--muted); font-size:.88rem; margin:6px 0 16px; flex:1; }
+.price-card .btn { width:100%; }
+.note { margin-top:14px; color:var(--muted); font-size:.82rem; }
+/* ---- FAQ ---- */
+.faq { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+@media (max-width:760px) { .faq { grid-template-columns:1fr; } }
+.qa { background:rgba(12,32,50,.8); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.qa h3 { margin:0 0 4px; font-size:.98rem; color:var(--gold2); }
+.qa p { margin:0; color:var(--muted); font-size:.86rem; }
+footer { border-top:1px solid var(--line); padding:28px 0 40px; margin-top:20px; color:var(--muted); font-size:.84rem; }
+footer .wrap { display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:center; }
+footer a { color:var(--cyan); }
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <span class="brand">MIREN STUDIO · TRPG</span>
+  <div class="nav-links">
+    <a href="#story">The Story</a><a href="#preview">Map Preview</a><a href="#maps">Battlemaps</a><a href="#pack">Inside the Pack</a><a href="#get">Get It</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap hero-grid">
+  <div>
+    <p class="kicker">System-Agnostic TRPG One-Shot &amp; VTT Battlemap Pack</p>
+    <h1>The Sunken Observatory</h1>
+    <p class="sub">A drowned observatory. A bell beneath the tide. One night to set the stars right.</p>
+    <p class="lead">A complete 3–5 hour one-shot for any tabletop RPG: four chapters across six full-colour battlemaps, twenty-four tokens, five player handouts, and a stat-free toolkit (Difficulty ladder, Tide Clock, three-tier puzzle hints). Every map, token, and page is drawn procedurally — <b>no generative AI art anywhere</b>.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="https://meriadol83.itch.io/sunken-observatory" target="_blank" rel="noopener">Buy on itch.io · $5.99</a>
+      <a class="btn btn-cyan" href="https://meriadol.gumroad.com/l/sunken-observatory" target="_blank" rel="noopener">Buy on Gumroad · $7.99</a>
+      <button class="btn btn-ghost" disabled title="Submitted for review">DriveThruRPG · In review</button>
+    </div>
+    <ul class="chips">
+      <li>24-page A4 adventure PDF</li><li>6 battlemaps × Grid + Gridless</li><li>24 VTT tokens (280 px PNG)</li><li>5 player handouts</li><li>140 px / square · 24×16</li><li>Any system · 0 stat blocks</li>
+    </ul>
+  </div>
+  <div class="cover-wrap">
+    <img src="assets/cover.jpg" alt="The Sunken Observatory cover — brass astrolabe over a drowned observatory" width="1280" height="720">
+    <span class="cover-badge">No AI-generated art · 100% procedural vector &amp; code</span>
+  </div>
+</div></header>
+
+<section id="story"><div class="wrap">
+  <p class="kicker">What you get</p>
+  <h2>An entire night of play in one pack</h2>
+  <p class="intro">Four chapters, six map locations, and a real choice at the bottom of the sea. Every obstacle is rated Easy / Moderate / Hard / Deadly with a one-line conversion table for d20 systems, Pathfinder 2e, PbtA, OSR, and Fate — no stat blocks to translate.</p>
+  <div class="feature-grid">
+    <div class="feat"><div class="n">24</div><h3>Page Adventure PDF</h3><p>Read-aloud boxes, GM tips, 3-tier puzzle hints, 4 endings, 12 Tide Clock ticks, and a 2-page stat-free threat manual.</p></div>
+    <div class="feat"><div class="n">6×2</div><h3>VTT Battlemaps</h3><p>Six 24×16 locations at 140 px/square (3360×2240 PNG), each with a Grid and a Gridless version — 12 map files total.</p></div>
+    <div class="feat"><div class="n">24</div><h3>VTT Tokens</h3><p>6 adventurers, 9 monsters, and 9 objects &amp; hazards as 280×280 transparent PNGs with colour-coded rings.</p></div>
+    <div class="feat"><div class="n">5</div><h3>Player Handouts</h3><p>Commission letter, tide tables, gate inscription, Mera’s locket, and the Drowned Constellations star chart puzzle.</p></div>
+  </div>
+</div></section>
+
+<section id="chapters"><div class="wrap">
+  <p class="kicker">The story</p>
+  <h2>Four chapters · Six locations · Four endings</h2>
+  <p class="intro">Heroes enter at low tide and have roughly six hours before the equinox flood. The observatory’s “Tide Clock” (start at 4, advance on noise, fights, and rests) keeps the whole night moving toward the Eye Opening at tick 12.</p>
+  <div class="chapter-grid">
+    <article class="chapter-card">
+          <div class="chapter-num">01</div>
+          <img src="assets/01_tidal_approach_thumb.jpg" alt="The Tidal Approach battlemap thumbnail" loading="lazy" width="840" height="560">
+          <h3>The Tidal Approach</h3><p>A cliff stair, two glowing tide pools, a bronze gate with a star-shaped keyhole, and a bell that remembers what it was for.</p>
+        </article>
+<article class="chapter-card">
+          <div class="chapter-num">02</div>
+          <img src="assets/02_flooded_aqueduct_thumb.jpg" alt="The Flooded Aqueduct battlemap thumbnail" loading="lazy" width="840" height="560">
+          <h3>The Flooded Aqueduct</h3><p>Three brass wheels, a sunken constellation mosaic, and one very old fish with opinions. Drain the channel, or take the wet way.</p>
+        </article>
+<article class="chapter-card">
+          <div class="chapter-num">03</div>
+          <img src="assets/03_coral_cloister_thumb.jpg" alt="The Coral Cloister & Drowned Archive battlemap thumbnail" loading="lazy" width="840" height="560">
+          <h3>The Coral Cloister & Drowned Archive</h3><p>A garden that breathes every six rounds, a star dial that asks in the tide’s order, and an archivist who wrote the wrong ending.</p>
+        </article>
+<article class="chapter-card">
+          <div class="chapter-num">04</div>
+          <img src="assets/06_lens_core_thumb.jpg" alt="The Star Chamber & Lens Core battlemap thumbnail" loading="lazy" width="840" height="560">
+          <h3>The Star Chamber & Lens Core</h3><p>Twelve lenses, four Great Signs, an orrery lock, and a young star who only wants to know which clock it is.</p>
+        </article>
+  </div>
+</div></section>
+
+<section id="preview"><div class="wrap">
+  <p class="kicker">Interactive VTT battlemap preview</p>
+  <h2>Pan, zoom, and toggle the 140 px grid</h2>
+  <p class="intro">These are the actual battlemaps from the pack (web-compressed to 1680 px wide; the download includes the full 3360×2240 PNGs). Drag to pan, scroll or use +/− to zoom, switch between Grid and Gridless, or pick any of the six locations.</p>
+  <div class="viewer">
+    <div class="viewer-bar">
+      <div class="map-tabs" id="mapTabs" role="tablist" aria-label="Choose a battlemap"></div>
+      <div class="viewer-tools">
+        <div class="seg" role="group" aria-label="Grid toggle">
+          <button id="btnGrid" class="active" type="button">Grid 140 px</button>
+          <button id="btnGridless" type="button">Gridless</button>
+        </div>
+        <button class="zoom-btn" id="zoomOut" type="button" aria-label="Zoom out">−</button>
+        <button class="zoom-btn" id="zoomIn" type="button" aria-label="Zoom in">+</button>
+        <button class="zoom-btn" id="zoomReset" type="button">Reset</button>
+      </div>
+    </div>
+    <div class="viewer-stage" id="stage" tabindex="0" aria-label="Battlemap viewer: drag to pan, scroll to zoom">
+      <img id="viewerImg" src="assets/maps/01_tidal_approach_grid.jpg" alt="Map 01 — The Tidal Approach" width="1680" height="1120" draggable="false">
+      <span class="viewer-hint">Drag to pan · Scroll / +− to zoom</span>
+    </div>
+    <div class="viewer-cap"><span id="viewerName"><b>Map 01 · The Tidal Approach</b> — Chapter 1 · Entry cave, tide pools, bronze gate, Tide Bell</span><span id="viewerSpec">24 × 16 squares · 140 px / square · 3360 × 2240 px (full res in pack)</span></div>
+  </div>
+</div></section>
+
+<section id="maps"><div class="wrap">
+  <p class="kicker">The battlemaps</p>
+  <h2>Six locations, twelve files</h2>
+  <p class="intro">Each location ships as a Grid PNG and an identical Gridless PNG. Click any map to load it in the interactive preview above. Import specs for Roll20, Foundry VTT, Owlbear Rodeo, and print tiling are included on page 23 of the PDF.</p>
+  <div class="maps-grid">
+    <article class="map-card">
+          <button class="map-pick" data-key="01_tidal_approach" aria-label="Preview The Tidal Approach">
+            <img src="assets/01_tidal_approach_thumb.jpg" alt="Map 1 — The Tidal Approach (VTT battlemap preview)" loading="lazy" width="840" height="560">
+            <span class="map-tag">MAP 01</span>
+          </button>
+          <div class="map-meta"><h3>The Tidal Approach</h3><p>Chapter 1 · Entry cave, tide pools, bronze gate, Tide Bell</p></div>
+        </article>
+<article class="map-card">
+          <button class="map-pick" data-key="02_flooded_aqueduct" aria-label="Preview The Flooded Aqueduct">
+            <img src="assets/02_flooded_aqueduct_thumb.jpg" alt="Map 2 — The Flooded Aqueduct (VTT battlemap preview)" loading="lazy" width="840" height="560">
+            <span class="map-tag">MAP 02</span>
+          </button>
+          <div class="map-meta"><h3>The Flooded Aqueduct</h3><p>Chapter 2 · Channel, bridges, 3 sluice wheels, grates</p></div>
+        </article>
+<article class="map-card">
+          <button class="map-pick" data-key="03_coral_cloister" aria-label="Preview The Coral Cloister">
+            <img src="assets/03_coral_cloister_thumb.jpg" alt="Map 3 — The Coral Cloister (VTT battlemap preview)" loading="lazy" width="840" height="560">
+            <span class="map-tag">MAP 03</span>
+          </button>
+          <div class="map-meta"><h3>The Coral Cloister</h3><p>Chapter 3 · Breathing garden, star dial, broken arcade</p></div>
+        </article>
+<article class="map-card">
+          <button class="map-pick" data-key="04_star_chamber" aria-label="Preview The Star Chamber">
+            <img src="assets/04_star_chamber_thumb.jpg" alt="Map 4 — The Star Chamber (VTT battlemap preview)" loading="lazy" width="840" height="560">
+            <span class="map-tag">MAP 04</span>
+          </button>
+          <div class="map-meta"><h3>The Star Chamber</h3><p>Chapter 4 · Circular rotunda, 12 lenses, orrery dais</p></div>
+        </article>
+<article class="map-card">
+          <button class="map-pick" data-key="05_drowned_archive" aria-label="Preview The Drowned Archive">
+            <img src="assets/05_drowned_archive_thumb.jpg" alt="Map 5 — The Drowned Archive (VTT battlemap preview)" loading="lazy" width="840" height="560">
+            <span class="map-tag">MAP 05</span>
+          </button>
+          <div class="map-meta"><h3>The Drowned Archive</h3><p>Interlude · Shelves, lectern, flooded south half</p></div>
+        </article>
+<article class="map-card">
+          <button class="map-pick" data-key="06_lens_core" aria-label="Preview The Lens Core">
+            <img src="assets/06_lens_core_thumb.jpg" alt="Map 6 — The Lens Core (VTT battlemap preview)" loading="lazy" width="840" height="560">
+            <span class="map-tag">MAP 06</span>
+          </button>
+          <div class="map-meta"><h3>The Lens Core</h3><p>Finale · Abyssal shaft, 4 bridges, 4 pylons, secret passage</p></div>
+        </article>
+  </div>
+</div></section>
+
+<section id="pack"><div class="wrap">
+  <p class="kicker">Inside the pack</p>
+  <h2>What lands in your library</h2>
+  <div class="pack-grid">
+    <div class="pack-panel">
+      <img src="assets/tokens_sheet.jpg" alt="The 24 VTT tokens contact sheet" loading="lazy" width="1500" height="1216">
+      <div class="page-strip">
+        <img src="assets/page5.jpg" alt="Rulebook page 5 — Chapter 1 The Tidal Approach" loading="lazy" width="300" height="424">
+        <img src="assets/page7.jpg" alt="Rulebook page 7 — Chapter 2 The Flooded Aqueduct" loading="lazy" width="300" height="424">
+        <img src="assets/page13.jpg" alt="Rulebook page 13 — Chapter 4 The Star Chamber" loading="lazy" width="300" height="424">
+        <img src="assets/page22.jpg" alt="Rulebook page 22 — Handout 5 The Drowned Constellations" loading="lazy" width="300" height="424">
+      </div>
+    </div>
+    <div class="pack-panel">
+      <ul class="spec-list">
+        <li><b>Rulebook PDF</b> — 24 pages, A4, print-friendly cream stock; 4 chapters, 8 key scenes + finale, 9 stat-free threat cards, 7 environmental hazards, d12 tables, 3-tier hints.</li>
+        <li><b>Battlemaps</b> — 6 locations × Grid + Gridless = 12 PNG files · 3360 × 2240 px · 24 × 16 squares · 140 px per square (Roll20 / Foundry / Owlbear Rodeo standard).</li>
+        <li><b>Tokens</b> — 24 PNGs · 280 × 280 px · transparent · adventurers (gold ring), monsters (crimson ring), objects &amp; hazards (teal ring).</li>
+        <li><b>Handouts</b> — 5 player-facing pages: commission letter, tide tables, gate inscription, Mera’s locket, and the Drowned Constellations star chart.</li>
+        <li><b>Toolkit</b> — stat-free Difficulty ladder (Easy → Deadly with 5-system conversion), the 12-tick Tide Clock, and a rules-light finale with 4 endings.</li>
+        <li><b>No generative AI</b> — all maps, tokens, covers, chart, and layout drawn procedurally from code and vector geometry.</li>
+      </ul>
+      <p class="note">Handout 5 — The Drowned Constellations (player version): four Great Signs at the cardinal points, with the tide order <b>III → I → IV → II</b> printed along the rim.</p>
+      <img src="assets/star_chart.jpg" alt="The Drowned Constellations star chart handout" loading="lazy" width="1200" height="1200" style="margin-top:10px;">
+    </div>
+  </div>
+</div></section>
+
+<section id="get"><div class="wrap">
+  <p class="kicker">Get the pack</p>
+  <h2>Choose your store</h2>
+  <p class="intro">Same complete pack on every store: 24-page PDF, 12 map files, 24 tokens, and 5 handouts in one ZIP (plus the standalone rulebook PDF on DriveThruRPG).</p>
+  <div class="price-grid">
+    <div class="price-card featured">
+      <span class="store-name">itch.io</span>
+      <div class="price">$5.99 <small>USD</small></div>
+      <p>Instant download · Tabletop RPG / Physical games · best entry price for TRPG browsing traffic.</p>
+      <a class="btn btn-gold" href="https://meriadol83.itch.io/sunken-observatory" target="_blank" rel="noopener">Get it on itch.io →</a>
+    </div>
+    <div class="price-card">
+      <span class="store-name">Gumroad</span>
+      <div class="price">$7.99 <small>USD</small></div>
+      <p>Instant download · one ZIP with the PDF, maps, tokens, and handouts; includes library access.</p>
+      <a class="btn btn-cyan" href="https://meriadol.gumroad.com/l/sunken-observatory" target="_blank" rel="noopener">Get it on Gumroad →</a>
+    </div>
+    <div class="price-card">
+      <span class="store-name">DriveThruRPG</span>
+      <div class="price">$6.99 <small>USD · pending</small></div>
+      <p>Any System / System Agnostic · Non-exclusive listing · currently submitted for the 2–5 business day publishing review.</p>
+      <button class="btn btn-ghost" disabled>In review — link soon</button>
+    </div>
+  </div>
+  <p class="note">Taxes and local currency are handled at each store’s checkout. DriveThruRPG approval is reviewed by their team; this card will be updated with the live link when approved.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <p class="kicker">FAQ</p>
+  <h2>Before you run it</h2>
+  <div class="faq">
+    <div class="qa"><h3>Which RPG system is it for?</h3><p>Any. There are zero stat blocks. Every challenge is rated Easy / Moderate / Hard / Deadly and the PDF gives a one-line conversion table for D&amp;D 5e/d20, Pathfinder 2e, PbtA, OSR, and Fate.</p></div>
+    <div class="qa"><h3>Does it work in Roll20 / Foundry / Owlbear Rodeo?</h3><p>Yes. Maps are 24×16 squares at 140 px per square (3360×2240 px). Use the Grid file directly, or the Gridless file with your own grid overlay and dynamic lighting.</p></div>
+    <div class="qa"><h3>Is any art AI-generated?</h3><p>No. Every map, token, cover, star chart, and page was drawn procedurally with code and vector geometry (Pillow, NumPy, SciPy, ReportLab). No generative AI tools or third-party stock art were used.</p></div>
+    <div class="qa"><h3>Is it a VTT module or a PDF + assets?</h3><p>It is a standalone 24-page PDF rulebook plus PNG map and token files to upload into any VTT. No proprietary module install is needed.</p></div>
+    <div class="qa"><h3>How long does it run?</h3><p>3–5 hours as written (about 45–60 minutes per chapter). Page 4 includes a two-hour convention compression and notes for running with 3–5 characters.</p></div>
+    <div class="qa"><h3>Can I use it in a streamed game?</h3><p>Yes — personal table use, recorded/streamed actual plays, and paid GM sessions are allowed. Files may not be resold or redistributed. Full license text is on page 2 of the PDF.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 Miren Studio · The Sunken Observatory v1.0 · No generative AI art</span>
+  <span><a href="https://meriadol83.github.io/sunken-observatory-trpg/">Landing</a> · <a href="/en/">More Miren Studio tools</a> · <a href="/">Miren Studio (KR)</a></span>
+</div></footer>
+
+<script id="mapsData" type="application/json">[{"key": "01_tidal_approach", "name": "The Tidal Approach", "desc": "Chapter 1 \u00b7 Entry cave, tide pools, bronze gate, Tide Bell"}, {"key": "02_flooded_aqueduct", "name": "The Flooded Aqueduct", "desc": "Chapter 2 \u00b7 Channel, bridges, 3 sluice wheels, grates"}, {"key": "03_coral_cloister", "name": "The Coral Cloister", "desc": "Chapter 3 \u00b7 Breathing garden, star dial, broken arcade"}, {"key": "04_star_chamber", "name": "The Star Chamber", "desc": "Chapter 4 \u00b7 Circular rotunda, 12 lenses, orrery dais"}, {"key": "05_drowned_archive", "name": "The Drowned Archive", "desc": "Interlude \u00b7 Shelves, lectern, flooded south half"}, {"key": "06_lens_core", "name": "The Lens Core", "desc": "Finale \u00b7 Abyssal shaft, 4 bridges, 4 pylons, secret passage"}]</script>
+<script>
+(function () {
+  var maps = JSON.parse(document.getElementById('mapsData').textContent);
+  var state = { idx: 0, grid: 'grid', scale: 1, x: 0, y: 0, baseW: 1680, baseH: 1120 };
+  var img = document.getElementById('viewerImg');
+  var stage = document.getElementById('stage');
+  var tabs = document.getElementById('mapTabs');
+  var btnGrid = document.getElementById('btnGrid');
+  var btnGridless = document.getElementById('btnGridless');
+  var viewerName = document.getElementById('viewerName');
+  var viewerSpec = document.getElementById('viewerSpec');
+
+  function fitScale() {
+    var sw = stage.clientWidth, sh = stage.clientHeight;
+    return Math.max(sw / state.baseW, 0.15); // width-fit by default (covers)
+  }
+  function apply() {
+    img.style.transform = 'translate(-50%, -50%) translate(' + state.x + 'px,' + state.y + 'px) scale(' + (state.scale * state.fit) + ')';
+  }
+  function reset() {
+    state.fit = fitScale();
+    state.scale = 1; state.x = 0; state.y = 0;
+    // center vertically if height-fit would leave dark bands: use cover fit = max(width ratio, height ratio)
+    var sw = stage.clientWidth, sh = stage.clientHeight;
+    state.fit = Math.max(sw / state.baseW, sh / state.baseH);
+    apply();
+  }
+  function loadMap(i) {
+    state.idx = i;
+    var m = maps[i];
+    img.src = 'assets/maps/' + m.key + '_' + state.grid + '.jpg';
+    img.alt = 'Map ' + String(i + 1).padStart(2, '0') + ' — ' + m.name;
+    viewerName.innerHTML = '<b>Map ' + String(i + 1).padStart(2, '0') + ' · ' + m.name + '</b> — ' + m.desc;
+    Array.prototype.forEach.call(tabs.children, function (b, j) { b.classList.toggle('active', j === i); b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+    reset();
+  }
+  maps.forEach(function (m, i) {
+    var b = document.createElement('button');
+    b.className = 'map-tab' + (i === 0 ? ' active' : '');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    b.textContent = 'Map ' + String(i + 1).padStart(2, '0');
+    b.title = m.name;
+    b.addEventListener('click', function () { loadMap(i); });
+    tabs.appendChild(b);
+  });
+  function setGrid(g) {
+    state.grid = g;
+    btnGrid.classList.toggle('active', g === 'grid');
+    btnGridless.classList.toggle('active', g === 'gridless');
+    img.src = 'assets/maps/' + maps[state.idx].key + '_' + g + '.jpg';
+  }
+  btnGrid.addEventListener('click', function () { setGrid('grid'); });
+  btnGridless.addEventListener('click', function () { setGrid('gridless'); });
+  function zoomBy(f) { state.scale = Math.min(8, Math.max(1, state.scale * f)); apply(); }
+  document.getElementById('zoomIn').addEventListener('click', function () { zoomBy(1.3); });
+  document.getElementById('zoomOut').addEventListener('click', function () { zoomBy(1 / 1.3); });
+  document.getElementById('zoomReset').addEventListener('click', function () { reset(); });
+  stage.addEventListener('wheel', function (e) { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.12 : 1 / 1.12); }, { passive: false });
+  var drag = null;
+  stage.addEventListener('pointerdown', function (e) {
+    drag = { sx: e.clientX, sy: e.clientY, ox: state.x, oy: state.y };
+    stage.classList.add('dragging'); stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    state.x = drag.ox + (e.clientX - drag.sx);
+    state.y = drag.oy + (e.clientY - drag.sy);
+    apply();
+  });
+  function endDrag() { drag = null; stage.classList.remove('dragging'); }
+  stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('dblclick', function () { if (state.scale > 1.05) reset(); else zoomBy(2); });
+  document.querySelectorAll('.map-pick').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-key');
+      var i = maps.findIndex(function (m) { return m.key === key; });
+      if (i >= 0) { loadMap(i); document.getElementById('preview').scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+  window.addEventListener('resize', function () { reset(); });
+  img.addEventListener('load', function () { if (!state.fit) reset(); });
+  reset();
+  window.__trpgReady = true;
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "The Sunken Observatory: System-Agnostic One-Shot & VTT Battlemap Pack",
+  "image": ["https://meriadol83.github.io/sunken-observatory-trpg/assets/cover.jpg"],
+  "description": "A 24-page system-agnostic TRPG one-shot adventure with six VTT battlemaps (grid + gridless, 140 px per square), 24 tokens, five player handouts, and a stat-free difficulty and Tide Clock toolkit. No generative AI art.",
+  "brand": { "@type": "Brand", "name": "Miren Studio" },
+  "sku": "MIREN-TRPG-SUNKEN-OBS-1.0",
+  "offers": [
+    { "@type": "Offer", "url": "https://meriadol83.itch.io/sunken-observatory", "priceCurrency": "USD", "price": "5.99", "availability": "https://schema.org/InStock", "seller": { "@type": "Organization", "name": "Miren Studio" } },
+    { "@type": "Offer", "url": "https://meriadol.gumroad.com/l/sunken-observatory", "priceCurrency": "USD", "price": "7.99", "availability": "https://schema.org/InStock", "seller": { "@type": "Organization", "name": "Miren Studio" } }
+  ]
+}
+</script>
+</body>
+</html>
