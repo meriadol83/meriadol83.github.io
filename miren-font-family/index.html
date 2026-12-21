@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miren Mono &amp; Geometric Font Family — Original Typeface (OTF · TTF · WOFF2) | MirenStudio</title>
+<meta name="description" content="Miren Mono & Geometric Font Family: an original pure-geometry monoline typeface in 4 styles (Geometric Regular, Bold; Mono Regular, Bold) with 130 glyphs per style in OTF, TTF and WOFF2. Kerning, tabular figures, PUA ornaments. Try the live interactive font tester.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/miren-font-family/">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Miren Mono & Geometric Font Family — Original Typeface">
+<meta property="og:description" content="4 styles · 130 glyphs · OTF TTF WOFF2. Geometric for headlines and UI, Mono for code and data. Try it live in the interactive font tester.">
+<meta property="og:url" content="https://meriadol83.github.io/miren-font-family/">
+<meta property="og:image" content="https://meriadol83.github.io/miren-font-family/images/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4eee2">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "Miren Mono & Geometric Font Family",
+ "description": "Original pure-geometry monoline typeface family: Miren Geometric (Regular, Bold) and Miren Mono (Regular, Bold). 130 glyphs per style in OTF, TTF and WOFF2, with GPOS kerning, tabular figures and PUA ornaments.",
+ "image": "https://meriadol83.github.io/miren-font-family/images/cover.png",
+ "brand": {
+  "@type": "Brand",
+  "name": "MirenStudio"
+ },
+ "sku": "MIREN-FONT-FAMILY-V1",
+ "offers": [
+  {
+   "@type": "Offer",
+   "url": "https://meriadol83.itch.io/miren-font-family",
+   "price": "9.99",
+   "priceCurrency": "USD",
+   "availability": "https://schema.org/InStock",
+   "seller": {
+    "@type": "Organization",
+    "name": "MirenStudio"
+   }
+  },
+  {
+   "@type": "Offer",
+   "url": "https://meriadol.gumroad.com/l/miren-font-family",
+   "price": "14.00",
+   "priceCurrency": "USD",
+   "availability": "https://schema.org/InStock",
+   "seller": {
+    "@type": "Organization",
+    "name": "MirenStudio"
+   }
+  }
+ ]
+}
+</script>
+<style>
+@font-face{font-family:"Miren Geometric";src:url("fonts/MirenGeometric-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Miren Geometric";src:url("fonts/MirenGeometric-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Miren Mono";src:url("fonts/MirenMono-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Miren Mono";src:url("fonts/MirenMono-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root{--bg:#f4eee2;--bg2:#fbf7ee;--card:#ffffff;--ink:#16161b;--muted:#6a6458;--line:#d9d1c0;--accent:#e14b2a;--accent2:#b8391c;--dark:#16161c;--cream:#f4eee2;--max:1180px;--r:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Liberation Sans",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+header.nav{position:sticky;top:0;z-index:60;background:rgba(244,238,226,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--ink);font-size:17px}
+.brand .mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--cream);font-family:"Miren Geometric";font-weight:700;font-size:20px;line-height:1}
+.brand small{font-family:"Miren Mono",monospace;font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;line-height:1}
+nav.links{margin-left:auto;display:flex;gap:20px;align-items:center;font-size:14px}
+nav.links a{color:var(--muted);text-decoration:none;font-weight:600}
+nav.links a:hover{color:var(--ink)}
+nav.links a.btn-primary{color:#fff}
+nav.links a.btn-primary:hover{color:#fff;background:var(--accent2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 20px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;transition:.15s;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent2)}
+.btn-dark{background:var(--ink);color:var(--cream)}
+.btn-dark:hover{background:#2c2c36}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--cream)}
+.btn-sm{padding:9px 14px;font-size:14px}
+.hero{padding:52px 0 40px;border-bottom:1px solid var(--line);background:radial-gradient(1200px 500px at 85% -10%,#f9e2d4 0%,transparent 60%),var(--bg)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;align-items:center}
+.hero-in>*{min-width:0}
+.hero-card{min-width:0;max-width:100%}
+.hc-top{flex-wrap:wrap;gap:4px 10px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:"Miren Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);background:#fff;border:1px solid #efc7b9;padding:6px 12px;border-radius:999px}
+h1{font-family:"Miren Geometric";font-weight:700;font-size:62px;line-height:.98;letter-spacing:-.02em;margin:18px 0 16px}
+h1 .dot{color:var(--accent)}
+.lede{font-size:18px;color:#3c3a36;margin:0 0 24px;max-width:600px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.meta-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.meta-pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-family:"Miren Mono",monospace;font-size:12px;color:#3c3a36}
+.trust{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#3c3a36;margin-top:16px;font-weight:600}
+.hero-card{background:var(--dark);color:var(--cream);border-radius:24px;padding:26px 26px 22px;box-shadow:0 30px 60px rgba(22,22,28,.22);transform:rotate(-1.2deg)}
+.hero-card .hc-top{display:flex;justify-content:space-between;font-family:"Miren Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a8a294}
+.hero-card .hc-top b{color:#ff7a52;font-weight:400}
+.hero-card .hc-aa{font-family:"Miren Geometric";font-weight:700;font-size:150px;line-height:.86;letter-spacing:-.04em;margin:16px 0 8px}
+.hc-mono{max-width:100%}
+.hero-card .hc-aa span{font-weight:400;color:#f4eee2}
+.hero-card .hc-line{font-family:"Miren Geometric";font-size:25px;line-height:1.25}
+.hero-card .hc-mono{font-family:"Miren Mono",monospace;font-size:14.5px;color:#c9c3b5;margin-top:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-card .hc-orn{font-family:"Miren Geometric";font-weight:700;font-size:30px;color:#ff7a52;margin-top:14px;letter-spacing:.08em}
+section{padding:60px 0}
+section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-kicker{font-family:"Miren Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2);margin-bottom:8px}
+h2{font-family:"Miren Geometric";font-weight:700;font-size:40px;line-height:1.05;letter-spacing:-.015em;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 26px;max-width:820px;font-size:16px}
+
+/* tester */
+.tester{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 18px 44px rgba(22,22,28,.07)}
+.t-controls{padding:18px 22px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px 26px;border-bottom:1px solid var(--line);background:#fcfaf5}
+.t-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.t-label{font-family:"Miren Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 12px;font:inherit;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.is-active{background:var(--ink);color:var(--cream)}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:700;color:#3c3a36;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent2)}
+.chip.is-active{background:var(--accent);border-color:var(--accent);color:#fff}
+.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.slider label{display:flex;justify-content:space-between;font-family:"Miren Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.slider label b{color:var(--ink);font-weight:400}
+.slider input[type=range]{width:100%;accent-color:var(--accent)}
+textarea#testerInput{width:100%;min-height:76px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+textarea#testerInput:focus{outline:2px solid #efc7b9;border-color:var(--accent)}
+.t-stage{padding:34px 34px 26px;min-height:280px;display:flex;align-items:center;background:#fbf7ee;color:var(--ink);transition:background .2s,color .2s}
+.t-stage.is-dark{background:#16161c;color:#f4eee2}
+#testerText{margin:0;white-space:pre-wrap;word-break:break-word;width:100%;font-family:"Miren Geometric";font-weight:400;font-size:72px;line-height:1.15;letter-spacing:0em}
+.t-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 22px;border-top:1px solid var(--line);background:#fcfaf5;font-family:"Miren Mono",monospace;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.t-foot .status{color:var(--ink)}
+
+/* glyphs */
+.gtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.gblock{margin-bottom:26px}
+.gblock h3{font-family:"Miren Mono",monospace;font-weight:400;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin:0 0 10px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+.gcard{position:relative;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px 6px;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:.12s;font:inherit;color:inherit}
+.gcard:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 18px rgba(225,75,42,.13)}
+.gc-ch{font-family:"Miren Geometric";font-weight:400;font-size:32px;line-height:1.15;min-height:38px;display:flex;align-items:center}
+.gblock.pua .gc-ch{font-weight:700}
+.gc-code{font-family:"Miren Mono",monospace;font-size:9.5px;color:#9a9484;letter-spacing:.02em}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.gallery figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.gallery img{display:block;width:100%;height:auto}
+.gallery figcaption{padding:10px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.gallery figure.wide{grid-column:1/-1}
+
+/* specs */
+table.specs{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+table.specs th,table.specs td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.specs th{width:22%;color:#5a554a;font-size:13px;background:#fcfaf5;white-space:nowrap}
+table.specs tr:last-child td,table.specs tr:last-child th{border-bottom:0}
+code{font-family:"Miren Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:#f1e8d8;border:1px solid #e4d6bc;padding:1px 5px;border-radius:5px;color:#7c2c14}
+.code-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.code-card{background:#16161c;border-radius:18px;overflow:hidden;border:1px solid #2c2c36}
+.code-card .ct{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#1f1f27;color:#ffb39c;font-family:"Miren Mono",monospace;font-size:12px;letter-spacing:.06em}
+.code-card pre{margin:0;padding:16px;overflow:auto;color:#e7e0d2;font:12.5px/1.6 "Miren Mono",ui-monospace,Menlo,Consolas,monospace}
+.code-card pre .c{color:#8f8a7c}
+.code-card pre .k{color:#ff7a52}
+.code-card pre .s{color:#8fd3b6}
+
+/* pricing */
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.price .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;position:relative}
+.price .card.featured{border-color:#e9a28d;box-shadow:0 18px 44px rgba(225,75,42,.13)}
+.price .tag{position:absolute;top:-12px;left:22px;background:var(--accent);color:#fff;font-family:"Miren Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 11px}
+.price h3{margin:0 0 4px;font-size:19px}
+.price .desc{color:var(--muted);font-size:13.5px;margin:0 0 8px}
+.price .amount{font-family:"Miren Geometric";font-weight:700;font-size:44px;letter-spacing:-.02em;margin:6px 0 12px;line-height:1}
+.price .amount small{font-family:"Miren Mono",monospace;font-size:12px;color:var(--muted);font-weight:400;letter-spacing:.04em}
+.price ul{margin:0 0 18px;padding-left:19px;color:#3c3a36;font-size:14px}
+.price li{margin:5px 0}
+.price .go{margin-top:auto}
+.price .go .btn{width:100%}
+.price .pending{background:#fdf1e8;border:1px dashed #e9a28d;color:#8a3a1f;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:700;text-align:center}
+.price-note{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+/* about */
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:start}
+.about-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.about-card h3{margin:0 0 8px;font-size:17px}
+.about-card p{margin:0 0 10px;color:#3c3a36;font-size:14.5px}
+.about-card .mail{font-family:"Miren Mono",monospace;font-size:15px;color:var(--ink);background:#fbf7ee;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:inline-block;user-select:all}
+
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:9px 0}
+summary{cursor:pointer;font-weight:800;font-size:15px}
+details p{color:#3c3a36;margin:9px 0 0;font-size:14.5px}
+
+footer{border-top:1px solid var(--line);background:#fff;padding:30px 0 44px;color:var(--muted);font-size:13.5px}
+footer .frow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+footer a{color:#3c3a36}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#16161c;color:#f4eee2;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:980px){.hero-in{grid-template-columns:1fr}h1{font-size:46px}.t-controls{grid-template-columns:1fr}.price{grid-template-columns:1fr}.code-grid{grid-template-columns:1fr}.about{grid-template-columns:1fr}nav.links a:not(.btn){display:none}}
+@media(max-width:620px){section{padding:42px 0}h1{font-size:36px}h2{font-size:31px}.hero-card{padding:18px 18px 16px;transform:none}.hero-card .hc-aa{font-size:92px}.hero-card .hc-line{font-size:20px}.hero-card .hc-orn{font-size:25px}.gallery{grid-template-columns:1fr}.sliders{grid-template-columns:1fr}.t-stage{padding:22px 18px}#testerText{font-size:44px !important}.hero-card .hc-aa{font-size:110px}.nav-in{height:auto;min-height:60px;padding:8px 0}.brand small{display:none}.nav-in .btn-sm{padding:8px 11px;font-size:12.5px;white-space:nowrap}}
+
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./"><span class="mark">M</span><span>MirenStudio<small>Type · Font Family</small></span></a>
+    <nav class="links">
+      <a href="#tester">Type tester</a>
+      <a href="#glyphs">Glyphs</a>
+      <a href="#gallery">Specimens</a>
+      <a href="#specs">Specs</a>
+      <a href="#pricing">Pricing</a>
+      <a class="btn btn-primary btn-sm" href="https://meriadol83.itch.io/miren-font-family" target="_blank" rel="noopener">Get the family — $9.99</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="kicker">● New · Font Family · v1.0</span>
+      <h1>Miren Mono &amp; Geometric <span class="dot">Font Family</span></h1>
+      <p class="lede">A pure-geometry monoline typeface family for developers, UI designers and poster makers — four styles drawn with one round nib, 130 glyphs each, in OTF, TTF and WOFF2.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://meriadol83.itch.io/miren-font-family" target="_blank" rel="noopener">Get on itch.io — $9.99</a>
+        <a class="btn btn-dark" href="https://meriadol.gumroad.com/l/miren-font-family" target="_blank" rel="noopener">Get on Gumroad — $14.00</a>
+        <a class="btn btn-ghost" href="#tester">Try it live ↓</a>
+      </div>
+      <div class="meta-pills">
+        <span class="meta-pill">4 styles</span>
+        <span class="meta-pill">130 glyphs / style</span>
+        <span class="meta-pill">OTF · TTF · WOFF2</span>
+        <span class="meta-pill">GPOS kerning</span>
+        <span class="meta-pill">Commercial license</span>
+      </div>
+      <div class="trust">
+        <span>✔ 100% original pure geometry</span>
+        <span>✔ No generative AI</span>
+        <span>✔ FreeType &amp; Chromium verified</span>
+      </div>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="hc-top"><span><b>MirenStudio</b> · Original Typeface</span><span>v1.0</span></div>
+      <div class="hc-aa">Aa<span>a</span></div>
+      <div class="hc-line">The quick brown fox jumps over the lazy dog.</div>
+      <div class="hc-mono">const miren = (x = 42) =&gt; x * 2; // 0O 1Il {}[]</div>
+      <div class="hc-orn">&#xE000; ◆ ★ ● ✓ ✕ ✱</div>
+    </div>
+  </div>
+</section>
+
+<section id="tester" class="alt">
+  <div class="wrap">
+    <div class="section-kicker">Interactive type tester</div>
+    <h2>Type anything. See the real WOFF2 files.</h2>
+    <p class="sub">Every preview on this page is rendered live with the shipped WOFF2 fonts. Switch styles, drag the sliders, try the code or poster presets, and flip between light and dark.</p>
+    <div class="tester">
+      <div class="t-controls">
+        <div>
+          <div class="t-label">1 · Style</div>
+          <div class="t-row">
+            <div class="seg" role="group" aria-label="Choose style">
+              <button type="button" data-style="GR" class="is-active" aria-pressed="true">Geometric Regular</button>
+              <button type="button" data-style="GB" aria-pressed="false">Geometric Bold</button>
+              <button type="button" data-style="MR" aria-pressed="false">Mono Regular</button>
+              <button type="button" data-style="MB" aria-pressed="false">Mono Bold</button>
+            </div>
+          </div>
+          <div class="t-label" style="margin-top:14px">2 · Preset</div>
+          <div class="t-row">
+            <button type="button" class="chip is-active" data-preset="pangram">Pangram</button>
+            <button type="button" class="chip" data-preset="poster">Poster</button>
+            <button type="button" class="chip" data-preset="code">Code</button>
+            <button type="button" class="chip" data-preset="alphabet">Alphabet</button>
+            <button type="button" class="chip" data-preset="ornaments">Ornaments</button>
+            <button type="button" class="chip" id="darkToggle" aria-pressed="false">● Dark</button>
+          </div>
+        </div>
+        <div>
+          <div class="t-label">3 · Your text</div>
+          <textarea id="testerInput" spellcheck="false" aria-label="Text to preview">The quick brown fox jumps over the lazy dog.</textarea>
+          <div class="sliders" style="margin-top:12px">
+            <div class="slider"><label for="sizeRange">Size <b id="sizeVal">72 px</b></label><input id="sizeRange" type="range" min="12" max="200" step="1" value="72"></div>
+            <div class="slider"><label for="trackRange">Tracking <b id="trackVal">+0.00 em</b></label><input id="trackRange" type="range" min="-0.08" max="0.30" step="0.01" value="0"></div>
+            <div class="slider"><label for="lhRange">Line-height <b id="lhVal">1.15</b></label><input id="lhRange" type="range" min="0.8" max="2.4" step="0.05" value="1.15"></div>
+          </div>
+        </div>
+      </div>
+      <div class="t-stage" id="testerStage">
+        <p id="testerText">The quick brown fox jumps over the lazy dog.</p>
+      </div>
+      <div class="t-foot">
+        <span class="status" id="testerStatus">Miren Geometric Regular · 72 px · tracking +0.00em · line-height 1.15 · light</span>
+        <span>Rendered with fonts/Miren*.woff2 on this page</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="glyphs">
+  <div class="wrap">
+    <div class="section-kicker">Character map</div>
+    <h2>130 glyphs, drawn from circles and lines</h2>
+    <p class="sub">Basic Latin, coding symbols, typographic extras and sixteen PUA ornaments. Click any glyph to copy it.</p>
+    <div class="gblock">
+      <h3>Basic Latin &amp; coding symbols — 94 glyphs (plus space)</h3>
+      <div class="ggrid"><button class="gcard" type="button" data-ch="A" title="Click to copy A"><span class="gc-ch">A</span><span class="gc-code">U+0041</span></button><button class="gcard" type="button" data-ch="B" title="Click to copy B"><span class="gc-ch">B</span><span class="gc-code">U+0042</span></button><button class="gcard" type="button" data-ch="C" title="Click to copy C"><span class="gc-ch">C</span><span class="gc-code">U+0043</span></button><button class="gcard" type="button" data-ch="D" title="Click to copy D"><span class="gc-ch">D</span><span class="gc-code">U+0044</span></button><button class="gcard" type="button" data-ch="E" title="Click to copy E"><span class="gc-ch">E</span><span class="gc-code">U+0045</span></button><button class="gcard" type="button" data-ch="F" title="Click to copy F"><span class="gc-ch">F</span><span class="gc-code">U+0046</span></button><button class="gcard" type="button" data-ch="G" title="Click to copy G"><span class="gc-ch">G</span><span class="gc-code">U+0047</span></button><button class="gcard" type="button" data-ch="H" title="Click to copy H"><span class="gc-ch">H</span><span class="gc-code">U+0048</span></button><button class="gcard" type="button" data-ch="I" title="Click to copy I"><span class="gc-ch">I</span><span class="gc-code">U+0049</span></button><button class="gcard" type="button" data-ch="J" title="Click to copy J"><span class="gc-ch">J</span><span class="gc-code">U+004A</span></button><button class="gcard" type="button" data-ch="K" title="Click to copy K"><span class="gc-ch">K</span><span class="gc-code">U+004B</span></button><button class="gcard" type="button" data-ch="L" title="Click to copy L"><span class="gc-ch">L</span><span class="gc-code">U+004C</span></button><button class="gcard" type="button" data-ch="M" title="Click to copy M"><span class="gc-ch">M</span><span class="gc-code">U+004D</span></button><button class="gcard" type="button" data-ch="N" title="Click to copy N"><span class="gc-ch">N</span><span class="gc-code">U+004E</span></button><button class="gcard" type="button" data-ch="O" title="Click to copy O"><span class="gc-ch">O</span><span class="gc-code">U+004F</span></button><button class="gcard" type="button" data-ch="P" title="Click to copy P"><span class="gc-ch">P</span><span class="gc-code">U+0050</span></button><button class="gcard" type="button" data-ch="Q" title="Click to copy Q"><span class="gc-ch">Q</span><span class="gc-code">U+0051</span></button><button class="gcard" type="button" data-ch="R" title="Click to copy R"><span class="gc-ch">R</span><span class="gc-code">U+0052</span></button><button class="gcard" type="button" data-ch="S" title="Click to copy S"><span class="gc-ch">S</span><span class="gc-code">U+0053</span></button><button class="gcard" type="button" data-ch="T" title="Click to copy T"><span class="gc-ch">T</span><span class="gc-code">U+0054</span></button><button class="gcard" type="button" data-ch="U" title="Click to copy U"><span class="gc-ch">U</span><span class="gc-code">U+0055</span></button><button class="gcard" type="button" data-ch="V" title="Click to copy V"><span class="gc-ch">V</span><span class="gc-code">U+0056</span></button><button class="gcard" type="button" data-ch="W" title="Click to copy W"><span class="gc-ch">W</span><span class="gc-code">U+0057</span></button><button class="gcard" type="button" data-ch="X" title="Click to copy X"><span class="gc-ch">X</span><span class="gc-code">U+0058</span></button><button class="gcard" type="button" data-ch="Y" title="Click to copy Y"><span class="gc-ch">Y</span><span class="gc-code">U+0059</span></button><button class="gcard" type="button" data-ch="Z" title="Click to copy Z"><span class="gc-ch">Z</span><span class="gc-code">U+005A</span></button><button class="gcard" type="button" data-ch="a" title="Click to copy a"><span class="gc-ch">a</span><span class="gc-code">U+0061</span></button><button class="gcard" type="button" data-ch="b" title="Click to copy b"><span class="gc-ch">b</span><span class="gc-code">U+0062</span></button><button class="gcard" type="button" data-ch="c" title="Click to copy c"><span class="gc-ch">c</span><span class="gc-code">U+0063</span></button><button class="gcard" type="button" data-ch="d" title="Click to copy d"><span class="gc-ch">d</span><span class="gc-code">U+0064</span></button><button class="gcard" type="button" data-ch="e" title="Click to copy e"><span class="gc-ch">e</span><span class="gc-code">U+0065</span></button><button class="gcard" type="button" data-ch="f" title="Click to copy f"><span class="gc-ch">f</span><span class="gc-code">U+0066</span></button><button class="gcard" type="button" data-ch="g" title="Click to copy g"><span class="gc-ch">g</span><span class="gc-code">U+0067</span></button><button class="gcard" type="button" data-ch="h" title="Click to copy h"><span class="gc-ch">h</span><span class="gc-code">U+0068</span></button><button class="gcard" type="button" data-ch="i" title="Click to copy i"><span class="gc-ch">i</span><span class="gc-code">U+0069</span></button><button class="gcard" type="button" data-ch="j" title="Click to copy j"><span class="gc-ch">j</span><span class="gc-code">U+006A</span></button><button class="gcard" type="button" data-ch="k" title="Click to copy k"><span class="gc-ch">k</span><span class="gc-code">U+006B</span></button><button class="gcard" type="button" data-ch="l" title="Click to copy l"><span class="gc-ch">l</span><span class="gc-code">U+006C</span></button><button class="gcard" type="button" data-ch="m" title="Click to copy m"><span class="gc-ch">m</span><span class="gc-code">U+006D</span></button><button class="gcard" type="button" data-ch="n" title="Click to copy n"><span class="gc-ch">n</span><span class="gc-code">U+006E</span></button><button class="gcard" type="button" data-ch="o" title="Click to copy o"><span class="gc-ch">o</span><span class="gc-code">U+006F</span></button><button class="gcard" type="button" data-ch="p" title="Click to copy p"><span class="gc-ch">p</span><span class="gc-code">U+0070</span></button><button class="gcard" type="button" data-ch="q" title="Click to copy q"><span class="gc-ch">q</span><span class="gc-code">U+0071</span></button><button class="gcard" type="button" data-ch="r" title="Click to copy r"><span class="gc-ch">r</span><span class="gc-code">U+0072</span></button><button class="gcard" type="button" data-ch="s" title="Click to copy s"><span class="gc-ch">s</span><span class="gc-code">U+0073</span></button><button class="gcard" type="button" data-ch="t" title="Click to copy t"><span class="gc-ch">t</span><span class="gc-code">U+0074</span></button><button class="gcard" type="button" data-ch="u" title="Click to copy u"><span class="gc-ch">u</span><span class="gc-code">U+0075</span></button><button class="gcard" type="button" data-ch="v" title="Click to copy v"><span class="gc-ch">v</span><span class="gc-code">U+0076</span></button><button class="gcard" type="button" data-ch="w" title="Click to copy w"><span class="gc-ch">w</span><span class="gc-code">U+0077</span></button><button class="gcard" type="button" data-ch="x" title="Click to copy x"><span class="gc-ch">x</span><span class="gc-code">U+0078</span></button><button class="gcard" type="button" data-ch="y" title="Click to copy y"><span class="gc-ch">y</span><span class="gc-code">U+0079</span></button><button class="gcard" type="button" data-ch="z" title="Click to copy z"><span class="gc-ch">z</span><span class="gc-code">U+007A</span></button><button class="gcard" type="button" data-ch="0" title="Click to copy 0"><span class="gc-ch">0</span><span class="gc-code">U+0030</span></button><button class="gcard" type="button" data-ch="1" title="Click to copy 1"><span class="gc-ch">1</span><span class="gc-code">U+0031</span></button><button class="gcard" type="button" data-ch="2" title="Click to copy 2"><span class="gc-ch">2</span><span class="gc-code">U+0032</span></button><button class="gcard" type="button" data-ch="3" title="Click to copy 3"><span class="gc-ch">3</span><span class="gc-code">U+0033</span></button><button class="gcard" type="button" data-ch="4" title="Click to copy 4"><span class="gc-ch">4</span><span class="gc-code">U+0034</span></button><button class="gcard" type="button" data-ch="5" title="Click to copy 5"><span class="gc-ch">5</span><span class="gc-code">U+0035</span></button><button class="gcard" type="button" data-ch="6" title="Click to copy 6"><span class="gc-ch">6</span><span class="gc-code">U+0036</span></button><button class="gcard" type="button" data-ch="7" title="Click to copy 7"><span class="gc-ch">7</span><span class="gc-code">U+0037</span></button><button class="gcard" type="button" data-ch="8" title="Click to copy 8"><span class="gc-ch">8</span><span class="gc-code">U+0038</span></button><button class="gcard" type="button" data-ch="9" title="Click to copy 9"><span class="gc-ch">9</span><span class="gc-code">U+0039</span></button><button class="gcard" type="button" data-ch="!" title="Click to copy !"><span class="gc-ch">!</span><span class="gc-code">U+0021</span></button><button class="gcard" type="button" data-ch="&quot;" title="Click to copy &quot;"><span class="gc-ch">&quot;</span><span class="gc-code">U+0022</span></button><button class="gcard" type="button" data-ch="#" title="Click to copy #"><span class="gc-ch">#</span><span class="gc-code">U+0023</span></button><button class="gcard" type="button" data-ch="$" title="Click to copy $"><span class="gc-ch">$</span><span class="gc-code">U+0024</span></button><button class="gcard" type="button" data-ch="%" title="Click to copy %"><span class="gc-ch">%</span><span class="gc-code">U+0025</span></button><button class="gcard" type="button" data-ch="&amp;" title="Click to copy &amp;"><span class="gc-ch">&amp;</span><span class="gc-code">U+0026</span></button><button class="gcard" type="button" data-ch="&#x27;" title="Click to copy &#x27;"><span class="gc-ch">&#x27;</span><span class="gc-code">U+0027</span></button><button class="gcard" type="button" data-ch="(" title="Click to copy ("><span class="gc-ch">(</span><span class="gc-code">U+0028</span></button><button class="gcard" type="button" data-ch=")" title="Click to copy )"><span class="gc-ch">)</span><span class="gc-code">U+0029</span></button><button class="gcard" type="button" data-ch="*" title="Click to copy *"><span class="gc-ch">*</span><span class="gc-code">U+002A</span></button><button class="gcard" type="button" data-ch="+" title="Click to copy +"><span class="gc-ch">+</span><span class="gc-code">U+002B</span></button><button class="gcard" type="button" data-ch="," title="Click to copy ,"><span class="gc-ch">,</span><span class="gc-code">U+002C</span></button><button class="gcard" type="button" data-ch="-" title="Click to copy -"><span class="gc-ch">-</span><span class="gc-code">U+002D</span></button><button class="gcard" type="button" data-ch="." title="Click to copy ."><span class="gc-ch">.</span><span class="gc-code">U+002E</span></button><button class="gcard" type="button" data-ch="/" title="Click to copy /"><span class="gc-ch">/</span><span class="gc-code">U+002F</span></button><button class="gcard" type="button" data-ch=":" title="Click to copy :"><span class="gc-ch">:</span><span class="gc-code">U+003A</span></button><button class="gcard" type="button" data-ch=";" title="Click to copy ;"><span class="gc-ch">;</span><span class="gc-code">U+003B</span></button><button class="gcard" type="button" data-ch="&lt;" title="Click to copy &lt;"><span class="gc-ch">&lt;</span><span class="gc-code">U+003C</span></button><button class="gcard" type="button" data-ch="=" title="Click to copy ="><span class="gc-ch">=</span><span class="gc-code">U+003D</span></button><button class="gcard" type="button" data-ch="&gt;" title="Click to copy &gt;"><span class="gc-ch">&gt;</span><span class="gc-code">U+003E</span></button><button class="gcard" type="button" data-ch="?" title="Click to copy ?"><span class="gc-ch">?</span><span class="gc-code">U+003F</span></button><button class="gcard" type="button" data-ch="@" title="Click to copy @"><span class="gc-ch">@</span><span class="gc-code">U+0040</span></button><button class="gcard" type="button" data-ch="[" title="Click to copy ["><span class="gc-ch">[</span><span class="gc-code">U+005B</span></button><button class="gcard" type="button" data-ch="\" title="Click to copy \"><span class="gc-ch">\</span><span class="gc-code">U+005C</span></button><button class="gcard" type="button" data-ch="]" title="Click to copy ]"><span class="gc-ch">]</span><span class="gc-code">U+005D</span></button><button class="gcard" type="button" data-ch="^" title="Click to copy ^"><span class="gc-ch">^</span><span class="gc-code">U+005E</span></button><button class="gcard" type="button" data-ch="_" title="Click to copy _"><span class="gc-ch">_</span><span class="gc-code">U+005F</span></button><button class="gcard" type="button" data-ch="`" title="Click to copy `"><span class="gc-ch">`</span><span class="gc-code">U+0060</span></button><button class="gcard" type="button" data-ch="{" title="Click to copy {"><span class="gc-ch">{</span><span class="gc-code">U+007B</span></button><button class="gcard" type="button" data-ch="|" title="Click to copy |"><span class="gc-ch">|</span><span class="gc-code">U+007C</span></button><button class="gcard" type="button" data-ch="}" title="Click to copy }"><span class="gc-ch">}</span><span class="gc-code">U+007D</span></button><button class="gcard" type="button" data-ch="~" title="Click to copy ~"><span class="gc-ch">~</span><span class="gc-code">U+007E</span></button></div>
+    </div>
+    <div class="gblock">
+      <h3>Typographic symbols — 19</h3>
+      <div class="ggrid"><button class="gcard" type="button" data-ch="–" title="Click to copy en dash"><span class="gc-ch">–</span><span class="gc-code">U+2013</span></button><button class="gcard" type="button" data-ch="—" title="Click to copy em dash"><span class="gc-ch">—</span><span class="gc-code">U+2014</span></button><button class="gcard" type="button" data-ch="…" title="Click to copy ellipsis"><span class="gc-ch">…</span><span class="gc-code">U+2026</span></button><button class="gcard" type="button" data-ch="•" title="Click to copy bullet"><span class="gc-ch">•</span><span class="gc-code">U+2022</span></button><button class="gcard" type="button" data-ch="°" title="Click to copy degree"><span class="gc-ch">°</span><span class="gc-code">U+00B0</span></button><button class="gcard" type="button" data-ch="×" title="Click to copy multiply"><span class="gc-ch">×</span><span class="gc-code">U+00D7</span></button><button class="gcard" type="button" data-ch="÷" title="Click to copy divide"><span class="gc-ch">÷</span><span class="gc-code">U+00F7</span></button><button class="gcard" type="button" data-ch="±" title="Click to copy plus-minus"><span class="gc-ch">±</span><span class="gc-code">U+00B1</span></button><button class="gcard" type="button" data-ch="€" title="Click to copy euro"><span class="gc-ch">€</span><span class="gc-code">U+20AC</span></button><button class="gcard" type="button" data-ch="£" title="Click to copy pound"><span class="gc-ch">£</span><span class="gc-code">U+00A3</span></button><button class="gcard" type="button" data-ch="¥" title="Click to copy yen"><span class="gc-ch">¥</span><span class="gc-code">U+00A5</span></button><button class="gcard" type="button" data-ch="₩" title="Click to copy won"><span class="gc-ch">₩</span><span class="gc-code">U+20A9</span></button><button class="gcard" type="button" data-ch="→" title="Click to copy arrow right"><span class="gc-ch">→</span><span class="gc-code">U+2192</span></button><button class="gcard" type="button" data-ch="←" title="Click to copy arrow left"><span class="gc-ch">←</span><span class="gc-code">U+2190</span></button><button class="gcard" type="button" data-ch="↑" title="Click to copy arrow up"><span class="gc-ch">↑</span><span class="gc-code">U+2191</span></button><button class="gcard" type="button" data-ch="↓" title="Click to copy arrow down"><span class="gc-ch">↓</span><span class="gc-code">U+2193</span></button><button class="gcard" type="button" data-ch="©" title="Click to copy copyright"><span class="gc-ch">©</span><span class="gc-code">U+00A9</span></button><button class="gcard" type="button" data-ch="®" title="Click to copy registered"><span class="gc-ch">®</span><span class="gc-code">U+00AE</span></button><button class="gcard" type="button" data-ch="™" title="Click to copy trademark"><span class="gc-ch">™</span><span class="gc-code">U+2122</span></button></div>
+    </div>
+    <div class="gblock pua">
+      <h3>PUA ornaments — U+E000 to U+E00F</h3>
+      <div class="ggrid"><button class="gcard" type="button" data-ch="" title="Click to copy sparkle 4 filled"><span class="gc-ch"></span><span class="gc-code">U+E000</span></button><button class="gcard" type="button" data-ch="" title="Click to copy sparkle 4 outline"><span class="gc-ch"></span><span class="gc-code">U+E001</span></button><button class="gcard" type="button" data-ch="" title="Click to copy diamond filled"><span class="gc-ch"></span><span class="gc-code">U+E002</span></button><button class="gcard" type="button" data-ch="" title="Click to copy diamond outline"><span class="gc-ch"></span><span class="gc-code">U+E003</span></button><button class="gcard" type="button" data-ch="" title="Click to copy circle filled"><span class="gc-ch"></span><span class="gc-code">U+E004</span></button><button class="gcard" type="button" data-ch="" title="Click to copy ring"><span class="gc-ch"></span><span class="gc-code">U+E005</span></button><button class="gcard" type="button" data-ch="" title="Click to copy square filled"><span class="gc-ch"></span><span class="gc-code">U+E006</span></button><button class="gcard" type="button" data-ch="" title="Click to copy square outline"><span class="gc-ch"></span><span class="gc-code">U+E007</span></button><button class="gcard" type="button" data-ch="" title="Click to copy triangle filled"><span class="gc-ch"></span><span class="gc-code">U+E008</span></button><button class="gcard" type="button" data-ch="" title="Click to copy triangle outline"><span class="gc-ch"></span><span class="gc-code">U+E009</span></button><button class="gcard" type="button" data-ch="" title="Click to copy star 5 filled"><span class="gc-ch"></span><span class="gc-code">U+E00A</span></button><button class="gcard" type="button" data-ch="" title="Click to copy star 5 outline"><span class="gc-ch"></span><span class="gc-code">U+E00B</span></button><button class="gcard" type="button" data-ch="" title="Click to copy check mark"><span class="gc-ch"></span><span class="gc-code">U+E00C</span></button><button class="gcard" type="button" data-ch="" title="Click to copy cross mark"><span class="gc-ch"></span><span class="gc-code">U+E00D</span></button><button class="gcard" type="button" data-ch="" title="Click to copy 6-ray asterisk"><span class="gc-ch"></span><span class="gc-code">U+E00E</span></button><button class="gcard" type="button" data-ch="" title="Click to copy dotted zero alternate"><span class="gc-ch"></span><span class="gc-code">U+E00F</span></button></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="alt">
+  <div class="wrap">
+    <div class="section-kicker">Specimens</div>
+    <h2>A closer look at the family</h2>
+    <p class="sub">Every preview below was rendered with the actual shipped font files.</p>
+    <div class="gallery">
+      <figure class="wide"><img src="images/cover.png" alt="Miren Mono & Geometric Font Family cover" loading="lazy"><figcaption>Cover — Miren Geometric Regular &amp; Bold, Miren Mono Regular &amp; Bold.</figcaption></figure>
+      <figure><img src="images/four_styles.png" alt="Four styles of the Miren font family" loading="lazy"><figcaption>Four styles, one family — Geometric for headlines and UI, Mono for code and data.</figcaption></figure>
+      <figure><img src="images/character_set.png" alt="Complete character set of Miren" loading="lazy"><figcaption>Complete character set — uppercase, lowercase, digits, symbols and PUA ornaments.</figcaption></figure>
+      <figure class="wide"><img src="images/specimen.png" alt="Miren font specimen sheet" loading="lazy"><figcaption>Specimen sheet — all four styles with the sixteen PUA ornaments.</figcaption></figure>
+      <figure class="wide"><img src="images/in_use.png" alt="Miren font in use — poster type and code" loading="lazy"><figcaption>In use — Miren Geometric Bold display poster paired with Miren Mono for code.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="specs">
+  <div class="wrap">
+    <div class="section-kicker">Specs &amp; usage</div>
+    <h2>Technical specifications</h2>
+    <p class="sub">Clean, standard font files that install on macOS, Windows and Linux and load in any browser — no plugins, no build step.</p>
+    <table class="specs"><tr><th>Family</th><td>Miren Geometric (Regular 400, Bold 700) &nbsp;·&nbsp; Miren Mono (Regular 400, Bold 700)</td></tr><tr><th>Formats</th><td>OTF · TTF · WOFF2 (4 styles × 3 formats = 12 files)</td></tr><tr><th>Glyphs</th><td>130 per style — Basic Latin (95) + 19 typographic symbols + 16 PUA ornaments</td></tr><tr><th>Metrics</th><td>UPM 1000 · Cap height 700 · x-height 500 (Regular) · Ascender 760 · Descender −204</td></tr><tr><th>Monospace</th><td>True fixed pitch: every <code>Miren Mono</code> glyph advances exactly 600 units</td></tr><tr><th>Figures</th><td>Tabular digits (678 units in Miren Geometric) — columns line up in tables and dashboards</td></tr><tr><th>OpenType</th><td>GPOS kerning (60+ pairs) in Miren Geometric · <code>zero</code> feature swaps in a slashed zero</td></tr><tr><th>Design</th><td>100% original pure-geometry outlines: circles, arcs, straight stems &amp; cubic curves on a 72-unit round nib — no traced, modified or AI-generated shapes</td></tr><tr><th>Validation</th><td>All 4 styles check out in fontTools 4.68 (table integrity, cmap, metrics) and render blank-free in Chromium &amp; FreeType</td></tr><tr><th>License</th><td>Commercial royalty-free — unlimited personal &amp; client projects; no resale of the font files</td></tr></table>
+    <div class="code-grid">
+      <div class="code-card">
+        <div class="ct"><span>CSS · @font-face</span><span>WOFF2</span></div>
+        <pre><span class="k">@font-face</span> {
+  <span class="c">/* same pattern for all 4 styles */</span>
+  font-family: <span class="s">"Miren Geometric"</span>;
+  src: url(<span class="s">"fonts/MirenGeometric-Regular.woff2"</span>) format(<span class="s">"woff2"</span>);
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+<span class="k">@font-face</span> {
+  font-family: <span class="s">"Miren Mono"</span>;
+  src: url(<span class="s">"fonts/MirenMono-Regular.woff2"</span>) format(<span class="s">"woff2"</span>);
+  font-weight: 400;
+}
+h1 { font-family: <span class="s">"Miren Geometric"</span>; font-weight: 700; letter-spacing: -0.02em; }
+code { font-family: <span class="s">"Miren Mono"</span>; font-feature-settings: <span class="s">"zero" 1</span>; }</pre>
+      </div>
+      <div class="code-card">
+        <div class="ct"><span>Practice · pairing &amp; features</span><span>OpenType</span></div>
+        <pre><span class="c">/* 1. Poster headline — Geometric Bold */</span>
+<span class="k">poster</span> {
+  font-family: <span class="s">"Miren Geometric"</span>; font-weight: 700;
+  font-size: clamp(56px, 9vw, 180px); line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+<span class="c">/* 2. Code block — Mono Regular, slashed zero */</span>
+<span class="k">pre</span> {
+  font-family: <span class="s">"Miren Mono"</span>; font-size: 15px; line-height: 1.6;
+  font-feature-settings: <span class="s">"zero" 1</span>;
+}
+<span class="c">/* 3. Ornaments sit in the Private Use Area */</span>
+<span class="k">.badge</span>::before { content: <span class="s">"\E000"</span>; font-family: <span class="s">"Miren Geometric"</span>; }</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="alt">
+  <div class="wrap">
+    <div class="section-kicker">Pricing</div>
+    <h2>Get the complete family</h2>
+    <p class="sub">One purchase, the same ZIP — 12 font files (OTF, TTF, WOFF2), README, LICENSE and specimen — on both stores. Instant download, commercial royalty-free license.</p>
+    <div class="price">
+      <div class="card featured">
+        <span class="tag">Best value</span>
+        <h3>itch.io</h3>
+        <p class="desc">Pay-what-you-want above the minimum</p>
+        <div class="amount">$9.99 <small>USD</small></div>
+        <ul>
+          <li>4 styles × OTF, TTF, WOFF2 = 12 files</li>
+          <li>130 glyphs per style + 16 PUA ornaments</li>
+          <li>README with CSS snippets &amp; a specimen</li>
+          <li>Commercial royalty-free license</li>
+          <li>Instant ZIP download (0.3 MB)</li>
+        </ul>
+        <div class="go"><a class="btn btn-primary" href="https://meriadol83.itch.io/miren-font-family" target="_blank" rel="noopener">Buy on itch.io — $9.99</a></div>
+      </div>
+      <div class="card">
+        <h3>Gumroad</h3>
+        <p class="desc">Checkout in your preferred currency</p>
+        <div class="amount">$14.00 <small>USD</small></div>
+        <ul>
+          <li>Same complete Miren font family ZIP</li>
+          <li>4 styles × OTF, TTF, WOFF2 = 12 files</li>
+          <li>README with CSS snippets &amp; a specimen</li>
+          <li>Commercial royalty-free license</li>
+          <li>Instant ZIP download (0.3 MB)</li>
+        </ul>
+        <div class="go"><a class="btn btn-dark" href="https://meriadol.gumroad.com/l/miren-font-family" target="_blank" rel="noopener">Buy on Gumroad — $14.00</a></div>
+      </div>
+      <div class="card">
+        <h3>Creative Fabrica</h3>
+        <p class="desc">Designer store listing</p>
+        <div class="amount" style="font-size:26px;color:#8a3a1f">In review</div>
+        <ul>
+          <li>Miren Studio designer store application submitted</li>
+          <li>Non-exclusive listing planned: all 4 styles</li>
+          <li>Public listing link will appear here once approved</li>
+          <li>Approval usually takes 2–3 business days</li>
+        </ul>
+        <div class="go"><div class="pending">Store application in review — coming soon on Creative Fabrica</div></div>
+      </div>
+    </div>
+    <p class="price-note">Prices shown in USD. The itch.io listing is the lowest price; both stores deliver the identical ZIP package.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-kicker">About &amp; contact</div>
+    <h2>Made by MirenStudio</h2>
+    <div class="about">
+      <div class="about-card">
+        <h3>Original type design, from scratch</h3>
+        <p>Miren is the work of MirenStudio, an independent type and digital-asset micro-studio. Every glyph in the family is constructed from parametric geometry — circles, elliptical arcs, straight stems and cubic curves swept with a single round nib — then built into OTF, TTF and WOFF2 with fontTools.</p>
+        <p>No third-party font outlines were used, and nothing is traced, modified or generated by AI imagery tools. The geometric and monospace styles share the same x-height rhythm and round nib, so they pair naturally in product UI, developer docs, posters and packaging.</p>
+        <p>This page is the official product page and ownership portfolio for the Miren font family.</p>
+      </div>
+      <div class="about-card">
+        <h3>Contact &amp; verification</h3>
+        <p>Questions about licensing, custom weights or the Creative Fabrica designer store application — write to:</p>
+        <div class="mail">meriadol83@gmail.com</div>
+        <p style="margin-top:12px">Designer store: <b>Miren Studio</b> · Family: <b>Miren Mono &amp; Geometric Font Family</b> v1.0</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap">
+    <div class="section-kicker">FAQ</div>
+    <h2>Questions, answered</h2>
+    <details><summary>What is included in the download?</summary><p>One ZIP with 12 font files — OTF, TTF and WOFF2 for Miren Geometric Regular, Miren Geometric Bold, Miren Mono Regular and Miren Mono Bold — plus a README with CSS snippets, a LICENSE file and a specimen sheet.</p></details><details><summary>Is Miren Mono a real monospace font?</summary><p>Yes. Every glyph in Miren Mono has the same 600-unit advance width. Zero carries a centre dot, 1 has a base bar, I has crossbars and l has a curved tail, so code stays readable.</p></details><details><summary>Does the proportional family support kerning?</summary><p>Miren Geometric ships GPOS kerning for 60+ pairs including AV, AW, AY, AT, To, Ta, We, Wa, Ty, LT, LY, PA, FA and more. It also has tabular figures so numbers align in tables.</p></details><details><summary>How do I get a slashed zero in code?</summary><p>Turn on the OpenType <code>zero</code> feature in your editor or with CSS: <code>font-feature-settings: "zero" 1;</code>. The dotted zero is also mapped to U+E00F, and the slashed alternate is included in the set.</p></details><details><summary>What are the PUA ornaments?</summary><p>Sixteen decorative glyphs mapped to U+E000–U+E00F: filled and outlined sparkles, diamonds, circles, squares, triangles, stars, check and cross marks, a 6-ray asterisk and the dotted zero alternate. The preview images in the package were rendered with the actual font files.</p></details><details><summary>Is any of this AI-generated or based on an existing font?</summary><p>No. Every glyph was drawn from scratch with parametric geometry — a round pen swept along lines, arcs and cubic curves — and the fonts were built with fontTools. No existing outlines are used, and no generative-AI imagery is involved.</p></details><details><summary>What is the license?</summary><p>Commercial royalty-free: use the fonts in unlimited personal and commercial projects (branding, posters, packaging, websites, apps, games, video, documents). You may not resell, redistribute or share the font files themselves.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><strong>MirenStudio</strong> — original typefaces &amp; digital assets. &nbsp;·&nbsp; © 2026 MirenStudio &nbsp;·&nbsp; Contact: <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a></div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px">
+      <a href="https://meriadol83.itch.io/miren-font-family" target="_blank" rel="noopener">itch.io listing</a>
+      <a href="https://meriadol.gumroad.com/l/miren-font-family" target="_blank" rel="noopener">Gumroad listing</a>
+      <a href="https://meriadol83.itch.io/" target="_blank" rel="noopener">itch.io profile</a>
+      <a href="https://meriadol.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a>
+      <a href="/">MirenStudio home</a>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var STYLES = {
+    GR: { fam: "'Miren Geometric'", weight: 400, name: "Miren Geometric Regular" },
+    GB: { fam: "'Miren Geometric'", weight: 700, name: "Miren Geometric Bold" },
+    MR: { fam: "'Miren Mono'", weight: 400, name: "Miren Mono Regular" },
+    MB: { fam: "'Miren Mono'", weight: 700, name: "Miren Mono Bold" }
+  };
+  var PRESETS = {
+    pangram: "The quick brown fox jumps over the lazy dog.",
+    poster: "MAKE TYPE\nMATTER",
+    code: "function miren(x = 42) {\n  return x * 2;\n}\n// AV To We 0O1Il {}[]",
+    alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\n0123456789 !?&@%#$()[]{}",
+    ornaments: "               "
+  };
+  var state = { style: "GR", size: 72, tracking: 0, lh: 1.15, dark: false };
+
+  var textEl = document.getElementById("testerText");
+  var inputEl = document.getElementById("testerInput");
+  var stageEl = document.getElementById("testerStage");
+  var statusEl = document.getElementById("testerStatus");
+  var sizeEl = document.getElementById("sizeRange");
+  var trackEl = document.getElementById("trackRange");
+  var lhEl = document.getElementById("lhRange");
+  var sizeVal = document.getElementById("sizeVal");
+  var trackVal = document.getElementById("trackVal");
+  var lhVal = document.getElementById("lhVal");
+  var darkBtn = document.getElementById("darkToggle");
+
+  function applyTester() {
+    var s = STYLES[state.style];
+    textEl.style.fontFamily = s.fam;
+    textEl.style.fontWeight = String(s.weight);
+    textEl.style.fontSize = state.size + "px";
+    textEl.style.letterSpacing = state.tracking.toFixed(2) + "em";
+    textEl.style.lineHeight = String(state.lh);
+    sizeVal.textContent = state.size + " px";
+    trackVal.textContent = (state.tracking >= 0 ? "+" : "") + state.tracking.toFixed(2) + " em";
+    lhVal.textContent = state.lh.toFixed(2);
+    stageEl.classList.toggle("is-dark", state.dark);
+    darkBtn.textContent = state.dark ? "☀ Light" : "● Dark";
+    darkBtn.setAttribute("aria-pressed", state.dark ? "true" : "false");
+    statusEl.textContent = s.name + " · " + state.size + " px · tracking " + state.tracking.toFixed(2) + "em · line-height " + state.lh.toFixed(2) + (state.dark ? " · dark" : " · light");
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-style]"), function (btn) {
+    btn.addEventListener("click", function () {
+      state.style = btn.getAttribute("data-style");
+      document.querySelectorAll("[data-style]").forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      applyTester();
+    });
+  });
+
+  function setText(t) {
+    inputEl.value = t;
+    textEl.textContent = t;
+  }
+  inputEl.addEventListener("input", function () { textEl.textContent = inputEl.value || " "; });
+
+  sizeEl.addEventListener("input", function () { state.size = Number(sizeEl.value); applyTester(); });
+  trackEl.addEventListener("input", function () { state.tracking = Number(trackEl.value); applyTester(); });
+  lhEl.addEventListener("input", function () { state.lh = Number(lhEl.value); applyTester(); });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-preset");
+      document.querySelectorAll("[data-preset]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+      setText(PRESETS[key]);
+      if (key === "poster") { state.size = Math.max(96, state.size); state.tracking = -0.02; state.lh = 0.92; sizeEl.value = state.size; trackEl.value = state.tracking; lhEl.value = state.lh; }
+      if (key === "code") { state.style = "MR"; state.size = 34; state.tracking = 0; state.lh = 1.5; sizeEl.value = state.size; trackEl.value = 0; lhEl.value = 1.5;
+        document.querySelectorAll("[data-style]").forEach(function (b) { var on = b.getAttribute("data-style") === "MR"; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }); }
+      if (key === "ornaments") { state.style = "GB"; state.size = 64; state.tracking = 0.08; state.lh = 1.3; sizeEl.value = state.size; trackEl.value = 0.08; lhEl.value = 1.3;
+        document.querySelectorAll("[data-style]").forEach(function (b) { var on = b.getAttribute("data-style") === "GB"; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }); }
+      if (key === "pangram" || key === "alphabet") { state.style = "GR"; state.size = 56; state.tracking = 0; state.lh = 1.2; sizeEl.value = state.size; trackEl.value = 0; lhEl.value = 1.2;
+        document.querySelectorAll("[data-style]").forEach(function (b) { var on = b.getAttribute("data-style") === "GR"; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }); }
+      applyTester();
+    });
+  });
+
+  darkBtn.addEventListener("click", function () { state.dark = !state.dark; applyTester(); });
+
+  // glyph copy
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  Array.prototype.forEach.call(document.querySelectorAll(".gcard"), function (c) {
+    c.addEventListener("click", function () {
+      var ch = c.getAttribute("data-ch");
+      var code = c.querySelector(".gc-code").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ch).catch(function () {});
+      }
+      toast.textContent = "Copied " + ch + "  (" + code + ")";
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 1400);
+    });
+  });
+
+  applyTester();
+})();
+
+</script>
+</body>
+</html>
