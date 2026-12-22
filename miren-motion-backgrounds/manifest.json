@@ -4,13 +4,13 @@
  "channels": {
   "gumroad": "https://meriadol.gumroad.com/l/miren-motion-backgrounds",
   "itch": "https://meriadol83.itch.io/miren-motion-backgrounds",
-  "gumroad_live": false
+  "gumroad_live": true
  },
  "files": [
   {
    "path": "index.html",
-   "bytes": 37502,
-   "sha256": "7b9d6720c187e5e641af06125e3da5f027195cf00677b5cbf6fbecefbcfa027e"
+   "bytes": 37340,
+   "sha256": "ef988a0fc9fbe03555cd32c57b480722648150bc83cee41dd3b389fae8a73be6"
   },
   {
    "path": "assets/app.js",
