@@ -40,7 +40,10 @@
   "threejsresources": "https://threejsresources.com/",
   "gumroad": "https://meriadol.gumroad.com/l/threejs-vfx-pack",
   "kofi": "https://ko-fi.com/s/3f80241894",
-  "itch": "https://meriadol83.itch.io/threejs-vfx-pack"
+  "itch": "https://meriadol83.itch.io/threejs-vfx-pack",
+  "bundle_itch": "https://itch.io/s/247010/miren-threejs-complete-suite-84-glsl-tsl-webgpu-vfx",
+  "bundle_gumroad": "https://meriadol.gumroad.com/l/threejs-complete-suite",
+  "bundle_kofi": "https://ko-fi.com/s/7bdd85fff5"
  },
  "previews": 30,
  "effects": [

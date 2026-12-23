@@ -35,7 +35,10 @@
   "threejsresources": "https://threejsresources.com/",
   "gumroad": "https://meriadol.gumroad.com/l/threejs-tsl-pack",
   "kofi": "https://ko-fi.com/s/62611cac77",
-  "itch": "https://meriadol83.itch.io/threejs-tsl-pack"
+  "itch": "https://meriadol83.itch.io/threejs-tsl-pack",
+  "bundle_itch": "https://itch.io/s/247010/miren-threejs-complete-suite-84-glsl-tsl-webgpu-vfx",
+  "bundle_gumroad": "https://meriadol.gumroad.com/l/threejs-complete-suite",
+  "bundle_kofi": "https://ko-fi.com/s/7bdd85fff5"
  },
  "previews": 30,
  "shaders": [

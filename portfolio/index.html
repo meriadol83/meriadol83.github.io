@@ -85,6 +85,15 @@ footer b{color:var(--ink)}
 @media(max-width:960px){.buygrid{grid-template-columns:1fr}}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.grid{grid-template-columns:1fr}.hero{padding-top:36px}nav.links{gap:12px;font-size:13px}.buycol li a{flex-direction:column;gap:1px}.buycol li small{text-align:left}}
+
+/* Suite bundle banner (Get All 3 — Save up to 35%) */
+.suite-bundle{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:14px 16px;border:1px solid var(--accent);border-radius:14px;background:var(--bg2)}
+.suite-bundle .sb-txt{min-width:220px;flex:1 1 260px}
+.suite-bundle h3{margin:0 0 2px;font-size:17px;letter-spacing:-.01em;color:var(--ink)}
+.suite-bundle h3 b{color:var(--accent2)}
+.suite-bundle p{margin:0;color:var(--muted);font-size:12.5px}
+.suite-bundle .sb-btns{display:flex;flex-wrap:wrap;gap:6px}
+.suite-bundle .sb-btns .btn{padding:7px 11px;font-size:12.5px;border-radius:9px}
 </style>
 </head>
 <body>
@@ -150,6 +159,17 @@ footer b{color:var(--ink)}
             <li><a href="/threejs-tsl-pack/">Three.js TSL (WebGPU) Shader Pack <small>itch $34 · Ko-fi $39 · Payhip $39 · Gumroad $49</small></a></li>
             <li><a href="/threejs-vfx-pack/">Three.js VFX Pack <small>itch $34 · Ko-fi $39 · Payhip $39 · Gumroad $49</small></a></li>
           </ul>
+          <div class="suite-bundle" style="margin-top:14px" aria-label="Get all 3 — bundle deal">
+            <div class="sb-txt">
+              <h3 style="font-size:19px">Get All 3 — Save up to <b>35%</b></h3>
+              <p>84 shaders &amp; effects · 291 presets in one purchase: GLSL 24 + TSL 30 + VFX 30.</p>
+            </div>
+            <div class="sb-btns">
+              <a class="btn accent" href="https://ko-fi.com/s/7bdd85fff5" target="_blank" rel="noopener">Ko-fi — $69</a>
+              <a class="btn" href="https://meriadol.gumroad.com/l/threejs-complete-suite" target="_blank" rel="noopener">Gumroad — $79</a>
+              <a class="btn" href="https://itch.io/s/247010/miren-threejs-complete-suite-84-glsl-tsl-webgpu-vfx" target="_blank" rel="noopener">itch.io — $59</a>
+            </div>
+          </div>
           <div class="btnrow">
             <a class="btn accent" href="https://meriadol.gumroad.com" target="_blank" rel="noopener">Gumroad store</a>
             <a class="btn" href="https://ko-fi.com/mirenstudio/shop" target="_blank" rel="noopener">Ko-fi Shop (PayPal)</a>

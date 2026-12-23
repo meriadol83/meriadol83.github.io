@@ -178,6 +178,16 @@ dialog.detail::backdrop{background:rgba(2,4,10,.78);backdrop-filter:blur(4px)}
 .suite-card .sbuy .btn{font-size:12.5px;padding:8px 11px;border-radius:9px;gap:5px}
 .suite-card .sg{margin-top:auto;padding-top:6px;font-size:13px;font-weight:800;color:#7dd3fc;text-decoration:none}
 .suite-card a.sg:hover{text-decoration:underline}
+/* Suite bundle banner (Get All 3 — Save up to 35%) */
+.suite-bundle{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding:18px 20px;border:1px solid rgba(244,114,182,.42);border-radius:16px;background:linear-gradient(100deg,rgba(244,114,182,.14),rgba(34,211,238,.10))}
+.suite-bundle .sb-txt{min-width:240px;flex:1 1 320px}
+.suite-bundle h3{margin:6px 0 2px;font-size:21px;letter-spacing:-.02em;color:#f8fafc}
+.suite-bundle h3 b{background:linear-gradient(92deg,#22d3ee,#818cf8 55%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.suite-bundle p{margin:0;color:var(--mut);font-size:13.5px}
+.suite-bundle .sb-btns{display:flex;flex-wrap:wrap;gap:8px}
+.suite-bundle .sb-btns .btn{font-size:13.5px;padding:10px 14px;border-radius:10px}
+.suite-bundle .sb-btns .btn small{font-size:11.5px;font-weight:700;opacity:.88}
+
 </style>
 <script type="importmap">
 { "imports": {
@@ -409,7 +419,19 @@ applyPreset(fx, 'Ice Shards');</pre>
     <span class="kicker"><i></i>Miren Three.js Suite</span>
     <h2>Complete Miren Three.js Suite: GLSL · TSL WebGPU · VFX Particles</h2>
     <p class="lede">Three MirenStudio packs cover the whole Three.js look pipeline — classic GLSL materials &amp; post-processing, WebGPU-ready TSL node materials, and the GPU particle, instancing &amp; atmospheric VFX on this page. Every pack has a live demo on this site and the same MIT + commercial-use license.</p>
-    <div class="suite">
+        <div class="suite-bundle" aria-label="Get all 3 — bundle deal">
+      <div class="sb-txt">
+        <span class="kicker"><i></i>Three.js Suite · Bundle</span>
+        <h3>Get All 3 — Save up to <b>35%</b></h3>
+        <p>84 shaders &amp; effects · 291 presets in one purchase: GLSL 24 + TSL (WebGPU) 30 + VFX 30. MIT + commercial-use license.</p>
+      </div>
+      <div class="sb-btns">
+        <a class="btn primary" href="https://ko-fi.com/s/7bdd85fff5" target="_blank" rel="noopener">Ko-fi — $69 · instant</a>
+        <a class="btn ghost" href="https://meriadol.gumroad.com/l/threejs-complete-suite" target="_blank" rel="noopener">Gumroad — $79 <small>save 35%</small></a>
+        <a class="btn ghost" href="https://itch.io/s/247010/miren-threejs-complete-suite-84-glsl-tsl-webgpu-vfx" target="_blank" rel="noopener">itch.io — $59 <small>save 31%</small></a>
+      </div>
+    </div>
+<div class="suite">
       <div class="suite-card">
         <span class="sk">GLSL · WebGL2 · 24 shaders</span>
         <h3>Miren Three.js &amp; R3F Shaders Pack</h3>
