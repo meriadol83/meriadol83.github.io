@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>OAuth callback</title>
+<style>body{font-family:monospace;padding:24px;white-space:pre-wrap;word-break:break-all}pre{background:#f1f5f9;padding:12px;border-radius:8px}</style>
+</head>
+<body>
+<h3 id="status">Waiting…</h3>
+<pre id="out"></pre>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var code = q.get('code') || '';
+  var err = q.get('error') || '';
+  document.getElementById('status').textContent = code ? 'Authorization code received' : (err ? 'Error: ' + err : 'No code in URL');
+  document.getElementById('out').textContent = code || (err + ' ' + (q.get('error_description') || ''));
+  if (code) history.replaceState(null, '', location.pathname);
+})();
+</script>
+</body>
+</html>
