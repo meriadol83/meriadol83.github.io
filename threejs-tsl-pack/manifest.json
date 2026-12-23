@@ -32,7 +32,10 @@
  "urls": {
   "demo": "https://meriadol83.github.io/threejs-tsl-pack/",
   "github": "https://github.com/meriadol83",
-  "threejsresources": "https://threejsresources.com/"
+  "threejsresources": "https://threejsresources.com/",
+  "gumroad": "https://meriadol.gumroad.com/l/threejs-tsl-pack",
+  "kofi": "https://ko-fi.com/s/62611cac77",
+  "itch": "https://meriadol83.itch.io/threejs-tsl-pack"
  },
  "previews": 30,
  "shaders": [
