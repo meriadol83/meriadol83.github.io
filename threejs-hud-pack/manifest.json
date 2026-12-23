@@ -32,7 +32,9 @@
  "urls": {
   "demo": "https://meriadol83.github.io/threejs-hud-pack/",
   "github": "https://github.com/meriadol83",
-  "threejsresources": "https://threejsresources.com/"
+  "threejsresources": "https://threejsresources.com/",
+  "gumroad": "https://meriadol.gumroad.com/l/threejs-hud-pack",
+  "kofi": "https://ko-fi.com/s/d8250b969f"
  },
  "previews": 30,
  "huds": [
