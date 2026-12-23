@@ -2,7 +2,7 @@
   "api": "Korea Public Data API",
   "endpoint": "bid",
   "schema_version": "1.0",
-  "generated_at": "2026-12-23T07:09:02+09:00",
+  "generated_at": "2026-12-24T07:21:32+09:00",
   "timezone": "Asia/Seoul",
   "count": 10,
   "sources": "나라장터 g2b.go.kr (추정가격 1억 원 이하, 마감 전 소액입찰)",
@@ -28,13 +28,13 @@
       "posted_at": "2026-12-21",
       "deadline": "2026-12-28",
       "deadline_time": "10:00",
-      "days_left": 5,
+      "days_left": 4,
       "period_text": "2026-12-21 18:52 ~ 2026-12-28 10:00",
       "estimated_price_krw": 23553050,
       "estimated_price_text": "23,553,050원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01917890&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01917890&bidPbancOrd=000",
-      "verified_at": "2026-12-23"
+      "verified_at": "2026-12-24"
     },
     {
       "id": "R26BK01918084-000",
@@ -55,13 +55,13 @@
       "posted_at": "2026-12-21",
       "deadline": "2026-12-28",
       "deadline_time": "10:00",
-      "days_left": 5,
+      "days_left": 4,
       "period_text": "2026-12-21 18:07 ~ 2026-12-28 10:00",
       "estimated_price_krw": 26181818,
       "estimated_price_text": "26,181,818원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01918084&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01918084&bidPbancOrd=000",
-      "verified_at": "2026-12-23"
+      "verified_at": "2026-12-24"
     },
     {
       "id": "R26BK01916955-000",
@@ -82,40 +82,13 @@
       "posted_at": "2026-12-21",
       "deadline": "2026-12-28",
       "deadline_time": "10:00",
-      "days_left": 5,
+      "days_left": 4,
       "period_text": "2026-12-21 18:04 ~ 2026-12-28 10:00",
       "estimated_price_krw": 54545455,
       "estimated_price_text": "54,545,455원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01916955&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01916955&bidPbancOrd=000",
-      "verified_at": "2026-12-23"
-    },
-    {
-      "id": "R26BK01912734-000",
-      "type": "bid",
-      "source": "나라장터",
-      "title": "2027년 장애인 전동보장구 전용보험 가입",
-      "organization": "인천광역시 남동구",
-      "agency": "인천광역시 남동구",
-      "category": "일반용역",
-      "sectors": [
-        "일반용역"
-      ],
-      "region": "인천",
-      "region_group": "수도권",
-      "bid_no": "R26BK01912734-000",
-      "procurement_method": "적격심사제",
-      "status": "재공고",
-      "posted_at": "2026-12-17",
-      "deadline": "2026-12-28",
-      "deadline_time": "10:00",
-      "days_left": 5,
-      "period_text": "2026-12-17 17:41 ~ 2026-12-28 10:00",
-      "estimated_price_krw": 27799520,
-      "estimated_price_text": "27,799,520원",
-      "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01912734&bidPbancOrd=000",
-      "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01912734&bidPbancOrd=000",
-      "verified_at": "2026-12-23"
+      "verified_at": "2026-12-24"
     },
     {
       "id": "R26BK01918506-000",
@@ -136,13 +109,13 @@
       "posted_at": "2026-12-21",
       "deadline": "2026-12-28",
       "deadline_time": "10:00",
-      "days_left": 5,
+      "days_left": 4,
       "period_text": "2026-12-21 22:25 ~ 2026-12-28 10:00",
       "estimated_price_krw": 24375455,
       "estimated_price_text": "24,375,455원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01918506&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01918506&bidPbancOrd=000",
-      "verified_at": "2026-12-23"
+      "verified_at": "2026-12-24"
     },
     {
       "id": "R26BK01918422-000",
@@ -163,40 +136,13 @@
       "posted_at": "2026-12-21",
       "deadline": "2026-12-28",
       "deadline_time": "10:00",
-      "days_left": 5,
+      "days_left": 4,
       "period_text": "2026-12-21 20:56 ~ 2026-12-28 10:00",
       "estimated_price_krw": 54545455,
       "estimated_price_text": "54,545,455원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01918422&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01918422&bidPbancOrd=000",
-      "verified_at": "2026-12-23"
-    },
-    {
-      "id": "R26BK01918337-000",
-      "type": "bid",
-      "source": "나라장터",
-      "title": "사곡1리(시도1호) 위험도로 개선사업 실시설계 보완용역",
-      "organization": "경기도 여주시",
-      "agency": "경기도 여주시",
-      "category": "기술용역",
-      "sectors": [
-        "기술용역"
-      ],
-      "region": "경기",
-      "region_group": "수도권",
-      "bid_no": "R26BK01918337-000",
-      "procurement_method": "소액수의견적",
-      "status": "등록공고",
-      "posted_at": "2026-12-21",
-      "deadline": "2026-12-28",
-      "deadline_time": "10:00",
-      "days_left": 5,
-      "period_text": "2026-12-21 20:01 ~ 2026-12-28 10:00",
-      "estimated_price_krw": 41963636,
-      "estimated_price_text": "41,963,636원",
-      "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01918337&bidPbancOrd=000",
-      "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01918337&bidPbancOrd=000",
-      "verified_at": "2026-12-23"
+      "verified_at": "2026-12-24"
     },
     {
       "id": "R26BK01915723-000",
@@ -217,13 +163,40 @@
       "posted_at": "2026-12-21",
       "deadline": "2026-12-28",
       "deadline_time": "12:00",
-      "days_left": 5,
+      "days_left": 4,
       "period_text": "2026-12-21 19:12 ~ 2026-12-28 12:00",
       "estimated_price_krw": 57230000,
       "estimated_price_text": "57,230,000원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01915723&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01915723&bidPbancOrd=000",
-      "verified_at": "2026-12-23"
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "R26BK01915712-000",
+      "type": "bid",
+      "source": "나라장터",
+      "title": "2027년 송도사업소 CleanSYS 유지관리 용역",
+      "organization": "인천환경공단",
+      "agency": "인천환경공단",
+      "category": "일반용역",
+      "sectors": [
+        "일반용역"
+      ],
+      "region": "인천",
+      "region_group": "수도권",
+      "bid_no": "R26BK01915712-000",
+      "procurement_method": "소액수의견적",
+      "status": "등록공고",
+      "posted_at": "2026-12-21",
+      "deadline": "2026-12-28",
+      "deadline_time": "12:00",
+      "days_left": 4,
+      "period_text": "2026-12-21 19:10 ~ 2026-12-28 12:00",
+      "estimated_price_krw": 57180000,
+      "estimated_price_text": "57,180,000원",
+      "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01915712&bidPbancOrd=000",
+      "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01915712&bidPbancOrd=000",
+      "verified_at": "2026-12-24"
     },
     {
       "id": "R26BK01918962-000",
@@ -244,13 +217,13 @@
       "posted_at": "2026-12-22",
       "deadline": "2026-12-29",
       "deadline_time": "10:00",
-      "days_left": 6,
+      "days_left": 5,
       "period_text": "2026-12-22 17:44 ~ 2026-12-29 10:00",
       "estimated_price_krw": 62363637,
       "estimated_price_text": "62,363,637원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01918962&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01918962&bidPbancOrd=000",
-      "verified_at": "2026-12-23"
+      "verified_at": "2026-12-24"
     },
     {
       "id": "R26BK01920426-000",
@@ -271,13 +244,40 @@
       "posted_at": "2026-12-22",
       "deadline": "2026-12-29",
       "deadline_time": "10:00",
-      "days_left": 6,
+      "days_left": 5,
       "period_text": "2026-12-22 17:23 ~ 2026-12-29 10:00",
       "estimated_price_krw": 22727273,
       "estimated_price_text": "22,727,273원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01920426&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01920426&bidPbancOrd=000",
-      "verified_at": "2026-12-23"
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "R26BK01921091-000",
+      "type": "bid",
+      "source": "나라장터",
+      "title": "2027년도 인천광역시 서해구시설공단 소방설비 위탁관리 용역",
+      "organization": "인천광역시 서해구시설공단",
+      "agency": "인천광역시 서해구시설공단",
+      "category": "기술용역",
+      "sectors": [
+        "기술용역"
+      ],
+      "region": "인천",
+      "region_group": "수도권",
+      "bid_no": "R26BK01921091-000",
+      "procurement_method": "소액수의견적",
+      "status": "등록공고",
+      "posted_at": "2026-12-23",
+      "deadline": "2026-12-30",
+      "deadline_time": "10:00",
+      "days_left": 6,
+      "period_text": "2026-12-23 16:43 ~ 2026-12-30 10:00",
+      "estimated_price_krw": 92042743,
+      "estimated_price_text": "92,042,743원",
+      "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01921091&bidPbancOrd=000",
+      "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01921091&bidPbancOrd=000",
+      "verified_at": "2026-12-24"
     }
   ]
 }

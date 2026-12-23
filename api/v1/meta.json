@@ -1,11 +1,11 @@
 {
   "api": "Korea Public Data API",
   "schema_version": "1.0",
-  "generated_at": "2026-12-23T07:09:02+09:00",
+  "generated_at": "2026-12-24T07:21:32+09:00",
   "timezone": "Asia/Seoul",
   "status": "ok",
   "counts": {
-    "grants": 16,
+    "grants": 20,
     "bids": 10
   },
   "endpoints": {
@@ -17,5 +17,5 @@
   },
   "refresh": "매일 07:00 KST (GitHub Actions / 예약 작업)",
   "attribution": "출처: 기업마당, K-Startup, 소상공인24, 나라장터",
-  "previous_generated_at": "2026-12-22T07:12:51+09:00"
+  "previous_generated_at": "2026-12-23T07:09:02+09:00"
 }
