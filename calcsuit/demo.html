@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CalcSuite Pro — Live Demo (12 Business Calculators, Vanilla JS)</title>
+<meta name="description" content="CalcSuite Pro: 12 embeddable business calculators in vanilla JavaScript. Freelance rates, SaaS metrics, e-commerce profit, loans and pricing. No dependencies, no build step.">
+<link rel="stylesheet" href="assets/css/calcsuite.css">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #eef0f6;
+    color: #111827;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 1180px; margin: 0 auto; padding: 28px 18px 56px; }
+  .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 20px; }
+  .page-head h1 { margin: 0; font-size: 26px; letter-spacing: -0.025em; }
+  .page-head p { margin: 6px 0 0; color: #5b6472; font-size: 14px; max-width: 62ch; }
+  .page-head .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-size: 12px; padding: 5px 10px; border-radius: 999px;
+    background: #fff; border: 1px solid #dfe3ec; color: #44506a; font-weight: 600;
+  }
+  .page-foot { margin-top: 18px; color: #6b7280; font-size: 12.5px; text-align: center; }
+  .page-foot a { color: #4f46e5; text-decoration: none; }
+  .store-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .store-row a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; border: 1px solid #dfe3ec; background: #fff; color: #1f2937; font-size: 13px; font-weight: 700; text-decoration: none; }
+  .store-row a:hover { border-color: #a5b4fc; }
+  .store-row .tag { font-size: 10.5px; font-weight: 800; color: #4338ca; background: #e0e7ff; border-radius: 99px; padding: 2px 7px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="page-head">
+    <div>
+      <h1>CalcSuite Pro</h1>
+      <p>12 business calculators in plain JavaScript — freelance pricing, SaaS metrics, e-commerce margins, loans and pricing. Everything runs in the browser; no server, no libraries, no build step.</p>
+    </div>
+    <div class="badges">
+      <span class="badge">Vanilla JS</span>
+      <span class="badge">12 calculators</span>
+      <span class="badge">English + 한국어</span>
+      <span class="badge">Embeddable</span>
+    </div>
+  </header>
+
+  <!-- The whole application mounts into this single element. -->
+  <div id="calcsuite"></div>
+
+  <p class="page-foot">
+    CalcSuite Pro v1.0.0 — live demo. Full documentation: <a href="docs/index.html">docs/index.html</a> · Embed examples: <a href="embed-demo.html">embed-demo.html</a>
+  </p>
+</div>
+
+<script src="assets/js/calcsuite.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/calculators.js"></script>
+<script>
+  CalcSuite.init({ lang: 'en', currency: 'USD', theme: 'light', persist: true });
+  CalcSuite.mount('#calcsuite');
+</script>
+</body>
+</html>
