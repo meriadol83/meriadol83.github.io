@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VarLens — Variables coverage audit for Webflow | Miren Studio</title>
+<meta name="description" content="VarLens is a Webflow Designer Extension that measures how many color and font-size values sit on Variables, then binds or creates Variables in one pass.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/varlens/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VarLens — Miren Studio">
+<meta property="og:title" content="VarLens — Variables coverage audit for Webflow">
+<meta property="og:description" content="Audit variable coverage across every style and bind or create Variables for hard-coded colors and font sizes in one pass. Pre-release v0.1 by Miren Studio.">
+<meta property="og:url" content="https://meriadol83.github.io/varlens/">
+<meta property="og:image" content="https://meriadol83.github.io/varlens/assets/screenshots/01-coverage-overview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="846">
+<meta property="og:image:alt" content="VarLens demo harness render showing variable coverage cards and the findings list">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090b17">
+<link rel="icon" href="assets/icon-256.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./index.html"><img src="assets/icon-256.png" alt="" width="32" height="32"><span>VarLens<small>Variables coverage audit</small></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#screens">Screenshots</a>
+      <a href="./docs.html">Docs</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <div class="hero-in">
+      <div>
+        <span class="kicker">Webflow Designer Extension · v0.1 · Miren Studio</span>
+        <h1>See your <span>Variables coverage</span> — and close the gap in one pass.</h1>
+        <p class="lede">VarLens scans every style in your Webflow site across breakpoints and states, shows how many color and font-size values sit on a Variable, and binds or creates Variables for the hard-coded values that don't.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="./docs.html">Read the docs</a>
+          <a class="btn" href="#screens">See demo screenshots</a>
+        </div>
+        <div class="badges">
+          <span class="badge pill-warn">Pre-release — not yet on the Webflow Marketplace</span>
+          <span class="badge">Runs entirely inside the Designer</span>
+          <span class="badge">No backend · no network requests</span>
+        </div>
+        <p class="note">Free v0.1 · Published by Miren Studio · Support: <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a></p>
+      </div>
+      <figure class="shot-frame">
+        <img src="assets/screenshots/01-coverage-overview.png" alt="VarLens panel showing color coverage 34% and font-size coverage 14% with a template rule indicator" width="1280" height="846">
+        <figcaption><span class="tag-demo">Demo harness render</span> Rendered on the local demo harness with a mock Webflow Designer API. Sample data: 25 styles, 75 declarations — not a capture from a real site.</figcaption>
+      </figure>
+    </div>
+
+    <div class="notice"><b>Pre-release notice.</b> VarLens v0.1 is not yet listed or installable from the Webflow Marketplace. Every screenshot on this page comes from the local demo harness (a mock Designer API with sample data); real-Designer verification and the Marketplace submission are the next steps. Email <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a> to be notified when it goes live.</div>
+  </div>
+
+  <section id="rule">
+    <div class="wrap">
+      <h2>The rule it was built for</h2>
+      <p class="sub">Webflow's template submission guidelines require at least half of a template's color and font-size values to use Variables, and the Validator blocks a submission when fewer than 50% of either category sits on a Variable. VarLens measures both categories separately and shows a <code>Rule met</code> / <code>Below 50%</code> pill for that rule.</p>
+
+      <p class="sample-note">Sample values below come from the demo harness (mock Designer API) — they are not a measurement of your site.</p>
+      <div class="statgrid">
+        <div class="stat"><div class="lab">Color coverage</div><div class="val bad">34%</div><div class="fine">15 of 44 declarations · sample</div></div>
+        <div class="stat"><div class="lab">Font-size coverage</div><div class="val bad">14%</div><div class="fine">3 of 21 declarations · sample</div></div>
+        <div class="stat"><div class="lab">Unbound value groups</div><div class="val">29</div><div class="fine">7 matched to existing variables · sample</div></div>
+        <div class="stat"><div class="lab">Styles scanned</div><div class="val">25</div><div class="fine">75 declarations · sample</div></div>
+      </div>
+
+      <div class="doc" style="padding:20px 0 0;max-width:none">
+        <div class="callout">The rule pill is VarLens' own reading of Webflow's published template guidelines. Webflow's official submission Validator result remains the source of truth.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>What VarLens does</h2>
+      <p class="sub">Six things, all inside the Webflow Designer. Nothing is written to your site until you click a bind or create action.</p>
+      <div class="grid3">
+        <div class="card">
+          <span class="num">1</span>
+          <h3>Coverage report</h3>
+          <p>Color and font-size percentages against Webflow's template rule (at least half of color and font-size values on a Variable), measured across breakpoints and pseudo-states — plus size and font-family tokens.</p>
+        </div>
+        <div class="card">
+          <span class="num">2</span>
+          <h3>Value grouping</h3>
+          <p>Clusters raw values by frequency, so <code>#101010 × 6 uses</code> becomes one decision instead of six. <code>#FFF</code>, <code>rgb(16,16,16)</code> and <code>white</code> are normalised to the same value.</p>
+        </div>
+        <div class="card">
+          <span class="num">3</span>
+          <h3>Existing-variable matching</h3>
+          <p>Reads your variable collections and matches by value: <code>#101010 ↔ ink/900</code>, <code>16px ↔ type/size-16</code>. Matched rows get a one-click <b>Bind</b> button.</p>
+        </div>
+        <div class="card">
+          <span class="num">4</span>
+          <h3>One-pass binding or creation</h3>
+          <p>Bind to the matched variable, or create a new one with an editable, collision-checked suggested name (<code>color/gray-600</code>, <code>type/size-40</code>, <code>radius/12</code>). Do it per row, or with <b>Bind all matched</b> / <b>Create &amp; bind new</b>.</p>
+        </div>
+        <div class="card">
+          <span class="num">5</span>
+          <h3>Exact context</h3>
+          <p>Every declaration is read and written at the breakpoint and pseudo-state where it was found — a <code>font-size</code> override at the tablet breakpoint stays an override. VarLens rescans after writing.</p>
+        </div>
+        <div class="card">
+          <span class="num">6</span>
+          <h3>Markdown + CSV report</h3>
+          <p>Copy a Markdown coverage table into client handoff notes or template QA notes, or download a CSV of every declaration (style, property, breakpoint, state, status, value).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works in the Designer</h2>
+      <p class="sub">Once installed, VarLens lives in the Designer's Apps panel (press <code>E</code>). The first scan starts as soon as the app opens.</p>
+      <ol class="steps">
+        <li><b>Open the site in the Webflow Designer</b>Press <code>E</code> to open the Apps panel, choose VarLens and launch it. VarLens reads all styles and variable collections through the official Designer API.</li>
+        <li><b>Choose what to scan</b>Scope: <code>All breakpoints</code> or <code>Desktop only</code>. Keep <code>Include states</code> on to cover hover, focus and active, and pick the collection for new variables in <code>New variables →</code>.</li>
+        <li><b>Read the coverage cards</b>Color coverage and font-size coverage appear as percentages, with a <code>Rule met</code> / <code>Below 50%</code> pill and the use-count breakdown for size and font-family tokens.</li>
+        <li><b>Review the Findings tab</b>Each unbound value appears once, grouped by value. A green <code>↔ ink/900</code> tag means a variable with that value already exists — click <b>Bind</b>. Otherwise edit the suggested token name and click <b>Create &amp; bind</b>.</li>
+        <li><b>Inspect Details, then export the Report</b>The Details tab lists every declaration (style, property, breakpoint, state, value); the Report tab gives a Markdown summary and a CSV download for every declaration.</li>
+        <li><b>Rescan automatically</b>After any bind or create, VarLens rescans the site and updates the numbers from the site itself, so you always see the current state.</li>
+      </ol>
+      <p class="note">Full field reference, token naming rules, coverage definitions and known limitations are in the <a href="./docs.html">documentation</a>.</p>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <h2>Screenshots — demo harness</h2>
+      <p class="sub">All five images are renders of the v0.1 build running on the local demo harness (mock Webflow Designer API, sample site "Northline Studio"). They show the UI and the flow; they are not screenshots of a real Webflow Designer session. Real Designer captures will replace them after the first test-site upload.</p>
+      <div class="gallery">
+        <figure>
+          <img src="assets/screenshots/01-coverage-overview.png" alt="VarLens panel showing color coverage 34% and font-size coverage 14% with a template rule indicator" width="1280" height="846" loading="lazy">
+          <figcaption><span class="tag-demo">Demo harness render</span><span><b>Coverage overview</b>Coverage cards (sample color 34%, font-size 14%), the <code>Below 50%</code> rule pill and the first Findings rows.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/screenshots/02-findings-one-pass-binding.png" alt="VarLens findings list grouping unbound values with Bind and Create and bind actions" width="1280" height="846" loading="lazy">
+          <figcaption><span class="tag-demo">Demo harness render</span><span><b>Findings &amp; one-pass binding</b>Value groups with match tags (<code>↔ ink/900</code>) and Bind / Create &amp; bind buttons.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/screenshots/03-declaration-details.png" alt="VarLens details table listing unbound declarations by style, property, breakpoint and state" width="1280" height="846" loading="lazy">
+          <figcaption><span class="tag-demo">Demo harness render</span><span><b>Declaration details</b>Every unbound declaration down to style, property, breakpoint and state.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/screenshots/04-report-export.png" alt="VarLens report tab with a Markdown coverage table and export buttons" width="1280" height="846" loading="lazy">
+          <figcaption><span class="tag-demo">Demo harness render</span><span><b>Report &amp; export</b>Markdown coverage table with <b>Copy Markdown</b> and <b>Download CSV</b>.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/screenshots/05-in-designer-mock.png" alt="VarLens docked in a mock Webflow Designer layout next to a sample page" width="1280" height="846" loading="lazy">
+          <figcaption><span class="tag-demo">Mock layout — not a real Designer capture</span><span><b>Panel in context (mock)</b>The panel next to a sample page in a mock Designer chrome built for the demo harness; its top bar reads "demo harness · mock Designer API".</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <h2>Privacy &amp; permissions</h2>
+      <p class="sub">VarLens is a client-side Designer Extension. It has no backend server, no analytics, no cookies, no accounts and no storage — and it makes no network requests of its own.</p>
+      <div class="grid3">
+        <div class="card"><h3>What it reads</h3><p>Style (class) names and their CSS declarations per breakpoint and state, and your variable collections, names, types and values — read through the Webflow Designer API only.</p></div>
+        <div class="card"><h3>What it writes</h3><p>Only when you click Bind / Create &amp; bind: it creates Webflow Variables in the collection you chose and sets style properties to those Variables through the Designer API. Changes belong to your site and can be undone like any edit.</p></div>
+        <div class="card"><h3>Where data goes</h3><p>Nowhere. Style and variable data stays in your browser tab; it is never transmitted, stored or sold. See the <a href="./privacy.html">Privacy Policy</a> and <a href="./terms.html">Terms of Service</a>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="wrap">
+      <h2>Status &amp; roadmap</h2>
+      <p class="sub">VarLens is an early, free v0.1 build. Here is what is in it, what is planned, and what is still unverified.</p>
+      <div class="grid2">
+        <div class="card">
+          <h3>In v0.1 (free)</h3>
+          <ul>
+            <li>Coverage scan of color, font-size, size and font-family declarations across breakpoints and states</li>
+            <li>Rule pill for Webflow's 50% color / font-size template rule</li>
+            <li>Value grouping, existing-variable matching, editable token names</li>
+            <li>Per-row Bind / Create &amp; bind and bulk Bind all matched / Create &amp; bind new</li>
+            <li>Details table and Markdown / CSV report</li>
+            <li>Automated QA: 67/67 checks passed in a headless Chromium harness against the mock Designer API</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Planned — not built yet</h3>
+          <ul>
+            <li>Saved scan history</li>
+            <li>Per-folder / style filter</li>
+            <li>Bulk rename of created tokens</li>
+            <li>PDF / Word client report</li>
+            <li>Real-Designer verification on a test site, then Webflow Marketplace submission</li>
+          </ul>
+          <p style="margin-top:10px">Pricing for a possible Pro tier has not been decided; v0.1 is free. Still to verify in the real Designer: cascade behaviour of <code>getProperties()</code>, alias-variable resolution, and scan speed on large sites — all detailed in the <a href="./docs.html">docs</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <details class="faq"><summary>Is VarLens available now?</summary><p>Not yet. v0.1 is being prepared for the Webflow Marketplace — the app is not listed or installable today. This site and the demo-harness screenshots describe the build that will be submitted. Email <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a> if you want to be notified when it goes live.</p></details>
+      <details class="faq"><summary>Does VarLens change my site automatically?</summary><p>No. Nothing is written until you click <b>Bind</b>, <b>Create &amp; bind</b>, <b>Bind all matched</b> or <b>Create &amp; bind new</b>. You can review every value group and suggested name first, and the changes are ordinary Designer edits you can undo.</p></details>
+      <details class="faq"><summary>Will the percentage match Webflow's Validator exactly?</summary><p>Treat it as an estimate. VarLens computes coverage from the style properties and variables the Designer API returns; the <code>Rule met</code> / <code>Below 50%</code> pill is VarLens' own reading of Webflow's published template rule. Webflow's official Validator result is the source of truth.</p></details>
+      <details class="faq"><summary>Does it send my site data anywhere?</summary><p>No. VarLens has no backend, no analytics, no cookies and no storage, and makes no network requests of its own. Style names, values and variable data stay in your browser tab. Read the <a href="./privacy.html">Privacy Policy</a>.</p></details>
+      <details class="faq"><summary>Which styles are counted?</summary><p>Classes that are readable and writable through the Webflow Designer API. HTML-tag (element) styles are not writable through the API and are not included in v0.1. Values like <code>transparent</code>, <code>auto</code> and <code>inherit</code>, and CSS expressions such as <code>clamp()</code>, <code>calc()</code>, <code>color-mix()</code> and <code>var()</code>, are excluded from the coverage denominator.</p></details>
+      <details class="faq"><summary>Where can I find the details?</summary><p>The <a href="./docs.html">documentation</a> covers the interface, coverage definitions, token naming, the Designer API calls used, known limitations and troubleshooting.</p></details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <b style="font-size:18px">Questions or early access?</b>
+          <p>VarLens is published by Miren Studio. Support is by email — we read every message.</p>
+        </div>
+        <a class="mail" href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap row">
+    <div><b>VarLens</b> · Variables coverage audit — © 2026 Miren Studio · <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a></div>
+    <div>
+      <a href="./docs.html">Docs</a> ·
+      <a href="./privacy.html">Privacy</a> ·
+      <a href="./terms.html">Terms</a> ·
+      <a href="/portfolio/">Portfolio</a> ·
+      <a href="/actionledger/">ActionLedger</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

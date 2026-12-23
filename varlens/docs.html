@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation — VarLens | Miren Studio</title>
+<meta name="description" content="VarLens documentation: installing and launching the Webflow Designer Extension, coverage definitions, value grouping, token naming, binding, report export, limitations and troubleshooting.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://meriadol83.github.io/varlens/docs.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="VarLens — Documentation">
+<meta property="og:description" content="How VarLens measures Variables coverage in Webflow and binds or creates Variables in one pass.">
+<meta property="og:url" content="https://meriadol83.github.io/varlens/docs.html">
+<meta name="theme-color" content="#090b17">
+<link rel="icon" href="assets/icon-256.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./index.html"><img src="assets/icon-256.png" alt="" width="32" height="32"><span>VarLens<small>Variables coverage audit</small></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="./index.html#features">Features</a>
+      <a href="./index.html#how">How it works</a>
+      <a href="./index.html#screens">Screenshots</a>
+      <a href="./docs.html" aria-current="page">Docs</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <span class="kicker">Documentation · v0.1.0 · 2026-12-23</span>
+  <h1>VarLens documentation</h1>
+  <div class="meta">Version 0.1.0 · Last updated December 23, 2026 · Publisher: Miren Studio · Support: <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a></div>
+
+  <div class="callout"><b>Pre-release.</b> VarLens v0.1 is not yet listed or installable from the Webflow Marketplace. All screenshots and sample numbers in this documentation come from the local demo harness with a mock Webflow Designer API (sample data: 25 styles, 75 declarations, 12 variables) — they are not results from a real site. Real-Designer verification and Marketplace submission are the next steps.</div>
+
+  <div class="toc" aria-label="Contents">
+    <b>On this page</b>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#install">Install &amp; launch</a></li>
+      <li><a href="#ui">Interface tour</a></li>
+      <li><a href="#coverage">Coverage definitions</a></li>
+      <li><a href="#findings">Findings &amp; value grouping</a></li>
+      <li><a href="#names">Token name suggestions</a></li>
+      <li><a href="#binding">Binding behaviour</a></li>
+      <li><a href="#report">Details &amp; Report tabs</a></li>
+      <li><a href="#scope">Scope &amp; performance</a></li>
+      <li><a href="#privacy">Permissions &amp; privacy</a></li>
+      <li><a href="#limits">Known limitations</a></li>
+      <li><a href="#verification">Verification status</a></li>
+      <li><a href="#troubleshooting">Troubleshooting &amp; FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </div>
+
+  <h2 id="overview">1. Overview</h2>
+  <p>VarLens is a Webflow Designer Extension that audits how many of a Webflow site's color, font-size and size values are bound to <b>Variables</b> — and lets you bind or create Variables for the remaining hard-coded values in one pass. It runs entirely inside the Webflow Designer and works only through the official Webflow Designer API.</p>
+  <p>It was built for the Webflow template rule that blocks a template submission when <b>fewer than half of its color or font-size values sit on a Variable</b>, and for anyone migrating a site to Variables who wants to know "how far am I, and where are the gaps?" in one scan.</p>
+  <ul>
+    <li><b>Coverage report</b> — color and font-size percentages, plus a <code>Rule met</code> / <code>Below 50%</code> pill.</li>
+    <li><b>Value grouping</b> — raw values clustered by frequency so one decision fixes every use.</li>
+    <li><b>Existing-variable matching</b> — match by value to your existing variables.</li>
+    <li><b>One-pass binding or creation</b> — per row or in bulk, at the exact breakpoint and pseudo-state.</li>
+    <li><b>Markdown + CSV report</b> — for client handoff or template QA notes.</li>
+  </ul>
+
+  <h2 id="install">2. Install &amp; launch</h2>
+  <p>VarLens is a client-side Designer Extension: there is no backend, no OAuth flow and no API credentials to configure.</p>
+  <div class="callout"><b>Status:</b> v0.1 is not yet available in the Webflow Marketplace, so the steps below describe the planned install flow for when it is listed.</div>
+  <ol>
+    <li>Install <b>VarLens</b> from the Webflow Marketplace (or its app page in your Webflow Workspace) on a site you are authorised to edit.</li>
+    <li>Open that site in the <b>Webflow Designer</b>.</li>
+    <li>Press <code>E</code> to open the <b>Apps panel</b>, choose <b>VarLens</b> and click <b>Launch App</b>.</li>
+    <li>VarLens scans the site automatically and shows the coverage cards. Use <b>Rescan site</b> any time after editing the site.</li>
+  </ol>
+  <p>If the extension is opened outside the Designer (where the <code>webflow</code> API global is missing), it shows a short notice instead of crashing.</p>
+
+  <h2 id="ui">3. Interface tour</h2>
+  <div class="table-scroll">
+  <table class="tbl">
+    <tr><th>Part</th><th>What it shows / does</th></tr>
+    <tr><td><b>Color coverage</b></td><td>% of color declarations on a Variable, with <code>bound / total</code> counts.</td></tr>
+    <tr><td><b>Font-size coverage</b></td><td>% of <code>font-size</code> declarations on a Variable, with <code>bound / total</code> counts.</td></tr>
+    <tr><td><b>Rule pill</b></td><td><code>Rule met</code> when both color and font-size coverage are at least 50%; otherwise <code>Below 50%</code>.</td></tr>
+    <tr><td><b>Scope</b></td><td><code>All breakpoints</code> (default) or <code>Desktop only</code> for a fast pass.</td></tr>
+    <tr><td><b>Include states</b></td><td>On by default — covers hover, focus and active pseudo-states. Uncheck to scan base declarations only.</td></tr>
+    <tr><td><b>New variables →</b></td><td>The variable collection that newly created Variables go into (defaults to your default collection; the demo harness shows <code>Core</code>).</td></tr>
+    <tr><td><b>Findings</b></td><td>Unbound values grouped by value, with Bind / Create &amp; bind actions.</td></tr>
+    <tr><td><b>Details</b></td><td>Declaration-level table (style, property, breakpoint, state, value).</td></tr>
+    <tr><td><b>Report</b></td><td>Markdown coverage summary and CSV export.</td></tr>
+    <tr><td><b>Status line</b></td><td>Screen-reader (aria-live) status and a scan-complete summary such as "25 styles · 75 declarations · 29 unbound value groups".</td></tr>
+  </table>
+  </div>
+
+  <h2 id="coverage">4. Coverage definitions</h2>
+  <h3>Categories</h3>
+  <ul>
+    <li><b>Color</b> — color-kind properties such as <code>color</code>, <code>background-color</code> and <code>border-*-color</code>. Normalised (<code>#FFF → #ffffff</code>, <code>rgb(16,16,16) → #101010</code>, <code>white → #ffffff</code>, <code>rgba()</code> alpha kept) before grouping.</li>
+    <li><b>Font size</b> — <code>font-size</code>. <code>16px</code> stays <code>16px</code>; <code>1.5rem</code> stays in rem; <code>0px</code> normalises to <code>0</code>; Designer SizeValue objects (<code>{value, unit}</code>) are converted.</li>
+    <li><b>Size tokens</b> — spacing (margin, padding, gap …), radius, line-height, letter-spacing, border width and dimensions, grouped by value the same way.</li>
+    <li><b>Font family</b> — <code>font-family</code> values, matched against existing font-family variables.</li>
+  </ul>
+  <h3>What is excluded from the denominator</h3>
+  <ul>
+    <li>Keywords such as <code>transparent</code>, <code>auto</code> and <code>inherit</code>.</li>
+    <li>Literal CSS expressions — <code>clamp()</code>, <code>calc()</code>, <code>color-mix()</code>, <code>var()</code> — are listed as expressions and excluded from the percentage, so the figure reflects design decisions rather than noise.</li>
+  </ul>
+  <h3>The rule pill</h3>
+  <p>VarLens shows <code>Rule met</code> when both color coverage and font-size coverage are at least 50% — its reading of Webflow's published template guideline ("at least half of color and font-size values on a Variable"). The pill is an interpretation; Webflow's official submission Validator result remains the source of truth.</p>
+
+  <h2 id="findings">5. Findings &amp; value grouping</h2>
+  <p>Every unbound value appears <b>once</b> in the Findings tab, grouped by value and sorted by use count (for example <code>#101010 × 6 uses</code> → one decision, not six).</p>
+  <ul>
+    <li><b>Matched row</b> — a green <code>↔ ink/900</code> tag means a variable with that exact value already exists. Click <b>Bind → ink/900</b>.</li>
+    <li><b>Unmatched row</b> — you get an editable token-name field pre-filled with a suggestion, and a <b>Create &amp; bind</b> button.</li>
+    <li><b>Bulk actions</b> — <b>Bind all matched · N groups / N uses</b> and <b>Create &amp; bind new · N groups / N uses</b>.</li>
+  </ul>
+  <p>Names are checked against your existing variables and get <code>-2</code>, <code>-3</code> appended on collision. You can edit any suggested name before creating.</p>
+
+  <h2 id="names">6. Token name suggestions</h2>
+  <div class="table-scroll">
+  <table class="tbl">
+    <tr><th>Kind</th><th>Example value</th><th>Suggested name</th></tr>
+    <tr><td><b>Color</b></td><td><code>#ffffff</code> · <code>#6b7280</code> · <code>#146ef5</code></td><td><code>color/white</code> · <code>color/gray-600</code> · <code>color/blue-500</code></td></tr>
+    <tr><td><b>Font size</b></td><td><code>40px</code></td><td><code>type/size-40</code></td></tr>
+    <tr><td><b>Spacing</b></td><td><code>96px</code></td><td><code>space/96</code></td></tr>
+    <tr><td><b>Radius</b></td><td><code>12px</code></td><td><code>radius/12</code></td></tr>
+    <tr><td><b>Line height</b></td><td><code>44px</code></td><td><code>leading/44</code></td></tr>
+    <tr><td><b>Letter spacing</b></td><td><code>0.08em</code></td><td><code>tracking/0_08-em</code></td></tr>
+    <tr><td><b>Border width / dimension</b></td><td>any value</td><td><code>border-width/…</code> · <code>dimension/…</code></td></tr>
+    <tr><td><b>Font family</b></td><td><code>Inter, sans-serif</code></td><td><code>font/inter</code></td></tr>
+  </table>
+  </div>
+  <p>Color names are derived from HSL lightness and hue buckets (for example <code>ink-950</code> for near-black, <code>gray-600</code> for mid grays, <code>blue-500</code> for a mid blue). All names are editable and collision-checked.</p>
+
+  <h2 id="binding">7. Binding behaviour</h2>
+  <ul>
+    <li><b>Nothing is written until you click.</b> You always see the value groups and suggested names first.</li>
+    <li><b>Exact context.</b> Binding is applied at the same breakpoint and pseudo-state where the declaration was found — a <code>font-size</code> override at the tablet breakpoint stays an override — through <code>style.setProperties({ [prop]: variable }, { breakpoint, pseudo })</code>.</li>
+    <li><b>New variables</b> are created in the collection chosen in <code>New variables →</code> using the Designer API's create methods (color, size, percentage, font family).</li>
+    <li><b>Automatic rescan.</b> After writing, VarLens reads the site again so the coverage numbers come back from the site itself.</li>
+    <li><b>Undo;</b> changes are ordinary Designer edits and can be undone or changed in the Designer like any other edit.</li>
+  </ul>
+
+  <h2 id="report">8. Details &amp; Report tabs</h2>
+  <ul>
+    <li><b>Details</b> — one row per declaration: <code>STYLE</code>, <code>PROPERTY</code>, <code>BREAKPOINT</code>, <code>STATE</code>, <code>VALUE</code>. By default only unbound declarations are listed; tick <b>Show declarations already on variables</b> to see all.</li>
+    <li><b>Report</b> — <b>Copy Markdown</b> copies a coverage summary (e.g. a table with Category · On variables · Total · Coverage · <code>Color | 15 | 44 | 34%</code>) for client handoff or template QA notes. <b>Download CSV</b> exports every declaration with style, property, breakpoint, state, status and value.</li>
+  </ul>
+
+  <h2 id="scope">9. Scope &amp; performance</h2>
+  <ul>
+    <li><b>All breakpoints</b> (default) reads 7 breakpoints × 4 pseudo-states = up to 28 contexts per style. On a 150-class site that is roughly 4,200 Designer API calls — VarLens reads them sequentially and shows progress.</li>
+    <li><b>Desktop only</b> reads 4 contexts per style (about 600 calls for 150 classes) — use it for a quick pass.</li>
+    <li>Uncheck <b>Include states</b> to skip hover, focus and active declarations.</li>
+  </ul>
+
+  <h2 id="privacy">10. Permissions &amp; privacy</h2>
+  <p>VarLens has <b>no backend server, no analytics, no cookies, no local or remote storage and no user accounts</b>, and makes no network requests of its own. Style names, values and variable data stay in your browser tab. It reads and writes only through the Webflow Designer API available to an installed Designer Extension:</p>
+  <div class="table-scroll">
+  <table class="tbl">
+    <tr><th>Designer API call</th><th>Used for</th></tr>
+    <tr><td><code>webflow.getAllStyles()</code></td><td>List every class</td></tr>
+    <tr><td><code>style.getProperties({breakpoint, pseudo})</code></td><td>Read CSS declarations per context</td></tr>
+    <tr><td><code>style.setProperties({ [prop]: variable }, {breakpoint, pseudo})</code></td><td>Bind a declaration to a variable</td></tr>
+    <tr><td><code>webflow.getAllVariableCollections()</code> · <code>collection.getAllVariables()</code></td><td>Existing variables</td></tr>
+    <tr><td><code>variable.get({customValues: true})</code></td><td>Read the variable's value for matching</td></tr>
+    <tr><td><code>collection.createColorVariable / createSizeVariable / createPercentageVariable / createFontFamilyVariable</code></td><td>Create new variables from unbound values</td></tr>
+    <tr><td><code>webflow.notify({type, message})</code></td><td>Status toasts</td></tr>
+  </table>
+  </div>
+  <p>See the <a href="./privacy.html">Privacy Policy</a> and <a href="./terms.html">Terms of Service</a>.</p>
+
+  <h2 id="limits">11. Known limitations (v0.1)</h2>
+  <ul>
+    <li><b>HTML-tag (element) styles</b> are not writable through the Designer API and are not included in the scan.</li>
+    <li><b>Literal CSS expressions</b> (<code>clamp()</code>, <code>calc()</code>, <code>color-mix()</code>, <code>var()</code>) are listed as expressions and excluded from the percentage.</li>
+    <li><b>The rule pill is an interpretation</b> of Webflow's published rule; the official Validator remains the source of truth.</li>
+    <li><b>Alias variables</b> — if <code>variable.get()</code> returns another Variable for an alias that cannot be resolved, the match is skipped and the scan continues.</li>
+    <li><b>Cascade behaviour of <code>getProperties()</code></b> is still to be verified in the real Designer: if it returns cascaded overrides as well as base declarations, totals could double-count overrides. The scan reports how many contexts it queried so this is easy to spot.</li>
+    <li><b>English UI only</b>; no saved scan history or Pro features in v0.1.</li>
+  </ul>
+
+  <h2 id="verification">12. Verification status</h2>
+  <ul>
+    <li><b>Automated QA (offline demo harness):</b> 67 / 67 checks passed on 2026-12-23 in headless Chromium (Playwright) against the mock Designer API — scan and aggregation maths, normalisation, token naming and collisions, Findings UI, Details &amp; Report exports, scope toggles, single and bulk Bind / Create, accessibility (accessible names, labels, tabs, aria-live), no horizontal overflow at 320 / 480 / 800 px, and the screenshot stages.</li>
+    <li><b>Not yet verified in the real Designer:</b> the items in section 11 (cascade, alias resolution, scan speed on a real site) and real-designer screenshots. Those checks happen on the first test-site upload before Marketplace submission.</li>
+  </ul>
+
+  <h2 id="troubleshooting">13. Troubleshooting &amp; FAQ</h2>
+  <h3>The app shows a notice instead of the panel</h3>
+  <p>That is the expected message when VarLens is opened outside the Webflow Designer. Open the site in the Designer, press <code>E</code> and launch VarLens from the Apps panel.</p>
+  <h3>The coverage number differs from Webflow's Validator</h3>
+  <p>VarLens computes an estimate from the style properties and variables the Designer API returns. The official Validator result is the source of truth; use VarLens to find gaps and track progress.</p>
+  <h3>A value I expected isn't in Findings</h3>
+  <p>Check whether it is a keyword (<code>transparent</code>, <code>auto</code>, <code>inherit</code>) or a CSS expression (<code>clamp()</code>, <code>calc()</code>, <code>color-mix()</code>, <code>var()</code>) — these are excluded by design. Also check the Scope and <b>Include states</b> settings: the value may exist only on another breakpoint or state.</p>
+  <h3>The scan feels slow on a large site</h3>
+  <p>Switch <b>Scope</b> to <code>Desktop only</code> for a fast pass, or uncheck <b>Include states</b>.</p>
+  <h3>How do I undo a bind or a created variable?</h3>
+  <p>Use the Designer's normal undo / edit tools — VarLens writes through the same Designer API as any other style edit.</p>
+  <h3>How do I report a problem or ask about availability?</h3>
+  <p>Email <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a> with the page and what you expected to see. Please do not send passwords or private site data.</p>
+
+  <h2 id="contact">14. Contact</h2>
+  <p>Miren Studio — <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a></p>
+  <p><a href="./index.html">← Back to VarLens</a> · <a href="./privacy.html">Privacy Policy</a> · <a href="./terms.html">Terms of Service</a></p>
+</main>
+
+<footer class="site">
+  <div class="wrap row">
+    <div><b>VarLens</b> · Variables coverage audit — © 2026 Miren Studio · <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a></div>
+    <div>
+      <a href="./docs.html">Docs</a> ·
+      <a href="./privacy.html">Privacy</a> ·
+      <a href="./terms.html">Terms</a> ·
+      <a href="/portfolio/">Portfolio</a> ·
+      <a href="/actionledger/">ActionLedger</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

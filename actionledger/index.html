@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ActionLedger — Meeting Action Register for Confluence | Miren Studio</title>
+<meta name="description" content="ActionLedger is an Atlassian Confluence Cloud Forge app that turns meeting notes and task checklists into a tracked action register with owners, due dates and aging. Runs on Atlassian eligible, zero external data egress.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/actionledger/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ActionLedger — Miren Studio">
+<meta property="og:title" content="ActionLedger — Meeting Action Register for Confluence">
+<meta property="og:description" content="Turn meeting notes into a tracked action register inside Confluence: owners, due dates, aging and a space-wide roll-up. Forge app, Runs on Atlassian eligible, zero external data egress.">
+<meta property="og:url" content="https://meriadol83.github.io/actionledger/">
+<meta property="og:image" content="https://meriadol83.github.io/actionledger/assets/screenshots/05-register-live-top.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="945">
+<meta property="og:image:alt" content="ActionLedger Register macro rendered on a Confluence page with an action table and decision log">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#051424">
+<link rel="icon" href="assets/icon-128.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./index.html"><img src="assets/icon-512.png" alt="" width="32" height="32"><span>ActionLedger<small>Meeting action register · Confluence</small></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#data">Data &amp; security</a>
+      <a href="#screens">Screenshots</a>
+      <a href="./support.html">Support</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <div class="hero-in">
+      <div>
+        <span class="kicker">Confluence Cloud · Atlassian Forge app · v3.0.0 (development) · Miren Studio</span>
+        <h1>Turn meeting notes into a <span>tracked action register</span> — right inside Confluence.</h1>
+        <p class="lede">ActionLedger reads the task checklists and <code>ACTION:</code> lines you already write in Confluence, then shows every action with its owner, due date, aging bucket and status — on the page, and rolled up across the space.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#how">See how it works</a>
+          <a class="btn" href="./support.html">Support &amp; setup</a>
+        </div>
+        <div class="badges">
+          <span class="badge ok">Runs on Atlassian — eligible</span>
+          <span class="badge ok">Zero external data egress</span>
+          <span class="badge">Atlassian-hosted storage only</span>
+          <span class="badge">No AI · no analytics</span>
+        </div>
+        <p class="note">In development — not yet listed on the Atlassian Marketplace · Publisher: Miren Studio · <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a></p>
+      </div>
+      <figure class="shot-frame">
+        <img src="assets/screenshots/05-register-live-top.png" alt="ActionLedger Register macro rendered on a Confluence page with an action table and decision log" width="1920" height="945">
+        <figcaption><span class="tag-live">Live capture</span> Confluence Cloud development site, demo space ALDEMO, 2026-12-23 — the ActionLedger Register macro on a sample weekly-sync page.</figcaption>
+      </figure>
+    </div>
+
+    <div class="notice"><b>Development status.</b> ActionLedger v3.0.0 is in development and is not yet listed on the Atlassian Marketplace (partner verification and listing are pending). The screenshots on this page are live captures from a free Confluence Cloud developer site with the app installed in its development environment; the ALDEMO space contains sample meeting notes.</div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Meeting notes are where action items go to die</h2>
+      <p class="sub">A checkbox buried three paragraphs into last week's notes has no owner queue, no overdue flag, and no roll-up. ActionLedger turns the notes you already write in Confluence into a live action register — with no fields to configure and no database to stand up.</p>
+      <div class="grid3">
+        <div class="card hl">
+          <span class="num">1</span>
+          <h3>Zero-config capture</h3>
+          <p>Use Confluence task lists, <code>[ ] …</code> checkboxes or <code>ACTION:</code> lines. ActionLedger reads the page and builds the register automatically. Add <code>@owner</code> and <code>due YYYY-MM-DD</code>; add <code>#blocked</code> when something is stuck.</p>
+        </div>
+        <div class="card hl">
+          <span class="num">2</span>
+          <h3>Aging &amp; escalation in view</h3>
+          <p>Every open action is aged since the page was last updated and ranked by risk: overdue → blocked → due soon → aging (watch / stale). Filter by status or owner in one click; thresholds are configurable by Confluence admins.</p>
+        </div>
+        <div class="card hl">
+          <span class="num">3</span>
+          <h3>Space-wide roll-up</h3>
+          <p>Drop the <b>ActionLedger Space Register</b> macro on a team dashboard to see every open action across indexed pages, with an owner roll-up: open, overdue, blocked, stale, done.</p>
+        </div>
+        <div class="card">
+          <span class="num">4</span>
+          <h3>Status that sticks</h3>
+          <p>Anyone viewing a page can mark an item <b>done</b>, <b>blocked</b>, unblock or reopen it. State is saved on the page as a Confluence content property and survives a reload; each action gets a deterministic ID from its normalised text and owner.</p>
+        </div>
+        <div class="card">
+          <span class="num">5</span>
+          <h3>Lightweight decision log</h3>
+          <p>Lines starting with <code>Decision:</code> (optionally dated <code>Decision (2027-01-08): …</code>) are collected under the register as a decision log. It can be switched off in settings.</p>
+        </div>
+        <div class="card">
+          <span class="num">6</span>
+          <h3>Admin controls</h3>
+          <p>Confluence admin → ActionLedger Settings: watch-after days (7), stale-after days (14), due-soon window (3), the IANA time zone for “today”, and show/hide decisions. Values are clamped to safe ranges.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="wrap">
+      <h2>Runs on Atlassian — your data never leaves Atlassian</h2>
+      <p class="sub">ActionLedger is a pure Forge app: Atlassian-hosted runtime and Forge Key-Value Store, with no external egress, no external hosts, no remotes and no Connect modules. The app adds no analytics, no telemetry and makes no AI or LLM calls.</p>
+      <div class="posture">
+        <div class="cell"><div class="lab">External egress</div><div class="val ok">None</div><div class="fine">No external hosts or remotes</div></div>
+        <div class="cell"><div class="lab">Runs on Atlassian</div><div class="val ok">Eligible</div><div class="fine">Verified with Forge CLI <code>forge eligibility</code></div></div>
+        <div class="cell"><div class="lab">Hosting</div><div class="val">Forge</div><div class="fine">Atlassian-hosted compute &amp; storage</div></div>
+        <div class="cell"><div class="lab">AI / analytics</div><div class="val ok">None</div><div class="fine">No LLM calls, no trackers</div></div>
+      </div>
+
+      <h3 style="margin-top:30px">Where each piece of data lives</h3>
+      <div class="table-scroll">
+      <table class="tbl">
+        <tr><th>Data</th><th>Stored in</th><th>Leaves Atlassian?</th></tr>
+        <tr><td><b>Page state</b> — done / blocked overrides per action</td><td>Confluence content property on the page (<code>forge-…-actionledger-state</code>)</td><td>No</td></tr>
+        <tr><td><b>Space index</b> — roll-up of actions across pages</td><td>Forge Key-Value Store (<code>actionledger:space:&lt;SPACE&gt;</code>)</td><td>No</td></tr>
+        <tr><td><b>Site settings</b> — thresholds, time zone, decision toggle</td><td>Forge Key-Value Store (<code>actionledger:settings</code>)</td><td>No</td></tr>
+        <tr><td><b>External hosts / egress URLs / remotes</b></td><td>None</td><td>—</td></tr>
+      </table>
+      </div>
+
+      <h3>Permissions (Forge scopes) and why they are requested</h3>
+      <div class="table-scroll">
+      <table class="tbl">
+        <tr><th>Scope</th><th>Used for</th></tr>
+        <tr><td><code>read:confluence-content.all</code></td><td>Read page content (task lists, text) to find action and decision lines</td></tr>
+        <tr><td><code>read:confluence-content.summary</code></td><td>Read page and space summary information</td></tr>
+        <tr><td><code>read:page:confluence</code></td><td>Read the page's ActionLedger content-property state</td></tr>
+        <tr><td><code>write:page:confluence</code></td><td>Save done / blocked state and the page index entry on the page's content property</td></tr>
+        <tr><td><code>read:space:confluence</code></td><td>Resolve space information for the Space Register roll-up</td></tr>
+        <tr><td><code>storage:app</code></td><td>Forge Key-Value Store for the space index and app settings</td></tr>
+      </table>
+      </div>
+      <p class="note">Runs on Atlassian eligibility was confirmed by the Forge CLI for the deployed version; Atlassian applies the badge when the app is listed. App data is stored in Atlassian-hosted storage (Confluence content properties and Forge Key-Value Store). Read the <a href="./privacy.html">Privacy Policy</a> and <a href="./terms.html">Terms of Service</a>.</p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">No setup, no new tool, no external accounts. If you can write a checklist, you can use ActionLedger.</p>
+      <ol class="steps">
+        <li><b>Write action items the way you already do</b>Confluence task list items, <code>- [ ] …</code> checkboxes or <code>ACTION: …</code> lines. Add an <code>@owner</code> and <code>due YYYY-MM-DD</code> (or <code>by YYYY-MM-DD</code>); add <code>#blocked</code> when something is stuck; tick the box or write <code>#done</code> when it ships.</li>
+        <li><b>Insert the ActionLedger Register macro</b>In the Confluence editor type <code>/ActionLedger</code> and choose <b>ActionLedger Register</b>. It reads the page and shows a summary (Open · Overdue · Due soon · Blocked · Stale · Done), status and owner filters, and a table with Status, Action, Owner, Due, Aging and controls.</li>
+        <li><b>Mark items done or blocked</b>Anyone viewing the page can click <b>Mark done</b>, <b>Block</b>, <b>Unblock</b> or reopen. State is saved on the page as a Confluence content property and survives a reload; each action's ID is a deterministic hash of its normalised text and owner (duplicates get a numbered suffix).</li>
+        <li><b>Roll up across the space</b>Put <b>ActionLedger Space Register</b> on a team dashboard for a cross-page roll-up and an owner table (Open / Overdue / Blocked / Stale / Done). Every page whose register is opened is indexed automatically, in Atlassian-hosted storage only.</li>
+      </ol>
+      <p class="note">Note: the Space Register indexes pages as their register macro is opened — a page that has never been viewed with ActionLedger won't be in the roll-up yet.</p>
+    </div>
+  </section>
+
+  <section id="syntax">
+    <div class="wrap">
+      <h2>Syntax quick reference</h2>
+      <p class="sub">Confluence native task lists are recognised the same way as plain checkbox lines. Unicode checkboxes (☐ / ☑) are supported too.</p>
+      <div class="table-scroll">
+      <table class="tbl">
+        <tr><th>You write</th><th>ActionLedger reads</th></tr>
+        <tr><td>Confluence task list item: <code>@jane.doe Send pricing update due 2027-01-15</code></td><td>owner <code>jane.doe</code>, due <code>2027-01-15</code>, open</td></tr>
+        <tr><td><code>- [ ] @jane.doe Fix onboarding copy due 2027-01-15</code></td><td>same, from a plain bullet</td></tr>
+        <tr><td><code>- [x] @jane.doe Already shipped</code></td><td>done</td></tr>
+        <tr><td><code>[ ] owner: Minji Park Refresh the launch checklist [due 2027-01-20]</code></td><td>owner <code>Minji Park</code>, due <code>2027-01-20</code></td></tr>
+        <tr><td><code>ACTION: Review vendor contract #blocked</code></td><td>blocked, unowned</td></tr>
+        <tr><td><code>Decision (2027-01-08): Freeze scope on Friday</code></td><td>decision log entry dated 2027-01-08</td></tr>
+      </table>
+      </div>
+      <pre class="code">## Action items
+- [ ] @jane.doe Send the pricing update due 2027-01-15
+- [ ] @minji Review the launch checklist due 2027-01-12
+- [x] @sam Publish release notes
+- [ ] @jane.doe Tighten the onboarding email sequence
+ACTION: Draft the Q1 hiring plan #blocked
+Decision (2027-01-08): Freeze scope on Friday
+Decision: Ship the beta on 2027-01-10</pre>
+      <p class="note">Full syntax, admin settings and troubleshooting are in <a href="./support.html">Support &amp; setup</a>.</p>
+    </div>
+  </section>
+
+  <section id="settings">
+    <div class="wrap">
+      <h2>Admin settings</h2>
+      <p class="sub">Confluence admin → Apps → <b>ActionLedger Settings</b>. The thresholds apply to every ActionLedger register in the Confluence site.</p>
+      <div class="table-scroll">
+      <table class="tbl">
+        <tr><th>Setting</th><th>Default</th><th>What it does</th></tr>
+        <tr><td><b>Watch after (days)</b></td><td>7</td><td>Days since the page was last updated before an open action is flagged for a watch</td></tr>
+        <tr><td><b>Stale after (days)</b></td><td>14</td><td>Days before an open action is considered stale (must be greater than watch)</td></tr>
+        <tr><td><b>Due soon within (days)</b></td><td>3</td><td>Window before a due date where an action counts as due soon</td></tr>
+        <tr><td><b>Time zone for “today”</b></td><td>UTC (IANA name, e.g. <code>Asia/Seoul</code>)</td><td>Used to decide what “today” is for due dates and aging</td></tr>
+        <tr><td><b>Show decisions on the register</b></td><td>On</td><td>Show or hide the decision log under the register</td></tr>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <h2>Screenshots — live captures</h2>
+      <p class="sub">Captured on a free Confluence Cloud developer site (<code>meriadol83.atlassian.net</code>, demo space ALDEMO) on 2026-12-23 with ActionLedger v3.0.0 installed in the development environment. The pages contain sample meeting notes.</p>
+      <div class="gallery">
+        <figure>
+          <img src="assets/screenshots/05-register-live-top.png" alt="Confluence page with the ActionLedger Register macro showing Open 4, Overdue 0, Due soon 0, Blocked 1, Stale 0, Done 1 and the start of the action table" width="1920" height="945" loading="lazy">
+          <figcaption><span class="tag-live">Live capture</span><span><b>ActionLedger Register on a weekly-sync page</b>Summary chips, status and owner filters, and the action table below the meeting notes.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/screenshots/06-register-live-table.png" alt="ActionLedger Register table with columns for status, action, owner, due date and aging, plus the decisions logged section" width="1920" height="945" loading="lazy">
+          <figcaption><span class="tag-live">Live capture</span><span><b>Register table, decisions and controls</b>Open / Blocked status, owners, due dates, aging, Mark done / Block controls and the Decision log.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/screenshots/07-space-register-live.png" alt="ActionLedger Space Register dashboard showing Open 3, Blocked 1, Done 2, an action table by page and an owner roll-up" width="1920" height="945" loading="lazy">
+          <figcaption><span class="tag-live">Live capture</span><span><b>Team Dashboard — ActionLedger Space Register</b>Space-wide roll-up across indexed pages with the owner roll-up table.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/screenshots/08-settings-live.png" alt="ActionLedger Settings page in Confluence admin showing watch 7, stale 14, due soon 3, time zone Asia/Seoul and a saved confirmation" width="1920" height="945" loading="lazy">
+          <figcaption><span class="tag-live">Live capture</span><span><b>ActionLedger Settings</b>Confluence admin settings screen after saving thresholds and the time zone.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="wrap">
+      <h2>Verification status</h2>
+      <p class="sub">What has actually been checked on the v3.0.0 development build, and what is still open.</p>
+      <div class="grid2">
+        <div class="card">
+          <h3>Verified live (2026-12-23)</h3>
+          <ul>
+            <li>Register macro renders on a Confluence page: summary chips, filters, table, controls and decision log</li>
+            <li><b>Mark done</b> persists after a page reload (state stored in the page content property)</li>
+            <li>Space Register dashboard indexes pages and shows the owner roll-up</li>
+            <li>Global settings screen saves thresholds and the time zone</li>
+            <li>Both macros appear in the Confluence editor's <code>/</code> quick-create menu (development)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Build checks &amp; open items</h3>
+          <ul>
+            <li>22 / 22 unit and integration tests pass</li>
+            <li><code>forge lint</code> → no issues; <code>forge deploy -e development</code> → eligible for the Runs on Atlassian program</li>
+            <li>Still to verify live: filter input interactions, multi-user permissions and larger multi-page spaces</li>
+            <li>Marketplace partner verification, listing and pricing are pending</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <details class="faq"><summary>Is ActionLedger available on the Atlassian Marketplace?</summary><p>Not yet. v3.0.0 is in development and the Marketplace listing (partner verification, app approval) is pending. Email <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a> if you want to be notified when it is listed.</p></details>
+      <details class="faq"><summary>Does my data leave Atlassian?</summary><p>No. ActionLedger has no external egress, no external hosts, no remotes and no Connect modules. State is stored in a Confluence content property on the page and in Atlassian's Forge Key-Value Store. There is no analytics, no telemetry and no AI/LLM processing.</p></details>
+      <details class="faq"><summary>Do I need to configure fields or a database?</summary><p>No. Write action items as Confluence task list items, checkbox lines or <code>ACTION:</code> lines, then insert the ActionLedger Register macro. Owners, due dates, blocked and done markers are read from the text.</p></details>
+      <details class="faq"><summary>Which Confluence products are supported?</summary><p>Confluence Cloud, as a Forge app. In v3.0.0 the two macros are page macros: blog posts and other content types are not parsed.</p></details>
+      <details class="faq"><summary>How is an action's age decided?</summary><p>An open action is aged from the page's last-updated time (or the first time the state recorded it), using the time zone configured in the admin settings. Default thresholds: watch after 7 days, stale after 14 days, due soon within 3 days.</p></details>
+      <details class="faq"><summary>What is the pricing?</summary><p>Not final. The plan is a free tier for small teams (up to 10 users) with paid tiers via the Atlassian Marketplace above that; nothing is charged until the app is listed and you choose a paid plan.</p></details>
+      <details class="faq"><summary>How do I remove stored state?</summary><p>Uninstalling the app removes the installation's Forge Key-Value Store data. Page-level state lives in a Confluence content property on the page — remove the macro or clear that property, or delete the page.</p></details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <b style="font-size:18px">Questions or early access?</b>
+          <p>ActionLedger is built by Miren Studio. Support is by email — see <a href="./support.html">Support &amp; setup</a> for syntax, settings and troubleshooting.</p>
+        </div>
+        <a class="mail" href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap row">
+    <div><b>ActionLedger</b> · Meeting action register for Confluence — © 2026 Miren Studio · <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a></div>
+    <div>
+      <a href="./support.html">Support</a> ·
+      <a href="./privacy.html">Privacy</a> ·
+      <a href="./terms.html">Terms</a> ·
+      <a href="/portfolio/">Portfolio</a> ·
+      <a href="/varlens/">VarLens</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

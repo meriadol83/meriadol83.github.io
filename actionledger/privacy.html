@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — ActionLedger | Miren Studio</title>
+<meta name="description" content="ActionLedger Privacy Policy: runs on Atlassian Forge, stores state in Confluence content properties and Forge Key-Value Store, no external egress, no analytics, no AI.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://meriadol83.github.io/actionledger/privacy.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ActionLedger — Privacy Policy">
+<meta property="og:url" content="https://meriadol83.github.io/actionledger/privacy.html">
+<meta name="theme-color" content="#051424">
+<link rel="icon" href="assets/icon-128.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./index.html"><img src="assets/icon-512.png" alt="" width="32" height="32"><span>ActionLedger<small>Meeting action register · Confluence</small></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="./index.html#features">Features</a>
+      <a href="./index.html#data">Data &amp; security</a>
+      <a href="./support.html">Support</a>
+      <a href="./privacy.html" aria-current="page">Privacy</a>
+      <a href="./terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <span class="kicker">Legal · Miren Studio</span>
+  <h1>ActionLedger — Privacy Policy</h1>
+  <div class="meta">Effective date: December 23, 2026 · Publisher: Miren Studio ("we", "us") · Applies to the ActionLedger Confluence Cloud app and this website.</div>
+
+  <h2>Summary</h2>
+  <p>ActionLedger runs on <b>Atlassian Forge</b> inside your Confluence Cloud site. It reads the content of pages where the ActionLedger macro is placed and stores only the state needed to show the register. <b>It does not transmit data outside Atlassian</b>, has no external hosts or egress URLs, adds no analytics or cookies, and makes no AI or LLM calls. We at Miren Studio cannot access your Confluence site or its data.</p>
+
+  <h2>What ActionLedger processes</h2>
+  <div class="table-scroll">
+  <table class="tbl">
+    <tr><th>Data</th><th>Purpose</th><th>Where it is stored</th></tr>
+    <tr><td><b>Page content</b> — action lines, owner handles or names written on the page, due dates, decision lines</td><td>Build the action register and decision log</td><td>Read from the page in memory through the Confluence Cloud REST API (v2); the text itself stays on your page</td></tr>
+    <tr><td><b>Page state</b> — per-action done / blocked overrides and timestamps</td><td>Persist status across reloads and page versions</td><td>Confluence content property on the page (<code>forge-…-actionledger-state</code>)</td></tr>
+    <tr><td><b>Space index</b> — page id and title, action text, owner, due date, status</td><td>Space Register roll-up and owner scorecard</td><td>Forge Key-Value Store, Atlassian-hosted (<code>actionledger:space:&lt;SPACE&gt;</code>)</td></tr>
+    <tr><td><b>Site settings</b> — aging thresholds, time zone, show-decisions toggle</td><td>Admin thresholds for the register</td><td>Forge Key-Value Store, Atlassian-hosted (<code>actionledger:settings</code>)</td></tr>
+    <tr><td><b>Analytics, telemetry, advertising identifiers</b></td><td>None</td><td>—</td></tr>
+  </table>
+  </div>
+  <p>The owner handles and names that appear in action lines are text you already write on your Confluence pages. ActionLedger does not enrich, profile or cross-reference them, and does not send them to any external service.</p>
+
+  <h2>Permissions and why they are requested</h2>
+  <div class="table-scroll">
+  <table class="tbl">
+    <tr><th>Forge scope</th><th>Used for</th></tr>
+    <tr><td><code>read:confluence-content.all</code></td><td>Read page content (task lists, text) to find action and decision lines</td></tr>
+    <tr><td><code>read:confluence-content.summary</code></td><td>Read page and space summary information</td></tr>
+    <tr><td><code>read:page:confluence</code></td><td>Read the page's ActionLedger content-property state</td></tr>
+    <tr><td><code>write:page:confluence</code></td><td>Save done / blocked state and the page index entry on the page's content property</td></tr>
+    <tr><td><code>read:space:confluence</code></td><td>Resolve space information for the Space Register roll-up</td></tr>
+    <tr><td><code>storage:app</code></td><td>Forge Key-Value Store for the space index and app settings</td></tr>
+  </table>
+  </div>
+
+  <h2>Where data lives — no external egress</h2>
+  <ul>
+    <li><b>Atlassian-hosted only.</b> Compute runs on Forge, and storage is Confluence content properties and Forge Key-Value Store. The app uses no external hosts, egress URLs, remotes or Connect modules.</li>
+    <li><b>Runs on Atlassian.</b> The deployed version is eligible for the Runs on Atlassian program (verified with the Forge CLI <code>forge eligibility</code>), which is granted to apps with no external egress and Atlassian-hosted storage.</li>
+    <li><b>No sub-processors</b> other than Atlassian (Forge hosting) are involved.</li>
+    <li><b>No AI/LLM processing</b> of your content is performed by the app.</li>
+    <li><b>No sale or sharing.</b> We receive no copy of your data and do not share, sell, rent or disclose it.</li>
+  </ul>
+
+  <h2>Retention and deletion</h2>
+  <ul>
+    <li><b>Page state</b> remains in the page's content property until the macro or property is removed, or the page is deleted. Confluence admins can clear content properties through Confluence's own tools.</li>
+    <li><b>Space index and settings</b> remain in Forge Key-Value Store until overwritten, cleared or the app is uninstalled. Uninstalling ActionLedger removes the installation's Forge storage.</li>
+    <li><b>Page content</b> is never copied to our own storage; it remains on your Confluence page under your own retention and permission settings.</li>
+  </ul>
+
+  <h2>Security</h2>
+  <p>ActionLedger runs in Atlassian's Forge platform, under the Forge shared-responsibility model: Atlassian hosts and authenticates access to Confluence, and the app runs as the installing site's Forge app with only the scopes listed above. The app's static pages are served over HTTPS from GitHub Pages.</p>
+
+  <h2>This website</h2>
+  <p>This site is a set of static pages hosted on GitHub Pages. We add no cookies, analytics or tracking scripts to it. Like any host, GitHub may process basic request information (such as IP address and user agent) to deliver pages and protect the service, under GitHub's own privacy statement.</p>
+
+  <h2>Children</h2>
+  <p>ActionLedger is a business tool for Confluence Cloud and is not directed to children under 13.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>We may update this policy if the app changes. Material changes will be reflected on this page with a new effective date.</p>
+
+  <h2>Contact</h2>
+  <p>Miren Studio — <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a></p>
+  <p><a href="./terms.html">Terms of Service</a> · <a href="./support.html">Support &amp; setup</a> · <a href="./index.html">Back to ActionLedger</a></p>
+</main>
+
+<footer class="site">
+  <div class="wrap row">
+    <div><b>ActionLedger</b> · Meeting action register for Confluence — © 2026 Miren Studio · <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a></div>
+    <div>
+      <a href="./support.html">Support</a> ·
+      <a href="./privacy.html">Privacy</a> ·
+      <a href="./terms.html">Terms</a> ·
+      <a href="/portfolio/">Portfolio</a> ·
+      <a href="/varlens/">VarLens</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

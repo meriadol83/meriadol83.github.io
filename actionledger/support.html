@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support &amp; Setup — ActionLedger | Miren Studio</title>
+<meta name="description" content="ActionLedger support and setup: installing and inserting the macros in Confluence, syntax reference, admin settings, troubleshooting and how to remove stored state.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://meriadol83.github.io/actionledger/support.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ActionLedger — Support &amp; Setup">
+<meta property="og:url" content="https://meriadol83.github.io/actionledger/support.html">
+<meta name="theme-color" content="#051424">
+<link rel="icon" href="assets/icon-128.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./index.html"><img src="assets/icon-512.png" alt="" width="32" height="32"><span>ActionLedger<small>Meeting action register · Confluence</small></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="./index.html#features">Features</a>
+      <a href="./index.html#how">How it works</a>
+      <a href="./index.html#data">Data &amp; security</a>
+      <a href="./support.html" aria-current="page">Support</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <span class="kicker">Support &amp; setup · v3.0.0 (development) · 2026-12-23</span>
+  <h1>ActionLedger — Support &amp; setup</h1>
+  <div class="meta">Version 3.0.0 (development) · Last updated December 23, 2026 · Publisher: Miren Studio · Support: <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a></div>
+
+  <div class="callout"><b>Development status.</b> ActionLedger is not yet listed on the Atlassian Marketplace (partner verification and listing are pending). It has been installed and verified on a free Confluence Cloud developer site. Support is by email: <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a>.</div>
+
+  <div class="toc" aria-label="Contents">
+    <b>On this page</b>
+    <ol>
+      <li><a href="#start">Getting started</a></li>
+      <li><a href="#register">The Register macro</a></li>
+      <li><a href="#space">The Space Register macro</a></li>
+      <li><a href="#settings">Admin settings</a></li>
+      <li><a href="#syntax">Syntax reference</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+      <li><a href="#state">Where state is stored &amp; how to remove it</a></li>
+      <li><a href="#limits">Known limitations</a></li>
+      <li><a href="#contact">Contact support</a></li>
+    </ol>
+  </div>
+
+  <h2 id="start">1. Getting started</h2>
+  <ol>
+    <li>Install <b>ActionLedger</b> on your Confluence Cloud site (currently only via the development environment during testing; once listed, from the Atlassian Marketplace through Confluence admin → Apps → Manage apps).</li>
+    <li>Open a Confluence page with your meeting notes.</li>
+    <li>In the editor, type <code>/ActionLedger</code> and choose <b>ActionLedger Register</b> (or <b>ActionLedger Space Register</b> on a dashboard page).</li>
+    <li>Write action items as Confluence task list items, <code>[ ] …</code> checkbox lines or <code>ACTION: …</code> lines. The register builds itself from the page text.</li>
+  </ol>
+  <p>No fields, no workflow, no external accounts and no database are needed. The app's settings screen is under Confluence admin → Apps → <b>ActionLedger Settings</b>.</p>
+
+  <h2 id="register">2. The Register macro (ActionLedger Register)</h2>
+  <ul>
+    <li><b>Summary chips</b> — Open · Overdue · Due soon · Blocked · Stale · Done, with the page title and an "as of" date.</li>
+    <li><b>Filters</b> — <b>Status</b> (e.g. Open (not done)) and <b>Owner contains</b> (for example <code>jane</code>).</li>
+    <li><b>Table</b> — Status, Action, Owner, Due date, Aging and row controls: <b>Mark done</b>, <b>Block</b>, <b>Unblock</b>, reopen.</li>
+    <li><b>Risk ordering</b> — done items last; then overdue, blocked, due soon, and the rest by age (longest-open first).</li>
+    <li><b>Decisions logged</b> — lines starting with <code>Decision:</code> are listed under the table (can be switched off in settings).</li>
+    <li><b>Aging</b> — days since the page was last updated (or since the app first recorded the item): fresh → watch (default 7 days) → stale (default 14 days).</li>
+  </ul>
+
+  <h2 id="space">3. The Space Register macro (ActionLedger Space Register)</h2>
+  <ul>
+    <li>Put it on a team dashboard page to see every open action across the space.</li>
+    <li>Pages are indexed automatically <b>when their ActionLedger Register macro is opened</b> — a page whose register has never been viewed is not in the roll-up yet.</li>
+    <li>Shows the space key, number of indexed pages and an "as of" date; chips (Open · Overdue · Due soon · Blocked · Stale · Done); a table with Page, Status, Action, Owner, Due and Aging; and an <b>Owner roll-up</b> (Open / Overdue / Blocked / Stale / Done per owner).</li>
+  </ul>
+
+  <h2 id="settings">4. Admin settings</h2>
+  <p>Confluence admin → Apps → <b>ActionLedger Settings</b>. These thresholds apply to every ActionLedger register in the Confluence site.</p>
+  <div class="table-scroll">
+  <table class="tbl">
+    <tr><th>Setting</th><th>Default</th><th>Notes</th></tr>
+    <tr><td><b>Watch after (days)</b></td><td>7</td><td>Days since the page was last updated before an open action is flagged for a watch</td></tr>
+    <tr><td><b>Stale after (days)</b></td><td>14</td><td>Must be greater than watch; values are clamped to safe ranges when saved</td></tr>
+    <tr><td><b>Due soon within (days)</b></td><td>3</td><td>Window before a due date where an action counts as due soon</td></tr>
+    <tr><td><b>Time zone for “today”</b></td><td>UTC</td><td>An IANA time zone name, e.g. <code>Asia/Seoul</code>, used for due dates and aging</td></tr>
+    <tr><td><b>Show decisions on the register</b></td><td>On</td><td>Toggle the decision log under the register</td></tr>
+  </table>
+  </div>
+
+  <h2 id="syntax">5. Syntax reference</h2>
+  <div class="table-scroll">
+  <table class="tbl">
+    <tr><th>You write</th><th>ActionLedger reads</th></tr>
+    <tr><td>Confluence task list item: <code>@jane.doe Send pricing update due 2027-01-15</code></td><td>owner <code>jane.doe</code>, due <code>2027-01-15</code>, open</td></tr>
+    <tr><td><code>- [ ] @jane.doe Fix onboarding copy due 2027-01-15</code></td><td>same, from a plain bullet</td></tr>
+    <tr><td><code>- [x] @jane.doe Already shipped</code></td><td>done</td></tr>
+    <tr><td><code>[ ] owner: Minji Park Refresh the launch checklist [due 2027-01-20]</code></td><td>owner <code>Minji Park</code>, due <code>2027-01-20</code></td></tr>
+    <tr><td><code>ACTION: Review vendor contract #blocked</code></td><td>blocked, unowned</td></tr>
+    <tr><td><code>Decision (2027-01-08): Freeze scope on Friday</code></td><td>decision log entry dated 2027-01-08</td></tr>
+  </table>
+  </div>
+  <ul>
+    <li><b>Owner</b> — <code>@handle</code> anywhere in the line, or <code>owner: Name</code>.</li>
+    <li><b>Due date</b> — <code>due YYYY-MM-DD</code>, <code>by YYYY-MM-DD</code>, or <code>[due YYYY-MM-DD]</code>. Invalid dates are ignored.</li>
+    <li><b>Done</b> — ticked task / <code>[x]</code> / <code>#done</code>.</li>
+    <li><b>Blocked</b> — <code>#blocked</code> or a line starting with <code>BLOCKED:</code>.</li>
+    <li><b>Checkboxes</b> — <code>[ ]</code> / <code>[x]</code> and Unicode ☐ / ☑.</li>
+    <li><b>Decisions</b> — <code>Decision: …</code>, <code>Decision (YYYY-MM-DD): …</code> or <code>Decided: …</code>.</li>
+  </ul>
+
+  <pre class="code">- [ ] @jane.doe Send the pricing update due 2027-01-15
+- [x] @jane.doe Already shipped
+[ ] owner: Minji Park Refresh the launch checklist [due 2027-01-20]
+ACTION: Review vendor contract #blocked
+Decision (2027-01-08): Freeze scope on Friday</pre>
+
+  <h2 id="troubleshooting">6. Troubleshooting</h2>
+  <h3>A macro shows a loading error in the editor</h3>
+  <p>Remove the macro and insert it again from the editor's <code>/</code> menu (<code>/ActionLedger</code> → ActionLedger Register or Space Register). Make sure the app is installed and enabled on the site.</p>
+  <h3>An action item isn't picked up</h3>
+  <ul>
+    <li>Check the line starts as a Confluence task item, a <code>[ ]</code> checkbox or an <code>ACTION:</code> line.</li>
+    <li>Check the date is a valid <code>YYYY-MM-DD</code> after <code>due</code> / <code>by</code> / <code>[due …]</code>.</li>
+    <li>Check the owner is written as <code>@handle</code> or <code>owner: Name</code>.</li>
+    <li>Lines that are plain prose are ignored by design.</li>
+  </ul>
+  <h3>A page is missing from the Space Register</h3>
+  <p>Open that page once so its ActionLedger Register renders and indexes the page, then reload the dashboard.</p>
+  <h3>A status I marked has reset</h3>
+  <p>State is stored in a content property on the page. It can be removed if the page was restored to an earlier version, the macro was removed, or an admin cleared the page's content properties.</p>
+  <h3>“Today” looks wrong for due dates</h3>
+  <p>Set the <b>Time zone for “today”</b> in ActionLedger Settings (an IANA name such as <code>Asia/Seoul</code>).</p>
+
+  <h2 id="state">7. Where state is stored &amp; how to remove it</h2>
+  <ul>
+    <li><b>Page state</b> (done / blocked overrides per action) → a Confluence content property on the page (<code>forge-…-actionledger-state</code>).</li>
+    <li><b>Space index</b> → Forge Key-Value Store (<code>actionledger:space:&lt;SPACE&gt;</code>).</li>
+    <li><b>Site settings</b> → Forge Key-Value Store (<code>actionledger:settings</code>).</li>
+  </ul>
+  <p><b>To remove state:</b> uninstalling the app removes the installation's Forge Key-Value Store data. Page-level state remains on the page until you remove the macro or clear that page's content property (Confluence admin can manage content properties), or delete the page. Nothing is transmitted outside Atlassian; see the <a href="./privacy.html">Privacy Policy</a>.</p>
+
+  <h2 id="limits">8. Known limitations (v3.0.0)</h2>
+  <ul>
+    <li>Both macros are <b>page macros</b> — blog posts and other content types are not parsed.</li>
+    <li>The Space Register indexes pages when their register macro is opened.</li>
+    <li>Still to verify live: filter combobox / owner text interactions, multi-user permission behaviour and very large multi-page spaces.</li>
+    <li>English UI; Confluence Cloud only (Forge). Not yet listed on the Atlassian Marketplace.</li>
+  </ul>
+
+  <h2 id="contact">9. Contact support</h2>
+  <p>Email <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a> with your Confluence site name, the page (if relevant), what you expected and what happened. Please do not send passwords or page content that is confidential.</p>
+  <p><a href="./index.html">← Back to ActionLedger</a> · <a href="./privacy.html">Privacy Policy</a> · <a href="./terms.html">Terms of Service</a></p>
+</main>
+
+<footer class="site">
+  <div class="wrap row">
+    <div><b>ActionLedger</b> · Meeting action register for Confluence — © 2026 Miren Studio · <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a></div>
+    <div>
+      <a href="./support.html">Support</a> ·
+      <a href="./privacy.html">Privacy</a> ·
+      <a href="./terms.html">Terms</a> ·
+      <a href="/portfolio/">Portfolio</a> ·
+      <a href="/varlens/">VarLens</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
