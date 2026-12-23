@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miren FinOps &amp; Invoice — commands</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body>
+  <p>Miren FinOps &amp; Invoice command surface. The ribbon button opens the task pane.</p>
+  <script>
+    (function () {
+      // The manifest uses <Action xsi:type="ShowTaskpane"> for the ribbon button, so the
+      // host opens taskpane.html directly. This function is a fallback used by some clients.
+      function showPane() {
+        return Office.addin.showAsTaskpane().then(function () {
+          return true;
+        }).catch(function () {
+          return false;
+        });
+      }
+      window.mirenCommandAction = function (event) {
+        showPane().then(function () {
+          if (event && typeof event.completed === 'function') event.completed();
+        });
+      };
+      if (typeof Office !== 'undefined' && typeof Office.onReady === 'function') {
+        Office.onReady(function () { /* host ready */ });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>8277ee73-fa2c-49ab-8e64-be6b6d51945d</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Miren Studio</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Miren FinOps &amp; Invoice">
+    <Override Locale="ko-KR" Value="Miren FinOps &amp; Invoice"/>
+  </DisplayName>
+  <Description DefaultValue="Invoice and quote sheets, a receivables dashboard and a VAT / 3.3% withholding margin calculator inside Microsoft Excel. Data stays in your workbook.">
+    <Override Locale="ko-KR" Value="Excel 안에서 청구서·견적서 시트, 미수금 대시보드, 부가세·3.3% 원천징수 마진 계산기를 사용하세요. 데이터는 통합 문서를 벗어나지 않습니다."/>
+  </Description>
+  <IconUrl DefaultValue="https://meriadol83.github.io/miren-finops-excel/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://meriadol83.github.io/miren-finops-excel/assets/icon-64.png"/>
+  <SupportUrl DefaultValue="https://meriadol83.github.io/miren-finops-excel/support.html"/>
+  <AppDomains>
+    <AppDomain>https://meriadol83.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Workbook"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.7">
+      <Set Name="ExcelApi" MinVersion="1.7"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://meriadol83.github.io/miren-finops-excel/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="GetStarted.LearnMoreUrl"/>
+          </GetStarted>
+          <FunctionFile resid="Commands.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="CommandsGroup">
+                <Label resid="CommandsGroup.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16x16"/>
+                  <bt:Image size="32" resid="Icon.32x32"/>
+                  <bt:Image size="80" resid="Icon.80x80"/>
+                </Icon>
+                <Control xsi:type="Button" id="TaskpaneButton">
+                  <Label resid="TaskpaneButton.Label"/>
+                  <Supertip>
+                    <Title resid="TaskpaneButton.Label"/>
+                    <Description resid="TaskpaneButton.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16"/>
+                    <bt:Image size="32" resid="Icon.32x32"/>
+                    <bt:Image size="80" resid="Icon.80x80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>ButtonId1</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16x16" DefaultValue="https://meriadol83.github.io/miren-finops-excel/assets/icon-16.png"/>
+        <bt:Image id="Icon.32x32" DefaultValue="https://meriadol83.github.io/miren-finops-excel/assets/icon-32.png"/>
+        <bt:Image id="Icon.80x80" DefaultValue="https://meriadol83.github.io/miren-finops-excel/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Commands.Url" DefaultValue="https://meriadol83.github.io/miren-finops-excel/commands.html"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://meriadol83.github.io/miren-finops-excel/taskpane.html"/>
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://meriadol83.github.io/miren-finops-excel/setup.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GetStarted.Title" DefaultValue="Miren FinOps &amp; Invoice is ready"/>
+        <bt:String id="CommandsGroup.Label" DefaultValue="Miren FinOps"/>
+        <bt:String id="TaskpaneButton.Label" DefaultValue="Miren FinOps"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="Open the Miren FinOps &amp; Invoice task pane from the Home tab to build invoices and track receivables."/>
+        <bt:String id="TaskpaneButton.Tooltip" DefaultValue="Open the Miren FinOps &amp; Invoice sidebar: invoice builder, receivables dashboard and margin calculator."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

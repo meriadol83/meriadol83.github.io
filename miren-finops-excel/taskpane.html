@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <title>Miren FinOps &amp; Invoice</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">M</span>
+        <div class="brand-text">
+          <div class="brand-name">Miren FinOps</div>
+          <div class="brand-sub" id="brand-sub">Invoice &amp; margin for Excel</div>
+        </div>
+      </div>
+      <span id="plan-badge" class="badge badge-free">FREE</span>
+    </header>
+
+    <div id="loading" class="center-screen">
+      <div class="spinner"></div>
+      <p class="muted" id="loading-text">Loading…</p>
+    </div>
+
+    <div id="setup-screen" class="center-screen hidden"></div>
+
+    <main id="main" class="hidden">
+      <section id="tab-dashboard" class="pane"></section>
+      <section id="tab-invoice" class="pane hidden"></section>
+      <section id="tab-margin" class="pane hidden"></section>
+      <section id="tab-settings" class="pane hidden"></section>
+    </main>
+
+    <nav id="tabs" class="tabbar hidden">
+      <button class="tab active" data-tab="dashboard"><span class="ico">&#128202;</span><span data-i18n="tabDashboard">Dashboard</span></button>
+      <button class="tab" data-tab="invoice"><span class="ico">&#129534;</span><span data-i18n="tabInvoice">Invoice</span></button>
+      <button class="tab" data-tab="margin"><span class="ico">&#129518;</span><span data-i18n="tabMargin">Margin</span></button>
+      <button class="tab" data-tab="settings"><span class="ico">&#9881;&#65039;</span><span data-i18n="tabSettings">Settings</span></button>
+    </nav>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="core.js"></script>
+  <script src="services.js"></script>
+  <script src="workbook-excel.js"></script>
+  <script src="workbook-mock.js"></script>
+  <script src="app.js"></script>
+  <script src="boot.js"></script>
+</body>
+</html>
