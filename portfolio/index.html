@@ -56,6 +56,11 @@ section{padding:26px 0 60px}
 .card h3{margin:0;font-size:18px;line-height:1.3;letter-spacing:-.01em}
 .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
 .card .more{margin-top:auto;padding-top:8px;font-size:13px;font-weight:700;color:var(--accent2)}
+.card-hit{display:flex;flex-direction:column;flex:1;text-decoration:none;color:inherit}
+.card-stores{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:0 18px 16px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.card-stores span{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card-stores a{color:var(--accent2);text-decoration:none;border-bottom:1px dotted currentColor}
+.card-stores a:hover{color:var(--ink)}
 .types{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 .types span{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
 footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);font-size:14px}
@@ -76,6 +81,7 @@ footer b{color:var(--ink)}
       <a href="https://meriadol.gumroad.com" target="_blank" rel="noopener">Gumroad</a>
       <a href="https://meriadol83.itch.io" target="_blank" rel="noopener">itch.io</a>
       <a href="https://ko-fi.com/mirenstudio/shop" target="_blank" rel="noopener">Ko-fi Shop</a>
+      <a href="https://owndale.com/@dogyun-kim" target="_blank" rel="noopener">Owndale</a>
     </nav>
   </div>
 </header>
@@ -90,6 +96,8 @@ footer b{color:var(--ink)}
       <a class="btn solid" href="https://meriadol.gumroad.com" target="_blank" rel="noopener">Gumroad shop</a>
       <a class="btn" href="https://meriadol83.itch.io" target="_blank" rel="noopener">itch.io shop</a>
       <a class="btn" href="https://ko-fi.com/mirenstudio/shop" target="_blank" rel="noopener">Ko-fi shop</a>
+      <a class="btn" href="https://owndale.com/@dogyun-kim" target="_blank" rel="noopener">Owndale shop</a>
+      <a class="btn" href="https://scriptbull.com/seller/miren-studio-102" target="_blank" rel="noopener">ScriptBull shop</a>
       <a class="btn" href="https://meriadol83.github.io/" target="_blank" rel="noopener">meriadol83.github.io</a>
     </div>
     <div class="types" aria-label="Asset types">
@@ -100,7 +108,7 @@ footer b{color:var(--ink)}
   <section id="work">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Selected work — 18 items</h2>
+        <h2>Selected work — 19 items</h2>
         <span>Click any item to see full previews, specs and live demos.</span>
       </div>
       <div class="grid">
@@ -140,12 +148,15 @@ footer b{color:var(--ink)}
           <span class="more">View game UI kit →</span></div>
         </a>
 
-        <a class="card" href="/miren-email-templates/">
-          <div class="pic"><img src="/miren-email-templates/images/cover-1280x720.png" alt="Responsive HTML email template previews" loading="lazy"></div>
-          <div class="body"><span class="tag">Templates</span><h3>Miren MailKit — HTML Email Templates</h3>
-          <p>12 production-ready responsive HTML email templates (6 transactional, 6 marketing) with table-based layout, inline CSS, Outlook conditionals and dark-mode support.</p>
-          <span class="more">View email templates →</span></div>
-        </a>
+        <div class="card">
+          <a class="card-hit" href="/miren-email-templates/">
+            <div class="pic"><img src="/miren-email-templates/images/cover-1280x720.png" alt="Responsive HTML email template previews" loading="lazy"></div>
+            <div class="body"><span class="tag">Templates</span><h3>Miren MailKit — HTML Email Templates</h3>
+            <p>12 production-ready responsive HTML email templates (6 transactional, 6 marketing) with table-based layout, inline CSS, Outlook conditionals and dark-mode support.</p>
+            <span class="more">View email templates →</span></div>
+          </a>
+          <div class="card-stores"><span>Also at</span> <a href="https://owndale.com/apps/mailkit?ref=r_laovd5pr" target="_blank" rel="noopener">Owndale — $12</a></div>
+        </div>
 
         <a class="card" href="/miren-2027-planner/">
           <div class="pic"><img src="/miren-2027-planner/images/cover.png" alt="Hyperlinked monthly planner page preview" loading="lazy"></div>
@@ -168,12 +179,15 @@ footer b{color:var(--ink)}
           <span class="more">View OBS pack →</span></div>
         </a>
 
-        <a class="card" href="/threejs-shader-pack/">
-          <div class="pic"><img src="/threejs-shader-pack/og_cover.png" alt="Three.js GLSL shader material preview grid" loading="lazy"></div>
-          <div class="body"><span class="tag">3D · Graphics · Shaders</span><h3>Miren Three.js &amp; R3F Shaders Pack</h3>
-          <p>24 production GLSL shaders for Three.js and React Three Fiber: hologram, liquid chrome, energy shield, glass refraction, plasma, aurora, ocean waves, noise terrain, CRT, glitch and more.</p>
-          <span class="more">View shader pack →</span></div>
-        </a>
+        <div class="card">
+          <a class="card-hit" href="/threejs-shader-pack/">
+            <div class="pic"><img src="/threejs-shader-pack/og_cover.png" alt="Three.js GLSL shader material preview grid" loading="lazy"></div>
+            <div class="body"><span class="tag">3D · Graphics · Shaders</span><h3>Miren Three.js &amp; R3F Shaders Pack</h3>
+            <p>24 production GLSL shaders for Three.js and React Three Fiber: hologram, liquid chrome, energy shield, glass refraction, plasma, aurora, ocean waves, noise terrain, CRT, glitch and more.</p>
+            <span class="more">View shader pack →</span></div>
+          </a>
+          <div class="card-stores"><span>Also at</span> <a href="https://www.sellanycode.com/item/29439/threejs-react-three-fiber-shaders-pack-glsl-shaders-post-fx" target="_blank" rel="noopener">SellAnyCode — $24</a></div>
+        </div>
 
         <a class="card" href="/lasercut-kerf-blueprints/">
           <div class="pic"><img src="/lasercut-kerf-blueprints/assets/cover_1600x900.png" alt="Laser cut kerf-fit blueprint preview sheet" loading="lazy"></div>
@@ -196,26 +210,45 @@ footer b{color:var(--ink)}
           <span class="more">View Gridfinity kit →</span></div>
         </a>
 
-        <a class="card" href="/finops-invoice-kit/">
-          <div class="pic"><img src="/finops-invoice-kit/images/cover-1280x720.png" alt="Miren FinOps and Invoice Studio dashboard preview" loading="lazy"></div>
-          <div class="body"><span class="tag">Templates · Web UI</span><h3>Miren FinOps &amp; Invoice Studio</h3>
-          <p>Zero-dependency source kit: SaaS finance dashboard (MRR, ARR, aging) and a live A4 quote and invoice builder with print/PDF, 14 currencies, CSV/JSON export and dark/light themes.</p>
-          <span class="more">View FinOps kit →</span></div>
-        </a>
+        <div class="card">
+          <a class="card-hit" href="/calcsuit/">
+            <div class="pic"><img src="/calcsuit/cover-1280x720.png" alt="CalcSuite Pro business calculator dashboard preview" loading="lazy"></div>
+            <div class="body"><span class="tag">Templates · Web app · Vanilla JS</span><h3>CalcSuite Pro — 12 Business Calculators</h3>
+            <p>12 embeddable vanilla-JavaScript business calculators (freelance rate, project quote, SaaS margin, e-commerce profit, loans) with Shadow DOM isolation, English + 한국어 and no dependencies.</p>
+            <span class="more">View CalcSuite Pro →</span></div>
+          </a>
+          <div class="card-stores"><span>Also at</span> <a href="https://owndale.com/apps/calcsuit-pro?ref=r_laovd5pr" target="_blank" rel="noopener">Owndale — $19</a> <a href="https://www.sellanycode.com/item/29437/calcsuite-pro-business-calculators-web-app-html-js-source-code" target="_blank" rel="noopener">SellAnyCode — $24</a> <a href="https://scriptbull.com/item/calcsuite-pro-12-business-calculators-vanilla-js-embeddable-widget" target="_blank" rel="noopener">ScriptBull — $19</a></div>
+        </div>
 
-        <a class="card" href="/miren-eng-playbook/">
-          <div class="pic"><img src="/miren-eng-playbook/og-cover.png" alt="Miren Engineering Playbook template preview" loading="lazy"></div>
-          <div class="body"><span class="tag">Templates · Documentation</span><h3>Miren Engineering Playbook</h3>
-          <p>25 production-ready engineering templates: ADR, RFC, system design, API contract, migration plan, blameless postmortem, incident runbook, SLO, DR drill, release readiness and more.</p>
-          <span class="more">View engineering pack →</span></div>
-        </a>
+        <div class="card">
+          <a class="card-hit" href="/finops-invoice-kit/">
+            <div class="pic"><img src="/finops-invoice-kit/images/cover-1280x720.png" alt="Miren FinOps and Invoice Studio dashboard preview" loading="lazy"></div>
+            <div class="body"><span class="tag">Templates · Web UI</span><h3>Miren FinOps &amp; Invoice Studio</h3>
+            <p>Zero-dependency source kit: SaaS finance dashboard (MRR, ARR, aging) and a live A4 quote and invoice builder with print/PDF, 14 currencies, CSV/JSON export and dark/light themes.</p>
+            <span class="more">View FinOps kit →</span></div>
+          </a>
+          <div class="card-stores"><span>Also at</span> <a href="https://owndale.com/apps/finops-invoice-studio?ref=r_laovd5pr" target="_blank" rel="noopener">Owndale — $19</a> <a href="https://www.sellanycode.com/item/29438/finops-invoice-studio-quotes-invoices-finance-dashboard-html-js" target="_blank" rel="noopener">SellAnyCode — $24</a> <a href="https://scriptbull.com/item/miren-finops-invoice-studio-zero-dependency-saas-dashboard-pdf-quote-invoice-builder" target="_blank" rel="noopener">ScriptBull — $19</a></div>
+        </div>
 
-        <a class="card" href="/miren-freelance-os/">
-          <div class="pic"><img src="/miren-freelance-os/og_cover.png" alt="Freelancer and Agency Business OS template preview" loading="lazy"></div>
-          <div class="body"><span class="tag">Templates · Business</span><h3>Miren Freelancer &amp; Agency Business OS</h3>
-          <p>10 contract, proposal, SOW and sign-off templates (DOCX, Markdown, PDF) plus an offline client CRM web app for freelancers and small agencies.</p>
-          <span class="more">View business OS →</span></div>
-        </a>
+        <div class="card">
+          <a class="card-hit" href="/miren-eng-playbook/">
+            <div class="pic"><img src="/miren-eng-playbook/og-cover.png" alt="Miren Engineering Playbook template preview" loading="lazy"></div>
+            <div class="body"><span class="tag">Templates · Documentation</span><h3>Miren Engineering Playbook</h3>
+            <p>25 production-ready engineering templates: ADR, RFC, system design, API contract, migration plan, blameless postmortem, incident runbook, SLO, DR drill, release readiness and more.</p>
+            <span class="more">View engineering pack →</span></div>
+          </a>
+          <div class="card-stores"><span>Also at</span> <a href="https://owndale.com/apps/engineering-playbook?ref=r_laovd5pr" target="_blank" rel="noopener">Owndale — $15</a> <a href="https://scriptbull.com/item/miren-engineering-playbook-25-production-ready-adr-rfc-postmortem-runbook-onboarding-templates" target="_blank" rel="noopener">ScriptBull — $14.99</a></div>
+        </div>
+
+        <div class="card">
+          <a class="card-hit" href="/miren-freelance-os/">
+            <div class="pic"><img src="/miren-freelance-os/og_cover.png" alt="Freelancer and Agency Business OS template preview" loading="lazy"></div>
+            <div class="body"><span class="tag">Templates · Business</span><h3>Miren Freelancer &amp; Agency Business OS</h3>
+            <p>10 contract, proposal, SOW and sign-off templates (DOCX, Markdown, PDF) plus an offline client CRM web app for freelancers and small agencies.</p>
+            <span class="more">View business OS →</span></div>
+          </a>
+          <div class="card-stores"><span>Also at</span> <a href="https://owndale.com/apps/freelance-os?ref=r_laovd5pr" target="_blank" rel="noopener">Owndale — $15</a></div>
+        </div>
 
         <a class="card" href="/varlens/">
           <div class="pic"><img src="/varlens/assets/screenshots/01-coverage-overview.png" alt="VarLens variables coverage audit panel for Webflow" loading="lazy"></div>
@@ -243,6 +276,8 @@ footer b{color:var(--ink)}
       <a href="https://meriadol.gumroad.com" target="_blank" rel="noopener">Gumroad</a> ·
       <a href="https://meriadol83.itch.io" target="_blank" rel="noopener">itch.io</a> ·
       <a href="https://ko-fi.com/mirenstudio/shop" target="_blank" rel="noopener">Ko-fi Shop</a> ·
+      <a href="https://owndale.com/@dogyun-kim" target="_blank" rel="noopener">Owndale</a> ·
+      <a href="https://scriptbull.com/seller/miren-studio-102" target="_blank" rel="noopener">ScriptBull</a> ·
       <a href="https://meriadol83.github.io/" target="_blank" rel="noopener">meriadol83.github.io</a>
     </div>
   </div>

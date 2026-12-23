@@ -27,6 +27,10 @@
   }
   .page-foot { margin-top: 18px; color: #6b7280; font-size: 12.5px; text-align: center; }
   .page-foot a { color: #4f46e5; text-decoration: none; }
+  .store-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .store-row a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; border: 1px solid #dfe3ec; background: #fff; color: #1f2937; font-size: 13px; font-weight: 700; text-decoration: none; }
+  .store-row a:hover { border-color: #a5b4fc; }
+  .store-row .tag { font-size: 10.5px; font-weight: 800; color: #4338ca; background: #e0e7ff; border-radius: 99px; padding: 2px 7px; }
 </style>
 </head>
 <body>
@@ -51,6 +55,12 @@
     <a class="btn" data-testid="buy-kofi" href="https://ko-fi.com/s/35832e308c" target="_blank" rel="noopener" style="display:inline-block;padding:9px 18px;border-radius:10px;background:#FF5E5B;color:#fff;font-weight:700;text-decoration:none">Buy on Ko-fi (PayPal) — $19</a>
     &nbsp;·&nbsp; <a href="https://ko-fi.com/mirenstudio/shop" target="_blank" rel="noopener">Ko-fi shop (PayPal)</a>
   </p>
+  <p class="page-foot" style="margin-top:16px">Same source kit, also available direct or on these marketplaces:</p>
+  <div class="store-row" aria-label="More storefronts for CalcSuite Pro">
+    <a data-testid="buy-owndale" href="https://owndale.com/apps/calcsuit-pro?ref=r_laovd5pr" target="_blank" rel="noopener">Owndale — $19 <span class="tag">Direct · 0% platform fee</span></a>
+    <a data-testid="buy-sellanycode" href="https://www.sellanycode.com/item/29437/calcsuite-pro-business-calculators-web-app-html-js-source-code" target="_blank" rel="noopener">SellAnyCode — $24</a>
+    <a data-testid="buy-scriptbull" href="https://scriptbull.com/item/calcsuite-pro-12-business-calculators-vanilla-js-embeddable-widget" target="_blank" rel="noopener">ScriptBull — $19</a>
+  </div>
   <p class="page-foot">
     CalcSuite Pro v1.0.0 — see <code>Documentation/index.html</code> for installation, embedding and customisation.
   </p>
