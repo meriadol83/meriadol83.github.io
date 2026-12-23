@@ -1,0 +1,3675 @@
+{
+ "name": "miren-threejs-env-pack",
+ "title": "Miren Three.js Environments Pack — 30 Procedural Oceans, Terrains, Skies & Worlds",
+ "version": "1.0.0",
+ "date": "2026-12-23",
+ "author": "Miren Studio (Dogyun Kim)",
+ "license": "MIT + commercial-use grant",
+ "three": "three >= 0.160 WebGLRenderer (tested on r170), plain WebGL2 — no WebGPU required",
+ "total": 30,
+ "categories": [
+  {
+   "id": "oceans",
+   "label": "Oceans & Water",
+   "count": 6
+  },
+  {
+   "id": "terrains",
+   "label": "Terrains & Biomes",
+   "count": 8
+  },
+  {
+   "id": "skies",
+   "label": "Skies & Atmosphere",
+   "count": 8
+  },
+  {
+   "id": "worlds",
+   "label": "Procedural Worlds & Props",
+   "count": 8
+  }
+ ],
+ "urls": {
+  "demo": "https://meriadol83.github.io/threejs-env-pack/",
+  "github": "https://github.com/meriadol83",
+  "threejsresources": "https://threejsresources.com/"
+ },
+ "previews": 30,
+ "environments": [
+  {
+   "num": 1,
+   "id": "gerstner-ocean",
+   "name": "Gerstner Ocean",
+   "category": "oceans",
+   "kind": "water",
+   "tags": [
+    "ocean",
+    "waves",
+    "gerstner",
+    "water",
+    "fresnel",
+    "sunset",
+    "hero"
+   ],
+   "description": "Open-sea swell built from five analytic wave trains with fresnel sky reflection, sun glint, crest subsurface tint, wind-streak foam and distance haze. Fully procedural — no textures, no displacement buffers.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#0a3a5a",
+     "label": "Deep water"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#4d9fd8",
+     "label": "Horizon sky"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#ffe7b0",
+     "label": "Sun"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#0b3e78",
+     "label": "Zenith sky"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "wave": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.3,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Wave height"
+    },
+    "chop": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.3,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Choppiness"
+    },
+    "sunEl": {
+     "type": "float",
+     "default": 0.35,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.02,
+     "label": "Sun elevation"
+    },
+    "foam": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Foam"
+    },
+    "haze": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Sea haze"
+    }
+   },
+   "presets": {
+    "Tropical Noon": {
+     "colA": "#0a6f8c",
+     "colB": "#58b6ea",
+     "colC": "#fff4d0",
+     "colD": "#1668b8",
+     "wave": 0.8,
+     "chop": 0.85,
+     "sunEl": 0.9,
+     "foam": 0.85,
+     "haze": 0.8
+    },
+    "Sunset Swell": {
+     "colA": "#122f4a",
+     "colB": "#e07a48",
+     "colC": "#ffcf7a",
+     "colD": "#3a2a5c",
+     "wave": 1.3,
+     "chop": 1.1,
+     "sunEl": 0.1,
+     "foam": 1.15,
+     "haze": 1.25
+    },
+    "Storm Swell": {
+     "colA": "#16242c",
+     "colB": "#4f606c",
+     "colC": "#b8c6d2",
+     "colD": "#1f2e3a",
+     "wave": 1.7,
+     "chop": 1.35,
+     "sunEl": 0.45,
+     "foam": 1.7,
+     "haze": 1.7
+    },
+    "Emerald Dawn": {
+     "colA": "#0c3f3a",
+     "colB": "#7fc4a8",
+     "colC": "#ffe2a8",
+     "colD": "#1b525e",
+     "wave": 1.0,
+     "chop": 0.95,
+     "sunEl": 0.2,
+     "foam": 0.95,
+     "haze": 1.35
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     2.4,
+     7.5
+    ],
+    "lookAt": [
+     0,
+     0.9,
+     -6
+    ],
+    "fov": 52,
+    "bg": "#0a1a2a"
+   },
+   "ts": "src/01-gerstner-ocean.ts",
+   "preview": "previews/01_gerstner-ocean.png"
+  },
+  {
+   "num": 2,
+   "id": "toon-waves",
+   "name": "Stylized Toon Waves",
+   "category": "oceans",
+   "kind": "water",
+   "tags": [
+    "toon",
+    "cel shaded",
+    "stylized",
+    "anime",
+    "ocean",
+    "waves"
+   ],
+   "description": "Cel-shaded anime ocean: banded wave-height colour steps, hard-stepped foam caps, flat-lit facets and chunky painterly clouds with a bold sun disc — a hand-painted look from pure GLSL.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#0f48c0",
+     "label": "Deep sea"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#38cfef",
+     "label": "Light sea"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#fff3c8",
+     "label": "Sun / cloud"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#2f8cf0",
+     "label": "Sky"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "wave": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.3,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Wave height"
+    },
+    "bands": {
+     "type": "float",
+     "default": 3.0,
+     "min": 2.0,
+     "max": 6.0,
+     "step": 1.0,
+     "label": "Colour bands"
+    },
+    "sunEl": {
+     "type": "float",
+     "default": 0.7,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.02,
+     "label": "Sun elevation"
+    },
+    "foam": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Foam"
+    }
+   },
+   "presets": {
+    "Anime Azure": {
+     "colA": "#1554c8",
+     "colB": "#4fd6f7",
+     "colC": "#fff6d5",
+     "colD": "#3f9bff",
+     "wave": 1.0,
+     "bands": 3.0,
+     "sunEl": 0.7,
+     "foam": 1.0
+    },
+    "Peach Dusk": {
+     "colA": "#6a3c9e",
+     "colB": "#ff8fb1",
+     "colC": "#ffe2a8",
+     "colD": "#ff9c6e",
+     "wave": 1.1,
+     "bands": 3.0,
+     "sunEl": 0.12,
+     "foam": 1.0
+    },
+    "Sakura Sea": {
+     "colA": "#7b4bc9",
+     "colB": "#ffb7d5",
+     "colC": "#fff0f6",
+     "colD": "#ffc4e1",
+     "wave": 0.9,
+     "bands": 4.0,
+     "sunEl": 0.4,
+     "foam": 1.2
+    },
+    "Arctic Toon": {
+     "colA": "#1d4f8a",
+     "colB": "#bfe9ff",
+     "colC": "#ffffff",
+     "colD": "#7fc7ff",
+     "wave": 1.2,
+     "bands": 3.0,
+     "sunEl": 0.25,
+     "foam": 1.4
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     2.2,
+     7.5
+    ],
+    "lookAt": [
+     0,
+     0.8,
+     -6
+    ],
+    "fov": 50,
+    "bg": "#4aa8ff"
+   },
+   "ts": "src/02-toon-waves.ts",
+   "preview": "previews/02_toon-waves.png"
+  },
+  {
+   "num": 3,
+   "id": "calm-lake",
+   "name": "Calm Lake Reflections",
+   "category": "oceans",
+   "kind": "water",
+   "tags": [
+    "lake",
+    "reflection",
+    "mirror",
+    "mountains",
+    "mist",
+    "night"
+   ],
+   "description": "Glass-calm alpine lake mirroring a procedural mountain ring, drifting clouds and sun or moon, with ripples that softly bend the reflection, shoreline mist and optional starfield.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#1f4257",
+     "label": "Lake deep"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#d9efff",
+     "label": "Horizon"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#fff3d6",
+     "label": "Sun / moon"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#4a86c9",
+     "label": "Sky / mountains"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "ripple": {
+     "type": "float",
+     "default": 0.45,
+     "min": 0.0,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Ripple"
+    },
+    "sunEl": {
+     "type": "float",
+     "default": 0.35,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.02,
+     "label": "Sun elevation"
+    },
+    "mist": {
+     "type": "float",
+     "default": 1.2,
+     "min": 0.0,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Shore mist"
+    },
+    "night": {
+     "type": "float",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Stars"
+    }
+   },
+   "presets": {
+    "Mirror Morning": {
+     "colA": "#1f4257",
+     "colB": "#d9efff",
+     "colC": "#fff3d6",
+     "colD": "#4a86c9",
+     "ripple": 0.45,
+     "sunEl": 0.35,
+     "mist": 1.2,
+     "night": 0.0
+    },
+    "Alpine Dusk": {
+     "colA": "#2a2440",
+     "colB": "#ff9a7a",
+     "colC": "#ffcf8f",
+     "colD": "#5b4a8c",
+     "ripple": 0.9,
+     "sunEl": 0.1,
+     "mist": 1.0,
+     "night": 0.1
+    },
+    "Misty Autumn": {
+     "colA": "#3a3a22",
+     "colB": "#e8d9b0",
+     "colC": "#ffe9c2",
+     "colD": "#7a8a5a",
+     "ripple": 0.8,
+     "sunEl": 0.22,
+     "mist": 1.8,
+     "night": 0.0
+    },
+    "Moonlit Calm": {
+     "colA": "#0a1424",
+     "colB": "#2a4a7a",
+     "colC": "#dfe9ff",
+     "colD": "#12234a",
+     "ripple": 0.7,
+     "sunEl": 0.55,
+     "mist": 1.0,
+     "night": 1.0
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     1.4,
+     6.5
+    ],
+    "lookAt": [
+     0,
+     0.8,
+     -8
+    ],
+    "fov": 50,
+    "bg": "#9fc6e8"
+   },
+   "ts": "src/03-calm-lake.ts",
+   "preview": "previews/03_calm-lake.png"
+  },
+  {
+   "num": 4,
+   "id": "tropical-lagoon",
+   "name": "Tropical Lagoon",
+   "category": "oceans",
+   "kind": "water",
+   "tags": [
+    "lagoon",
+    "tropical",
+    "shallow water",
+    "caustics",
+    "sandbar",
+    "turquoise"
+   ],
+   "description": "Shallow turquoise lagoon with depth-graded water absorption, sunlit sandbars, animated sea-bed caustics, shoreline foam and sky reflection — the water colour comes from Beer-Lambert style absorption, not a flat tint.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#39d6c8",
+     "label": "Shallow water"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#0a4f8f",
+     "label": "Deep water"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#e6c98a",
+     "label": "Sand"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#4aa6e0",
+     "label": "Sky"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "depth": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Depth"
+    },
+    "sunEl": {
+     "type": "float",
+     "default": 0.75,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.02,
+     "label": "Sun elevation"
+    },
+    "caustic": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Caustics"
+    }
+   },
+   "presets": {
+    "Bora Bora": {
+     "colA": "#39d6c8",
+     "colB": "#0a4f8f",
+     "colC": "#e6c98a",
+     "colD": "#4aa6e0",
+     "depth": 1.0,
+     "sunEl": 0.75,
+     "caustic": 1.0
+    },
+    "Maldives Sunset": {
+     "colA": "#4fcfb8",
+     "colB": "#3a4080",
+     "colC": "#f0cf98",
+     "colD": "#e88f6a",
+     "depth": 0.9,
+     "sunEl": 0.15,
+     "caustic": 0.8
+    },
+    "Caribbean Teal": {
+     "colA": "#2fd6cc",
+     "colB": "#0a6a9c",
+     "colC": "#edd9a8",
+     "colD": "#4096d8",
+     "depth": 1.1,
+     "sunEl": 0.85,
+     "caustic": 1.2
+    },
+    "Hidden Cove": {
+     "colA": "#58c8a8",
+     "colB": "#10405e",
+     "colC": "#c8b488",
+     "colD": "#7fa8b8",
+     "depth": 1.3,
+     "sunEl": 0.45,
+     "caustic": 1.0
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     3.2,
+     8.0
+    ],
+    "lookAt": [
+     0,
+     0.4,
+     -4
+    ],
+    "fov": 55,
+    "bg": "#7fd6ff"
+   },
+   "ts": "src/04-tropical-lagoon.ts",
+   "preview": "previews/04_tropical-lagoon.png"
+  },
+  {
+   "num": 5,
+   "id": "abyssal-deep",
+   "name": "Abyssal Deep Sea",
+   "category": "oceans",
+   "kind": "water",
+   "tags": [
+    "ocean",
+    "night",
+    "bioluminescence",
+    "deep sea",
+    "moonlight",
+    "dark"
+   ],
+   "description": "Midnight open ocean: near-black swell with long moonlit reflections, bioluminescent crest ribbons and glowing plankton specks, plus volumetric light shafts and cold sea mist.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#03101c",
+     "label": "Deep water"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Bioluminescence"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#0b1a2e",
+     "label": "Night sky"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#173c52",
+     "label": "Mist"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "wave": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.3,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Wave height"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Bioluminescence glow"
+    },
+    "shafts": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Light shafts"
+    },
+    "mist": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Sea mist"
+    }
+   },
+   "presets": {
+    "Midnight Trench": {
+     "colA": "#03101c",
+     "colB": "#22d3ee",
+     "colC": "#0b1a2e",
+     "colD": "#173c52",
+     "wave": 1.0,
+     "glow": 1.0,
+     "shafts": 1.0,
+     "mist": 1.0
+    },
+    "Bioluminescent Bloom": {
+     "colA": "#04140f",
+     "colB": "#4ade80",
+     "colC": "#0a1f1a",
+     "colD": "#14504a",
+     "wave": 0.9,
+     "glow": 1.8,
+     "shafts": 0.8,
+     "mist": 1.1
+    },
+    "Kraken Wake": {
+     "colA": "#070b1c",
+     "colB": "#a78bfa",
+     "colC": "#0c102a",
+     "colD": "#2a2a5a",
+     "wave": 1.5,
+     "glow": 1.2,
+     "shafts": 1.4,
+     "mist": 1.3
+    },
+    "Polar Abyss": {
+     "colA": "#03141e",
+     "colB": "#7dd3fc",
+     "colC": "#0a1c2c",
+     "colD": "#2a4a66",
+     "wave": 1.1,
+     "glow": 1.1,
+     "shafts": 1.3,
+     "mist": 1.5
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     3.4,
+     8.5
+    ],
+    "lookAt": [
+     0,
+     0.4,
+     -6
+    ],
+    "fov": 55,
+    "bg": "#050c16"
+   },
+   "ts": "src/05-abyssal-deep.ts",
+   "preview": "previews/05_abyssal-deep.png"
+  },
+  {
+   "num": 6,
+   "id": "river-rapids",
+   "name": "River Rapids",
+   "category": "oceans",
+   "kind": "raymarch",
+   "tags": [
+    "river",
+    "rapids",
+    "whitewater",
+    "rocks",
+    "flow",
+    "terrain"
+   ],
+   "description": "A fast mountain river carved through grassy banks: ray-marched channel with protruding boulders, flow-stretched normal ripples, whitewater streaks, sun glints and river mist.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#1e6b7a",
+     "label": "Water"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#eef7ff",
+     "label": "Whitewater"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#3f6b26",
+     "label": "Bank grass"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#6f8aa0",
+     "label": "Rock / sky"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "flow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Flow speed"
+    },
+    "foam": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Whitewater"
+    },
+    "sunEl": {
+     "type": "float",
+     "default": 0.7,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.02,
+     "label": "Sun elevation"
+    }
+   },
+   "presets": {
+    "Mountain Rapids": {
+     "colA": "#165e70",
+     "colB": "#eef7ff",
+     "colC": "#3f6b26",
+     "colD": "#6f8aa0",
+     "flow": 1.0,
+     "foam": 1.0,
+     "sunEl": 0.7
+    },
+    "Golden Autumn River": {
+     "colA": "#1e5f70",
+     "colB": "#fff4e0",
+     "colC": "#c47a22",
+     "colD": "#b09078",
+     "flow": 0.9,
+     "foam": 0.9,
+     "sunEl": 0.35
+    },
+    "Glacial Melt": {
+     "colA": "#2470a0",
+     "colB": "#ffffff",
+     "colC": "#b8d6e2",
+     "colD": "#98b2c4",
+     "flow": 1.3,
+     "foam": 1.3,
+     "sunEl": 0.6
+    },
+    "Canyon Torrent": {
+     "colA": "#2e4c5a",
+     "colB": "#fff1e0",
+     "colC": "#a8461f",
+     "colD": "#b87850",
+     "flow": 1.25,
+     "foam": 1.2,
+     "sunEl": 0.5
+    }
+   },
+   "demo": {
+    "camera": [
+     0.4,
+     2.4,
+     8.5
+    ],
+    "lookAt": [
+     0,
+     0.4,
+     -6
+    ],
+    "fov": 55,
+    "bg": "#6f8aa0"
+   },
+   "ts": "src/06-river-rapids.ts",
+   "preview": "previews/06_river-rapids.png"
+  },
+  {
+   "num": 7,
+   "id": "alpine-mountains",
+   "name": "Alpine Mountains",
+   "category": "terrains",
+   "kind": "raymarch",
+   "tags": [
+    "mountains",
+    "alps",
+    "snow",
+    "terrain",
+    "heightfield",
+    "hero"
+   ],
+   "description": "Ray-marched alpine ridge line from ridged multifractal noise: snow caps above a movable snow line, stratified rock, grassy valleys, drifting cloud layer and aerial haze.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#f2f6ff",
+     "label": "Snow"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#5a5f6b",
+     "label": "Rock"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#6ba6de",
+     "label": "Sky"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#fff0d0",
+     "label": "Sun"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "sunEl": {
+     "type": "float",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.02,
+     "label": "Sun elevation"
+    },
+    "snow": {
+     "type": "float",
+     "default": 0.55,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.02,
+     "label": "Snow line"
+    },
+    "haze": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Haze"
+    }
+   },
+   "presets": {
+    "Swiss Dawn": {
+     "colA": "#ffeef0",
+     "colB": "#5a5668",
+     "colC": "#e8a58f",
+     "colD": "#ffd2a0",
+     "sunEl": 0.12,
+     "snow": 0.55,
+     "haze": 1.2
+    },
+    "Snowbound Peaks": {
+     "colA": "#f4f9ff",
+     "colB": "#4a5464",
+     "colC": "#5fa0e0",
+     "colD": "#fff8e0",
+     "sunEl": 0.8,
+     "snow": 0.9,
+     "haze": 0.8
+    },
+    "Summer Valley": {
+     "colA": "#f2f6ff",
+     "colB": "#6c6458",
+     "colC": "#5ea6e8",
+     "colD": "#fff6d8",
+     "sunEl": 0.65,
+     "snow": 0.15,
+     "haze": 1.0
+    },
+    "Tibetan High Pass": {
+     "colA": "#f6f2ff",
+     "colB": "#7a6a5c",
+     "colC": "#8fa8d8",
+     "colD": "#ffe8c0",
+     "sunEl": 0.45,
+     "snow": 0.7,
+     "haze": 1.4
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     5.0,
+     16
+    ],
+    "lookAt": [
+     0,
+     4.0,
+     -12
+    ],
+    "fov": 55,
+    "bg": "#6ba6de"
+   },
+   "ts": "src/07-alpine-mountains.ts",
+   "preview": "previews/07_alpine-mountains.png"
+  },
+  {
+   "num": 8,
+   "id": "desert-dunes",
+   "name": "Desert Dunes",
+   "category": "terrains",
+   "kind": "raymarch",
+   "tags": [
+    "desert",
+    "dunes",
+    "sand",
+    "terrain",
+    "sun",
+    "warm"
+   ],
+   "description": "Endless wind-sculpted sand dunes: rotated sine swells with fine sand ripples, warm lit / cool shadow sand tones, crest glow and shimmering horizon haze under a blazing sky.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#e8b878",
+     "label": "Lit sand"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#8a5a3a",
+     "label": "Shadow sand"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#7fb8e8",
+     "label": "Sky"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#fff2d0",
+     "label": "Sun"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "sunEl": {
+     "type": "float",
+     "default": 0.7,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.02,
+     "label": "Sun elevation"
+    },
+    "scale": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.5,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "Dune size"
+    },
+    "haze": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Haze"
+    }
+   },
+   "presets": {
+    "Sahara Noon": {
+     "colA": "#f0c484",
+     "colB": "#9a6a44",
+     "colC": "#6fb0e8",
+     "colD": "#fff8e0",
+     "sunEl": 0.9,
+     "scale": 1.0,
+     "haze": 0.8
+    },
+    "Sunset Erg": {
+     "colA": "#ff9a50",
+     "colB": "#7a3a2a",
+     "colC": "#c86a5a",
+     "colD": "#ffd08a",
+     "sunEl": 0.1,
+     "scale": 1.15,
+     "haze": 1.3
+    },
+    "Namib Twilight": {
+     "colA": "#c88a70",
+     "colB": "#4a3a5a",
+     "colC": "#5a5a8a",
+     "colD": "#ffb8a8",
+     "sunEl": 0.25,
+     "scale": 1.0,
+     "haze": 1.6
+    },
+    "White Sands": {
+     "colA": "#faf4ea",
+     "colB": "#b0a8b8",
+     "colC": "#8fc4f0",
+     "colD": "#ffffff",
+     "sunEl": 0.75,
+     "scale": 0.85,
+     "haze": 1.0
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     4.2,
+     15
+    ],
+    "lookAt": [
+     0,
+     2.0,
+     -12
+    ],
+    "fov": 55,
+    "bg": "#7fb8e8"
+   },
+   "ts": "src/08-desert-dunes.ts",
+   "preview": "previews/08_desert-dunes.png"
+  },
+  {
+   "num": 9,
+   "id": "volcanic-lava",
+   "name": "Volcanic Lava Ridge",
+   "category": "terrains",
+   "kind": "raymarch",
+   "tags": [
+    "volcano",
+    "lava",
+    "basalt",
+    "embers",
+    "dark",
+    "glow",
+    "hero"
+   ],
+   "description": "Black basalt ridges surrounding a flowing lava valley: ray-marched terrain with a glowing molten lake, animated crust cracks, rim glow on nearby rock and drifting ash embers.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#3a1206",
+     "label": "Lava crust"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#ff7a18",
+     "label": "Lava hot"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#ffd166",
+     "label": "Lava core"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#4a3030",
+     "label": "Ash sky"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "lava": {
+     "type": "float",
+     "default": -1.2,
+     "min": -2.6,
+     "max": 0.2,
+     "step": 0.05,
+     "label": "Lava level"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.2,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    },
+    "smoke": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Smoke"
+    }
+   },
+   "presets": {
+    "Iceland Fissure": {
+     "colA": "#3a1206",
+     "colB": "#ff7a18",
+     "colC": "#ffd166",
+     "colD": "#4a3030",
+     "lava": -1.2,
+     "glow": 1.2,
+     "smoke": 1.0
+    },
+    "Eruption at Night": {
+     "colA": "#2a0a04",
+     "colB": "#ff4a10",
+     "colC": "#ffe08a",
+     "colD": "#1a1418",
+     "lava": -0.8,
+     "glow": 1.7,
+     "smoke": 1.3
+    },
+    "Obsidian Caldera": {
+     "colA": "#281018",
+     "colB": "#ff5e2a",
+     "colC": "#f2c14e",
+     "colD": "#382830",
+     "lava": -1.6,
+     "glow": 1.0,
+     "smoke": 0.8
+    },
+    "Ashen Dawn": {
+     "colA": "#3a1c10",
+     "colB": "#ff8a3a",
+     "colC": "#ffe9b0",
+     "colD": "#6a5a58",
+     "lava": -1.4,
+     "glow": 0.9,
+     "smoke": 1.5
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     3.4,
+     12
+    ],
+    "lookAt": [
+     0,
+     0.5,
+     -8
+    ],
+    "fov": 55,
+    "bg": "#2a1818"
+   },
+   "ts": "src/09-volcanic-lava.ts",
+   "preview": "previews/09_volcanic-lava.png"
+  },
+  {
+   "num": 10,
+   "id": "arctic-ice",
+   "name": "Arctic Ice Tundra",
+   "category": "terrains",
+   "kind": "raymarch",
+   "tags": [
+    "arctic",
+    "ice",
+    "snow",
+    "tundra",
+    "polar",
+    "cold"
+   ],
+   "description": "Polar ice plain: smooth snowfields cut by crevasse fields and blue ice ridges, low sun with a soft halo, and a thick horizon haze that can white out into a snowstorm.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#eaf2fb",
+     "label": "Snow"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#57a8d8",
+     "label": "Ice"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#9cc4e8",
+     "label": "Sky"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#ffe2b0",
+     "label": "Sun"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "sunEl": {
+     "type": "float",
+     "default": 0.35,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.02,
+     "label": "Sun elevation"
+    },
+    "haze": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 3.0,
+     "step": 0.05,
+     "label": "Snow haze"
+    }
+   },
+   "presets": {
+    "Polar Day": {
+     "colA": "#eef4fb",
+     "colB": "#4f9ed4",
+     "colC": "#8fc0ec",
+     "colD": "#fff6e0",
+     "sunEl": 0.5,
+     "haze": 0.8
+    },
+    "Blue Hour Ice": {
+     "colA": "#c8d8f0",
+     "colB": "#2a5a9c",
+     "colC": "#3a5a9c",
+     "colD": "#ff9a6a",
+     "sunEl": 0.08,
+     "haze": 1.3
+    },
+    "Frozen Fjord": {
+     "colA": "#e0ecf8",
+     "colB": "#3a78b0",
+     "colC": "#7fb0d8",
+     "colD": "#ffe8c8",
+     "sunEl": 0.3,
+     "haze": 1.2
+    },
+    "Whiteout": {
+     "colA": "#f4f7fa",
+     "colB": "#8aa4b8",
+     "colC": "#c8d4de",
+     "colD": "#ffffff",
+     "sunEl": 0.55,
+     "haze": 2.8
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     4.2,
+     15
+    ],
+    "lookAt": [
+     0,
+     2.4,
+     -12
+    ],
+    "fov": 55,
+    "bg": "#9cc4e8"
+   },
+   "ts": "src/10-arctic-ice.ts",
+   "preview": "previews/10_arctic-ice.png"
+  },
+  {
+   "num": 11,
+   "id": "canyon-mesas",
+   "name": "Canyon Mesas",
+   "category": "terrains",
+   "kind": "raymarch",
+   "tags": [
+    "canyon",
+    "mesa",
+    "desert",
+    "strata",
+    "sunset",
+    "terrain"
+   ],
+   "description": "Terraced sandstone mesas with flat tops, steep cliff faces, horizontal strata colour bands and a winding canyon floor, lit by warm low sun with deep distance haze.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#b04a26",
+     "label": "Red rock"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#e89a50",
+     "label": "Light strata"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#5f93d0",
+     "label": "Sky"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#ffd8a8",
+     "label": "Sun"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "sunEl": {
+     "type": "float",
+     "default": 0.6,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.02,
+     "label": "Sun elevation"
+    },
+    "terrace": {
+     "type": "float",
+     "default": 3.0,
+     "min": 1.4,
+     "max": 4.5,
+     "step": 0.1,
+     "label": "Terrace height"
+    },
+    "haze": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Haze"
+    }
+   },
+   "presets": {
+    "Monument Valley": {
+     "colA": "#c25a30",
+     "colB": "#e8a25a",
+     "colC": "#6fa8e0",
+     "colD": "#fff0d0",
+     "sunEl": 0.75,
+     "terrace": 2.6,
+     "haze": 0.9
+    },
+    "Grand Canyon Dusk": {
+     "colA": "#8a3a2a",
+     "colB": "#d8783a",
+     "colC": "#a85a6a",
+     "colD": "#ff9a5a",
+     "sunEl": 0.12,
+     "terrace": 2.8,
+     "haze": 1.4
+    },
+    "Red Rock Sunrise": {
+     "colA": "#b84a2a",
+     "colB": "#f0a85a",
+     "colC": "#e8a88a",
+     "colD": "#ffd08a",
+     "sunEl": 0.2,
+     "terrace": 2.2,
+     "haze": 1.2
+    },
+    "Desert Twilight": {
+     "colA": "#6a3a4a",
+     "colB": "#9a5a5a",
+     "colC": "#4a4a8a",
+     "colD": "#ffb8a0",
+     "sunEl": 0.3,
+     "terrace": 3.0,
+     "haze": 1.5
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     11.0,
+     18
+    ],
+    "lookAt": [
+     0,
+     7.0,
+     -12
+    ],
+    "fov": 55,
+    "bg": "#5f93d0"
+   },
+   "ts": "src/11-canyon-mesas.ts",
+   "preview": "previews/11_canyon-mesas.png"
+  },
+  {
+   "num": 12,
+   "id": "alien-crater",
+   "name": "Alien Crater World",
+   "category": "terrains",
+   "kind": "raymarch",
+   "tags": [
+    "alien",
+    "crater",
+    "space",
+    "moons",
+    "purple",
+    "scifi"
+   ],
+   "description": "An exoplanet surface pocked with overlapping impact craters (rims + bowls from a hashed cell grid), glowing mineral veins in the cracks, twin moons and a drifting spore haze under an alien sky.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#5a3a8a",
+     "label": "Ground"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#c06ad8",
+     "label": "Crater rim"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#38f0d0",
+     "label": "Vein glow"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#1a5a7a",
+     "label": "Alien sky"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Vein glow"
+    },
+    "haze": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Haze"
+    }
+   },
+   "presets": {
+    "Xen Prime": {
+     "colA": "#5a3a8a",
+     "colB": "#c06ad8",
+     "colC": "#38f0d0",
+     "colD": "#1a5a7a",
+     "glow": 1.0,
+     "haze": 1.0
+    },
+    "Twin Moons": {
+     "colA": "#4a3a7a",
+     "colB": "#9a7ae8",
+     "colC": "#7af0ff",
+     "colD": "#2a2a6a",
+     "glow": 1.3,
+     "haze": 0.9
+    },
+    "Toxic Horizon": {
+     "colA": "#3a5a2a",
+     "colB": "#a8d83a",
+     "colC": "#f0e03a",
+     "colD": "#5a6a2a",
+     "glow": 1.5,
+     "haze": 1.4
+    },
+    "Crystal Dust": {
+     "colA": "#7a5a9a",
+     "colB": "#f0a0c8",
+     "colC": "#ffffff",
+     "colD": "#4a2a7a",
+     "glow": 1.8,
+     "haze": 1.2
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     4.6,
+     15
+    ],
+    "lookAt": [
+     0,
+     2.2,
+     -12
+    ],
+    "fov": 55,
+    "bg": "#1a5a7a"
+   },
+   "ts": "src/12-alien-crater.ts",
+   "preview": "previews/12_alien-crater.png"
+  },
+  {
+   "num": 13,
+   "id": "floating-islands",
+   "name": "Floating Islands",
+   "category": "terrains",
+   "kind": "raymarch",
+   "tags": [
+    "floating islands",
+    "sky",
+    "clouds",
+    "fantasy",
+    "archipelago",
+    "sky islands"
+   ],
+   "description": "A sky archipelago: six grass-topped rock islands with conical undersides drifting above a puffy cloud sea, lit by a high sun under a drifting cloud layer.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#5fae4a",
+     "label": "Island grass"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#6e5642",
+     "label": "Island rock"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#f4f8ff",
+     "label": "Cloud sea"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#4f8fd8",
+     "label": "Sky"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "sunEl": {
+     "type": "float",
+     "default": 0.55,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.02,
+     "label": "Sun elevation"
+    },
+    "drift": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Cloud drift"
+    }
+   },
+   "presets": {
+    "Skylark Morning": {
+     "colA": "#5fae4a",
+     "colB": "#8a7058",
+     "colC": "#f4f8ff",
+     "colD": "#4f8fd8",
+     "sunEl": 0.55,
+     "drift": 1.0
+    },
+    "Sunset Isles": {
+     "colA": "#7a9a3a",
+     "colB": "#9a5a48",
+     "colC": "#ffd8b0",
+     "colD": "#a85a7a",
+     "sunEl": 0.14,
+     "drift": 1.2
+    },
+    "Misty Highlands": {
+     "colA": "#4f8a5a",
+     "colB": "#6a6a72",
+     "colC": "#d8e4ec",
+     "colD": "#7a90b0",
+     "sunEl": 0.35,
+     "drift": 1.5
+    },
+    "Ether Drift": {
+     "colA": "#8a6ac8",
+     "colB": "#5a4a8a",
+     "colC": "#e8d8ff",
+     "colD": "#2a2a6a",
+     "sunEl": 0.3,
+     "drift": 2.0
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     5.5,
+     17
+    ],
+    "lookAt": [
+     0,
+     5.0,
+     -8
+    ],
+    "fov": 55,
+    "bg": "#4f8fd8"
+   },
+   "ts": "src/13-floating-islands.ts",
+   "preview": "previews/13_floating-islands.png"
+  },
+  {
+   "num": 14,
+   "id": "low-poly-archipelago",
+   "name": "Low-Poly Archipelago",
+   "category": "terrains",
+   "kind": "raymarch",
+   "tags": [
+    "low poly",
+    "islands",
+    "archipelago",
+    "stylized",
+    "faceted",
+    "sea"
+   ],
+   "description": "Stylized low-poly islands with faceted flat-shaded triangles (rebuilt per lattice cell from vertex heights), pastel shoreline sand, grass caps and a calm stylised sea with shore foam.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#2f9ec0",
+     "label": "Sea"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#f0d8a0",
+     "label": "Sand"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#56b85e",
+     "label": "Grass"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#a88a78",
+     "label": "Rock"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "relief": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.5,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "Island size"
+    },
+    "sunEl": {
+     "type": "float",
+     "default": 0.7,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.02,
+     "label": "Sun elevation"
+    }
+   },
+   "presets": {
+    "Pastel Atoll": {
+     "colA": "#3fb8cc",
+     "colB": "#f0dcae",
+     "colC": "#7ac878",
+     "colD": "#a88a78",
+     "relief": 1.0,
+     "sunEl": 0.7
+    },
+    "Coral Bay": {
+     "colA": "#2faac8",
+     "colB": "#f8d4a0",
+     "colC": "#5fc06a",
+     "colD": "#c87a6a",
+     "relief": 1.1,
+     "sunEl": 0.75
+    },
+    "Dusk Chain": {
+     "colA": "#3a4a8a",
+     "colB": "#c8a0a0",
+     "colC": "#5a8a7a",
+     "colD": "#7a5a8a",
+     "relief": 1.0,
+     "sunEl": 0.15
+    },
+    "Arctic Skerries": {
+     "colA": "#3a6a9c",
+     "colB": "#e8eef8",
+     "colC": "#a8c8d8",
+     "colD": "#8aa4b8",
+     "relief": 0.9,
+     "sunEl": 0.55
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     4.2,
+     13
+    ],
+    "lookAt": [
+     0,
+     1.6,
+     -9
+    ],
+    "fov": 55,
+    "bg": "#2f9ec0"
+   },
+   "ts": "src/14-low-poly-archipelago.ts",
+   "preview": "previews/14_low-poly-archipelago.png"
+  },
+  {
+   "num": 15,
+   "id": "golden-sunset",
+   "name": "Golden Hour Sunset",
+   "category": "skies",
+   "kind": "sky",
+   "tags": [
+    "sunset",
+    "golden hour",
+    "sun",
+    "clouds",
+    "sky",
+    "sea",
+    "hero"
+   ],
+   "description": "Low sun over a calm sea: layered sunset gradient, glowing sun with halo, under-lit cloud deck drifting overhead and a shimmering sun path on the water — a pure direction shader (no marching).",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#ff5a3a",
+     "label": "Afterglow"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#ffb35a",
+     "label": "Horizon"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#fff0c0",
+     "label": "Sun"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#2a2a6a",
+     "label": "Zenith"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "sunEl": {
+     "type": "float",
+     "default": 0.28,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.02,
+     "label": "Sun height"
+    },
+    "cloud": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Clouds"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Sun glow"
+    }
+   },
+   "presets": {
+    "Golden Hour": {
+     "colA": "#ff5a3a",
+     "colB": "#ffb35a",
+     "colC": "#fff0c0",
+     "colD": "#2a2a6a",
+     "sunEl": 0.28,
+     "cloud": 1.0,
+     "glow": 1.0
+    },
+    "Crimson Dusk": {
+     "colA": "#e03a2a",
+     "colB": "#ff7a4a",
+     "colC": "#ffd090",
+     "colD": "#3a1a4a",
+     "sunEl": 0.2,
+     "cloud": 1.2,
+     "glow": 1.2
+    },
+    "Amber Horizon": {
+     "colA": "#ff8a2a",
+     "colB": "#ffc86a",
+     "colC": "#fff4c8",
+     "colD": "#2a3a7a",
+     "sunEl": 0.45,
+     "cloud": 0.8,
+     "glow": 0.9
+    },
+    "Afterglow Pink": {
+     "colA": "#ff6aa0",
+     "colB": "#ffb0c0",
+     "colC": "#ffe8e0",
+     "colD": "#4a3a8a",
+     "sunEl": 0.22,
+     "cloud": 1.3,
+     "glow": 1.1
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     1.6,
+     6.0
+    ],
+    "lookAt": [
+     0,
+     1.4,
+     -6
+    ],
+    "fov": 55,
+    "bg": "#2a2a6a"
+   },
+   "ts": "src/15-golden-sunset.ts",
+   "preview": "previews/15_golden-sunset.png"
+  },
+  {
+   "num": 16,
+   "id": "rayleigh-noon",
+   "name": "Rayleigh Clear Noon",
+   "category": "skies",
+   "kind": "sky",
+   "tags": [
+    "sky",
+    "noon",
+    "blue sky",
+    "sun",
+    "clouds",
+    "hills",
+    "clear day"
+   ],
+   "description": "Clear-day sky built from a Rayleigh-style blue gradient with forward-scatter glow around a white sun, wispy high cloud, a bright horizon haze band and hazy rolling hills on the skyline.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#b4c8b0",
+     "label": "Hills / haze"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#8fc6f4",
+     "label": "Horizon"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#fffdf0",
+     "label": "Sun"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#1648b8",
+     "label": "Zenith"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "sunEl": {
+     "type": "float",
+     "default": 0.65,
+     "min": 0.1,
+     "max": 1.0,
+     "step": 0.02,
+     "label": "Sun elevation"
+    },
+    "cloud": {
+     "type": "float",
+     "default": 0.9,
+     "min": 0.0,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Clouds"
+    },
+    "haze": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Horizon haze"
+    }
+   },
+   "presets": {
+    "Clear Noon": {
+     "colA": "#b4c8b0",
+     "colB": "#8fc6f4",
+     "colC": "#fffdf0",
+     "colD": "#1648b8",
+     "sunEl": 0.65,
+     "cloud": 1.1,
+     "haze": 1.0
+    },
+    "High Altitude": {
+     "colA": "#9ab8d8",
+     "colB": "#7ab8f0",
+     "colC": "#ffffff",
+     "colD": "#0f3fb8",
+     "sunEl": 0.8,
+     "cloud": 0.5,
+     "haze": 0.6
+    },
+    "Tropical Sky": {
+     "colA": "#b8e0c0",
+     "colB": "#bfe8f8",
+     "colC": "#fff8e0",
+     "colD": "#1a6ae0",
+     "sunEl": 0.85,
+     "cloud": 1.3,
+     "haze": 1.3
+    },
+    "Winter Blue": {
+     "colA": "#e8e8f0",
+     "colB": "#d8e8f8",
+     "colC": "#ffffff",
+     "colD": "#2a6ad0",
+     "sunEl": 0.35,
+     "cloud": 0.6,
+     "haze": 1.1
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     1.6,
+     6.0
+    ],
+    "lookAt": [
+     0,
+     2.4,
+     -6
+    ],
+    "fov": 55,
+    "bg": "#1f5fd8"
+   },
+   "ts": "src/16-rayleigh-noon.ts",
+   "preview": "previews/16_rayleigh-noon.png"
+  },
+  {
+   "num": 17,
+   "id": "aurora-borealis",
+   "name": "Aurora Borealis",
+   "category": "skies",
+   "kind": "sky",
+   "tags": [
+    "aurora",
+    "northern lights",
+    "night",
+    "stars",
+    "snow",
+    "lake",
+    "hero"
+   ],
+   "description": "Two layered aurora curtains made of drifting ray columns in green → cyan → violet, twinkling stars, a snowy mountain ring and a frozen lake that mirrors the lights with ripples.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#22e08a",
+     "label": "Aurora low"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#38d8ff",
+     "label": "Aurora mid"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#a060e8",
+     "label": "Aurora high"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#08142c",
+     "label": "Night sky"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "aurora": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Aurora strength"
+    },
+    "stars": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Stars"
+    }
+   },
+   "presets": {
+    "Iceland Green": {
+     "colA": "#22e08a",
+     "colB": "#38d8ff",
+     "colC": "#a060e8",
+     "colD": "#08142c",
+     "aurora": 1.0,
+     "stars": 1.0
+    },
+    "Solar Storm": {
+     "colA": "#ff4a9a",
+     "colB": "#b060e8",
+     "colC": "#38d8ff",
+     "colD": "#140a2c",
+     "aurora": 1.8,
+     "stars": 0.8
+    },
+    "Lapland Night": {
+     "colA": "#2ae0a0",
+     "colB": "#60f0d0",
+     "colC": "#c080f0",
+     "colD": "#061020",
+     "aurora": 1.2,
+     "stars": 1.5
+    },
+    "Teal Dawn": {
+     "colA": "#38e0c0",
+     "colB": "#80e8ff",
+     "colC": "#e080f0",
+     "colD": "#10203c",
+     "aurora": 0.9,
+     "stars": 0.8
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     1.5,
+     6.0
+    ],
+    "lookAt": [
+     0,
+     1.6,
+     -6
+    ],
+    "fov": 55,
+    "bg": "#08142c"
+   },
+   "ts": "src/17-aurora-borealis.ts",
+   "preview": "previews/17_aurora-borealis.png"
+  },
+  {
+   "num": 18,
+   "id": "starry-nebula",
+   "name": "Starry Nebula Dome",
+   "category": "skies",
+   "kind": "sky",
+   "tags": [
+    "space",
+    "stars",
+    "nebula",
+    "milky way",
+    "galaxy",
+    "night sky"
+   ],
+   "description": "Deep-space sky dome: a dust-laned Milky Way band, domain-warped magenta / violet / cyan nebula clouds, two scales of twinkling cell stars and a faint shooting star arc.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#05061a",
+     "label": "Deep space"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#3a4ac8",
+     "label": "Nebula 1"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#9a7ae8",
+     "label": "Nebula 2"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#e8c8a0",
+     "label": "Nebula 3"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Nebula density"
+    },
+    "stars": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Stars"
+    },
+    "dust": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 1.6,
+     "step": 0.05,
+     "label": "Dust lanes"
+    }
+   },
+   "presets": {
+    "Milky Way": {
+     "colA": "#05061a",
+     "colB": "#3a4ac8",
+     "colC": "#9a7ae8",
+     "colD": "#e8c8a0",
+     "density": 1.0,
+     "stars": 1.0,
+     "dust": 1.0
+    },
+    "Orion Nebula": {
+     "colA": "#050414",
+     "colB": "#e05090",
+     "colC": "#5a8ae8",
+     "colD": "#38d8ff",
+     "density": 1.4,
+     "stars": 0.9,
+     "dust": 0.6
+    },
+    "Deep Field": {
+     "colA": "#02030c",
+     "colB": "#2a3a6a",
+     "colC": "#5a6a9a",
+     "colD": "#c8d0e8",
+     "density": 0.6,
+     "stars": 1.9,
+     "dust": 0.4
+    },
+    "Magenta Drift": {
+     "colA": "#0c0418",
+     "colB": "#c038a0",
+     "colC": "#ff8ad0",
+     "colD": "#6a40e0",
+     "density": 1.5,
+     "stars": 1.0,
+     "dust": 0.8
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.0,
+     0.0
+    ],
+    "lookAt": [
+     0,
+     0.35,
+     -1.0
+    ],
+    "fov": 62,
+    "bg": "#05061a"
+   },
+   "ts": "src/18-starry-nebula.ts",
+   "preview": "previews/18_starry-nebula.png"
+  },
+  {
+   "num": 19,
+   "id": "cyberpunk-rain",
+   "name": "Cyberpunk Rain Sky",
+   "category": "skies",
+   "kind": "sky",
+   "tags": [
+    "cyberpunk",
+    "city",
+    "neon",
+    "rain",
+    "night",
+    "synthwave",
+    "skyline"
+   ],
+   "description": "Rain-soaked neon metropolis: three parallax skyscraper layers with hashed layouts, lit window grids, glowing roof lines and vertical neon signs, magenta / cyan fog and slanted rain streaks.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#0a0a1e",
+     "label": "Night"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#7a2a8a",
+     "label": "Horizon glow"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#ff2a8a",
+     "label": "Neon A"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Neon B"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "rain": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Rain"
+    },
+    "neon": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Neon glow"
+    }
+   },
+   "presets": {
+    "Neon Tokyo": {
+     "colA": "#0a0a1e",
+     "colB": "#7a2a8a",
+     "colC": "#ff2a8a",
+     "colD": "#22d3ee",
+     "rain": 1.0,
+     "neon": 1.0
+    },
+    "Synthwave Night": {
+     "colA": "#0c0820",
+     "colB": "#4a1a8a",
+     "colC": "#ff3a9a",
+     "colD": "#a040ff",
+     "rain": 0.7,
+     "neon": 1.3
+    },
+    "Blade Rain": {
+     "colA": "#0a1018",
+     "colB": "#2a4a6a",
+     "colC": "#ff8a2a",
+     "colD": "#38b8e8",
+     "rain": 1.7,
+     "neon": 1.1
+    },
+    "Violet Grid": {
+     "colA": "#0c0a24",
+     "colB": "#4a2a9a",
+     "colC": "#b060ff",
+     "colD": "#4af0e0",
+     "rain": 1.0,
+     "neon": 1.2
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     3.0,
+     8.0
+    ],
+    "lookAt": [
+     0,
+     3.6,
+     -8
+    ],
+    "fov": 55,
+    "bg": "#0a0a1e"
+   },
+   "ts": "src/19-cyberpunk-rain.ts",
+   "preview": "previews/19_cyberpunk-rain.png"
+  },
+  {
+   "num": 20,
+   "id": "storm-front",
+   "name": "Storm Front Clouds",
+   "category": "skies",
+   "kind": "sky",
+   "tags": [
+    "storm",
+    "clouds",
+    "lightning",
+    "thunderstorm",
+    "supercell",
+    "rain"
+   ],
+   "description": "Brooding supercell cloud deck built from two warped fbm layers, a tattered rain curtain hanging to the horizon, and intermittent sheet-lightning flicker glowing inside the cloud mass.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#16222a",
+     "label": "Storm dark"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#4a5c68",
+     "label": "Storm grey"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#d8e8ff",
+     "label": "Lightning"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#5a6a5a",
+     "label": "Horizon"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "cover": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.3,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "Cloud cover"
+    },
+    "flash": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Lightning"
+    }
+   },
+   "presets": {
+    "Supercell": {
+     "colA": "#16222a",
+     "colB": "#4a5c68",
+     "colC": "#d8e8ff",
+     "colD": "#5a6a5a",
+     "cover": 1.0,
+     "flash": 1.0
+    },
+    "Rolling Squall": {
+     "colA": "#1a2a3a",
+     "colB": "#5a7080",
+     "colC": "#c8e0ff",
+     "colD": "#4a5a6a",
+     "cover": 1.15,
+     "flash": 0.8
+    },
+    "Lightning Veil": {
+     "colA": "#101820",
+     "colB": "#3a4a5a",
+     "colC": "#ffffff",
+     "colD": "#3a4a5a",
+     "cover": 1.0,
+     "flash": 2.2
+    },
+    "After the Storm": {
+     "colA": "#2a3a4a",
+     "colB": "#7a8a9a",
+     "colC": "#ffe8c0",
+     "colD": "#ffb070",
+     "cover": 0.62,
+     "flash": 0.15
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     1.6,
+     6.0
+    ],
+    "lookAt": [
+     0,
+     2.55,
+     -6
+    ],
+    "fov": 58,
+    "bg": "#16222a"
+   },
+   "ts": "src/20-storm-front.ts",
+   "preview": "previews/20_storm-front.png"
+  },
+  {
+   "num": 21,
+   "id": "moonlit-fog",
+   "name": "Moonlit Fog",
+   "category": "skies",
+   "kind": "sky",
+   "tags": [
+    "moon",
+    "fog",
+    "night",
+    "pines",
+    "mist",
+    "mystery"
+   ],
+   "description": "Cold moonlit night: a cratered full moon with halo, star field, a procedural conifer tree line in silhouette and drifting fog banks layered along the horizon.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#0a1224",
+     "label": "Night"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#3a5470",
+     "label": "Fog"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#e8f0ff",
+     "label": "Moon"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#1a2438",
+     "label": "Tree line"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "fog": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Fog"
+    },
+    "stars": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Stars"
+    },
+    "moonEl": {
+     "type": "float",
+     "default": 0.45,
+     "min": 0.1,
+     "max": 0.9,
+     "step": 0.02,
+     "label": "Moon height"
+    }
+   },
+   "presets": {
+    "Full Moon Mist": {
+     "colA": "#0a1224",
+     "colB": "#3a5470",
+     "colC": "#e8f0ff",
+     "colD": "#141c2c",
+     "fog": 1.0,
+     "stars": 1.0,
+     "moonEl": 0.5
+    },
+    "Foggy Pines": {
+     "colA": "#0c1420",
+     "colB": "#4a5a68",
+     "colC": "#fff2d0",
+     "colD": "#10161e",
+     "fog": 1.5,
+     "stars": 0.6,
+     "moonEl": 0.38
+    },
+    "Blue Hour Fog": {
+     "colA": "#14203a",
+     "colB": "#5a7aa0",
+     "colC": "#ffffff",
+     "colD": "#1a2638",
+     "fog": 1.2,
+     "stars": 0.8,
+     "moonEl": 0.6
+    },
+    "Witching Hour": {
+     "colA": "#060810",
+     "colB": "#22304a",
+     "colC": "#ffd8a0",
+     "colD": "#0a0e18",
+     "fog": 1.6,
+     "stars": 1.6,
+     "moonEl": 0.3
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     1.5,
+     6.0
+    ],
+    "lookAt": [
+     0,
+     1.9,
+     -6
+    ],
+    "fov": 55,
+    "bg": "#0a1224"
+   },
+   "ts": "src/21-moonlit-fog.ts",
+   "preview": "previews/21_moonlit-fog.png"
+  },
+  {
+   "num": 22,
+   "id": "solar-eclipse",
+   "name": "Solar Eclipse",
+   "category": "skies",
+   "kind": "sky",
+   "tags": [
+    "eclipse",
+    "corona",
+    "sun",
+    "moon",
+    "space",
+    "dark",
+    "hero"
+   ],
+   "description": "Total / annular solar eclipse: black moon disc with noisily streaming white corona, Baily's beads along the limb, a diamond-ring option, stars in the darkened sky and a 360-degree twilight horizon.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#0a1020",
+     "label": "Dark sky"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#ff7a4a",
+     "label": "Twilight"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#ffb070",
+     "label": "Horizon glow"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#fff2e0",
+     "label": "Corona"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "ring": {
+     "type": "float",
+     "default": 0.057,
+     "min": 0.04,
+     "max": 0.075,
+     "step": 0.001,
+     "label": "Moon / sun ratio"
+    },
+    "corona": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Corona"
+    },
+    "beads": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Baily's beads"
+    }
+   },
+   "presets": {
+    "Total Eclipse": {
+     "colA": "#0a1020",
+     "colB": "#ff7a4a",
+     "colC": "#ffb070",
+     "colD": "#fff2e0",
+     "ring": 0.057,
+     "corona": 1.0,
+     "beads": 1.0
+    },
+    "Diamond Ring": {
+     "colA": "#0c1226",
+     "colB": "#ff9a5a",
+     "colC": "#ffd0a0",
+     "colD": "#ffffff",
+     "ring": 0.053,
+     "corona": 1.4,
+     "beads": 1.8
+    },
+    "Annular Ring": {
+     "colA": "#1a2438",
+     "colB": "#ff8a4a",
+     "colC": "#ffc07a",
+     "colD": "#fff0c8",
+     "ring": 0.042,
+     "corona": 0.45,
+     "beads": 0.15
+    },
+    "Corona Storm": {
+     "colA": "#0a0c1e",
+     "colB": "#ff5a8a",
+     "colC": "#ff9ac0",
+     "colD": "#ffd8f0",
+     "ring": 0.058,
+     "corona": 2.2,
+     "beads": 0.6
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.0,
+     0.5
+    ],
+    "lookAt": [
+     0,
+     0.6,
+     -6
+    ],
+    "fov": 55,
+    "bg": "#0a1020"
+   },
+   "ts": "src/22-solar-eclipse.ts",
+   "preview": "previews/22_solar-eclipse.png"
+  },
+  {
+   "num": 23,
+   "id": "wireframe-holo",
+   "name": "Wireframe Holo Terrain",
+   "category": "worlds",
+   "kind": "raymarch",
+   "tags": [
+    "wireframe",
+    "synthwave",
+    "holo",
+    "grid",
+    "retro",
+    "neon",
+    "terrain"
+   ],
+   "description": "Synthwave holographic landscape: ray-marched ridged terrain drawn as a glowing wireframe grid with elevation contours, scan-line fill, a striped retro sun on the horizon and a dark violet sky.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#1a0a3a",
+     "label": "Fill"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Grid"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#ff2a8a",
+     "label": "Sun"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#0a0420",
+     "label": "Sky"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "grid": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.3,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Grid glow"
+    },
+    "haze": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Haze"
+    }
+   },
+   "presets": {
+    "Synth Grid": {
+     "colA": "#1a0a3a",
+     "colB": "#22d3ee",
+     "colC": "#ff2a8a",
+     "colD": "#0a0420",
+     "grid": 1.0,
+     "haze": 1.0
+    },
+    "Tron Night": {
+     "colA": "#06182a",
+     "colB": "#38f0ff",
+     "colC": "#ff6a2a",
+     "colD": "#020a18",
+     "grid": 1.3,
+     "haze": 1.2
+    },
+    "Holo Cyan": {
+     "colA": "#06182a",
+     "colB": "#4af0e0",
+     "colC": "#3a80ff",
+     "colD": "#04101c",
+     "grid": 1.2,
+     "haze": 0.8
+    },
+    "Aurora Wire": {
+     "colA": "#0a1a24",
+     "colB": "#4aff9a",
+     "colC": "#b060ff",
+     "colD": "#080c20",
+     "grid": 1.1,
+     "haze": 1.1
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     3.0,
+     12
+    ],
+    "lookAt": [
+     0,
+     1.6,
+     -10
+    ],
+    "fov": 55,
+    "bg": "#0a0420"
+   },
+   "ts": "src/23-wireframe-holo.ts",
+   "preview": "previews/23_wireframe-holo.png"
+  },
+  {
+   "num": 24,
+   "id": "hex-grid-biome",
+   "name": "Hex Grid Biome",
+   "category": "worlds",
+   "kind": "raymarch",
+   "tags": [
+    "hex",
+    "grid",
+    "biome",
+    "strategy",
+    "tile",
+    "terrain",
+    "strategy game"
+   ],
+   "description": "A raymarched landscape re-tiled into hexagonal cells: each hex takes a biome colour from its elevation and a per-cell hash, with glowing cell borders and a subtle per-tile extrusion shade — a ready-made strategy-map look.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#3f9a52",
+     "label": "Grass"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#1a5a9a",
+     "label": "Water"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#c8b47a",
+     "label": "Highland"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#9affc8",
+     "label": "Border glow"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "tile": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.6,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Hex size"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Border glow"
+    }
+   },
+   "presets": {
+    "Emerald Hex": {
+     "colA": "#3f9a52",
+     "colB": "#1a5a9a",
+     "colC": "#c8b47a",
+     "colD": "#9affc8",
+     "tile": 1.0,
+     "glow": 1.0
+    },
+    "Desert Hex": {
+     "colA": "#d8a860",
+     "colB": "#2a8a9a",
+     "colC": "#f0d8a0",
+     "colD": "#ffe8a0",
+     "tile": 1.0,
+     "glow": 0.9
+    },
+    "Frozen Hex": {
+     "colA": "#b8d8ec",
+     "colB": "#3a6a9c",
+     "colC": "#f4fbff",
+     "colD": "#bfe8ff",
+     "tile": 0.9,
+     "glow": 1.2
+    },
+    "Volcanic Hex": {
+     "colA": "#4a3a3a",
+     "colB": "#ff5a1a",
+     "colC": "#7a6a64",
+     "colD": "#ffb040",
+     "tile": 1.1,
+     "glow": 1.3
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     7.0,
+     15
+    ],
+    "lookAt": [
+     0,
+     3.2,
+     -10
+    ],
+    "fov": 55,
+    "bg": "#1a5a9a"
+   },
+   "ts": "src/24-hex-grid-biome.ts",
+   "preview": "previews/24_hex-grid-biome.png"
+  },
+  {
+   "num": 25,
+   "id": "voxel-valley",
+   "name": "Voxel Valley",
+   "category": "worlds",
+   "kind": "raymarch",
+   "tags": [
+    "voxel",
+    "blocks",
+    "minecraft",
+    "cube",
+    "terrain",
+    "game"
+   ],
+   "description": "Block-built valley: a 2D voxel DDA walks ray-marched block columns (top faces with sealed seams and side faces on cliffs), layered grass / dirt / stone colour bands and a flat blocky river.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#58b04a",
+     "label": "Grass"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#8a6a4a",
+     "label": "Dirt / stone"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#2a7ac8",
+     "label": "Water"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#7ab8f0",
+     "label": "Sky"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "sunEl": {
+     "type": "float",
+     "default": 0.65,
+     "min": 0.1,
+     "max": 1.0,
+     "step": 0.02,
+     "label": "Sun elevation"
+    },
+    "block": {
+     "type": "float",
+     "default": 1.2,
+     "min": 0.8,
+     "max": 2.0,
+     "step": 0.1,
+     "label": "Block size"
+    }
+   },
+   "presets": {
+    "Minecraft Morning": {
+     "colA": "#58b04a",
+     "colB": "#8a6a4a",
+     "colC": "#2a7ac8",
+     "colD": "#7ab8f0",
+     "sunEl": 0.65,
+     "block": 1.2
+    },
+    "Autumn Valley": {
+     "colA": "#d8902a",
+     "colB": "#8a5a3a",
+     "colC": "#2a6aa8",
+     "colD": "#a8c8e0",
+     "sunEl": 0.4,
+     "block": 1.2
+    },
+    "Snowy Voxel Peaks": {
+     "colA": "#e8f0f8",
+     "colB": "#8a94a4",
+     "colC": "#4a8ac8",
+     "colD": "#8fc0e8",
+     "sunEl": 0.55,
+     "block": 1.2
+    },
+    "Mesa Blocks": {
+     "colA": "#c8703a",
+     "colB": "#a8582e",
+     "colC": "#3a8a9a",
+     "colD": "#8fb0d8",
+     "sunEl": 0.7,
+     "block": 1.2
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     7.5,
+     15
+    ],
+    "lookAt": [
+     0,
+     2.4,
+     -9
+    ],
+    "fov": 55,
+    "bg": "#7ab8f0"
+   },
+   "ts": "src/25-voxel-valley.ts",
+   "preview": "previews/25_voxel-valley.png"
+  },
+  {
+   "num": 26,
+   "id": "crystal-cavern",
+   "name": "Crystal Cavern",
+   "category": "worlds",
+   "kind": "raymarch",
+   "tags": [
+    "cave",
+    "crystal",
+    "interior",
+    "glow",
+    "gems",
+    "sdf"
+   ],
+   "description": "Underground geode: an interior cave shell and a ring of elongated octahedral crystal SDFs marched from inside the cavern, each glowing with layered gradient colour, fresnel edge light and a pulsing core.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#a060ff",
+     "label": "Crystal A"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#e060c8",
+     "label": "Crystal B"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#1e1838",
+     "label": "Cave rock"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#38d8ff",
+     "label": "Glow / water"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.3,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Crystal glow"
+    },
+    "pulse": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Pulse"
+    }
+   },
+   "presets": {
+    "Amethyst Grotto": {
+     "colA": "#a060ff",
+     "colB": "#e060c8",
+     "colC": "#1e1838",
+     "colD": "#38d8ff",
+     "glow": 1.0,
+     "pulse": 1.0
+    },
+    "Emerald Cavern": {
+     "colA": "#28e090",
+     "colB": "#60f0c0",
+     "colC": "#10241c",
+     "colD": "#c8ff60",
+     "glow": 1.1,
+     "pulse": 1.0
+    },
+    "Ruby Core": {
+     "colA": "#ff3a4a",
+     "colB": "#ff8a5a",
+     "colC": "#2a1418",
+     "colD": "#ffb060",
+     "glow": 1.3,
+     "pulse": 1.4
+    },
+    "Ice Crystal Cave": {
+     "colA": "#80c8ff",
+     "colB": "#e0f4ff",
+     "colC": "#16202c",
+     "colD": "#80e8ff",
+     "glow": 1.1,
+     "pulse": 0.6
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     2.6,
+     9.5
+    ],
+    "lookAt": [
+     0,
+     1.6,
+     -6
+    ],
+    "fov": 58,
+    "bg": "#0a0a18"
+   },
+   "ts": "src/26-crystal-cavern.ts",
+   "preview": "previews/26_crystal-cavern.png"
+  },
+  {
+   "num": 27,
+   "id": "city-skyline",
+   "name": "Procedural City Skyline",
+   "category": "worlds",
+   "kind": "sky",
+   "tags": [
+    "city",
+    "skyline",
+    "buildings",
+    "skyline",
+    "skyline generator",
+    "metropolis",
+    "day"
+   ],
+   "description": "Generative metropolis skyline: four parallax city layers with hashed building gaps and heights, lit window grids, rooftop blocks and antenna spires, atmospheric depth between layers and a drifting cloud deck.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#5a72a0",
+     "label": "Far buildings"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#1a2238",
+     "label": "Near buildings"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#a8c8e8",
+     "label": "Horizon sky"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#2a4a8a",
+     "label": "Zenith"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "sunEl": {
+     "type": "float",
+     "default": 0.45,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.02,
+     "label": "Sun height"
+    },
+    "haze": {
+     "type": "float",
+     "default": 0.9,
+     "min": 0.2,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Haze"
+    },
+    "windows": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Lit windows"
+    }
+   },
+   "presets": {
+    "Manhattan Dusk": {
+     "colA": "#4a5a8a",
+     "colB": "#1a2238",
+     "colC": "#ff9a6a",
+     "colD": "#2a2a6a",
+     "sunEl": 0.12,
+     "haze": 0.9,
+     "windows": 1.3
+    },
+    "Tokyo Neon": {
+     "colA": "#3a4a7a",
+     "colB": "#121a2c",
+     "colC": "#ff6a9a",
+     "colD": "#1a1a4a",
+     "sunEl": 0.2,
+     "haze": 1.0,
+     "windows": 1.5
+    },
+    "Foggy Metropolis": {
+     "colA": "#7a8a9a",
+     "colB": "#3a4a5a",
+     "colC": "#c8d4e0",
+     "colD": "#6a7a9a",
+     "sunEl": 0.5,
+     "haze": 1.6,
+     "windows": 0.8
+    },
+    "Golden Skyline": {
+     "colA": "#6a5a8a",
+     "colB": "#2a2a3a",
+     "colC": "#ffc060",
+     "colD": "#3a4a8a",
+     "sunEl": 0.3,
+     "haze": 1.0,
+     "windows": 1.1
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     3.0,
+     8.0
+    ],
+    "lookAt": [
+     0,
+     3.6,
+     -8
+    ],
+    "fov": 55,
+    "bg": "#2a4a8a"
+   },
+   "ts": "src/27-city-skyline.ts",
+   "preview": "previews/27_city-skyline.png"
+  },
+  {
+   "num": 28,
+   "id": "wind-grass",
+   "name": "Wind Grass Field",
+   "category": "worlds",
+   "kind": "raymarch",
+   "tags": [
+    "grass",
+    "field",
+    "wind",
+    "meadow",
+    "wheat",
+    "nature"
+   ],
+   "description": "Rolling meadow with wind: travelling wave bands sweep through the grass, bending it between dark lit and golden highlights, with blade-scale noise, wildflower specks, distant hills and a cloud-filled sky.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#5aa832",
+     "label": "Grass lit"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#c8c84a",
+     "label": "Golden tips"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#6ab0e8",
+     "label": "Sky"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#1e4a1c",
+     "label": "Grass shade"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "wind": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Wind"
+    },
+    "sunEl": {
+     "type": "float",
+     "default": 0.55,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.02,
+     "label": "Sun elevation"
+    }
+   },
+   "presets": {
+    "Summer Breeze": {
+     "colA": "#5aa832",
+     "colB": "#c8c84a",
+     "colC": "#6ab0e8",
+     "colD": "#1e4a1c",
+     "wind": 1.0,
+     "sunEl": 0.55
+    },
+    "Golden Wheat": {
+     "colA": "#d8b048",
+     "colB": "#ffe89a",
+     "colC": "#8ab8e0",
+     "colD": "#6a5220",
+     "wind": 0.8,
+     "sunEl": 0.4
+    },
+    "Dusk Wind": {
+     "colA": "#4a7a3a",
+     "colB": "#e89a6a",
+     "colC": "#e88a6a",
+     "colD": "#1a2a2a",
+     "wind": 1.5,
+     "sunEl": 0.15
+    },
+    "Lavender Field": {
+     "colA": "#8a6ad8",
+     "colB": "#d8b0f0",
+     "colC": "#a0b8e8",
+     "colD": "#3a2a6a",
+     "wind": 1.0,
+     "sunEl": 0.5
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     2.4,
+     10
+    ],
+    "lookAt": [
+     0,
+     1.8,
+     -7
+    ],
+    "fov": 55,
+    "bg": "#6ab0e8"
+   },
+   "ts": "src/28-wind-grass.ts",
+   "preview": "previews/28_wind-grass.png"
+  },
+  {
+   "num": 29,
+   "id": "cherry-blossom",
+   "name": "Cherry Blossom Breeze",
+   "category": "worlds",
+   "kind": "raymarch",
+   "tags": [
+    "sakura",
+    "cherry blossom",
+    "spring",
+    "petals",
+    "pastel",
+    "trees"
+   ],
+   "description": "Pastel spring scene: ray-sphere cherry canopies with fluffy noise shading and cylinder trunks over a gentle grassy hill, plus drifting petal sprites and a soft clouded pastel sky.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#ffa8c8",
+     "label": "Blossom"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#ffe0ec",
+     "label": "Blossom light"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#7ac86a",
+     "label": "Grass"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#8fc4f0",
+     "label": "Sky"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "wind": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Wind / petals"
+    },
+    "sunEl": {
+     "type": "float",
+     "default": 0.45,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.02,
+     "label": "Sun height"
+    }
+   },
+   "presets": {
+    "Kyoto Spring": {
+     "colA": "#ffa8c8",
+     "colB": "#ffe0ec",
+     "colC": "#7ac86a",
+     "colD": "#8fc4f0",
+     "wind": 1.0,
+     "sunEl": 0.45
+    },
+    "Sakura Dusk": {
+     "colA": "#ff8ab0",
+     "colB": "#ffd0c0",
+     "colC": "#5a8a4a",
+     "colD": "#e89a9a",
+     "wind": 1.1,
+     "sunEl": 0.15
+    },
+    "Petal Storm": {
+     "colA": "#ff9ac0",
+     "colB": "#fff0f6",
+     "colC": "#6ab860",
+     "colD": "#a8c8f0",
+     "wind": 1.9,
+     "sunEl": 0.4
+    },
+    "Moonlight Blossom": {
+     "colA": "#c88ad8",
+     "colB": "#e8d0f8",
+     "colC": "#3a5a4a",
+     "colD": "#1a2048",
+     "wind": 0.8,
+     "sunEl": 0.2
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     2.6,
+     11
+    ],
+    "lookAt": [
+     0,
+     2.4,
+     -7
+    ],
+    "fov": 55,
+    "bg": "#8fc4f0"
+   },
+   "ts": "src/29-cherry-blossom.ts",
+   "preview": "previews/29_cherry-blossom.png"
+  },
+  {
+   "num": 30,
+   "id": "underwater-caustics",
+   "name": "Underwater Caustics",
+   "category": "worlds",
+   "kind": "water",
+   "tags": [
+    "underwater",
+    "caustics",
+    "ocean",
+    "reef",
+    "diving",
+    "blue",
+    "sun rays"
+   ],
+   "description": "Underwater view from inside the water column: a rippling light surface overhead with animated caustic refraction, sun rays through the water, a sand-and-reef floor with projected caustics, blue depth absorption and floating marine snow.",
+   "params": {
+    "colA": {
+     "type": "color",
+     "default": "#0a6a8c",
+     "label": "Deep water"
+    },
+    "colB": {
+     "type": "color",
+     "default": "#8ff8ff",
+     "label": "Caustics"
+    },
+    "colC": {
+     "type": "color",
+     "default": "#e0c890",
+     "label": "Sand floor"
+    },
+    "colD": {
+     "type": "color",
+     "default": "#d8f4ff",
+     "label": "Sky light"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "caustic": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Caustics"
+    },
+    "rays": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Light rays"
+    },
+    "depth": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Depth absorption"
+    }
+   },
+   "presets": {
+    "Tropical Dive": {
+     "colA": "#0a6a8c",
+     "colB": "#8ff8ff",
+     "colC": "#e0c890",
+     "colD": "#d8f4ff",
+     "caustic": 1.0,
+     "rays": 1.0,
+     "depth": 1.0
+    },
+    "Deep Blue": {
+     "colA": "#04284a",
+     "colB": "#4ab8e8",
+     "colC": "#8a8a78",
+     "colD": "#8fc8e8",
+     "caustic": 0.7,
+     "rays": 1.2,
+     "depth": 1.5
+    },
+    "Emerald Water": {
+     "colA": "#0a5a4a",
+     "colB": "#8affd0",
+     "colC": "#c8c090",
+     "colD": "#c8ffe8",
+     "caustic": 1.1,
+     "rays": 0.9,
+     "depth": 1.1
+    },
+    "Sunlit Reef": {
+     "colA": "#0a7a9a",
+     "colB": "#c8ffff",
+     "colC": "#e8b878",
+     "colD": "#fff8e0",
+     "caustic": 1.5,
+     "rays": 1.4,
+     "depth": 0.8
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     1.4,
+     6.5
+    ],
+    "lookAt": [
+     0,
+     1.1,
+     -6
+    ],
+    "fov": 58,
+    "bg": "#0a6a8c"
+   },
+   "ts": "src/30-underwater-caustics.ts",
+   "preview": "previews/30_underwater-caustics.png"
+  }
+ ]
+}
