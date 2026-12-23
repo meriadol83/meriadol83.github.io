@@ -1,0 +1,2916 @@
+{
+ "name": "miren-threejs-hud-pack",
+ "title": "Miren Three.js HUD & Data-Viz Pack — 30 Interactive 3D Charts, HUD Reticles, Visualizers & Loaders",
+ "version": "1.0.0",
+ "date": "2026-12-23",
+ "author": "Miren Studio (Dogyun Kim)",
+ "license": "MIT + commercial-use grant",
+ "three": "three >= 0.160 WebGLRenderer (tested on r170), plain WebGL2 — no WebGPU required",
+ "total": 30,
+ "categories": [
+  {
+   "id": "charts",
+   "label": "3D Charts & Metrics",
+   "count": 8
+  },
+  {
+   "id": "hud",
+   "label": "Sci-Fi HUD & Reticles",
+   "count": 8
+  },
+  {
+   "id": "audio",
+   "label": "Audio & Signal Visualizers",
+   "count": 7
+  },
+  {
+   "id": "loaders",
+   "label": "3D Loaders & Transitions",
+   "count": 7
+  }
+ ],
+ "urls": {
+  "demo": "https://meriadol83.github.io/threejs-hud-pack/",
+  "github": "https://github.com/meriadol83",
+  "threejsresources": "https://threejsresources.com/"
+ },
+ "previews": 30,
+ "huds": [
+  {
+   "num": 1,
+   "id": "radial-progress-ring",
+   "name": "Radial Progress Ring",
+   "category": "charts",
+   "kind": "mesh",
+   "tags": [
+    "chart",
+    "progress",
+    "radial",
+    "gauge",
+    "percentage",
+    "data viz",
+    "hero"
+   ],
+   "description": "A layered 3D radial progress gauge: a full track torus, a glowing value arc masked by uv around the ring, a counter-rotating inner arc, a 64-tick bezel and a bright leading-edge orb — drive it with setData(0.72) or the value param. Zero textures.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Arc colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#0e3a4a",
+     "label": "Track colour"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#a5f3fc",
+     "label": "Highlight"
+    },
+    "value": {
+     "type": "float",
+     "default": 0.72,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.01,
+     "label": "Progress (0–1)"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Spin speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Cyan Core": {
+     "colorA": "#22d3ee",
+     "colorB": "#0e3a4a",
+     "colorC": "#a5f3fc"
+    },
+    "Solar Flare": {
+     "colorA": "#fb923c",
+     "colorB": "#4a1d0e",
+     "colorC": "#fde68a"
+    },
+    "Violet Pulse": {
+     "colorA": "#a78bfa",
+     "colorB": "#2e1065",
+     "colorC": "#e9d5ff"
+    },
+    "Mint Progress": {
+     "colorA": "#34d399",
+     "colorB": "#064e3b",
+     "colorC": "#a7f3d0"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.55,
+     5.5
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/01-radial-progress-ring.ts",
+   "preview": "previews/01_radial-progress-ring.png"
+  },
+  {
+   "num": 2,
+   "id": "bar-histogram-3d",
+   "name": "3D Bar Histogram",
+   "category": "charts",
+   "kind": "instanced",
+   "tags": [
+    "chart",
+    "histogram",
+    "bar",
+    "instancing",
+    "data viz"
+   ],
+   "description": "A 24-bar 3D histogram (one instanced box geometry): each bar's height follows a travelling wave plus quantised data-packet jumps, shaded from base to peak with an emissive cap, standing on a glowing graded base plate with a wireframe back grid.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#38bdf8",
+     "label": "Peak colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#1e3a8a",
+     "label": "Base colour"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#e0f2fe",
+     "label": "Cap glow"
+    },
+    "amp": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.3,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "Bar height"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Data speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Sky Data": {
+     "colorA": "#38bdf8",
+     "colorB": "#1e3a8a",
+     "colorC": "#e0f2fe"
+    },
+    "Amber Market": {
+     "colorA": "#fbbf24",
+     "colorB": "#78350f",
+     "colorC": "#fef3c7"
+    },
+    "Neon Pink": {
+     "colorA": "#f472b6",
+     "colorB": "#4c1d95",
+     "colorC": "#fce7f3"
+    },
+    "Terminal Green": {
+     "colorA": "#4ade80",
+     "colorB": "#14532d",
+     "colorC": "#dcfce7"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     2.35,
+     5.7
+    ],
+    "lookAt": [
+     0,
+     0.55,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/02-bar-histogram-3d.ts",
+   "preview": "previews/02_bar-histogram-3d.png"
+  },
+  {
+   "num": 3,
+   "id": "ribbon-line-graph",
+   "name": "Ribbon Line Graph",
+   "category": "charts",
+   "kind": "mesh",
+   "tags": [
+    "chart",
+    "line graph",
+    "ribbon",
+    "area chart",
+    "signal",
+    "data viz"
+   ],
+   "description": "A live 3D ribbon line graph: a 128-segment glowing ribbon and a soft additive area fill whose heights are displaced in the vertex shader by three summed harmonics, floating in front of a wireframe graticule with a leading data-point orb.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Line colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#6366f1",
+     "label": "Start colour"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#ecfeff",
+     "label": "Highlight"
+    },
+    "amp": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.3,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "Amplitude"
+    },
+    "freq": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Frequency"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Signal speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Aqua Ribbon": {
+     "colorA": "#22d3ee",
+     "colorB": "#6366f1",
+     "colorC": "#ecfeff"
+    },
+    "Emerald Signal": {
+     "colorA": "#4ade80",
+     "colorB": "#0f766e",
+     "colorC": "#ecfdf5"
+    },
+    "Magenta Trend": {
+     "colorA": "#f472b6",
+     "colorB": "#7c3aed",
+     "colorC": "#fdf2f8"
+    },
+    "Amber Chart": {
+     "colorA": "#fbbf24",
+     "colorB": "#b45309",
+     "colorC": "#fffbeb"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.9,
+     5.9
+    ],
+    "lookAt": [
+     0,
+     0.05,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/03-ribbon-line-graph.ts",
+   "preview": "previews/03_ribbon-line-graph.png"
+  },
+  {
+   "num": 4,
+   "id": "heatmap-matrix-grid",
+   "name": "Heatmap Matrix Grid",
+   "category": "charts",
+   "kind": "instanced",
+   "tags": [
+    "chart",
+    "heatmap",
+    "matrix",
+    "instancing",
+    "data viz"
+   ],
+   "description": "A 12×12 GPU-instanced 3D heatmap: every cell is an extruded tile whose height and colour follow a live noise-plus-hotspot heat field, sweeping across the grid, framed by an emissive bezel on a dark plate.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#fb7185",
+     "label": "Mid heat"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#1e3a8a",
+     "label": "Cold"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#fde047",
+     "label": "Hot"
+    },
+    "amp": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.3,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "Cell height"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Field speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Thermal": {
+     "colorA": "#fb7185",
+     "colorB": "#1e3a8a",
+     "colorC": "#fde047"
+    },
+    "Ice Map": {
+     "colorA": "#38bdf8",
+     "colorB": "#0c1a3a",
+     "colorC": "#f0f9ff"
+    },
+    "Plasma": {
+     "colorA": "#c084fc",
+     "colorB": "#2e1065",
+     "colorC": "#f0abfc"
+    },
+    "Emerald": {
+     "colorA": "#34d399",
+     "colorB": "#064e3b",
+     "colorC": "#fef08a"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     3.6,
+     4.3
+    ],
+    "lookAt": [
+     0,
+     0.0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/04-heatmap-matrix-grid.ts",
+   "preview": "previews/04_heatmap-matrix-grid.png"
+  },
+  {
+   "num": 5,
+   "id": "stacked-donut-gauge",
+   "name": "Stacked Donut Gauge",
+   "category": "charts",
+   "kind": "mesh",
+   "tags": [
+    "chart",
+    "donut",
+    "gauge",
+    "stacked",
+    "data viz"
+   ],
+   "description": "Three stacked 3D donut rings — thick torus arcs masked around the ring by uv — with dark tracks, a glowing leading edge, a central glass pillar and a 32-tick bezel. One value drives all three layers.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#f472b6",
+     "label": "Ring 1"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#312e81",
+     "label": "Track"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#fdf2f8",
+     "label": "Highlight"
+    },
+    "value": {
+     "type": "float",
+     "default": 0.68,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.01,
+     "label": "Value (0–1)"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Spin speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Aurora Layers": {
+     "colorA": "#34d399",
+     "colorB": "#1e1b4b",
+     "colorC": "#d1fae5"
+    },
+    "Sunset Stack": {
+     "colorA": "#fb923c",
+     "colorB": "#3b1d1d",
+     "colorC": "#ffedd5"
+    },
+    "Cyber Teal": {
+     "colorA": "#22d3ee",
+     "colorB": "#134e4a",
+     "colorC": "#cffafe"
+    },
+    "Rose Quartz": {
+     "colorA": "#f472b6",
+     "colorB": "#312e81",
+     "colorC": "#fdf2f8"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     2.9,
+     5.1
+    ],
+    "lookAt": [
+     0,
+     0.1,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/05-stacked-donut-gauge.ts",
+   "preview": "previews/05_stacked-donut-gauge.png"
+  },
+  {
+   "num": 6,
+   "id": "scatter-point-cloud",
+   "name": "Scatter Point Cloud",
+   "category": "charts",
+   "kind": "points",
+   "tags": [
+    "chart",
+    "scatter",
+    "point cloud",
+    "3d plot",
+    "data viz"
+   ],
+   "description": "A 1,600-point 3D scatter plot inside a wireframe bounding cube: each point is a soft-glow sprite shimmering on a drifting orbit, coloured by depth, with three pulsing cluster centroids and a datascreen floor grid.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#818cf8",
+     "label": "Point colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#1e1b4b",
+     "label": "Frame colour"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#e0f2fe",
+     "label": "Hot points"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Point size"
+    },
+    "spread": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.5,
+     "max": 1.4,
+     "step": 0.02,
+     "label": "Spread"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Drift speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Nebula Dots": {
+     "colorA": "#818cf8",
+     "colorB": "#1e1b4b",
+     "colorC": "#e0f2fe"
+    },
+    "Amber Scatter": {
+     "colorA": "#fbbf24",
+     "colorB": "#451a03",
+     "colorC": "#fef9c3"
+    },
+    "Ice Cluster": {
+     "colorA": "#38bdf8",
+     "colorB": "#0c4a6e",
+     "colorC": "#f0f9ff"
+    },
+    "Neon Pop": {
+     "colorA": "#f472b6",
+     "colorB": "#3b0764",
+     "colorC": "#fdf2f8"
+    }
+   },
+   "demo": {
+    "camera": [
+     0.4,
+     1.7,
+     5.7
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/06-scatter-point-cloud.ts",
+   "preview": "previews/06_scatter-point-cloud.png"
+  },
+  {
+   "num": 7,
+   "id": "globe-arc-network",
+   "name": "Globe Arc Network",
+   "category": "charts",
+   "kind": "mesh",
+   "tags": [
+    "chart",
+    "globe",
+    "network",
+    "arcs",
+    "data viz"
+   ],
+   "description": "A wireframe 3D globe wrapped in 12 great-circle data arcs (tube geometry on quadratic Bezier paths), each with a travelling light pulse, glowing endpoint markers, an additive atmosphere shell and an orbiting telemetry ring.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Globe wire"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#0e7490",
+     "label": "Arc base"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#fef9c3",
+     "label": "Pulse / nodes"
+    },
+    "lift": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "Arc altitude"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Pulse speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Orbital Cyan": {
+     "colorA": "#22d3ee",
+     "colorB": "#0e7490",
+     "colorC": "#fef9c3"
+    },
+    "Amber Skies": {
+     "colorA": "#fbbf24",
+     "colorB": "#92400e",
+     "colorC": "#fffbeb"
+    },
+    "Violet Link": {
+     "colorA": "#a78bfa",
+     "colorB": "#5b21b6",
+     "colorC": "#f5f3ff"
+    },
+    "Mint Network": {
+     "colorA": "#34d399",
+     "colorB": "#065f46",
+     "colorC": "#ecfdf5"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.9,
+     4.7
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/07-globe-arc-network.ts",
+   "preview": "previews/07_globe-arc-network.png"
+  },
+  {
+   "num": 8,
+   "id": "kpi-glass-counter-card",
+   "name": "KPI Glass Counter Card",
+   "category": "charts",
+   "kind": "mesh",
+   "tags": [
+    "chart",
+    "kpi",
+    "counter",
+    "glassmorphism",
+    "7-segment",
+    "data viz"
+   ],
+   "description": "A floating glass KPI card: a 5-digit 7-segment LED counter built from 35 emitter bars live-counts a value, above a 12-bar mini sparkline and a progress rail, inside a fresnel glass slab with a glowing bezel.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#7dd3fc",
+     "label": "Digits"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#0c4a6e",
+     "label": "Glass tint"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#f0f9ff",
+     "label": "Highlight"
+    },
+    "value": {
+     "type": "float",
+     "default": 0.64,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.01,
+     "label": "Counter value"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Tick speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Glass Cyan": {
+     "colorA": "#7dd3fc",
+     "colorB": "#0c4a6e",
+     "colorC": "#f0f9ff"
+    },
+    "Gold Ledger": {
+     "colorA": "#fcd34d",
+     "colorB": "#451a03",
+     "colorC": "#fffbeb"
+    },
+    "Pink Glass": {
+     "colorA": "#f9a8d4",
+     "colorB": "#500724",
+     "colorC": "#fdf2f8"
+    },
+    "Green Terminal": {
+     "colorA": "#86efac",
+     "colorB": "#052e16",
+     "colorC": "#f0fdf4"
+    }
+   },
+   "demo": {
+    "camera": [
+     0.7,
+     0.5,
+     5.2
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/08-kpi-glass-counter-card.ts",
+   "preview": "previews/08_kpi-glass-counter-card.png"
+  },
+  {
+   "num": 9,
+   "id": "radar-sweep-scanner",
+   "name": "Radar Sweep Scanner",
+   "category": "hud",
+   "kind": "mesh",
+   "tags": [
+    "hud",
+    "radar",
+    "scanner",
+    "sweep",
+    "reticle",
+    "sci-fi"
+   ],
+   "description": "A 3D radar scope on a glass dish: concentric range rings, 48 rim ticks, cross-hair rails, a rotating sector sweep whose trailing falloff is computed from polar angle in the fragment shader, and five blips that flare as the beam passes their bearing.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#22c55e",
+     "label": "Sweep colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#14532d",
+     "label": "Rings / dish"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#dcfce7",
+     "label": "Blips"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Sweep speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Green CRT": {
+     "colorA": "#22c55e",
+     "colorB": "#14532d",
+     "colorC": "#dcfce7"
+    },
+    "Naval Blue": {
+     "colorA": "#38bdf8",
+     "colorB": "#0c4a6e",
+     "colorC": "#e0f2fe"
+    },
+    "Amber Scope": {
+     "colorA": "#f59e0b",
+     "colorB": "#78350f",
+     "colorC": "#fef3c7"
+    },
+    "Crimson Sonar": {
+     "colorA": "#ef4444",
+     "colorB": "#7f1d1d",
+     "colorC": "#fee2e2"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     2.3,
+     4.7
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/09-radar-sweep-scanner.ts",
+   "preview": "previews/09_radar-sweep-scanner.png"
+  },
+  {
+   "num": 10,
+   "id": "tactical-crosshair",
+   "name": "Tactical Crosshair",
+   "category": "hud",
+   "kind": "mesh",
+   "tags": [
+    "hud",
+    "reticle",
+    "crosshair",
+    "brackets",
+    "sci-fi"
+   ],
+   "description": "A 3D tactical reticle: four L-shaped corner brackets that breathe in and out with the spread param, a rotating 36-tick outer dial, four range ticks, a counter-rotating diamond and a bright centre pip — all emissive bars, zero textures.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#7dd3fc",
+     "label": "Reticle colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#0c4a6e",
+     "label": "Dim parts"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#f0f9ff",
+     "label": "Centre pip"
+    },
+    "spread": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 1.6,
+     "step": 0.02,
+     "label": "Bracket spread"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Dial speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Sky Reticle": {
+     "colorA": "#7dd3fc",
+     "colorB": "#0c4a6e",
+     "colorC": "#f0f9ff"
+    },
+    "Amber Ops": {
+     "colorA": "#fbbf24",
+     "colorB": "#78350f",
+     "colorC": "#fef3c7"
+    },
+    "Crimson Lock": {
+     "colorA": "#fb7185",
+     "colorB": "#7f1d1d",
+     "colorC": "#ffe4e6"
+    },
+    "Ghost Mint": {
+     "colorA": "#6ee7b7",
+     "colorB": "#064e3b",
+     "colorC": "#ecfdf5"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.35,
+     5.6
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/10-tactical-crosshair.ts",
+   "preview": "previews/10_tactical-crosshair.png"
+  },
+  {
+   "num": 11,
+   "id": "orbital-telemetry-ring",
+   "name": "Orbital Telemetry Ring",
+   "category": "hud",
+   "kind": "mesh",
+   "tags": [
+    "hud",
+    "orbit",
+    "telemetry",
+    "satellite",
+    "sci-fi"
+   ],
+   "description": "Three tilted orbital rings around a wireframe telemetry core: each ring carries a satellite sphere moving at its own angular rate, with a 40-tick outer compass ring, a glowing planet core and slowly precessing orbital planes.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#38bdf8",
+     "label": "Orbit colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#1e3a8a",
+     "label": "Core / dim"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#fef9c3",
+     "label": "Satellites"
+    },
+    "tilt": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "Orbital tilt"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Orbit speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Orbital Blue": {
+     "colorA": "#38bdf8",
+     "colorB": "#1e3a8a",
+     "colorC": "#fef9c3"
+    },
+    "Solar Amber": {
+     "colorA": "#fbbf24",
+     "colorB": "#78350f",
+     "colorC": "#fffbeb"
+    },
+    "Alien Violet": {
+     "colorA": "#c084fc",
+     "colorB": "#3b0764",
+     "colorC": "#f5f3ff"
+    },
+    "Ion Teal": {
+     "colorA": "#2dd4bf",
+     "colorB": "#134e4a",
+     "colorC": "#f0fdfa"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     1.2,
+     5.2
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/11-orbital-telemetry-ring.ts",
+   "preview": "previews/11_orbital-telemetry-ring.png"
+  },
+  {
+   "num": 12,
+   "id": "hex-shield-status",
+   "name": "Hex Shield Status",
+   "category": "hud",
+   "kind": "instanced",
+   "tags": [
+    "hud",
+    "shield",
+    "hex",
+    "instancing",
+    "sci-fi",
+    "status"
+   ],
+   "description": "A hexagonal energy shield built from 37 instanced hex cells (radius-3 hex grid): a ripple pulse travels outward from the centre, the charge param sets how much of the plate stays lit, and a 6-sided emissive rim frames the shield.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Shield colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#0e3a5a",
+     "label": "Cell base"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#f0f9ff",
+     "label": "Ripple highlight"
+    },
+    "charge": {
+     "type": "float",
+     "default": 0.82,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.01,
+     "label": "Shield charge"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Ripple speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Cyan Shield": {
+     "colorA": "#22d3ee",
+     "colorB": "#0e3a5a",
+     "colorC": "#f0f9ff"
+    },
+    "Amber Barrier": {
+     "colorA": "#fbbf24",
+     "colorB": "#78350f",
+     "colorC": "#fef3c7"
+    },
+    "Violet Ward": {
+     "colorA": "#a78bfa",
+     "colorB": "#312e81",
+     "colorC": "#f5f3ff"
+    },
+    "Emerald Guard": {
+     "colorA": "#34d399",
+     "colorB": "#065f46",
+     "colorC": "#ecfdf5"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.9,
+     5.4
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/12-hex-shield-status.ts",
+   "preview": "previews/12_hex-shield-status.png"
+  },
+  {
+   "num": 13,
+   "id": "target-lock-brackets",
+   "name": "Target Lock Brackets",
+   "category": "hud",
+   "kind": "mesh",
+   "tags": [
+    "hud",
+    "target",
+    "lock",
+    "brackets",
+    "reticle",
+    "sci-fi"
+   ],
+   "description": "A 3D target-lock reticle: four chunky corner brackets close in on the target as the lock param rises, a diamond frame rotates around the centre, a dashed bearing ring spins, and the centre pip flashes as the lock completes.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#fb923c",
+     "label": "Bracket colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#7c2d12",
+     "label": "Dim parts"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#fffbeb",
+     "label": "Lock flash"
+    },
+    "lock": {
+     "type": "float",
+     "default": 0.72,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.01,
+     "label": "Lock progress"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Acquire speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Amber Lock": {
+     "colorA": "#fb923c",
+     "colorB": "#7c2d12",
+     "colorC": "#fffbeb"
+    },
+    "Cyan Target": {
+     "colorA": "#22d3ee",
+     "colorB": "#0e3a5a",
+     "colorC": "#ecfeff"
+    },
+    "Red Alert": {
+     "colorA": "#f43f5e",
+     "colorB": "#7f1d1d",
+     "colorC": "#fff1f2"
+    },
+    "Lime Scan": {
+     "colorA": "#a3e635",
+     "colorB": "#365314",
+     "colorC": "#f7fee7"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.45,
+     5.5
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/13-target-lock-brackets.ts",
+   "preview": "previews/13_target-lock-brackets.png"
+  },
+  {
+   "num": 14,
+   "id": "energy-capacitor-bar",
+   "name": "Energy Capacitor Bar",
+   "category": "hud",
+   "kind": "instanced",
+   "tags": [
+    "hud",
+    "energy",
+    "capacitor",
+    "bar",
+    "level",
+    "sci-fi"
+   ],
+   "description": "A vertical 3D energy capacitor: 14 instanced energy cells inside a glass tube that light up to the level param with a travelling plasma wave, framed by four corner rails and a top/bottom cap, with an emissive charge line on the side.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Energy colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#0c4a6e",
+     "label": "Empty cell"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#f0f9ff",
+     "label": "Wave highlight"
+    },
+    "level": {
+     "type": "float",
+     "default": 0.72,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.01,
+     "label": "Charge level"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Plasma speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Plasma Cell": {
+     "colorA": "#22d3ee",
+     "colorB": "#0c4a6e",
+     "colorC": "#f0f9ff"
+    },
+    "Ion Blue": {
+     "colorA": "#818cf8",
+     "colorB": "#1e1b4b",
+     "colorC": "#eef2ff"
+    },
+    "Solar Cell": {
+     "colorA": "#fb923c",
+     "colorB": "#7c2d12",
+     "colorC": "#fff7ed"
+    },
+    "Toxic Green": {
+     "colorA": "#4ade80",
+     "colorB": "#14532d",
+     "colorC": "#f0fdf4"
+    }
+   },
+   "demo": {
+    "camera": [
+     0.9,
+     0.5,
+     5.1
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/14-energy-capacitor-bar.ts",
+   "preview": "previews/14_energy-capacitor-bar.png"
+  },
+  {
+   "num": 15,
+   "id": "flight-pitch-ladder",
+   "name": "Flight Pitch Ladder",
+   "category": "hud",
+   "kind": "mesh",
+   "tags": [
+    "hud",
+    "flight",
+    "pitch",
+    "ladder",
+    "horizon",
+    "sci-fi"
+   ],
+   "description": "A 3D aircraft head-up display pitch ladder: eleven split rungs that scroll vertically with the pitch param, a wider horizon rung, a fixed V-shaped aircraft chevron, a rolling 21-tick bank scale at the top and twin side rails.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#5eead4",
+     "label": "Ladder colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#115e59",
+     "label": "Dim parts"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#f0fdfa",
+     "label": "Chevron / horizon"
+    },
+    "pitch": {
+     "type": "float",
+     "default": 0.15,
+     "min": -1.0,
+     "max": 1.0,
+     "step": 0.01,
+     "label": "Pitch trim"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Bank speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "HUD Teal": {
+     "colorA": "#5eead4",
+     "colorB": "#115e59",
+     "colorC": "#f0fdfa"
+    },
+    "Jet Green": {
+     "colorA": "#4ade80",
+     "colorB": "#14532d",
+     "colorC": "#dcfce7"
+    },
+    "Strike Amber": {
+     "colorA": "#fbbf24",
+     "colorB": "#78350f",
+     "colorC": "#fef3c7"
+    },
+    "Night Violet": {
+     "colorA": "#a78bfa",
+     "colorB": "#312e81",
+     "colorC": "#f5f3ff"
+    }
+   },
+   "demo": {
+    "camera": [
+     0.5,
+     0.35,
+     5.3
+    ],
+    "lookAt": [
+     0,
+     0.05,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/15-flight-pitch-ladder.ts",
+   "preview": "previews/15_flight-pitch-ladder.png"
+  },
+  {
+   "num": 16,
+   "id": "biometric-waveform-panel",
+   "name": "Biometric Waveform Panel",
+   "category": "hud",
+   "kind": "mesh",
+   "tags": [
+    "hud",
+    "biometric",
+    "ecg",
+    "waveform",
+    "monitor",
+    "sci-fi"
+   ],
+   "description": "A glass biometric monitor: a 160-segment ECG ribbon scrolls across a graticule inside a fresnel glass slab, with a bpm-driven heartbeat pulse orb, progress rail and emissive bezel — the ECG shape is computed in the vertex shader from Gaussian beats.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#34d399",
+     "label": "Waveform colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#064e3b",
+     "label": "Glass tint"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#ecfdf5",
+     "label": "Beat highlight"
+    },
+    "bpm": {
+     "type": "float",
+     "default": 72,
+     "min": 30,
+     "max": 180,
+     "step": 1,
+     "label": "Heart rate (BPM)"
+    },
+    "amp": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 1.6,
+     "step": 0.05,
+     "label": "Amplitude"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Vital Green": {
+     "colorA": "#34d399",
+     "colorB": "#064e3b",
+     "colorC": "#ecfdf5"
+    },
+    "Code Red": {
+     "colorA": "#fb7185",
+     "colorB": "#7f1d1d",
+     "colorC": "#fff1f2"
+    },
+    "Pulse Blue": {
+     "colorA": "#38bdf8",
+     "colorB": "#0c4a6e",
+     "colorC": "#e0f2fe"
+    },
+    "Amber Vital": {
+     "colorA": "#fbbf24",
+     "colorB": "#78350f",
+     "colorC": "#fffbeb"
+    }
+   },
+   "demo": {
+    "camera": [
+     0.55,
+     0.35,
+     5.2
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/16-biometric-waveform-panel.ts",
+   "preview": "previews/16_biometric-waveform-panel.png"
+  },
+  {
+   "num": 17,
+   "id": "circular-spectrum-ring",
+   "name": "Circular Spectrum Ring",
+   "category": "audio",
+   "kind": "instanced",
+   "tags": [
+    "audio",
+    "spectrum",
+    "visualizer",
+    "circular",
+    "music",
+    "instancing"
+   ],
+   "description": "A 64-bin circular audio spectrum: an instanced ring of radial bars whose heights follow a synthetic frequency spectrum (two travelling harmonics plus a stepped noise floor), driven outward from a glass core ring with gain and speed controls.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Bar colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#1e3a8a",
+     "label": "Core / ring"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#f0f9ff",
+     "label": "Peaks"
+    },
+    "gain": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.3,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "Spectrum gain"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Beat speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Neon Aqua": {
+     "colorA": "#22d3ee",
+     "colorB": "#1e3a8a",
+     "colorC": "#f0f9ff"
+    },
+    "Sunset EQ": {
+     "colorA": "#fb7185",
+     "colorB": "#7c2d12",
+     "colorC": "#fff7ed"
+    },
+    "Violet Beat": {
+     "colorA": "#a78bfa",
+     "colorB": "#312e81",
+     "colorC": "#f5f3ff"
+    },
+    "Lime Mix": {
+     "colorA": "#a3e635",
+     "colorB": "#365314",
+     "colorC": "#f7fee7"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     1.05,
+     5.6
+    ],
+    "lookAt": [
+     0,
+     0.25,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/17-circular-spectrum-ring.ts",
+   "preview": "previews/17_circular-spectrum-ring.png"
+  },
+  {
+   "num": 18,
+   "id": "equalizer-tower-array",
+   "name": "Equalizer Tower Array",
+   "category": "audio",
+   "kind": "instanced",
+   "tags": [
+    "audio",
+    "equalizer",
+    "spectrum",
+    "bars",
+    "music",
+    "instancing"
+   ],
+   "description": "A 16-tower 3D equalizer on a glass stage: every tower is one instanced box whose height follows a bass-heavy synthetic spectrum, shaded with 10 LED-stripe bands and an emissive top cap, with a pixel-grid back wall.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#f472b6",
+     "label": "Tower colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#4c1d95",
+     "label": "Base colour"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#fce7f3",
+     "label": "LED caps"
+    },
+    "gain": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.3,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "Gain"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Beat speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Neon Pink": {
+     "colorA": "#f472b6",
+     "colorB": "#4c1d95",
+     "colorC": "#fce7f3"
+    },
+    "Club Amber": {
+     "colorA": "#fbbf24",
+     "colorB": "#78350f",
+     "colorC": "#fef3c7"
+    },
+    "Cryo Blue": {
+     "colorA": "#38bdf8",
+     "colorB": "#0c4a6e",
+     "colorC": "#e0f2fe"
+    },
+    "Acid Green": {
+     "colorA": "#4ade80",
+     "colorB": "#14532d",
+     "colorC": "#dcfce7"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     1.95,
+     5.8
+    ],
+    "lookAt": [
+     0,
+     0.45,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/18-equalizer-tower-array.ts",
+   "preview": "previews/18_equalizer-tower-array.png"
+  },
+  {
+   "num": 19,
+   "id": "oscilloscope-ribbon",
+   "name": "Oscilloscope Ribbon",
+   "category": "audio",
+   "kind": "mesh",
+   "tags": [
+    "audio",
+    "oscilloscope",
+    "waveform",
+    "ribbon",
+    "signal",
+    "scope"
+   ],
+   "description": "A 3D oscilloscope screen: a 160-segment glowing signal ribbon (three summed harmonics, displaced in the vertex shader) sweeps across a wireframe graticule inside an emissive bezel, with an additive area fill and a moving scan glow.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#4ade80",
+     "label": "Trace colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#14532d",
+     "label": "Graticule"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#dcfce7",
+     "label": "Highlight"
+    },
+    "freq": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Frequency"
+    },
+    "amp": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.3,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "Amplitude"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Sweep speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Scope Green": {
+     "colorA": "#4ade80",
+     "colorB": "#14532d",
+     "colorC": "#dcfce7"
+    },
+    "Cyan Trace": {
+     "colorA": "#22d3ee",
+     "colorB": "#0e3a5a",
+     "colorC": "#ecfeff"
+    },
+    "Amber Scope": {
+     "colorA": "#fbbf24",
+     "colorB": "#78350f",
+     "colorC": "#fef3c7"
+    },
+    "Magenta CRT": {
+     "colorA": "#f472b6",
+     "colorB": "#500724",
+     "colorC": "#fdf2f8"
+    }
+   },
+   "demo": {
+    "camera": [
+     0.45,
+     0.55,
+     5.4
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/19-oscilloscope-ribbon.ts",
+   "preview": "previews/19_oscilloscope-ribbon.png"
+  },
+  {
+   "num": 20,
+   "id": "bass-pulse-sphere",
+   "name": "Bass Pulse Sphere",
+   "category": "audio",
+   "kind": "mesh",
+   "tags": [
+    "audio",
+    "bass",
+    "pulse",
+    "sphere",
+    "beat",
+    "visualizer"
+   ],
+   "description": "A bass-reactive sphere: a wireframe shell over a glass core that kicks on every beat (bpm-driven), surrounded by three wobbling sound rings and a 420-point additive particle halo.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#f472b6",
+     "label": "Shell colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#312e81",
+     "label": "Core colour"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#fce7f3",
+     "label": "Beat flash"
+    },
+    "bpm": {
+     "type": "float",
+     "default": 120,
+     "min": 40,
+     "max": 200,
+     "step": 1,
+     "label": "BPM"
+    },
+    "pulse": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "Pulse depth"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Club Pink": {
+     "colorA": "#f472b6",
+     "colorB": "#312e81",
+     "colorC": "#fce7f3"
+    },
+    "Bass Cyan": {
+     "colorA": "#22d3ee",
+     "colorB": "#0c4a6e",
+     "colorC": "#ecfeff"
+    },
+    "Sub Amber": {
+     "colorA": "#fb923c",
+     "colorB": "#7c2d12",
+     "colorC": "#fff7ed"
+    },
+    "Techno Lime": {
+     "colorA": "#a3e635",
+     "colorB": "#365314",
+     "colorC": "#f7fee7"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.8,
+     5.0
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/20-bass-pulse-sphere.ts",
+   "preview": "previews/20_bass-pulse-sphere.png"
+  },
+  {
+   "num": 21,
+   "id": "waterfall-spectrogram",
+   "name": "Waterfall Spectrogram",
+   "category": "audio",
+   "kind": "mesh",
+   "tags": [
+    "audio",
+    "spectrogram",
+    "waterfall",
+    "3d surface",
+    "frequency",
+    "data viz"
+   ],
+   "description": "A 72×72-segment 3D waterfall spectrogram: rolling frequency ridges travel toward the viewer across a height field computed per-vertex from a warped sine band plus fbm texture, coloured from cold troughs to hot peaks, on a glass tray with rails.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#38bdf8",
+     "label": "Mid frequencies"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#1e1b4b",
+     "label": "Troughs"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#fbbf24",
+     "label": "Peaks"
+    },
+    "amp": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.3,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "Ridge height"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Waterfall speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Aqua Ridge": {
+     "colorA": "#38bdf8",
+     "colorB": "#1e1b4b",
+     "colorC": "#fbbf24"
+    },
+    "Ember Freq": {
+     "colorA": "#fb923c",
+     "colorB": "#431407",
+     "colorC": "#fde68a"
+    },
+    "Violet Waterfall": {
+     "colorA": "#a78bfa",
+     "colorB": "#1e1b4b",
+     "colorC": "#f0abfc"
+    },
+    "Toxic Trough": {
+     "colorA": "#4ade80",
+     "colorB": "#052e16",
+     "colorC": "#fef08a"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     2.75,
+     4.5
+    ],
+    "lookAt": [
+     0,
+     0.1,
+     -0.25
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/21-waterfall-spectrogram.ts",
+   "preview": "previews/21_waterfall-spectrogram.png"
+  },
+  {
+   "num": 22,
+   "id": "stereo-lissajous-scope",
+   "name": "Stereo Lissajous Scope",
+   "category": "audio",
+   "kind": "mesh",
+   "tags": [
+    "audio",
+    "lissajous",
+    "scope",
+    "stereo",
+    "x-y",
+    "signal"
+   ],
+   "description": "A 3D Lissajous X-Y stereo scope: a 240-segment glowing ribbon traces the 3:4 figure — rotated in 3D with a phase-shifted depth component — inside a wireframe cube with axis ticks, coloured along its length.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#38bdf8",
+     "label": "Trace start"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#818cf8",
+     "label": "Trace mid"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#f0f9ff",
+     "label": "Trace end"
+    },
+    "phase": {
+     "type": "float",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 3.14,
+     "step": 0.02,
+     "label": "X-Y phase"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Drive speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Scope Cyan": {
+     "colorA": "#38bdf8",
+     "colorB": "#818cf8",
+     "colorC": "#f0f9ff"
+    },
+    "Hot Pink": {
+     "colorA": "#f472b6",
+     "colorB": "#a855f7",
+     "colorC": "#fdf2f8"
+    },
+    "Amber Loop": {
+     "colorA": "#fbbf24",
+     "colorB": "#fb7185",
+     "colorC": "#fffbeb"
+    },
+    "Acid Trace": {
+     "colorA": "#a3e635",
+     "colorB": "#2dd4bf",
+     "colorC": "#f7fee7"
+    }
+   },
+   "demo": {
+    "camera": [
+     0.7,
+     0.9,
+     5.3
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/22-stereo-lissajous-scope.ts",
+   "preview": "previews/22_stereo-lissajous-scope.png"
+  },
+  {
+   "num": 23,
+   "id": "beat-matrix-floor",
+   "name": "Beat Matrix Floor",
+   "category": "audio",
+   "kind": "instanced",
+   "tags": [
+    "audio",
+    "beat",
+    "matrix",
+    "floor",
+    "instancing",
+    "visualizer"
+   ],
+   "description": "A 12×12 instanced beat-matrix floor: tiles pop up and light up on a ring wave that expands from the centre on every beat (bpm-driven), with a checker wave secondary pulse, framed by emissive rails and corner posts.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Wave colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#0c4a6e",
+     "label": "Tile base"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#f0f9ff",
+     "label": "Beat crest"
+    },
+    "bpm": {
+     "type": "float",
+     "default": 120,
+     "min": 40,
+     "max": 200,
+     "step": 1,
+     "label": "BPM"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Wave speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Neon Floor": {
+     "colorA": "#22d3ee",
+     "colorB": "#0c4a6e",
+     "colorC": "#f0f9ff"
+    },
+    "Disco Pink": {
+     "colorA": "#f472b6",
+     "colorB": "#500724",
+     "colorC": "#fdf2f8"
+    },
+    "Amber Grid": {
+     "colorA": "#fbbf24",
+     "colorB": "#78350f",
+     "colorC": "#fef3c7"
+    },
+    "Acid Beat": {
+     "colorA": "#a3e635",
+     "colorB": "#365314",
+     "colorC": "#f7fee7"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     3.3,
+     4.6
+    ],
+    "lookAt": [
+     0,
+     0.05,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/23-beat-matrix-floor.ts",
+   "preview": "previews/23_beat-matrix-floor.png"
+  },
+  {
+   "num": 24,
+   "id": "morphing-poly-spinner",
+   "name": "Morphing Poly Spinner",
+   "category": "loaders",
+   "kind": "mesh",
+   "tags": [
+    "loader",
+    "spinner",
+    "morph",
+    "polyhedron",
+    "wireframe",
+    "loading"
+   ],
+   "description": "A morphing 3D polyhedron loader: a subdivided icosahedron whose vertices are pushed into spikes and back by a radial noise field in the vertex shader, drawn twice — a fresnel solid shell and a wider additive wireframe — spinning on two axes.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#818cf8",
+     "label": "Shell colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#312e81",
+     "label": "Deep colour"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#e0e7ff",
+     "label": "Wire / rim"
+    },
+    "morph": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "Morph depth"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Spin speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Indigo Morph": {
+     "colorA": "#818cf8",
+     "colorB": "#312e81",
+     "colorC": "#e0e7ff"
+    },
+    "Cyan Poly": {
+     "colorA": "#22d3ee",
+     "colorB": "#0c4a6e",
+     "colorC": "#ecfeff"
+    },
+    "Magma Poly": {
+     "colorA": "#fb923c",
+     "colorB": "#7c2d12",
+     "colorC": "#fff7ed"
+    },
+    "Toxic Poly": {
+     "colorA": "#a3e635",
+     "colorB": "#365314",
+     "colorC": "#f7fee7"
+    }
+   },
+   "demo": {
+    "camera": [
+     0.6,
+     0.8,
+     4.7
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/24-morphing-poly-spinner.ts",
+   "preview": "previews/24_morphing-poly-spinner.png"
+  },
+  {
+   "num": 25,
+   "id": "orbiting-particle-ring",
+   "name": "Orbiting Particle Ring",
+   "category": "loaders",
+   "kind": "points",
+   "tags": [
+    "loader",
+    "particles",
+    "orbit",
+    "ring",
+    "loading",
+    "points"
+   ],
+   "description": "A particle-orbit loader: 720 additive glow sprites ride three concentric rings at different speeds and heights, computed entirely in the vertex shader from per-particle seeds, around a pulsing core with three wire guide rings.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Outer particles"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#6366f1",
+     "label": "Inner particles"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#ecfeff",
+     "label": "Hot core"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Orbit speed"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Particle size"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Ion Orbit": {
+     "colorA": "#22d3ee",
+     "colorB": "#6366f1",
+     "colorC": "#ecfeff"
+    },
+    "Solar Ring": {
+     "colorA": "#fbbf24",
+     "colorB": "#fb7185",
+     "colorC": "#fffbeb"
+    },
+    "Violet Ring": {
+     "colorA": "#a78bfa",
+     "colorB": "#f472b6",
+     "colorC": "#f5f3ff"
+    },
+    "Mint Ring": {
+     "colorA": "#34d399",
+     "colorB": "#2dd4bf",
+     "colorC": "#ecfdf5"
+    }
+   },
+   "demo": {
+    "camera": [
+     1.0,
+     1.7,
+     5.0
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/25-orbiting-particle-ring.ts",
+   "preview": "previews/25_orbiting-particle-ring.png"
+  },
+  {
+   "num": 26,
+   "id": "dna-helix-loader",
+   "name": "DNA Helix Loader",
+   "category": "loaders",
+   "kind": "instanced",
+   "tags": [
+    "loader",
+    "dna",
+    "helix",
+    "spinner",
+    "instancing",
+    "loading"
+   ],
+   "description": "A rotating DNA double-helix loader: 96 instanced nucleotide spheres spiral along two strands and 24 instanced rungs span between them — all positions computed in the vertex shader from per-instance seeds — with end rings and a travelling bright pulse.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Strand A"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#a78bfa",
+     "label": "Strand B"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#f0f9ff",
+     "label": "Rungs / pulse"
+    },
+    "turns": {
+     "type": "float",
+     "default": 2.5,
+     "min": 1.0,
+     "max": 4.0,
+     "step": 0.1,
+     "label": "Helix turns"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Spin speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Bio Cyan": {
+     "colorA": "#22d3ee",
+     "colorB": "#a78bfa",
+     "colorC": "#f0f9ff"
+    },
+    "Helix Pink": {
+     "colorA": "#f472b6",
+     "colorB": "#38bdf8",
+     "colorC": "#fdf2f8"
+    },
+    "Gene Green": {
+     "colorA": "#4ade80",
+     "colorB": "#fbbf24",
+     "colorC": "#f0fdf4"
+    },
+    "RNA Amber": {
+     "colorA": "#fbbf24",
+     "colorB": "#fb7185",
+     "colorC": "#fffbeb"
+    }
+   },
+   "demo": {
+    "camera": [
+     0.4,
+     0.7,
+     5.6
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/26-dna-helix-loader.ts",
+   "preview": "previews/26_dna-helix-loader.png"
+  },
+  {
+   "num": 27,
+   "id": "liquid-fill-orb",
+   "name": "Liquid Fill Orb",
+   "category": "loaders",
+   "kind": "mesh",
+   "tags": [
+    "loader",
+    "liquid",
+    "orb",
+    "progress",
+    "bubbles",
+    "loading"
+   ],
+   "description": "A liquid-fill progress orb: a fresnel glass sphere holding a liquid volume that rises with the level param — its wavy surface is computed per-fragment in local sphere coordinates — plus 120 rising bubble sprites and a ring base.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Liquid colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#0e3a5a",
+     "label": "Deep liquid"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#ecfeff",
+     "label": "Surface / glass"
+    },
+    "level": {
+     "type": "float",
+     "default": 0.62,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.01,
+     "label": "Fill level"
+    },
+    "wave": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Wave height"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Bubble speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Aqua Orb": {
+     "colorA": "#22d3ee",
+     "colorB": "#0e3a5a",
+     "colorC": "#ecfeff"
+    },
+    "Mana Purple": {
+     "colorA": "#a78bfa",
+     "colorB": "#312e81",
+     "colorC": "#f5f3ff"
+    },
+    "Lava Orb": {
+     "colorA": "#fb923c",
+     "colorB": "#7c2d12",
+     "colorC": "#fff7ed"
+    },
+    "Potion Green": {
+     "colorA": "#4ade80",
+     "colorB": "#14532d",
+     "colorC": "#f0fdf4"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.5,
+     5.0
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/27-liquid-fill-orb.ts",
+   "preview": "previews/27_liquid-fill-orb.png"
+  },
+  {
+   "num": 28,
+   "id": "portal-wipe-ring",
+   "name": "Portal Wipe Ring",
+   "category": "loaders",
+   "kind": "mesh",
+   "tags": [
+    "loader",
+    "portal",
+    "wipe",
+    "transition",
+    "progress",
+    "ring"
+   ],
+   "description": "A portal-wipe transition ring: a swirling additive portal disc at the centre, a thick progress wipe ring that fills clockwise to the progress param (angle-masked in the fragment shader with a bright leading edge), two outer torus rings and a 48-tick rim.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#a78bfa",
+     "label": "Portal swirl"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#4c1d95",
+     "label": "Portal deep"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#f5f3ff",
+     "label": "Wipe / edge"
+    },
+    "progress": {
+     "type": "float",
+     "default": 0.68,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.01,
+     "label": "Wipe progress"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Swirl speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Void Violet": {
+     "colorA": "#a78bfa",
+     "colorB": "#4c1d95",
+     "colorC": "#f5f3ff"
+    },
+    "Portal Cyan": {
+     "colorA": "#22d3ee",
+     "colorB": "#0e3a5a",
+     "colorC": "#ecfeff"
+    },
+    "Ember Gate": {
+     "colorA": "#fb923c",
+     "colorB": "#7c2d12",
+     "colorC": "#fff7ed"
+    },
+    "Fey Green": {
+     "colorA": "#34d399",
+     "colorB": "#064e3b",
+     "colorC": "#ecfdf5"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.45,
+     5.5
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/28-portal-wipe-ring.ts",
+   "preview": "previews/28_portal-wipe-ring.png"
+  },
+  {
+   "num": 29,
+   "id": "glitch-cube-assemble",
+   "name": "Glitch Cube Assemble",
+   "category": "loaders",
+   "kind": "instanced",
+   "tags": [
+    "loader",
+    "glitch",
+    "cube",
+    "assemble",
+    "instancing",
+    "transition"
+   ],
+   "description": "A 3×3×3 cube-assembly transition: 27 instanced cubes fly in from a scattered shell to their grid slots as the assemble param rises, with hash-timed glitch jumps and per-cube colour flicker — all computed in the vertex shader, framed by an emissive bounding box.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Cube colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#1e3a8a",
+     "label": "Deep colour"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#f0f9ff",
+     "label": "Glitch flash"
+    },
+    "assemble": {
+     "type": "float",
+     "default": 0.82,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.01,
+     "label": "Assembly (0–1)"
+    },
+    "glitch": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Glitch amount"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glitch rate"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Cyber Cyan": {
+     "colorA": "#22d3ee",
+     "colorB": "#1e3a8a",
+     "colorC": "#f0f9ff"
+    },
+    "Glitch Pink": {
+     "colorA": "#f472b6",
+     "colorB": "#4c1d95",
+     "colorC": "#fce7f3"
+    },
+    "Amber Crash": {
+     "colorA": "#fbbf24",
+     "colorB": "#7c2d12",
+     "colorC": "#fef3c7"
+    },
+    "Terminal Green": {
+     "colorA": "#4ade80",
+     "colorB": "#14532d",
+     "colorC": "#dcfce7"
+    }
+   },
+   "demo": {
+    "camera": [
+     1.2,
+     1.15,
+     5.0
+    ],
+    "lookAt": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/29-glitch-cube-assemble.ts",
+   "preview": "previews/29_glitch-cube-assemble.png"
+  },
+  {
+   "num": 30,
+   "id": "magnetic-dot-wave",
+   "name": "Magnetic Dot Wave",
+   "category": "loaders",
+   "kind": "instanced",
+   "tags": [
+    "loader",
+    "magnetic",
+    "dots",
+    "wave",
+    "instancing",
+    "loading"
+   ],
+   "description": "A 14×14 magnetic dot-field loader: instanced spheres ride a radial wave that swells and decays from a pulsing centre magnet while the whole grid is pulled inward on a slow breathing cycle, over a glass tray with magnet rings.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#38bdf8",
+     "label": "Wave colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#1e3a8a",
+     "label": "Base dots"
+    },
+    "colorC": {
+     "type": "color",
+     "default": "#fef9c3",
+     "label": "Crests"
+    },
+    "wave": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "Wave height"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Wave speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Magnet Blue": {
+     "colorA": "#38bdf8",
+     "colorB": "#1e3a8a",
+     "colorC": "#fef9c3"
+    },
+    "Crimson Field": {
+     "colorA": "#fb7185",
+     "colorB": "#4c0519",
+     "colorC": "#ffe4e6"
+    },
+    "Violet Pull": {
+     "colorA": "#a78bfa",
+     "colorB": "#312e81",
+     "colorC": "#f5f3ff"
+    },
+    "Copper Coil": {
+     "colorA": "#fb923c",
+     "colorB": "#7c2d12",
+     "colorC": "#ffedd5"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     2.6,
+     4.7
+    ],
+    "lookAt": [
+     0,
+     -0.05,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/30-magnetic-dot-wave.ts",
+   "preview": "previews/30_magnetic-dot-wave.png"
+  }
+ ]
+}
