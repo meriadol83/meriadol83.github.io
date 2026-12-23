@@ -32,7 +32,10 @@
  "urls": {
   "demo": "https://meriadol83.github.io/threejs-env-pack/",
   "github": "https://github.com/meriadol83",
-  "threejsresources": "https://threejsresources.com/"
+  "threejsresources": "https://threejsresources.com/",
+  "gumroad": "https://meriadol.gumroad.com/l/threejs-env-pack",
+  "kofi": "https://ko-fi.com/s/d6d04d9368",
+  "itch": "https://meriadol83.itch.io/threejs-env-pack"
  },
  "previews": 30,
  "environments": [
