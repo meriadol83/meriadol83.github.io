@@ -163,6 +163,20 @@ dialog.detail::backdrop{background:rgba(2,4,10,.78);backdrop-filter:blur(4px)}
 .dtabs button.on{background:rgba(34,211,238,.16);border-color:rgba(34,211,238,.5);color:#e0f2fe}
 #dCode{max-height:280px}
 @media (prefers-reduced-motion:reduce){.card,.btn{transition:none}}
+/* Miren Three.js Suite — cross-sell */
+.suite{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+@media (max-width:900px){.suite{grid-template-columns:1fr}}
+.suite-card{display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,rgba(12,18,38,.92),rgba(8,12,26,.92));border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.suite-card.here{border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.07)}
+.suite-card .sk{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7dd3fc}
+.suite-card h3{font-size:17px;color:#f8fafc;margin:0;letter-spacing:-.02em}
+.suite-card p{color:var(--mut);font-size:13.5px;margin:0}
+.suite-card .sp{font-size:20px;font-weight:800;color:#f8fafc;letter-spacing:-.02em}
+.suite-card .sp small{font-size:12px;color:var(--mut);font-weight:600;letter-spacing:0}
+.suite-card .sbuy{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.suite-card .sbuy .btn{font-size:12.5px;padding:8px 11px;border-radius:9px;gap:5px}
+.suite-card .sg{margin-top:auto;padding-top:6px;font-size:13px;font-weight:800;color:#7dd3fc;text-decoration:none}
+.suite-card a.sg:hover{text-decoration:underline}
 </style>
 <script type="importmap">
 { "imports": {
@@ -374,6 +388,51 @@ setTime(mat, t);  setUniform(mat, 'speed', 1.4);</pre>
   </div>
 </section>
 
+<section id="suite" style="padding-top:20px" aria-label="Miren Three.js Suite">
+  <div class="wrap">
+    <span class="kicker"><i></i>Miren Three.js Suite</span>
+    <h2>Complete Miren Three.js Suite: GLSL · TSL WebGPU · VFX Particles</h2>
+    <p class="lede">Three MirenStudio packs cover the whole Three.js look pipeline — classic GLSL materials &amp; post-processing, WebGPU-ready TSL node materials, and GPU particle, instancing &amp; atmospheric VFX. Every pack has a live demo on this site and the same MIT + commercial-use license.</p>
+    <div class="suite">
+      <div class="suite-card">
+        <span class="sk">GLSL · WebGL2 · 24 shaders</span>
+        <h3>Miren Three.js &amp; R3F Shaders Pack</h3>
+        <p>Hologram, liquid chrome, glass refraction, energy shield, plasma, aurora, CRT, glitch and post FX — 24 production GLSL shaders with 73 presets.</p>
+        <div class="sp">$17–24 <small>USD · one-time</small></div>
+        <div class="sbuy">
+          <a class="btn ghost" href="https://meriadol83.itch.io/miren-threejs-shaders" target="_blank" rel="noopener">itch.io — $17</a>
+          <a class="btn ghost" href="https://ko-fi.com/s/136b142119" target="_blank" rel="noopener">Ko-fi — $19</a>
+          <a class="btn ghost" href="https://meriadol.gumroad.com/l/threejs-shaders-pack" target="_blank" rel="noopener">Gumroad — $24</a>
+        </div>
+        <a class="sg" href="/threejs-shader-pack/">See the GLSL Shaders pack →</a>
+      </div>
+      <div class="suite-card here">
+        <span class="sk">TSL · WebGPU + WebGL2 fallback · 30 shaders</span>
+        <h3>Miren Three.js TSL (WebGPU) Shader Pack</h3>
+        <p>30 TSL node materials &amp; hero effects — hologram scanline, liquid chrome, nebula gas giant, portal swirl, neon grid, quantum tunnel — plus 6 NodePass post effects, 98 presets.</p>
+        <div class="sp">$34–49 <small>USD · one-time</small></div>
+        <div class="sbuy">
+          <a class="btn ghost" href="https://meriadol83.itch.io/threejs-tsl-pack" target="_blank" rel="noopener">itch.io — $34</a>
+          <a class="btn ghost" href="https://ko-fi.com/s/62611cac77" target="_blank" rel="noopener">Ko-fi — $39</a>
+          <a class="btn ghost" href="https://meriadol.gumroad.com/l/threejs-tsl-pack" target="_blank" rel="noopener">Gumroad — $49</a>
+        </div>
+        <span class="sg">✓ You are viewing this pack</span>
+      </div>
+      <div class="suite-card">
+        <span class="sk">VFX · WebGL2 + R3F · 30 effects</span>
+        <h3>Miren Three.js VFX Pack</h3>
+        <p>30 GPU VFX effects: particle systems, instancing, volumetric beams, shockwaves, lightning, weather atmospheres and holographic HUD, globe, radar &amp; data-viz — 120 presets.</p>
+        <div class="sp">$34–49 <small>USD · one-time</small></div>
+        <div class="sbuy">
+          <a class="btn ghost" href="https://ko-fi.com/s/3f80241894" target="_blank" rel="noopener">Ko-fi — $39</a>
+          <a class="btn ghost" href="https://meriadol.gumroad.com/l/threejs-vfx-pack" target="_blank" rel="noopener">Gumroad — $49</a>
+        </div>
+        <a class="sg" href="/threejs-vfx-pack/">See the VFX Particles pack →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="faq" style="padding-top:20px">
   <div class="wrap">
     <span class="kicker"><i></i>FAQ</span>
@@ -415,7 +474,7 @@ setTime(mat, t);  setUniform(mat, 'speed', 1.4);</pre>
   <div class="wrap cols">
     <div>© 2026 MirenStudio · Miren Three.js TSL (WebGPU) Shader Pack v1.0.0</div>
     <div>
-      <a href="/">Home</a> · <a href="/threejs-shader-pack/">GLSL Shader Pack</a> · <a href="https://meriadol.gumroad.com/l/threejs-tsl-pack" target="_blank" rel="noopener">Gumroad</a> · <a href="https://ko-fi.com/s/62611cac77" target="_blank" rel="noopener">Ko-fi</a> · <a href="https://meriadol83.itch.io/threejs-tsl-pack" target="_blank" rel="noopener">itch.io</a> · <a href="/en/">English</a> · <a href="https://github.com/meriadol83" target="_blank" rel="noopener">GitHub</a>
+      <a href="/">Home</a> · <a href="/threejs-shader-pack/">GLSL Shader Pack</a> · <a href="/threejs-vfx-pack/">VFX Particles Pack</a> · <a href="https://meriadol.gumroad.com/l/threejs-tsl-pack" target="_blank" rel="noopener">Gumroad</a> · <a href="https://ko-fi.com/s/62611cac77" target="_blank" rel="noopener">Ko-fi</a> · <a href="https://meriadol83.itch.io/threejs-tsl-pack" target="_blank" rel="noopener">itch.io</a> · <a href="/portfolio/">Portfolio</a> · <a href="/en/">English</a> · <a href="https://github.com/meriadol83" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </footer>
