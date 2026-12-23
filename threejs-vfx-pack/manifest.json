@@ -1,0 +1,3052 @@
+{
+ "name": "miren-threejs-vfx-pack",
+ "title": "Miren Three.js VFX Pack — 30 GPU Particles, Instancing & Atmospheric Effects",
+ "version": "1.0.0",
+ "date": "2026-12-23",
+ "author": "Miren Studio (Dogyun Kim)",
+ "license": "MIT + commercial-use grant",
+ "three": "three >= 0.160 WebGLRenderer (tested on r170), plain WebGL2 — no WebGPU required",
+ "total": 30,
+ "categories": [
+  {
+   "id": "particles",
+   "label": "GPU Particle Systems",
+   "count": 7
+  },
+  {
+   "id": "instancing",
+   "label": "GPU Instancing",
+   "count": 6
+  },
+  {
+   "id": "energy",
+   "label": "Volumetric & Energy FX",
+   "count": 7
+  },
+  {
+   "id": "atmosphere",
+   "label": "Atmospheric & Weather",
+   "count": 5
+  },
+  {
+   "id": "spatial-ui",
+   "label": "Data-Viz & Spatial UI",
+   "count": 5
+  }
+ ],
+ "urls": {
+  "demo": "https://meriadol83.github.io/threejs-vfx-pack/",
+  "github": "https://github.com/meriadol83",
+  "threejsresources": "https://threejsresources.com/"
+ },
+ "previews": 30,
+ "effects": [
+  {
+   "num": 1,
+   "id": "fountain",
+   "name": "Fountain Burst",
+   "category": "particles",
+   "kind": "points",
+   "tags": [
+    "gpu particles",
+    "fountain",
+    "gravity",
+    "points",
+    "hero"
+   ],
+   "description": "Thousands of GPU point particles launched from a nozzle in a gravity parabola, with hot-white launch cores, life fade and per-particle twinkle. Zero CPU particle updates.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Launch colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#a855f7",
+     "label": "Fall colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Particle size"
+    },
+    "gravity": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "Gravity"
+    },
+    "spread": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.3,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "Spread"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    }
+   },
+   "presets": {
+    "Neon Aqua": {
+     "colorA": "#22d3ee",
+     "colorB": "#a855f7",
+     "speed": 1.0,
+     "gravity": 1.0,
+     "spread": 1.0
+    },
+    "Lava Fountain": {
+     "colorA": "#ff7a18",
+     "colorB": "#ffd166",
+     "speed": 1.2,
+     "gravity": 1.1,
+     "spread": 1.1
+    },
+    "Ice Shards": {
+     "colorA": "#7dd3fc",
+     "colorB": "#e0f2fe",
+     "speed": 0.95,
+     "gravity": 0.85,
+     "spread": 0.9
+    },
+    "Gold Dust": {
+     "colorA": "#f59e0b",
+     "colorB": "#fff3b0",
+     "speed": 0.8,
+     "gravity": 0.75,
+     "spread": 0.85,
+     "size": 0.85
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     1.0,
+     7.2
+    ],
+    "lookAt": [
+     0,
+     0.0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#05060f",
+    "count": 2600
+   },
+   "ts": "src/01-fountain.ts",
+   "preview": "previews/01_fountain.png"
+  },
+  {
+   "num": 2,
+   "id": "vortex",
+   "name": "Vortex Cyclone",
+   "category": "particles",
+   "kind": "points",
+   "tags": [
+    "gpu particles",
+    "vortex",
+    "tornado",
+    "spiral",
+    "points"
+   ],
+   "description": "A rising particle funnel: radius widens with height, angular speed falls off toward the rim, and a twist parameter bends the spiral arms. Particles fade in at the base and out at the top.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#38bdf8",
+     "label": "Rim colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#818cf8",
+     "label": "Core colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Particle size"
+    },
+    "twist": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Twist"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    }
+   },
+   "presets": {
+    "Blue Cyclone": {
+     "colorA": "#38bdf8",
+     "colorB": "#818cf8",
+     "speed": 1.0,
+     "twist": 1.0
+    },
+    "Fire Tornado": {
+     "colorA": "#ff7a18",
+     "colorB": "#c026d3",
+     "speed": 1.25,
+     "twist": 1.3
+    },
+    "Toxic Green": {
+     "colorA": "#22c55e",
+     "colorB": "#a3e635",
+     "speed": 0.9,
+     "twist": 0.9
+    },
+    "Void Purple": {
+     "colorA": "#a855f7",
+     "colorB": "#ec4899",
+     "speed": 1.1,
+     "twist": 1.5
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     1.0,
+     7.4
+    ],
+    "lookAt": [
+     0,
+     0.0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#05060f",
+    "count": 3200
+   },
+   "ts": "src/02-vortex.ts",
+   "preview": "previews/02_vortex.png"
+  },
+  {
+   "num": 3,
+   "id": "galaxy",
+   "name": "Spiral Galaxy",
+   "category": "particles",
+   "kind": "points",
+   "tags": [
+    "gpu particles",
+    "galaxy",
+    "spiral",
+    "space",
+    "points"
+   ],
+   "description": "A four-arm spiral galaxy: each particle rides a logarithmic arm with differential rotation (inner orbits faster), a flat exponential disc thickness and a warm, bright core that blends into cool outer arms.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#fff1c1",
+     "label": "Core colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#6d5dfc",
+     "label": "Arm colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Rotation speed"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Particle size"
+    },
+    "spiral": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.3,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Arm tightness"
+    },
+    "tilt": {
+     "type": "float",
+     "default": 0.55,
+     "min": 0.0,
+     "max": 1.2,
+     "step": 0.05,
+     "label": "Disc tilt"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    }
+   },
+   "presets": {
+    "Milky Way": {
+     "colorA": "#fff1c1",
+     "colorB": "#6d5dfc",
+     "tilt": 0.55,
+     "spiral": 1.0
+    },
+    "Andromeda Rose": {
+     "colorA": "#ffe4f1",
+     "colorB": "#e11d8f",
+     "tilt": 0.62,
+     "spiral": 1.1
+    },
+    "Emerald Nebula": {
+     "colorA": "#d1fae5",
+     "colorB": "#059669",
+     "tilt": 0.48,
+     "spiral": 0.9
+    },
+    "Gold Spiral": {
+     "colorA": "#fff7cc",
+     "colorB": "#b45309",
+     "tilt": 0.7,
+     "spiral": 1.25
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     1.0,
+     6.6
+    ],
+    "lookAt": [
+     0,
+     0.0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#05060f",
+    "count": 5200
+   },
+   "ts": "src/03-galaxy.ts",
+   "preview": "previews/03_galaxy.png"
+  },
+  {
+   "num": 4,
+   "id": "swarm",
+   "name": "Curl-Noise Swarm",
+   "category": "particles",
+   "kind": "points",
+   "tags": [
+    "gpu particles",
+    "curl noise",
+    "flow field",
+    "swarm",
+    "points"
+   ],
+   "description": "Every particle is advected in the vertex shader through a divergence-free 3D curl-noise flow field (three noise potentials, finite-difference curl), so the swarm swirls and folds like smoke or fireflies without any simulation state.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#f0abfc",
+     "label": "Primary"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Secondary"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Flow speed"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Particle size"
+    },
+    "flow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Flow strength"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    }
+   },
+   "presets": {
+    "Fireflies": {
+     "colorA": "#fde047",
+     "colorB": "#86efac",
+     "speed": 0.9,
+     "flow": 0.9
+    },
+    "Plasma Storm": {
+     "colorA": "#f472b6",
+     "colorB": "#818cf8",
+     "speed": 1.3,
+     "flow": 1.2
+    },
+    "Deep Sea": {
+     "colorA": "#22d3ee",
+     "colorB": "#1d4ed8",
+     "speed": 0.7,
+     "flow": 1.0
+    },
+    "Ash Cloud": {
+     "colorA": "#cbd5e1",
+     "colorB": "#64748b",
+     "speed": 0.8,
+     "flow": 1.1
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.2,
+     6.6
+    ],
+    "lookAt": [
+     0,
+     0.0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#05060f",
+    "count": 2200
+   },
+   "ts": "src/04-swarm.ts",
+   "preview": "previews/04_swarm.png"
+  },
+  {
+   "num": 5,
+   "id": "comet-trails",
+   "name": "Comet Trail Streams",
+   "category": "particles",
+   "kind": "points",
+   "tags": [
+    "gpu particles",
+    "trail",
+    "comet",
+    "lissajous",
+    "points"
+   ],
+   "description": "Fourteen comets fly Lissajous paths; every tail particle evaluates the same path at an earlier time (time-lagged) in the vertex shader, producing smooth analytic trails with hot heads and colour fade — no history buffers needed.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#7dd3fc",
+     "label": "Head colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#c084fc",
+     "label": "Tail colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Particle size"
+    },
+    "trail": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Trail length"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    }
+   },
+   "presets": {
+    "Cyan Comet": {
+     "colorA": "#7dd3fc",
+     "colorB": "#c084fc",
+     "speed": 1.0,
+     "trail": 1.0
+    },
+    "Magenta Drift": {
+     "colorA": "#f472b6",
+     "colorB": "#7c3aed",
+     "speed": 1.15,
+     "trail": 1.2
+    },
+    "Solar Flare": {
+     "colorA": "#fde047",
+     "colorB": "#ef4444",
+     "speed": 1.3,
+     "trail": 0.9
+    },
+    "Ghost Trail": {
+     "colorA": "#e2e8f0",
+     "colorB": "#475569",
+     "speed": 0.85,
+     "trail": 1.4
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.4,
+     7.2
+    ],
+    "lookAt": [
+     0,
+     0.0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#05060f",
+    "count": 1260
+   },
+   "ts": "src/05-comet-trails.ts",
+   "preview": "previews/05_comet-trails.png"
+  },
+  {
+   "num": 6,
+   "id": "fireworks",
+   "name": "Burst Fireworks",
+   "category": "particles",
+   "kind": "points",
+   "tags": [
+    "gpu particles",
+    "fireworks",
+    "burst",
+    "celebration",
+    "points"
+   ],
+   "description": "Eight independent fireworks shells: each shell picks its own origin, rainbow-free duotone tint and phase; every spark flies a sphere-distributed ballistic arc with gravity and a sparkling fade.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#ff5d8f",
+     "label": "Colour A"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#5de4ff",
+     "label": "Colour B"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Rate"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Particle size"
+    },
+    "spread": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Burst size"
+    },
+    "gravity": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Gravity"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    }
+   },
+   "presets": {
+    "Festival Pop": {
+     "colorA": "#ff5d8f",
+     "colorB": "#5de4ff",
+     "speed": 1.0,
+     "spread": 1.0
+    },
+    "Gold Celebration": {
+     "colorA": "#ffd166",
+     "colorB": "#ff7b00",
+     "speed": 0.9,
+     "spread": 1.15
+    },
+    "Ice Fountain": {
+     "colorA": "#a5f3fc",
+     "colorB": "#ffffff",
+     "speed": 1.1,
+     "spread": 0.95
+    },
+    "Neon Rave": {
+     "colorA": "#f472b6",
+     "colorB": "#a3e635",
+     "speed": 1.35,
+     "spread": 1.1
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.5,
+     8.2
+    ],
+    "lookAt": [
+     0,
+     0.3,
+     0
+    ],
+    "fov": 42,
+    "bg": "#05060f",
+    "count": 1440
+   },
+   "ts": "src/06-fireworks.ts",
+   "preview": "previews/06_fireworks.png"
+  },
+  {
+   "num": 7,
+   "id": "blackhole",
+   "name": "Black Hole Implosion",
+   "category": "particles",
+   "kind": "points",
+   "tags": [
+    "gpu particles",
+    "black hole",
+    "implosion",
+    "accretion",
+    "points"
+   ],
+   "description": "Particles begin on a flared accretion disc and spiral inward as they accelerate (r shrinks on a power curve, angular speed ramps up), brightening and compressing into a pulsing additive core glow.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#fb923c",
+     "label": "Outer colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#6d28d9",
+     "label": "Inner colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Particle size"
+    },
+    "spin": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Spiral spin"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    }
+   },
+   "presets": {
+    "Event Horizon": {
+     "colorA": "#fb923c",
+     "colorB": "#6d28d9",
+     "spin": 1.0
+    },
+    "Crimson Collapse": {
+     "colorA": "#ef4444",
+     "colorB": "#450a0a",
+     "spin": 1.2
+    },
+    "Cyan Singularity": {
+     "colorA": "#22d3ee",
+     "colorB": "#1e3a8a",
+     "spin": 0.9
+    },
+    "Void Violet": {
+     "colorA": "#c084fc",
+     "colorB": "#311042",
+     "spin": 1.4
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.2,
+     6.8
+    ],
+    "lookAt": [
+     0,
+     0.0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#05060f",
+    "count": 3000
+   },
+   "ts": "src/07-blackhole.ts",
+   "preview": "previews/07_blackhole.png"
+  },
+  {
+   "num": 8,
+   "id": "instanced-orbit",
+   "name": "Instanced Cube Orbit",
+   "category": "instancing",
+   "kind": "instanced",
+   "tags": [
+    "instancing",
+    "InstancedBufferGeometry",
+    "orbit",
+    "cubes",
+    "data"
+   ],
+   "description": "One box geometry, 260 instances, zero per-frame CPU matrix updates: every cube computes its ring radius, orbital speed, bob and self-spin in the vertex shader from a single per-instance seed attribute, with a two-light fake shaded fragment.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#1e3a8a",
+     "label": "Base colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#38bdf8",
+     "label": "Highlight"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Orbit speed"
+    },
+    "spin": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Self spin"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Brightness"
+    }
+   },
+   "presets": {
+    "Server Blue": {
+     "colorA": "#1e3a8a",
+     "colorB": "#38bdf8"
+    },
+    "Neon Ring": {
+     "colorA": "#4c1d95",
+     "colorB": "#f472b6"
+    },
+    "Monochrome": {
+     "colorA": "#1f2937",
+     "colorB": "#e2e8f0",
+     "speed": 0.8
+    },
+    "Heat Map": {
+     "colorA": "#7f1d1d",
+     "colorB": "#fb923c",
+     "speed": 1.2
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     2.1,
+     6.8
+    ],
+    "lookAt": [
+     0,
+     0.0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#060911",
+    "count": 260
+   },
+   "ts": "src/08-instanced-orbit.ts",
+   "preview": "previews/08_instanced-orbit.png"
+  },
+  {
+   "num": 9,
+   "id": "instanced-meteor",
+   "name": "Meteor Shower Streaks",
+   "category": "instancing",
+   "kind": "instanced",
+   "tags": [
+    "instancing",
+    "meteor",
+    "rain",
+    "streaks",
+    "space"
+   ],
+   "description": "150 instanced cone shards race along a shared diagonal flight vector; each instance owns its lane, phase and speed, stretches along the flight axis (longer = faster) and aligns local +Y to the direction with a basis matrix built in the vertex shader.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#fb923c",
+     "label": "Trail colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#fff7ed",
+     "label": "Head colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Streak size"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Brightness"
+    }
+   },
+   "presets": {
+    "Meteor Shower": {
+     "colorA": "#fb923c",
+     "colorB": "#fff7ed",
+     "speed": 1.0
+    },
+    "Acid Rain": {
+     "colorA": "#84cc16",
+     "colorB": "#f0fdf4",
+     "speed": 1.3
+    },
+    "Starfall": {
+     "colorA": "#818cf8",
+     "colorB": "#e0e7ff",
+     "speed": 0.85
+    },
+    "Ice Storm": {
+     "colorA": "#38bdf8",
+     "colorB": "#ffffff",
+     "speed": 1.15
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     1.2,
+     7.4
+    ],
+    "lookAt": [
+     0,
+     1.0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#060911",
+    "count": 150
+   },
+   "ts": "src/09-instanced-meteor.ts",
+   "preview": "previews/09_instanced-meteor.png"
+  },
+  {
+   "num": 10,
+   "id": "instanced-confetti",
+   "name": "Confetti Burst",
+   "category": "instancing",
+   "kind": "instanced",
+   "tags": [
+    "instancing",
+    "confetti",
+    "celebration",
+    "burst"
+   ],
+   "description": "420 two-sided instanced cards fire from four launchers with ballistic gravity, fluttering x-sway and per-instance three-axis tumbling. Colours come from a per-instance duotone mix with white accents — one draw call.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#f472b6",
+     "label": "Colour A"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#facc15",
+     "label": "Colour B"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Rate"
+    },
+    "spread": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.5,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Launch spread"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Brightness"
+    }
+   },
+   "presets": {
+    "Carnival": {
+     "colorA": "#f472b6",
+     "colorB": "#facc15"
+    },
+    "Corporate Blue": {
+     "colorA": "#38bdf8",
+     "colorB": "#1d4ed8"
+    },
+    "Gold Rush": {
+     "colorA": "#fbbf24",
+     "colorB": "#fff7cc"
+    },
+    "Mint Party": {
+     "colorA": "#34d399",
+     "colorB": "#a7f3d0"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.4,
+     7.4
+    ],
+    "lookAt": [
+     0,
+     0.2,
+     0
+    ],
+    "fov": 42,
+    "bg": "#060911",
+    "count": 420
+   },
+   "ts": "src/10-instanced-confetti.ts",
+   "preview": "previews/10_instanced-confetti.png"
+  },
+  {
+   "num": 11,
+   "id": "instanced-tiles",
+   "name": "Instanced Data Tiles",
+   "category": "instancing",
+   "kind": "instanced",
+   "tags": [
+    "instancing",
+    "data viz",
+    "equalizer",
+    "bars",
+    "grid"
+   ],
+   "description": "A 21×21 field of instanced bars (441 instances, one box geometry) whose height, colour and glow are evaluated per bar in the vertex shader from radial waves plus 3D noise — a 3D audio/data equaliser with zero CPU updates.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#0ea5e9",
+     "label": "Base colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#f472b6",
+     "label": "Peak colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Wave speed"
+    },
+    "amp": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.3,
+     "max": 1.9,
+     "step": 0.05,
+     "label": "Height"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Brightness"
+    }
+   },
+   "presets": {
+    "Spectrum Bars": {
+     "colorA": "#0ea5e9",
+     "colorB": "#f472b6"
+    },
+    "Heat Wave": {
+     "colorA": "#9a3412",
+     "colorB": "#fde047"
+    },
+    "Cyber Grid": {
+     "colorA": "#312e81",
+     "colorB": "#22d3ee"
+    },
+    "Emerald EQ": {
+     "colorA": "#065f46",
+     "colorB": "#6ee7b7"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     2.6,
+     5.6
+    ],
+    "lookAt": [
+     0,
+     -0.2,
+     0
+    ],
+    "fov": 42,
+    "bg": "#060911",
+    "count": 441
+   },
+   "ts": "src/11-instanced-tiles.ts",
+   "preview": "previews/11_instanced-tiles.png"
+  },
+  {
+   "num": 12,
+   "id": "instanced-rings",
+   "name": "Instanced Shock Rings",
+   "category": "instancing",
+   "kind": "instanced",
+   "tags": [
+    "instancing",
+    "shockwave",
+    "rings",
+    "impact",
+    "ground"
+   ],
+   "description": "Five impact centres fire overlapping expanding ring waves: 22 instanced quads each scale up and thin out on a cycle, while an additive shader draws the ring SDF, an inner haze and a hot white rim — perfect for impacts, sonar pings and EMP pulses.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Ring colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#f472b6",
+     "label": "Rim colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Expansion speed"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.5,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Reach"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    }
+   },
+   "presets": {
+    "Radar Impact": {
+     "colorA": "#22d3ee",
+     "colorB": "#f472b6"
+    },
+    "EMP Burst": {
+     "colorA": "#a855f7",
+     "colorB": "#22d3ee"
+    },
+    "Sonar": {
+     "colorA": "#34d399",
+     "colorB": "#a7f3d0"
+    },
+    "Plasma Rings": {
+     "colorA": "#f97316",
+     "colorB": "#fde047"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     2.8,
+     4.8
+    ],
+    "lookAt": [
+     0,
+     -0.2,
+     0
+    ],
+    "fov": 42,
+    "bg": "#060911",
+    "count": 22
+   },
+   "ts": "src/12-instanced-rings.ts",
+   "preview": "previews/12_instanced-rings.png"
+  },
+  {
+   "num": 13,
+   "id": "instanced-debris",
+   "name": "Instanced Debris Field",
+   "category": "instancing",
+   "kind": "instanced",
+   "tags": [
+    "instancing",
+    "debris",
+    "asteroids",
+    "space",
+    "shell"
+   ],
+   "description": "220 instanced icosahedra drift on tilted orbits in a spherical shell, each with its own scale, tumble axis and speed; fake lambert + rim lighting keeps the one-draw-call field readable against dark backgrounds.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#57534e",
+     "label": "Base colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#f59e0b",
+     "label": "Rim colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Orbit speed"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Debris size"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Brightness"
+    }
+   },
+   "presets": {
+    "Asteroid Field": {
+     "colorA": "#57534e",
+     "colorB": "#f59e0b"
+    },
+    "Crystal Shards": {
+     "colorA": "#1e3a8a",
+     "colorB": "#67e8f9"
+    },
+    "Rubble": {
+     "colorA": "#4b5563",
+     "colorB": "#d1d5db"
+    },
+    "Data Blocks": {
+     "colorA": "#1e293b",
+     "colorB": "#a3e635"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     1.3,
+     6.8
+    ],
+    "lookAt": [
+     0,
+     0.0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#060911",
+    "count": 220
+   },
+   "ts": "src/13-instanced-debris.ts",
+   "preview": "previews/13_instanced-debris.png"
+  },
+  {
+   "num": 14,
+   "id": "volumetric-beam",
+   "name": "Volumetric Light Beam",
+   "category": "energy",
+   "kind": "mesh",
+   "tags": [
+    "volumetric",
+    "light shaft",
+    "beam",
+    "god rays",
+    "fog"
+   ],
+   "description": "A tilted additive light cone: the fragment shader layers an fbm ray pattern scrolling up the shaft, a view-angle body falloff (thicker where the cone faces the camera), height falloff and a noise-dusted ground pool.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#93c5fd",
+     "label": "Shaft top colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#fff7cc",
+     "label": "Source colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Shimmer speed"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.5,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "Beam width"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Cathedral Light": {
+     "colorA": "#93c5fd",
+     "colorB": "#fff7cc",
+     "size": 1.0
+    },
+    "Neon Beacon": {
+     "colorA": "#7c3aed",
+     "colorB": "#f472b6",
+     "size": 1.1
+    },
+    "UFO Tractor": {
+     "colorA": "#065f46",
+     "colorB": "#86efac",
+     "size": 1.25
+    },
+    "Spotlight": {
+     "colorA": "#60a5fa",
+     "colorB": "#ffffff",
+     "size": 0.85
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     1.9,
+     7.4
+    ],
+    "lookAt": [
+     0,
+     2.0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#05060d"
+   },
+   "ts": "src/14-volumetric-beam.ts",
+   "preview": "previews/14_volumetric-beam.png"
+  },
+  {
+   "num": 15,
+   "id": "shockwave",
+   "name": "Ground Shockwave",
+   "category": "energy",
+   "kind": "mesh",
+   "tags": [
+    "shockwave",
+    "impact",
+    "ground",
+    "ring",
+    "ripple"
+   ],
+   "description": "A single ground quad whose fragment shader loops three phase-offset shock rings: each ring expands, thins and dims while its rim is broken up by angular noise; a radial noise haze and fracture-like cracks fill the blast area.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#93c5fd",
+     "label": "Wave colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#ffffff",
+     "label": "Hot rim colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Pulse speed"
+    },
+    "reach": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 1.6,
+     "step": 0.05,
+     "label": "Reach"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Blue Shockwave": {
+     "colorA": "#93c5fd",
+     "colorB": "#ffffff",
+     "reach": 1.0
+    },
+    "Sonic Boom": {
+     "colorA": "#f472b6",
+     "colorB": "#f8fafc",
+     "reach": 1.25
+    },
+    "Water Ripple": {
+     "colorA": "#38bdf8",
+     "colorB": "#e0f2fe",
+     "reach": 0.9
+    },
+    "Quantum Pulse": {
+     "colorA": "#a855f7",
+     "colorB": "#22d3ee",
+     "reach": 1.1
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     2.2,
+     5.6
+    ],
+    "lookAt": [
+     0,
+     0.0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#05060d"
+   },
+   "ts": "src/15-shockwave.ts",
+   "preview": "previews/15_shockwave.png"
+  },
+  {
+   "num": 16,
+   "id": "lightning-arc",
+   "name": "Lightning Arc",
+   "category": "energy",
+   "kind": "mesh",
+   "tags": [
+    "lightning",
+    "arc",
+    "electric",
+    "tube",
+    "displacement"
+   ],
+   "description": "Three tube meshes between fixed endpoints are bent every frame in the vertex shader by two octaves of 3D noise (zeroed at both ends so they stay anchored) and flicker-step their brightness; a fresnel fragment turns each tube into a white-hot core with a coloured sheath.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#7dd3fc",
+     "label": "Sheath colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#ffffff",
+     "label": "Core colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Arc speed"
+    },
+    "amp": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.0,
+     "step": 0.05,
+     "label": "Displacement"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Storm Blue": {
+     "colorA": "#7dd3fc",
+     "colorB": "#ffffff",
+     "amp": 1.0
+    },
+    "Crimson Bolt": {
+     "colorA": "#f87171",
+     "colorB": "#fff1f2",
+     "amp": 1.1
+    },
+    "Gold Strike": {
+     "colorA": "#fbbf24",
+     "colorB": "#fffbeb",
+     "amp": 1.25
+    },
+    "Toxic Arc": {
+     "colorA": "#a3e635",
+     "colorB": "#f0fdf4",
+     "amp": 0.9
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.1,
+     6.8
+    ],
+    "lookAt": [
+     0,
+     0.1,
+     0
+    ],
+    "fov": 42,
+    "bg": "#05060d"
+   },
+   "ts": "src/16-lightning-arc.ts",
+   "preview": "previews/16_lightning-arc.png"
+  },
+  {
+   "num": 17,
+   "id": "energy-core",
+   "name": "Energy Core",
+   "category": "energy",
+   "kind": "hybrid",
+   "tags": [
+    "energy",
+    "core",
+    "plasma",
+    "sphere",
+    "corona",
+    "particles"
+   ],
+   "description": "A reactor/plasma core: the sphere surface is displaced by 3D noise and shaded with layered fbm plasma plus a fresnel corona, wrapped in an additive rim halo and orbited by a GPU spark corona that flickers and sparks in and out.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#f97316",
+     "label": "Deep colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#fde68a",
+     "label": "Hot colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Boil speed"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.6,
+     "max": 1.6,
+     "step": 0.05,
+     "label": "Core size"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Sparks"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    }
+   },
+   "presets": {
+    "Reactor Core": {
+     "colorA": "#f97316",
+     "colorB": "#fef08a"
+    },
+    "Plasma Ball": {
+     "colorA": "#a855f7",
+     "colorB": "#22d3ee"
+    },
+    "Arc Core": {
+     "colorA": "#38bdf8",
+     "colorB": "#e0f2fe"
+    },
+    "Star Heart": {
+     "colorA": "#fb7185",
+     "colorB": "#fde68a"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.1,
+     5.6
+    ],
+    "lookAt": [
+     0,
+     0.0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#05060d",
+    "count": 1000
+   },
+   "ts": "src/17-energy-core.ts",
+   "preview": "previews/17_energy-core.png"
+  },
+  {
+   "num": 18,
+   "id": "portal",
+   "name": "Portal Gate",
+   "category": "energy",
+   "kind": "hybrid",
+   "tags": [
+    "portal",
+    "vortex",
+    "torus",
+    "energy",
+    "particles"
+   ],
+   "description": "A three-part portal: an energy-banded torus rim with fresnel glow, an additive vortex disc built from polar-warped fbm swirl, and GPU particles spiralling toward the eye — all animated by one time uniform.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#7c3aed",
+     "label": "Void colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Rim colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Swirl speed"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.5,
+     "max": 1.6,
+     "step": 0.05,
+     "label": "Particle size"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    }
+   },
+   "presets": {
+    "Cyber Portal": {
+     "colorA": "#7c3aed",
+     "colorB": "#22d3ee"
+    },
+    "Hell Gate": {
+     "colorA": "#b91c1c",
+     "colorB": "#f59e0b"
+    },
+    "Deep Space": {
+     "colorA": "#1e3a8a",
+     "colorB": "#a5b4fc"
+    },
+    "Faerie Ring": {
+     "colorA": "#db2777",
+     "colorB": "#a7f3d0"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.05,
+     5.4
+    ],
+    "lookAt": [
+     0,
+     0.0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#05060d",
+    "count": 900
+   },
+   "ts": "src/18-portal.ts",
+   "preview": "previews/18_portal.png"
+  },
+  {
+   "num": 19,
+   "id": "warp-tunnel",
+   "name": "Warp Speed Tunnel",
+   "category": "energy",
+   "kind": "points",
+   "tags": [
+    "warp",
+    "tunnel",
+    "hyperspace",
+    "stars",
+    "points"
+   ],
+   "description": "A first-person hyperspace tunnel: stars are recycled along z with a power-curve approach so they accelerate as they near the camera, grow and whiten with proximity, and twist around the tunnel axis by depth. Put your camera inside and fly.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#3b82f6",
+     "label": "Far colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#a5f3fc",
+     "label": "Near colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Warp speed"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Star size"
+    },
+    "twist": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Tunnel twist"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    }
+   },
+   "presets": {
+    "Hyperspace": {
+     "colorA": "#3b82f6",
+     "colorB": "#a5f3fc",
+     "twist": 1.0
+    },
+    "Star Streak": {
+     "colorA": "#94a3b8",
+     "colorB": "#ffffff",
+     "twist": 0.2
+    },
+    "Warp Drive": {
+     "colorA": "#7c3aed",
+     "colorB": "#f472b6",
+     "twist": 1.6
+    },
+    "Emerald Jump": {
+     "colorA": "#059669",
+     "colorB": "#a7f3d0",
+     "twist": 0.8
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.0,
+     0.2
+    ],
+    "lookAt": [
+     0,
+     0.0,
+     -4
+    ],
+    "fov": 55,
+    "bg": "#05060d",
+    "count": 2200
+   },
+   "ts": "src/19-warp-tunnel.ts",
+   "preview": "previews/19_warp-tunnel.png"
+  },
+  {
+   "num": 20,
+   "id": "plasma-tendrils",
+   "name": "Plasma Tendrils",
+   "category": "energy",
+   "kind": "mesh",
+   "tags": [
+    "plasma",
+    "tendrils",
+    "tube",
+    "energy",
+    "displacement"
+   ],
+   "description": "Five tube meshes are wrapped into rising helices inside the vertex shader: each sample of the tube is swung around the Y axis with an envelope that pinches at both ends and breathes in radius over time; a fresnel core shader gives them a hot centre and a pulsing base orb glows underneath.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#c084fc",
+     "label": "Sheath colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Core colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Tendril speed"
+    },
+    "twist": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.3,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Helix twist"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    }
+   },
+   "presets": {
+    "Plasma Violet": {
+     "colorA": "#c084fc",
+     "colorB": "#22d3ee"
+    },
+    "Solar Tendrils": {
+     "colorA": "#f97316",
+     "colorB": "#fde047"
+    },
+    "Bio Green": {
+     "colorA": "#22c55e",
+     "colorB": "#bbf7d0"
+    },
+    "Cryo Blue": {
+     "colorA": "#38bdf8",
+     "colorB": "#e0f2fe"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.4,
+     5.8
+    ],
+    "lookAt": [
+     0,
+     0.15,
+     0
+    ],
+    "fov": 42,
+    "bg": "#05060d"
+   },
+   "ts": "src/20-plasma-tendrils.ts",
+   "preview": "previews/20_plasma-tendrils.png"
+  },
+  {
+   "num": 21,
+   "id": "rain-storm",
+   "name": "Rain Storm",
+   "category": "atmosphere",
+   "kind": "points",
+   "tags": [
+    "atmosphere",
+    "rain",
+    "storm",
+    "streaks",
+    "weather",
+    "points"
+   ],
+   "description": "Thousands of falling drops recycled through a weather volume; each drop is a tall point sprite narrowed in the fragment shader into a rain streak, slanted by a wind parameter, with depth-sized streaks and edge fades so the loop never pops.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#7dd3fc",
+     "label": "Rain colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#e0f2fe",
+     "label": "Streak highlight"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Fall speed"
+    },
+    "wind": {
+     "type": "float",
+     "default": 1.0,
+     "min": -1.5,
+     "max": 1.5,
+     "step": 0.05,
+     "label": "Wind slant"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Streak size"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    }
+   },
+   "presets": {
+    "Midnight Rain": {
+     "colorA": "#7dd3fc",
+     "colorB": "#e0f2fe",
+     "wind": 1.0,
+     "speed": 1.0
+    },
+    "Acid Rain": {
+     "colorA": "#a3e635",
+     "colorB": "#ecfccb",
+     "wind": 0.8,
+     "speed": 1.15
+    },
+    "Monsoon": {
+     "colorA": "#60a5fa",
+     "colorB": "#dbeafe",
+     "wind": 1.4,
+     "speed": 1.4
+    },
+    "Light Drizzle": {
+     "colorA": "#94a3b8",
+     "colorB": "#f8fafc",
+     "wind": 0.6,
+     "speed": 0.7
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.3,
+     6.8
+    ],
+    "lookAt": [
+     0,
+     0.4,
+     0
+    ],
+    "fov": 45,
+    "bg": "#05080f",
+    "count": 3600
+   },
+   "ts": "src/21-rain-storm.ts",
+   "preview": "previews/21_rain-storm.png"
+  },
+  {
+   "num": 22,
+   "id": "snowfall",
+   "name": "Snowfall",
+   "category": "atmosphere",
+   "kind": "points",
+   "tags": [
+    "atmosphere",
+    "snow",
+    "winter",
+    "weather",
+    "points"
+   ],
+   "description": "A soft snowfall field: flakes sink slowly on individual cycles, sway on two sine frequencies with a phase per flake and lean with the wind as they fall; large soft point sprites give them a fluffy glow.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#e0f2fe",
+     "label": "Flake colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#ffffff",
+     "label": "Highlight"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Fall speed"
+    },
+    "wind": {
+     "type": "float",
+     "default": 1.0,
+     "min": -1.5,
+     "max": 1.5,
+     "step": 0.05,
+     "label": "Wind"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Flake size"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    }
+   },
+   "presets": {
+    "Soft Snowfall": {
+     "colorA": "#e0f2fe",
+     "colorB": "#ffffff",
+     "speed": 1.0,
+     "wind": 1.0
+    },
+    "Blizzard": {
+     "colorA": "#cbd5e1",
+     "colorB": "#ffffff",
+     "speed": 2.0,
+     "wind": 1.4
+    },
+    "Blue Hour": {
+     "colorA": "#93c5fd",
+     "colorB": "#dbeafe",
+     "speed": 0.9,
+     "wind": 0.8
+    },
+    "Golden Snow": {
+     "colorA": "#fde68a",
+     "colorB": "#fffbeb",
+     "speed": 0.8,
+     "wind": 0.6
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.2,
+     6.6
+    ],
+    "lookAt": [
+     0,
+     0.2,
+     0
+    ],
+    "fov": 45,
+    "bg": "#05080f",
+    "count": 2600
+   },
+   "ts": "src/22-snowfall.ts",
+   "preview": "previews/22_snowfall.png"
+  },
+  {
+   "num": 23,
+   "id": "embers",
+   "name": "Rising Embers",
+   "category": "atmosphere",
+   "kind": "points",
+   "tags": [
+    "atmosphere",
+    "embers",
+    "fire",
+    "sparks",
+    "points"
+   ],
+   "description": "A campfire ember field: sparks rise from a hot bed, sway wider the higher they climb, bob gently and flicker off and on with per-spark frequencies; each spark cools from yellow-white to deep red as it rises.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#ef4444",
+     "label": "Cool ember"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#fde047",
+     "label": "Hot ember"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Rise speed"
+    },
+    "wind": {
+     "type": "float",
+     "default": 1.0,
+     "min": -1.5,
+     "max": 1.5,
+     "step": 0.05,
+     "label": "Wind sway"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Spark size"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    }
+   },
+   "presets": {
+    "Campfire": {
+     "colorA": "#ef4444",
+     "colorB": "#fde047",
+     "speed": 1.0
+    },
+    "Volcanic": {
+     "colorA": "#b91c1c",
+     "colorB": "#fb923c",
+     "speed": 1.25,
+     "wind": 1.2
+    },
+    "Magenta Sparks": {
+     "colorA": "#be185d",
+     "colorB": "#f9a8d4",
+     "speed": 0.9
+    },
+    "Ghost Wisps": {
+     "colorA": "#0ea5e9",
+     "colorB": "#bae6fd",
+     "speed": 0.75,
+     "wind": 1.4
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.2,
+     6.6
+    ],
+    "lookAt": [
+     0,
+     0.2,
+     0
+    ],
+    "fov": 45,
+    "bg": "#05080f",
+    "count": 1800
+   },
+   "ts": "src/23-embers.ts",
+   "preview": "previews/23_embers.png"
+  },
+  {
+   "num": 24,
+   "id": "dust-motes",
+   "name": "Dust Motes",
+   "category": "atmosphere",
+   "kind": "points",
+   "tags": [
+    "atmosphere",
+    "dust",
+    "motes",
+    "sunbeam",
+    "interior",
+    "points"
+   ],
+   "description": "Slow, weightless dust drifting in a volume; brightness is gated by a diagonal light-shaft falloff so only the motes crossing the beam light up, each with its own twinkle phase — an instant sunlit-room or cleanroom atmosphere.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#fde68a",
+     "label": "Beam colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#ffffff",
+     "label": "Mote colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Drift speed"
+    },
+    "drift": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Drift reach"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Mote size"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    }
+   },
+   "presets": {
+    "Sunbeam Dust": {
+     "colorA": "#fde68a",
+     "colorB": "#ffffff",
+     "drift": 1.0
+    },
+    "Cyan Cleanroom": {
+     "colorA": "#67e8f9",
+     "colorB": "#ecfeff",
+     "drift": 0.8
+    },
+    "Attic Gold": {
+     "colorA": "#fbbf24",
+     "colorB": "#fff7ed",
+     "drift": 1.2
+    },
+    "Violet Haze": {
+     "colorA": "#c4b5fd",
+     "colorB": "#f5f3ff",
+     "drift": 1.0
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.2,
+     6.4
+    ],
+    "lookAt": [
+     0,
+     0.0,
+     0
+    ],
+    "fov": 45,
+    "bg": "#05080f",
+    "count": 1500
+   },
+   "ts": "src/24-dust-motes.ts",
+   "preview": "previews/24_dust-motes.png"
+  },
+  {
+   "num": 25,
+   "id": "fireflies",
+   "name": "Fireflies",
+   "category": "atmosphere",
+   "kind": "points",
+   "tags": [
+    "atmosphere",
+    "fireflies",
+    "blink",
+    "night",
+    "points"
+   ],
+   "description": "Each firefly wanders on its own three-axis sine orbit and blinks with a sharp power-curve pulse at an individual frequency; the sprite’s white-hot core makes the lit moment read as a real lamp rather than a flat dot.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#a3e635",
+     "label": "Body colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#fef08a",
+     "label": "Blink colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Speed"
+    },
+    "wander": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.2,
+     "step": 0.05,
+     "label": "Wander reach"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Firefly size"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    }
+   },
+   "presets": {
+    "Summer Meadow": {
+     "colorA": "#a3e635",
+     "colorB": "#fef08a",
+     "speed": 1.0
+    },
+    "Fairy Blue": {
+     "colorA": "#38bdf8",
+     "colorB": "#e0f2fe",
+     "speed": 1.2
+    },
+    "Warm Amber": {
+     "colorA": "#f59e0b",
+     "colorB": "#fef3c7",
+     "speed": 0.85
+    },
+    "Lantern Pink": {
+     "colorA": "#f472b6",
+     "colorB": "#fce7f3",
+     "speed": 1.1
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.2,
+     6.4
+    ],
+    "lookAt": [
+     0,
+     0.0,
+     0
+    ],
+    "fov": 45,
+    "bg": "#05080f",
+    "count": 700
+   },
+   "ts": "src/25-fireflies.ts",
+   "preview": "previews/25_fireflies.png"
+  },
+  {
+   "num": 26,
+   "id": "holo-globe",
+   "name": "Holographic Globe",
+   "category": "spatial-ui",
+   "kind": "hybrid",
+   "tags": [
+    "holo",
+    "globe",
+    "data viz",
+    "arcs",
+    "spatial UI",
+    "particles"
+   ],
+   "description": "A sci-fi holographic globe: additive sphere shader draws lat/long grid lines, fbm landmass dots, a travelling scan band and a fresnel rim; 240 city lights blink on the surface and seven bezier arcs carry pulses between cities. The whole globe turns slowly.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Grid colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#a855f7",
+     "label": "Land & arcs"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Spin speed"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.5,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "City light size"
+    },
+    "grid": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.5,
+     "max": 1.6,
+     "step": 0.05,
+     "label": "Grid density"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "City lights"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    }
+   },
+   "presets": {
+    "Earth Ops": {
+     "colorA": "#22d3ee",
+     "colorB": "#a855f7"
+    },
+    "Cyber Globe": {
+     "colorA": "#38bdf8",
+     "colorB": "#f472b6"
+    },
+    "Aurora Lab": {
+     "colorA": "#34d399",
+     "colorB": "#a3e635"
+    },
+    "Amber Command": {
+     "colorA": "#f59e0b",
+     "colorB": "#fde68a"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.25,
+     5.0
+    ],
+    "lookAt": [
+     0,
+     0.0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e",
+    "count": 240
+   },
+   "ts": "src/26-holo-globe.ts",
+   "preview": "previews/26_holo-globe.png"
+  },
+  {
+   "num": 27,
+   "id": "hud-rings",
+   "name": "HUD Scanner Rings",
+   "category": "spatial-ui",
+   "kind": "mesh",
+   "tags": [
+    "HUD",
+    "spatial UI",
+    "scanner",
+    "rings",
+    "sci-fi",
+    "reticle"
+   ],
+   "description": "A complete heads-up-display dial drawn by one fragment shader on a single quad: rotating segmented outer ring, 72-tick bezel, counter-rotating dashed ring, bracket arcs, a growing progress arc, centre crosshair, dot and an outward pulse ring — all coloured with a two-tone palette.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#22d3ee",
+     "label": "Primary"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#f472b6",
+     "label": "Accent"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Pulse speed"
+    },
+    "spin": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Ring spin"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Tactical HUD": {
+     "colorA": "#22d3ee",
+     "colorB": "#f472b6"
+    },
+    "Iron Core": {
+     "colorA": "#f97316",
+     "colorB": "#fde047"
+    },
+    "Sonar Cyan": {
+     "colorA": "#2dd4bf",
+     "colorB": "#a7f3d0"
+    },
+    "Target Crimson": {
+     "colorA": "#ef4444",
+     "colorB": "#fecaca"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     0.0,
+     4.3
+    ],
+    "lookAt": [
+     0,
+     0.0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/27-hud-rings.ts",
+   "preview": "previews/27_hud-rings.png"
+  },
+  {
+   "num": 28,
+   "id": "radar-sweep",
+   "name": "Radar Sweep",
+   "category": "spatial-ui",
+   "kind": "mesh",
+   "tags": [
+    "radar",
+    "spatial UI",
+    "data viz",
+    "sweep",
+    "scope"
+   ],
+   "description": "A top-down radar scope in one additive fragment shader: range rings, bearing ticks, a square graticule, a sweeping beam with an exponential trailing comet tail and three blips that flare as the sweep passes over their bearing.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#22c55e",
+     "label": "Scope colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#dcfce7",
+     "label": "Sweep highlight"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Sweep speed"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Intensity"
+    }
+   },
+   "presets": {
+    "Green CRT": {
+     "colorA": "#22c55e",
+     "colorB": "#dcfce7"
+    },
+    "Naval Blue": {
+     "colorA": "#38bdf8",
+     "colorB": "#e0f2fe"
+    },
+    "Amber Scope": {
+     "colorA": "#f59e0b",
+     "colorB": "#fef3c7"
+    },
+    "Crimson Sonar": {
+     "colorA": "#ef4444",
+     "colorB": "#fee2e2"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     2.9,
+     3.9
+    ],
+    "lookAt": [
+     0,
+     0.0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/28-radar-sweep.ts",
+   "preview": "previews/28_radar-sweep.png"
+  },
+  {
+   "num": 29,
+   "id": "node-graph",
+   "name": "3D Node Graph",
+   "category": "spatial-ui",
+   "kind": "hybrid",
+   "tags": [
+    "data viz",
+    "graph",
+    "network",
+    "nodes",
+    "edges",
+    "spatial UI"
+   ],
+   "description": "A data-network graph: 26 seeded nodes in a sphere are linked to their two nearest neighbours with additive lines, while three packet particles per edge race along the link and fade at both ends. Nodes pulse on their own phase; the whole graph turns slowly.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#38bdf8",
+     "label": "Node & link colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#f472b6",
+     "label": "Packet colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Packet speed"
+    },
+    "size": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.4,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Node size"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Glow"
+    }
+   },
+   "presets": {
+    "Neural Network": {
+     "colorA": "#38bdf8",
+     "colorB": "#f472b6"
+    },
+    "Cloud Topology": {
+     "colorA": "#60a5fa",
+     "colorB": "#34d399"
+    },
+    "Blockchain": {
+     "colorA": "#f59e0b",
+     "colorB": "#fde68a"
+    },
+    "Social Graph": {
+     "colorA": "#c084fc",
+     "colorB": "#f9a8d4"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     1.0,
+     5.0
+    ],
+    "lookAt": [
+     0,
+     0.0,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e"
+   },
+   "ts": "src/29-node-graph.ts",
+   "preview": "previews/29_node-graph.png"
+  },
+  {
+   "num": 30,
+   "id": "data-bars",
+   "name": "Instanced Data Bars",
+   "category": "spatial-ui",
+   "kind": "instanced",
+   "tags": [
+    "instancing",
+    "data viz",
+    "bar chart",
+    "equalizer",
+    "spatial UI"
+   ],
+   "description": "An 81-bar 3D data chart (one instanced box geometry): each bar’s height blends a smooth travelling wave with a quantised “data packet” step function that jumps between hash values over time, capped with an emissive tip and two-light shading.",
+   "params": {
+    "colorA": {
+     "type": "color",
+     "default": "#0ea5e9",
+     "label": "Base colour"
+    },
+    "colorB": {
+     "type": "color",
+     "default": "#f472b6",
+     "label": "Peak colour"
+    },
+    "speed": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Data speed"
+    },
+    "amp": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.3,
+     "max": 1.8,
+     "step": 0.05,
+     "label": "Bar height"
+    },
+    "density": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.05,
+     "max": 1.0,
+     "step": 0.05,
+     "label": "Density"
+    },
+    "glow": {
+     "type": "float",
+     "default": 1.0,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "label": "Brightness"
+    }
+   },
+   "presets": {
+    "Spectrum Bars": {
+     "colorA": "#0ea5e9",
+     "colorB": "#f472b6"
+    },
+    "Heat Map": {
+     "colorA": "#7c2d12",
+     "colorB": "#fbbf24"
+    },
+    "Cyber Grid": {
+     "colorA": "#312e81",
+     "colorB": "#22d3ee"
+    },
+    "Emerald EQ": {
+     "colorA": "#065f46",
+     "colorB": "#6ee7b7"
+    }
+   },
+   "demo": {
+    "camera": [
+     0,
+     2.0,
+     4.3
+    ],
+    "lookAt": [
+     0,
+     -0.15,
+     0
+    ],
+    "fov": 42,
+    "bg": "#04070e",
+    "count": 81
+   },
+   "ts": "src/30-data-bars.ts",
+   "preview": "previews/30_data-bars.png"
+  }
+ ]
+}

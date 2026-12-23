@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miren Three.js VFX Pack — 30 GPU Particles, Instancing &amp; Atmospheric Effects (Live Demo)</title>
+<meta name="description" content="30 GPU VFX effects for Three.js: GPU particle systems, InstancedBufferGeometry effects, volumetric beams, shockwaves, lightning, rain/snow/embers/fireflies atmospheres and holographic HUD, globe, radar and data-viz — one ESM bundle, R3F component, TypeScript types, 120 presets, zero textures. Every effect plays live on this page. MIT · Commercial use.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/threejs-vfx-pack/">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Miren Three.js VFX Pack — 30 GPU Particles, Instancing &amp; Atmospheric Effects">
+<meta property="og:description" content="GPU particle systems, instanced geometry VFX, volumetric beams, shockwaves, lightning, weather atmospheres and holographic HUD / data-viz for Three.js. Every effect plays live on this page.">
+<meta property="og:url" content="https://meriadol83.github.io/threejs-vfx-pack/">
+<meta property="og:image" content="https://meriadol83.github.io/threejs-vfx-pack/og_cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "Miren Three.js VFX Pack — 30 GPU Particles, Instancing & Atmospheric Effects",
+ "description": "30 GPU VFX effects for Three.js (WebGLRenderer): 7 GPU particle systems, 6 instanced-geometry effects, 7 volumetric/energy effects, 5 weather atmospheres and 5 data-viz / spatial-UI effects. TypeScript sources, single-file ESM bundle, React Three Fiber component, TypeScript definitions and 120 named presets. Zero textures — all procedural.",
+ "image": "https://meriadol83.github.io/threejs-vfx-pack/og_cover.png",
+ "brand": { "@type": "Brand", "name": "MirenStudio" },
+ "sku": "MIREN-THREEJS-VFX-30",
+ "offers": [
+  { "@type": "Offer", "url": "https://threejsresources.com/", "price": "39.00", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder", "seller": { "@type": "Organization", "name": "MirenStudio" } }
+ ]
+}
+</script>
+<style>
+:root{--bg:#05070f;--bg2:#0a1022;--panel:#0c1226;--line:rgba(148,163,184,.18);--txt:#e6edf7;--mut:#94a3b8;--cy:#22d3ee;--vi:#818cf8;--pk:#f472b6;--ok:#34d399;--rad:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans","DejaVu Sans",sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--cy);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+nav.top{position:sticky;top:0;z-index:40;background:rgba(5,7,15,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:#f8fafc;font-size:15px;letter-spacing:-.01em}
+.brand .m{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#22d3ee,#6366f1 58%,#f472b6);color:#05070f;font-weight:900;font-size:17px}
+nav.top .links{display:flex;gap:18px;margin-left:auto;font-size:14px;font-weight:600}
+nav.top .links a{color:#cbd5e1;text-decoration:none}
+nav.top .links a:hover{color:#fff}
+nav.top .cta{background:linear-gradient(100deg,#22d3ee,#818cf8);color:#05070f;font-weight:800;padding:8px 14px;border-radius:10px;font-size:13.5px;text-decoration:none;white-space:nowrap}
+@media (max-width:560px){nav.top .cta{padding:7px 11px;font-size:12.5px}.brand .sub{display:none}nav.top .wrap{gap:10px}}
+@media (max-width:820px){nav.top .links{display:none}}
+section{padding:74px 0;position:relative}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.08;font-weight:800}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7dd3fc;border:1px solid rgba(125,211,252,.32);background:rgba(8,145,178,.12);border-radius:999px;padding:6px 13px;margin-bottom:16px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.lede{color:var(--mut);font-size:18px;max-width:760px}
+.hero{padding:56px 0 46px;background:radial-gradient(900px 560px at 88% -10%,rgba(244,114,182,.24),transparent 62%),radial-gradient(700px 520px at -6% 108%,rgba(34,211,238,.16),transparent 62%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,54px);margin:0 0 16px}
+.hero h1 em{font-style:normal;background:linear-gradient(92deg,#22d3ee,#818cf8 55%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{margin-bottom:24px;font-size:18px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;padding:13px 18px;border-radius:12px;text-decoration:none;border:1px solid transparent;transition:transform .15s ease;cursor:pointer;font-family:inherit}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(100deg,#22d3ee,#818cf8);color:#05070f}
+.btn.ghost{background:rgba(15,23,42,.7);border-color:var(--line);color:#e2e8f0}
+.btn.pink{background:rgba(244,114,182,.14);border-color:rgba(244,114,182,.45);color:#fbcfe8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:560px}
+.stat{background:rgba(12,18,38,.75);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:20px;color:#f8fafc;letter-spacing:-.02em}
+.stat span{font-size:11.5px;color:var(--mut);font-weight:600}
+.stage{position:relative;background:#060a18;border:1px solid var(--line);border-radius:22px;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(34,211,238,.06)}
+.stage canvas{display:block;width:100%;aspect-ratio:1.08;border-radius:14px;background:#060a18}
+.stage .badge{position:absolute;left:24px;top:24px;background:rgba(5,7,15,.72);border:1px solid rgba(125,211,252,.3);border-radius:9px;padding:5px 10px;font-size:12.5px;font-weight:800;color:#dbeafe;pointer-events:none}
+.stage .hintr{position:absolute;right:24px;top:24px;font-size:11.5px;color:#64748b;background:rgba(5,7,15,.6);padding:4px 8px;border-radius:8px;pointer-events:none}
+.stage .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 4px 2px}
+.stage select,.stage button{font-family:inherit}
+.stage select{background:#0c1226;color:#e2e8f0;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;font-weight:700;max-width:100%}
+.stage .bar button{background:#0c1226;color:#e2e8f0;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:13px;font-weight:800;cursor:pointer}
+.stage .bar button:hover{border-color:rgba(125,211,252,.5)}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(12,18,38,.7),rgba(5,7,15,0))}
+.trust{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:18px 0}
+.trust div{font-size:12.5px;color:#cbd5e1;font-weight:700;display:flex;gap:8px;align-items:center}
+.trust div b{color:var(--ok);font-size:14px}
+@media (max-width:900px){.trust{grid-template-columns:repeat(2,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-top:30px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+.card{position:relative;display:block;background:#060a18;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;padding:0;font-family:inherit;color:inherit;transition:transform .16s ease,border-color .16s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(125,211,252,.55)}
+.card canvas{display:block;width:100%;aspect-ratio:1;background-color:#060a18;background-size:cover;background-position:center}
+.card .num{position:absolute;left:10px;top:10px;font-size:11px;font-weight:800;color:#dbeafe;background:rgba(5,7,15,.72);border:1px solid rgba(125,211,252,.28);border-radius:6px;padding:2px 6px}
+.card .cinfo{position:absolute;left:0;right:0;bottom:0;padding:26px 11px 10px;background:linear-gradient(180deg,transparent,rgba(5,7,15,.92) 55%);display:block}
+.card .cinfo b{display:block;font-size:13.5px;color:#f8fafc;letter-spacing:-.01em}
+.card .cinfo em{display:block;font-style:normal;font-size:10.5px;color:#7dd3fc;font-weight:700;margin-top:1px}
+.card .open{position:absolute;right:10px;top:10px;font-size:11px;font-weight:800;color:#05070f;background:#7dd3fc;border-radius:6px;padding:2px 7px;opacity:0;transition:opacity .15s}
+.card:hover .open,.card:focus-visible .open{opacity:1}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+@media (max-width:900px){.feat{grid-template-columns:minmax(0,1fr)}}
+.box{background:linear-gradient(180deg,rgba(12,18,38,.9),rgba(8,12,26,.9));border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0;overflow:hidden}
+.box h3{font-size:17px;margin-bottom:8px}
+.box p{color:var(--mut);font-size:14px}
+.box ul{margin:8px 0 0 18px;color:#cbd5e1;font-size:13.5px;word-break:break-word}
+.box li{margin:3px 0}
+pre{background:#070b18;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;max-width:100%;font-size:12.5px;line-height:1.55;color:#c7d2fe;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;tab-size:2}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{background:#0c1226;border:1px solid var(--line);color:#cbd5e1;font-weight:700;font-size:12.5px;padding:7px 12px;border-radius:9px;cursor:pointer;font-family:inherit}
+.tabs button.on{background:rgba(34,211,238,.16);border-color:rgba(34,211,238,.5);color:#e0f2fe}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+@media (max-width:900px){.pricing{grid-template-columns:1fr}}
+.price{position:relative;background:linear-gradient(180deg,rgba(12,18,38,.92),rgba(8,12,26,.92));border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.price.best{border-color:rgba(34,211,238,.55);box-shadow:0 20px 60px rgba(34,211,238,.08)}
+.price .tag{position:absolute;right:18px;top:18px;font-size:11px;font-weight:800;color:#05070f;background:#7dd3fc;border-radius:999px;padding:3px 9px}
+.price h3{font-size:17px;margin-bottom:4px}
+.price .amt{font-size:44px;font-weight:800;letter-spacing:-.04em;margin:8px 0 2px}
+.price .amt small{font-size:14px;color:var(--mut);font-weight:600}
+.price p{color:var(--mut);font-size:13.5px;margin-bottom:16px}
+.price ul{list-style:none;margin:0 0 18px;color:#cbd5e1;font-size:13.5px;display:grid;gap:7px}
+.price li::before{content:"✓ ";color:var(--ok);font-weight:800}
+.price .btn{margin-top:auto;justify-content:center}
+.price .note{font-size:11.5px;color:#64748b;margin-top:10px;text-align:center}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.cat{width:100%;border-collapse:collapse;margin-top:22px;font-size:13.5px}
+table.cat th,table.cat td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+table.cat th{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:#7dd3fc}
+table.cat td code{color:#e0f2fe;background:rgba(15,23,42,.8);padding:1px 6px;border-radius:6px;font-size:12.5px}
+table.cat td:first-child{color:#64748b;font-weight:800;width:44px}
+main details{background:rgba(12,18,38,.65);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+main details summary{cursor:pointer;font-weight:800;font-size:15px}
+main details p{color:var(--mut);font-size:14px;margin-top:8px}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--mut);font-size:13px}
+footer .cols{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between}
+footer a{color:#94a3b8}
+footer a:hover{color:#e2e8f0}
+dialog.detail{width:min(1120px,94vw);max-height:92vh;border:1px solid var(--line);border-radius:22px;background:#080d1c;color:var(--txt);padding:0;box-shadow:0 40px 120px rgba(0,0,0,.7)}
+dialog.detail::backdrop{background:rgba(2,4,10,.78);backdrop-filter:blur(4px)}
+.dwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;padding:22px;position:relative}
+@media (max-width:860px){.dwrap{grid-template-columns:1fr}}
+.dleft{position:relative}
+.dleft canvas{display:block;width:100%;aspect-ratio:1;border-radius:16px;border:1px solid var(--line);background:#060a18}
+.dclose{position:absolute;right:14px;top:14px;z-index:3;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#0c1226;color:#e2e8f0;font-size:15px;font-weight:800;cursor:pointer}
+.dright{min-width:0;padding-right:26px;max-height:82vh;overflow:auto}
+.dkick{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7dd3fc}
+.dright h3{font-size:26px;margin:4px 0 8px}
+.dright .desc{color:#a9b7cc;font-size:14px;margin-bottom:14px}
+.dpresets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.dpresets button{background:#0c1226;border:1px solid var(--line);color:#cbd5e1;font-weight:700;font-size:12.5px;padding:6px 11px;border-radius:999px;cursor:pointer;font-family:inherit}
+.dpresets button.on{background:rgba(34,211,238,.18);border-color:rgba(34,211,238,.55);color:#e0f2fe}
+.dcontrols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin-bottom:14px}
+@media (max-width:560px){.dcontrols{grid-template-columns:1fr}}
+.ctl{display:grid;gap:2px;font-size:12px;color:#cbd5e1;font-weight:600}
+.ctl .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ctl .row b{color:#7dd3fc;font-weight:800;font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;accent-color:#22d3ee}
+.ctl input[type=color]{width:100%;height:28px;border:1px solid var(--line);border-radius:7px;background:#0c1226;padding:2px;cursor:pointer}
+.dtabs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.dtabs button{background:#0c1226;border:1px solid var(--line);color:#cbd5e1;font-weight:700;font-size:12px;padding:6px 11px;border-radius:9px;cursor:pointer;font-family:inherit}
+.dtabs button.on{background:rgba(34,211,238,.16);border-color:rgba(34,211,238,.5);color:#e0f2fe}
+#dCode{max-height:280px}
+@media (prefers-reduced-motion:reduce){.card,.btn{transition:none}}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./assets/three.module.min.js"
+} }
+</script>
+</head>
+<body>
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="m">M</span> MirenStudio <span class="sub" style="color:#64748b;font-weight:600">/ Three.js VFX</span></a>
+    <div class="links">
+      <a href="#gallery">30 Effects</a>
+      <a href="#inside">What's inside</a>
+      <a href="#quickstart">Quick start</a>
+      <a href="#catalog">Catalog</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="cta" href="#pricing">Get the pack</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker"><i></i>Three.js · GPU Particles · Instancing · VFX · R3F</span>
+      <h1>30 <em>GPU Particles, Instancing</em> &amp; Atmospheric VFX for Three.js</h1>
+      <p class="lede">GPU particle systems, <b>InstancedBufferGeometry</b> effects, volumetric light beams, shockwaves, lightning arcs, portal gates, rain/snow/embers/fireflies atmospheres and holographic <b>HUD, globe, radar &amp; data-viz</b> effects — <b>one ESM bundle</b>, React Three Fiber component and TypeScript types. Zero textures, zero models: every pixel is procedural GLSL.</p>
+      <div class="ctas">
+        <a class="btn primary" href="https://threejsresources.com/" target="_blank" rel="noopener">Get on Three.js Resources — $39</a>
+        <a class="btn ghost" href="#gallery">See all 30 live ↓</a>
+        <a class="btn pink" href="#inside">What's inside</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>30</b><span>VFX effects</span></div>
+        <div class="stat"><b>120</b><span>named presets</span></div>
+        <div class="stat"><b>30</b><span>TypeScript modules</span></div>
+        <div class="stat"><b>0</b><span>textures / assets</span></div>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="heroCanvas" width="560" height="518" aria-label="Live interactive Three.js VFX preview"></canvas>
+      <span class="badge" id="heroBadge">01 · Fountain Burst</span>
+      <span class="hintr" id="heroBackend">WebGLRenderer</span>
+      <div class="bar">
+        <select id="heroSelect" aria-label="Effect"></select>
+        <select id="heroPreset" aria-label="Preset"></select>
+        <button id="heroPause" type="button">⏸ Pause</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band"><div class="wrap"><div class="trust">
+  <div><b>✓</b> 30 procedural VFX effects</div>
+  <div><b>✓</b> GPU particles + instancing</div>
+  <div><b>✓</b> WebGL2 · three r170 tested</div>
+  <div><b>✓</b> TypeScript sources · ESM bundle</div>
+  <div><b>✓</b> React Three Fiber + TS types</div>
+  <div><b>✓</b> 3–4 presets each · MIT commercial</div>
+</div></div></div>
+
+<section id="gallery">
+  <div class="wrap">
+    <span class="kicker"><i></i>Live gallery</span>
+    <h2>All 30 effects, running live in your browser</h2>
+    <p class="lede">Every tile is rendered live by the shipped <code>miren-vfx.esm.js</code> on a standard <code>WebGLRenderer</code>. Click any effect to open its live studio: presets, sliders, colour pickers and copy-paste code.</p>
+    <div class="grid" id="grid"></div>
+    <noscript><p style="margin-top:18px">JavaScript is off — see static previews in <a href="./previews/">/previews/</a>.</p></noscript>
+  </div>
+</section>
+
+<section id="inside" style="padding-top:20px">
+  <div class="wrap">
+    <span class="kicker"><i></i>What's inside</span>
+    <h2>A complete VFX pack — sources, bundle, types, R3F</h2>
+    <div class="feat">
+      <div class="box">
+        <h3>One TypeScript module per effect — <code>src/*.ts</code></h3>
+        <p>Every effect is a readable, editable TypeScript module with its params, presets and GLSL shaders, sharing a small core library (hash, 3D value noise, fbm, curl noise, geometry builders).</p>
+        <ul>
+          <li>7 GPU particle systems (<code>THREE.Points</code>, CPU-free)</li>
+          <li>6 instanced-geometry effects (<code>InstancedBufferGeometry</code>)</li>
+          <li>7 volumetric &amp; energy effects (beams, shockwave, lightning, core, portal, warp, tendrils)</li>
+          <li>5 weather atmospheres (rain, snow, embers, dust, fireflies)</li>
+          <li>5 data-viz / spatial-UI (holo globe, HUD rings, radar, node graph, data bars)</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Single-file ESM bundle + API</h3>
+<p><code>dist/miren-vfx.esm.js</code> builds all 30 effects and gives you:</p>
+<pre>import { createVFX, applyPreset,
+         setUniform, setTime, VFX }
+  from 'miren-threejs-vfx-pack';
+
+const fx = createVFX('fountain', 'Lava Fountain');
+scene.add(fx.object3D);
+fx.setView(innerHeight);
+setTime(fx, t);   setUniform(fx, 'speed', 1.4);
+applyPreset(fx, 'Ice Shards');</pre>
+        <ul>
+          <li><code>react.js</code> — <code>&lt;MirenVFX /&gt;</code></li>
+          <li><code>types/index.d.ts</code> — full TypeScript definitions</li>
+          <li><code>manifest.json</code> — params, ranges, presets, demo camera</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Pack layout + 30 previews</h3>
+<pre>Miren_ThreeJS_VFX_Particles_Instancing_v1.0/
+├── src/            core.ts + 01…30 *.ts
+├── dist/           miren-vfx.esm.js
+├── react.js        R3F binding
+├── types/          index.d.ts, react.d.ts
+├── examples/       vanilla-fountain.html,
+│                   vanilla-gallery.html, react-r3f.jsx
+├── previews/       30 rendered PNGs + contact_sheet_30.png
+├── manifest.json   package.json
+└── README.md       LICENSE.txt (MIT + commercial)</pre>
+        <ul>
+          <li>Tested: three r170 · headless Chromium / SwiftShader WebGL2 — 30/30 render, 120/120 presets, 0 shader errors, 0 console errors</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quickstart" style="padding-top:20px">
+  <div class="wrap">
+    <span class="kicker"><i></i>Quick start</span>
+    <h2>From zip to live VFX in under a minute</h2>
+    <div class="tabs" id="qsTabs">
+      <button type="button" class="on" data-tab="vanilla">Vanilla Three.js</button>
+      <button type="button" data-tab="gallery">Switch all 30</button>
+      <button type="button" data-tab="r3f">React Three Fiber</button>
+      <button type="button" data-tab="importmap">Plain HTML import map</button>
+    </div>
+    <pre id="qsCode"></pre>
+  </div>
+</section>
+
+<section id="catalog" style="padding-top:20px">
+  <div class="wrap">
+    <span class="kicker"><i></i>Catalog</span>
+    <h2>30 effects · 120 presets</h2>
+    <div class="tablewrap"><table class="cat" id="catTable">
+      <thead><tr><th>#</th><th>Effect</th><th>id</th><th>Category</th><th>Presets</th><th>Key params</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:20px">
+  <div class="wrap">
+    <span class="kicker"><i></i>Pricing</span>
+    <h2>One pack, MIT + commercial-use license</h2>
+    <div class="pricing">
+      <div class="price best">
+        <span class="tag">Recommended</span>
+        <h3>Three.js Resources — Full VFX Pack</h3>
+        <div class="amt">$39 <small>USD · one-time</small></div>
+        <p>All 30 VFX effects, TypeScript sources, ESM bundle, R3F binding, types, examples, previews, manifest + updates. Instant download after approval.</p>
+        <ul>
+          <li>30 VFX effects (7 particles · 6 instancing · 7 energy · 5 atmosphere · 5 spatial UI)</li>
+          <li>TypeScript sources + single-file ESM bundle</li>
+          <li>React Three Fiber component + TypeScript types</li>
+          <li>120 named presets + per-param ranges in manifest</li>
+          <li>MIT + commercial-use grant</li>
+        </ul>
+        <a class="btn primary" href="https://threejsresources.com/" target="_blank" rel="noopener">Get on Three.js Resources — $39</a>
+        <div class="note">Listing under review on Three.js Resources · approval expected within 48h</div>
+      </div>
+      <div class="price">
+        <h3>Free live demo</h3>
+        <div class="amt">$0</div>
+        <p>Explore all 30 effects live with presets, sliders, colour pickers and code snippets in this page's studio.</p>
+        <ul>
+          <li>All 30 effects rendered live</li>
+          <li>Preset switching + live parameter editing</li>
+          <li>Copy-paste code snippets</li>
+        </ul>
+        <a class="btn ghost" href="#gallery">Open the live gallery</a>
+      </div>
+      <div class="price">
+        <h3>Also from MirenStudio</h3>
+        <div class="amt">$17+</div>
+        <p>Need material shaders instead? The 24-shader GLSL pack and the 30-shader TSL (WebGPU) pack are live on Three.js Resources, Gumroad, Ko-fi and itch.io.</p>
+        <ul>
+          <li>GLSL pack — 24 materials, effects &amp; post FX</li>
+          <li>TSL pack — 30 WebGPU node materials &amp; hero effects</li>
+        </ul>
+        <a class="btn ghost" href="/threejs-shader-pack/">See the GLSL pack</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <span class="kicker"><i></i>FAQ</span>
+    <h2>Questions</h2>
+    <details open><summary>What exactly do I get?</summary><p>A single ZIP: 31 TypeScript sources (<code>src/core.ts</code> + 30 effect modules), the single-file ESM bundle <code>dist/miren-vfx.esm.js</code> with <code>createVFX</code>, <code>setTime</code>, <code>setUniform</code>, <code>applyPreset</code>, a React Three Fiber component (<code>react.js</code>), full TypeScript definitions, 3 example files, 30 rendered preview PNGs + contact sheet, <code>manifest.json</code> with every param range and preset, README and MIT + commercial-use license.</p></details>
+    <details><summary>Do I need WebGPU?</summary><p>No. The pack targets the standard <code>WebGLRenderer</code> (WebGL2) on <code>three</code> r160+ and was validated on r170. It runs in every browser that runs Three.js — no WebGPU, no special renderer setup.</p></details>
+    <details><summary>Are there textures, models or third-party assets?</summary><p>Zero. Every visual is computed procedurally by the shipped GLSL — no images, no sprite sheets, no models, no fonts. Nothing to load and nothing to license separately. Particle seeds are baked into vertex attributes at creation, so there is no per-frame CPU simulation either.</p></details>
+    <details><summary>How heavy are the effects?</summary><p>Most use 700–5,200 point sprites or 22–441 instances in a single draw call. <code>swarm</code> (curl noise) and the fbm-based <code>holo-globe</code>/<code>portal</code> fragment shaders are the heaviest; each effect has a <code>density</code> parameter for a cheap LOD, and point-sprite sizes rescale with <code>fx.setView(height)</code>.</p></details>
+    <details><summary>Can I use it in commercial work?</summary><p>Yes — MIT license plus an explicit commercial-use grant: unlimited client work, SaaS, websites, games and apps. You may not resell or republish the pack itself (or a substantially similar derivative pack) as a VFX / shader / source-code asset.</p></details>
+    <details><summary>Is it AI-generated?</summary><p>The GLSL shaders and library code were authored with AI (LLM) assistance during development. No generative-AI images, textures or videos are included: all visuals come from the shipped procedural code, and the pack was compiled and rendered in a real headless browser to produce the previews.</p></details>
+    <details><summary>TypeScript or React Three Fiber support?</summary><p>Both. <code>src/*.ts</code> ships the full TypeScript sources, <code>types/index.d.ts</code> + <code>types/react.d.ts</code> give typed APIs, and <code>react.js</code> exports <code>&lt;MirenVFX /&gt;</code> for React Three Fiber (plain ESM, no build step).</p></details>
+  </div>
+</section>
+</main>
+
+<dialog class="detail" id="detail">
+  <div class="dwrap">
+    <button class="dclose" id="dClose" type="button" aria-label="Close">✕</button>
+    <div class="dleft">
+      <canvas id="dCanvas" width="460" height="460"></canvas>
+    </div>
+    <div class="dright">
+      <div class="dkick" id="dKick"></div>
+      <h3 id="dName"></h3>
+      <p class="desc" id="dDesc"></p>
+      <div class="dpresets" id="dPresets"></div>
+      <div class="dcontrols" id="dControls"></div>
+      <div class="dtabs" id="dTabs">
+        <button type="button" class="on" data-tab="vanilla">Vanilla</button>
+        <button type="button" data-tab="r3f">R3F</button>
+        <button type="button" data-tab="params">Params / manifest</button>
+      </div>
+      <pre id="dCode"></pre>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap cols">
+    <div>© 2026 MirenStudio · Miren Three.js VFX Pack v1.0.0</div>
+    <div>
+      <a href="/">Home</a> · <a href="/threejs-shader-pack/">GLSL Shader Pack</a> · <a href="/threejs-tsl-pack/">TSL Shader Pack</a> · <a href="https://threejsresources.com/" target="_blank" rel="noopener">Three.js Resources</a> · <a href="/en/">English</a> · <a href="https://github.com/meriadol83" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { VFX, createVFX, setTime, setUniform, applyPreset } from './assets/miren-vfx.esm.js';
+
+const SIZE = 512;
+const CATLAB = {
+  particles: 'GPU Particles',
+  instancing: 'GPU Instancing',
+  energy: 'Volumetric & Energy',
+  atmosphere: 'Atmosphere',
+  'spatial-ui': 'Data-Viz & Spatial UI',
+};
+const CATORDER = ['particles', 'instancing', 'energy', 'atmosphere', 'spatial-ui'];
+const pad = (n) => String(n).padStart(2, '0');
+const $ = (s) => document.querySelector(s);
+
+// ---- shared WebGLRenderer ----
+const sharedCanvas = document.createElement('canvas');
+sharedCanvas.width = SIZE; sharedCanvas.height = SIZE;
+let renderer = null;
+let backendLabel = 'WebGLRenderer';
+try {
+  renderer = new THREE.WebGLRenderer({ canvas: sharedCanvas, antialias: true, preserveDrawingBuffer: true, alpha: false });
+  renderer.setPixelRatio(1);
+  renderer.setSize(SIZE, SIZE, false);
+  backendLabel = 'WebGL2 · three r' + THREE.REVISION;
+} catch (e) {
+  console.warn('Miren VFX: live renderer unavailable, showing static previews', e);
+  renderer = null;
+}
+$('#heroBackend').textContent = renderer ? backendLabel : 'static previews';
+
+function buildInstance(def) {
+  const fx = createVFX(def.id, {});
+  fx.setView(SIZE);
+  const d = def.demo;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(d.bg || '#05060f');
+  const camera = new THREE.PerspectiveCamera(d.fov || 42, 1, 0.1, 200);
+  camera.position.set(d.camera[0], d.camera[1], d.camera[2]);
+  const la = d.lookAt || [0, 0, 0];
+  camera.lookAt(la[0], la[1], la[2]);
+  camera.updateProjectionMatrix();
+  scene.add(fx.object3D);
+  return { def, fx, scene, camera };
+}
+function renderInstance(inst, t) {
+  if (!renderer || !inst) return false;
+  setTime(inst.fx, t);
+  renderer.render(inst.scene, inst.camera);
+  return true;
+}
+function disposeInstance(inst) {
+  if (!inst) return;
+  try { inst.fx.dispose(); } catch (e) { /* ignore */ }
+}
+function drawTo(ctx, w, h) {
+  try { ctx.drawImage(sharedCanvas, 0, 0, w, h); } catch (e) { /* ignore */ }
+}
+
+// ---- gallery cards ----
+const grid = $('#grid');
+const cards = VFX.map((def) => {
+  const el = document.createElement('button');
+  el.type = 'button';
+  el.className = 'card';
+  el.innerHTML = '<canvas width="260" height="260" style="background-image:url(\'./previews/' + pad(def.num) + '_' + def.id + '.png\')"></canvas>' +
+    '<span class="num">' + pad(def.num) + '</span><span class="open">Open studio ↗</span>' +
+    '<span class="cinfo"><b>' + def.name + '</b><em>' + (CATLAB[def.category] || def.category) + '</em></span>';
+  el.addEventListener('click', () => openDetail(def));
+  grid.appendChild(el);
+  const canvas = el.querySelector('canvas');
+  return { def, el, canvas, ctx: canvas.getContext('2d'), visible: false, inst: null };
+});
+const io = new IntersectionObserver((entries) => {
+  for (const en of entries) {
+    const c = cards.find((x) => x.el === en.target);
+    if (c) c.visible = en.isIntersecting;
+  }
+}, { rootMargin: '240px 0px' });
+for (const c of cards) io.observe(c.el);
+
+// ---- hero stage ----
+const heroCanvas = $('#heroCanvas');
+const heroCtx = heroCanvas.getContext('2d');
+const heroSelect = $('#heroSelect');
+const heroPreset = $('#heroPreset');
+const heroBadge = $('#heroBadge');
+let heroDef = VFX[0];
+let heroInst = null;
+let heroPhase = 0;
+let paused = false;
+
+for (const cat of CATORDER) {
+  const og = document.createElement('optgroup');
+  og.label = CATLAB[cat];
+  for (const d of VFX.filter((s) => s.category === cat)) {
+    const o = document.createElement('option');
+    o.value = d.id; o.textContent = pad(d.num) + ' · ' + d.name;
+    og.appendChild(o);
+  }
+  heroSelect.appendChild(og);
+}
+function fillHeroPresets() {
+  heroPreset.innerHTML = '';
+  for (const p of Object.keys(heroDef.presets || {})) {
+    const o = document.createElement('option');
+    o.value = p; o.textContent = p;
+    heroPreset.appendChild(o);
+  }
+}
+function setHero(id) {
+  heroDef = VFX.find((d) => d.id === id) || VFX[0];
+  heroBadge.textContent = pad(heroDef.num) + ' · ' + heroDef.name;
+  fillHeroPresets();
+  disposeInstance(heroInst);
+  try { heroInst = buildInstance(heroDef); } catch (e) { console.warn(e); heroInst = null; }
+}
+heroSelect.addEventListener('change', () => setHero(heroSelect.value));
+heroPreset.addEventListener('change', () => {
+  if (heroInst) applyPreset(heroInst.fx, heroPreset.value);
+});
+$('#heroPause').addEventListener('click', (ev) => {
+  paused = !paused;
+  ev.target.textContent = paused ? '▶ Play' : '⏸ Pause';
+});
+setHero('fountain');
+
+// ---- detail studio ----
+const detail = $('#detail');
+let openInst = null;
+let openDef = null;
+let activeTab = 'vanilla';
+let currentPreset = null;
+
+function buildCatalog() {
+  const tb = document.querySelector('#catTable tbody');
+  for (const d of VFX) {
+    const tr = document.createElement('tr');
+    const keys = Object.keys(d.params || {}).filter((k) => d.params[k].type === 'float').slice(0, 4).join(', ');
+    tr.innerHTML = '<td>' + pad(d.num) + '</td><td>' + d.name + '</td><td><code>' + d.id + '</code></td><td>' + (CATLAB[d.category] || d.category) + '</td><td>' + Object.keys(d.presets || {}).length + '</td><td>' + (keys || 'colour presets') + '</td>';
+    tb.appendChild(tr);
+  }
+}
+buildCatalog();
+
+const QS = {
+  vanilla: "import * as THREE from 'three';\nimport { createVFX, applyPreset, setUniform, setTime } from './dist/miren-vfx.esm.js';\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setSize(innerWidth, innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\nscene.background = new THREE.Color('#05060f');\nconst camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 200);\ncamera.position.set(0, 1.0, 7.2);   // demo camera from manifest.json\ncamera.lookAt(0, 0, 0);\n\nconst fx = createVFX('fountain', 'Lava Fountain'); // preset name or { speed: 1.4 }\nscene.add(fx.object3D);\nfx.setView(innerHeight);                              // keeps point sizes right\n\napplyPreset(fx, 'Ice Shards');\nsetUniform(fx, 'speed', 1.4);\n\nconst clock = new THREE.Clock();\nrenderer.setAnimationLoop(() => {\n  setTime(fx, clock.getElapsedTime());               // updates uTime + CPU spins\n  renderer.render(scene, camera);\n});",
+  gallery: "import * as THREE from 'three';\nimport { VFX, createVFX, applyPreset, setTime } from './dist/miren-vfx.esm.js';\n\nlet fx = null;\nfunction load(id) {\n  if (fx) { scene.remove(fx.object3D); fx.dispose(); }\n  const meta = VFX.find((m) => m.id === id);\n  fx = createVFX(id, {});\n  scene.add(fx.object3D);\n  const d = meta.demo;                                  // camera / fov / bg per effect\n  scene.background = new THREE.Color(d.bg);\n  camera.fov = d.fov; camera.position.set(...d.camera);\n  camera.lookAt(...(d.lookAt || [0, 0, 0]));\n  camera.updateProjectionMatrix();\n  fx.setView(innerHeight);\n}\nload('holo-globe');\n\nrenderer.setAnimationLoop(() => {\n  setTime(fx, clock.getElapsedTime());\n  renderer.render(scene, camera);\n});",
+  r3f: "// install: npm i three@>=0.170 react @react-three/fiber\nimport React from 'react';\nimport { Canvas } from '@react-three/fiber';\nimport { MirenVFX } from 'miren-threejs-vfx-pack/react';\n\nexport default function App() {\n  return (\n    <Canvas camera={{ position: [0, 1.0, 7.2], fov: 42 }} gl={{ antialias: true }}>\n      <color attach=\"background\" args={['#05060f']} />\n      <MirenVFX id=\"fountain\" preset=\"Lava Fountain\" viewHeight={innerHeight} />\n      <MirenVFX id=\"holo-globe\" preset=\"Cyber Globe\" position={[2.4, 0.4, 0]} scale={0.8} />\n      <MirenVFX id=\"fireflies\" preset=\"Summer Meadow\" position={[-2.6, 0.2, 0]} scale={0.7} />\n    </Canvas>\n  );\n}",
+  importmap: "<script type=\"importmap\">\n{ \"imports\": {\n  \"three\": \"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js\"\n} }\n<\\/script>\n<script type=\"module\">\n  import * as THREE from 'three';\n  import { createVFX, setTime } from './dist/miren-vfx.esm.js';\n  const fx = createVFX('portal', 'Cyber Portal');\n  scene.add(fx.object3D);\n<\\/script>",
+};
+initQuickstart();
+function initQuickstart() {
+  const pre = $('#qsCode');
+  const tabs = $('#qsTabs');
+  pre.textContent = QS.vanilla;
+  tabs.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-tab]');
+    if (!b) return;
+    for (const x of tabs.querySelectorAll('button')) x.classList.toggle('on', x === b);
+    pre.textContent = QS[b.dataset.tab] || '';
+  });
+}
+
+function snippetFor(def, preset, overrides) {
+  const ov = overrides && Object.keys(overrides).length ? '\n// live params: ' + JSON.stringify(overrides) : '';
+  const d = def.demo || {};
+  const cam = d.camera ? d.camera.map((v) => Number(v).toFixed(2)).join(', ') : '0, 1.0, 7.2';
+  return "import * as THREE from 'three';\nimport { createVFX, applyPreset, setTime } from './dist/miren-vfx.esm.js';\n\n// demo camera from manifest.json\ncamera.fov = " + (d.fov || 42) + "; camera.position.set(" + cam + ");\ncamera.lookAt(0, 0, 0);\nscene.background = new THREE.Color('" + (d.bg || '#05060f') + "');\n\nconst fx = createVFX('" + def.id + "', '" + preset + "');\nscene.add(fx.object3D);\nfx.setView(innerHeight);" + ov + "\n\nrenderer.setAnimationLoop(() => {\n  setTime(fx, clock.getElapsedTime());\n  renderer.render(scene, camera);\n});";
+}
+function r3fSnippet(def, preset) {
+  return "import { MirenVFX } from 'miren-threejs-vfx-pack/react';\n\nexport function Scene() {\n  return (\n    <MirenVFX id=\"" + def.id + "\" preset=\"" + preset + "\" viewHeight={innerHeight} />\n  );\n}";
+}
+function paramsText(def) {
+  const o = { id: def.id, num: def.num, kind: def.kind, category: def.category, params: def.params, presets: def.presets, demo: def.demo || null };
+  return JSON.stringify(o, null, 1);
+}
+function refreshCode() {
+  const def = openDef;
+  if (!def) return;
+  const st = openInst ? openInst.fx.vfx : null;
+  const overrides = st ? st.params : {};
+  const pre = $('#dCode');
+  if (activeTab === 'params') pre.textContent = paramsText(def);
+  else if (activeTab === 'r3f') pre.textContent = r3fSnippet(def, currentPreset);
+  else pre.textContent = snippetFor(def, currentPreset, overrides);
+}
+
+function buildControls(def) {
+  const host = $('#dControls');
+  host.innerHTML = '';
+  if (!openInst) return;
+  const target = openInst.fx;
+  const st = target.vfx;
+  for (const [key, spec] of Object.entries(def.params || {})) {
+    const cur = st && st.params[key] !== undefined ? st.params[key] : spec.default;
+    const wrap = document.createElement('label');
+    wrap.className = 'ctl';
+    if (spec.type === 'color') {
+      wrap.innerHTML = '<span class="row"><span>' + (spec.label || key) + '</span><b>' + cur + '</b></span><input type="color" value="' + cur + '">';
+      const inp = wrap.querySelector('input');
+      inp.addEventListener('input', () => { setUniform(target, key, inp.value); wrap.querySelector('b').textContent = inp.value; refreshCode(); });
+    } else if (spec.type === 'float') {
+      const min = spec.min !== undefined ? spec.min : 0, max = spec.max !== undefined ? spec.max : 1, step = spec.step !== undefined ? spec.step : 0.01;
+      const digits = step < 0.1 ? 2 : 0;
+      wrap.innerHTML = '<span class="row"><span>' + (spec.label || key) + '</span><b>' + Number(cur).toFixed(digits) + '</b></span><input type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + cur + '">';
+      const inp = wrap.querySelector('input');
+      inp.addEventListener('input', () => { setUniform(target, key, parseFloat(inp.value)); wrap.querySelector('b').textContent = Number(inp.value).toFixed(digits); refreshCode(); });
+    } else continue;
+    host.appendChild(wrap);
+  }
+}
+
+function openDetail(def) {
+  openDef = def;
+  currentPreset = Object.keys(def.presets || {})[0] || '';
+  activeTab = 'vanilla';
+  $('#dKick').textContent = pad(def.num) + ' · ' + (CATLAB[def.category] || def.category);
+  $('#dName').textContent = def.name;
+  $('#dDesc').textContent = def.description || '';
+  const pbox = $('#dPresets');
+  pbox.innerHTML = '';
+  for (const pname of Object.keys(def.presets || {})) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = pname;
+    if (pname === currentPreset) b.classList.add('on');
+    b.addEventListener('click', () => {
+      currentPreset = pname;
+      if (openInst) applyPreset(openInst.fx, pname);
+      for (const x of pbox.querySelectorAll('button')) x.classList.toggle('on', x === b);
+      buildControls(def);
+      refreshCode();
+    });
+    pbox.appendChild(b);
+  }
+  for (const b of $('#dTabs').querySelectorAll('button')) b.classList.toggle('on', b.dataset.tab === activeTab);
+  disposeInstance(openInst);
+  openInst = null;
+  try {
+    openInst = buildInstance(def);
+    if (currentPreset) applyPreset(openInst.fx, currentPreset);
+  } catch (e) { console.warn('studio build failed', e); openInst = null; }
+  buildControls(def);
+  refreshCode();
+  const dc = $('#dCanvas');
+  dc.style.backgroundImage = 'url(./previews/' + pad(def.num) + '_' + def.id + '.png)';
+  if (!detail.open) detail.showModal();
+}
+$('#dClose').addEventListener('click', () => detail.close());
+detail.addEventListener('close', () => { disposeInstance(openInst); openInst = null; openDef = null; });
+$('#dTabs').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button[data-tab]');
+  if (!b) return;
+  activeTab = b.dataset.tab;
+  for (const x of $('#dTabs').querySelectorAll('button')) x.classList.toggle('on', x === b);
+  refreshCode();
+});
+
+// ---- render loop: shared renderer + round-robin over visible cards ----
+const dCtx = $('#dCanvas').getContext('2d');
+let gridIndex = 0;
+let busy = false;
+const t0 = performance.now();
+async function frame(now) {
+  requestAnimationFrame(frame);
+  if (!renderer || busy) return;
+  busy = true;
+  try {
+    const t = (now - t0) / 1000;
+    if (!paused) {
+      if (heroInst) { const ok = renderInstance(heroInst, t + heroPhase); if (ok) drawTo(heroCtx, heroCanvas.width, heroCanvas.height); }
+      if (detail.open && openInst) { const ok = renderInstance(openInst, t); if (ok) drawTo(dCtx, 460, 460); }
+      let done = 0;
+      for (let k = 0; k < cards.length && done < 2; k++) {
+        gridIndex = (gridIndex + 1) % cards.length;
+        const c = cards[gridIndex];
+        if (!c.visible) continue;
+        if (!c.inst) { try { c.inst = buildInstance(c.def); } catch (e) { c.inst = null; } }
+        if (!c.inst) continue;
+        const ok = renderInstance(c.inst, t + c.def.num * 0.37);
+        if (ok) drawTo(c.ctx, c.canvas.width, c.canvas.height);
+        done++;
+      }
+    }
+  } catch (e) {
+    console.warn('Miren VFX frame error', e);
+  }
+  busy = false;
+}
+requestAnimationFrame(frame);
+window.__MIREN_VFX_READY__ = true;
+</script>
+</body>
+</html>
