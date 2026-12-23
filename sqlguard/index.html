@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SqlGuard - SQL Security, Migration &amp; Query Quality Inspector for JetBrains IDEs | Meriadol</title>
+<meta name="description" content="SqlGuard is a free JetBrains IDE plugin that inspects .sql files - plain scripts and Flyway / Liquibase migrations - in real time: DELETE / UPDATE without WHERE, SELECT *, dynamic SQL and string concatenation, DROP TABLE / DROP COLUMN / TRUNCATE without IF EXISTS, ALTER TABLE ... ADD COLUMN ... NOT NULL without DEFAULT, leading-wildcard LIKE '%...' and hard-coded password / API key literals. Runs 100% locally.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://meriadol83.github.io/sqlguard/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SqlGuard - SQL Security, Migration &amp; Query Quality Inspector">
+<meta property="og:description" content="Catch dangerous SQL, risky migrations and injection patterns while you edit .sql files. Free, offline-first JetBrains IDE plugin.">
+<meta property="og:url" content="https://meriadol83.github.io/sqlguard/">
+<meta property="og:image" content="https://meriadol83.github.io/sqlguard/images/screenshot-1-sql-inspection.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e161b">
+<link rel="icon" href="images/pluginIcon.svg" type="image/svg+xml">
+<style>
+  :root{--bg:#0e161b;--bg2:#121d24;--card:#17242c;--line:#2a3d49;--text:#e8f0f4;--muted:#96a8b4;
+        --green:#35e08a;--green2:#7cffb2;--greenD:#123f31;--amber:#f59e0b;--max:1080px;--r:16px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  a{color:var(--green2)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  header.nav{position:sticky;top:0;z-index:20;background:rgba(14,22,27,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:12px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--text);font-size:18px}
+  .brand img{width:30px;height:30px;border-radius:8px}
+  nav.links{margin-left:auto;display:flex;gap:20px;align-items:center;font-size:14px}
+  nav.links a{color:var(--muted);text-decoration:none}
+  nav.links a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:12px 20px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent}
+  .btn-primary{background:var(--green);color:#082016}
+  .btn-primary:hover{background:#4eea9c}
+  .btn-ghost{border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:#3f5d6e}
+  .hero{padding:64px 0 28px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:-220px 0 auto -10%;height:520px;background:radial-gradient(620px 320px at 22% 34%,rgba(53,224,138,.18),transparent 66%);pointer-events:none}
+  .hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#9bffc9;background:rgba(53,224,138,.12);border:1px solid rgba(53,224,138,.35);padding:6px 11px;border-radius:999px}
+  h1{font-size:40px;line-height:1.18;letter-spacing:-.02em;margin:16px 0 14px;font-weight:800}
+  h1 span{color:var(--green)}
+  .lede{font-size:17px;color:var(--muted);margin:0 0 24px;max-width:560px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .note{font-size:12.5px;color:var(--muted);margin-top:14px}
+  .shot{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 60px rgba(0,0,0,.5)}
+  .shot img{display:block;width:100%;height:auto}
+  section{padding:46px 0}
+  h2{font-size:26px;margin:0 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 24px;max-width:720px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{margin:0 0 6px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;padding:3px 8px;border-radius:6px;margin-left:6px;vertical-align:2px}
+  .tag.free{background:rgba(53,224,138,.14);color:#9bffc9;border:1px solid rgba(53,224,138,.4)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+  tr:last-child td{border-bottom:0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#0b1217;border:1px solid var(--line);padding:1px 5px;border-radius:5px}
+  .more{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+  .more .shot{box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .more.alt .shot{order:2}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13.5px}
+  footer a{color:var(--muted)}
+  .promo{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 auto;padding:13px 18px;border:1px solid rgba(53,224,138,.45);background:linear-gradient(90deg,rgba(53,224,138,.14),rgba(125,211,252,.10));border-radius:14px;font-size:14.5px;text-decoration:none;color:var(--text)}
+  .promo:hover{border-color:var(--green)}
+  .promo b{color:#9bffc9;margin-right:12px}
+  .promo .go{color:var(--green2);font-weight:800;white-space:nowrap}
+  .tools{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .tool{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--text)}
+  .tool:hover{border-color:var(--green)}
+  .tool h3{margin:8px 0 6px;font-size:17px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .tool .p{color:var(--green);font-weight:800;white-space:nowrap}
+  .tool p{margin:0;color:var(--muted);font-size:14.5px}
+  .tool .go{margin-top:12px;font-weight:700;font-size:14px;color:var(--green2)}
+  .disc{font-size:13px;color:var(--muted);margin-top:14px}
+  @media(max-width:860px){.hero-in,.more{grid-template-columns:1fr}.grid,.tools{grid-template-columns:1fr}.more.alt .shot{order:0}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./"><img src="images/pluginIcon.svg" alt="SqlGuard icon"> SqlGuard</a>
+    <nav class="links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#more-tools">More tools</a>
+      <a href="#privacy">Privacy</a>
+      <a href="eula.html">EULA</a>
+      <a class="btn btn-primary" href="https://plugins.jetbrains.com/search?search=SqlGuard" rel="noopener">JetBrains Marketplace</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="kicker">JetBrains Marketplace plugin - IntelliJ IDEA, DataGrip, WebStorm, PyCharm &amp; more</span>
+        <h1>Catch dangerous SQL and risky migrations before they reach <span>production</span>.</h1>
+        <p class="lede">SqlGuard inspects <code>.sql</code> files - plain scripts and Flyway / Liquibase
+          migration files - while you type: <code>DELETE</code> / <code>UPDATE</code> without
+          <code>WHERE</code>, <code>SELECT *</code>, dynamic SQL and string concatenation,
+          <code>DROP TABLE</code> / <code>DROP COLUMN</code> / <code>TRUNCATE</code> without
+          <code>IF EXISTS</code>, <code>ADD COLUMN ... NOT NULL</code> without <code>DEFAULT</code>,
+          leading-wildcard <code>LIKE '%...'</code> and hard-coded passwords or API keys - with
+          one-click quick fixes.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://plugins.jetbrains.com/search?search=SqlGuard" rel="noopener">Get it on JetBrains Marketplace</a>
+          <a class="btn btn-ghost" href="#features">See what it detects</a>
+        </div>
+        <p class="note">Free plugin - works offline, no sign-up, no telemetry, nothing leaves your IDE. IntelliJ Platform 2023.3 and newer.</p>
+      </div>
+      <div class="shot"><img src="images/screenshot-1-sql-inspection.png" alt="SqlGuard flagging DELETE without WHERE, SELECT *, UPDATE without WHERE, a leading-wildcard LIKE, DROP TABLE without IF EXISTS and ADD COLUMN NOT NULL without DEFAULT in a migration file with quick fixes"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <a class="promo" href="#more-tools">
+      <span><b>More developer tools from Miren Studio</b> EnvGuard for JetBrains (free) · ConfigDrift for JetBrains (free) · ComposeGuard for JetBrains (free) · ApiSpecGuard for OpenAPI (free JetBrains plugin) · AbilityGuard for WordPress ($24) · Three.js &amp; R3F Shaders Pack ($24) · AI Context Guard Pro ($15) · ContainerPilot Pro ($14)</span>
+      <span class="go">See the tools &rarr;</span>
+    </a>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>What SqlGuard detects <span class="tag free">FREE</span></h2>
+      <p class="sub">Every check below is included in the free plugin. Everything runs locally, and findings never store a secret literal.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>DELETE / UPDATE without WHERE</h3>
+          <p>A <code>DELETE FROM</code> or <code>UPDATE ... SET</code> statement with no top-level <code>WHERE</code> clause would touch every row. The warning names the table and reminds you to add a <code>WHERE</code> clause (or <code>-- sqlguard:ignore</code> when it is intentional). Subqueries and <code>WHERE</code> inside comments do not count.</p>
+        </div>
+        <div class="card">
+          <h3>SELECT *</h3>
+          <p><code>SELECT *</code> and <code>SELECT t.*</code> return every column - the warning asks for an explicit column list so schema changes, large columns and index-only scans do not break or slow the query. <code>COUNT(*)</code> and arithmetic are not flagged.</p>
+        </div>
+        <div class="card">
+          <h3>Dynamic SQL &amp; string concatenation</h3>
+          <p><code>EXECUTE IMMEDIATE</code>, <code>EXEC(...)</code>, <code>sp_executesql</code>, <code>'SELECT ...' || variable</code>, <code>'SELECT ...' + @variable</code> and <code>CONCAT('SELECT', ...)</code> build SQL at runtime. Display text such as <code>'status: ' || status</code> is not flagged.</p>
+        </div>
+        <div class="card">
+          <h3>DROP / TRUNCATE without IF EXISTS + quick fix</h3>
+          <p><code>DROP TABLE</code>, <code>ALTER TABLE ... DROP COLUMN</code> and <code>TRUNCATE</code> without <code>IF EXISTS</code> fail mid-migration when the object is already gone. Quick fix: <b>Add IF EXISTS</b>.</p>
+        </div>
+        <div class="card">
+          <h3>ADD COLUMN ... NOT NULL without DEFAULT + quick fix</h3>
+          <p>Adding a <code>NOT NULL</code> column without a <code>DEFAULT</code> fails on a table with existing rows (or locks and rewrites the table). Quick fix: <b>Remove NOT NULL (make column nullable)</b>. <code>GENERATED</code> / <code>IDENTITY</code> columns are left alone.</p>
+        </div>
+        <div class="card">
+          <h3>Leading-wildcard LIKE</h3>
+          <p><code>LIKE '%name'</code> and <code>ILIKE '%name%'</code> (including <code>NOT LIKE</code>) cannot use a B-tree index - the database scans every row. Prefix matches like <code>'name%'</code> are clean.</p>
+        </div>
+        <div class="card">
+          <h3>Hard-coded secrets</h3>
+          <p><code>CREATE USER ... IDENTIFIED BY '...'</code>, <code>PASSWORD = '...'</code>, <code>SECRET = '...'</code>, <code>API_KEY = '...'</code> and API key patterns inside strings (Stripe live keys, AWS access keys, <code>sk-</code> keys, GitHub / Slack / Google / SendGrid tokens, JWTs, Bearer tokens, private key blocks). Placeholders such as <code>${DB_PASSWORD}</code> or <code>&lt;YOUR_API_KEY&gt;</code> are skipped and the literal value is never shown in the tooltip or report.</p>
+        </div>
+        <div class="card">
+          <h3>Ignore comments</h3>
+          <p><code>-- sqlguard:ignore</code> on a line (or the comment line above it) and <code>-- sqlguard:ignore-file</code> in the first 20 lines. A marker inside a string literal is not treated as a comment.</p>
+        </div>
+        <div class="card">
+          <h3>SqlGuard tool window</h3>
+          <p><b>Tools | SqlGuard: Analyze SQL Scripts</b> scans the whole project in the background: one table, double-click to jump, <b>Copy report</b>. Toggle checks in <b>Settings | Tools | SqlGuard</b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">SqlGuard reads only <code>.sql</code> files, in memory and locally. It ships its own SQL lexer, so no database connection, dialect server, network call or external tool is required.</p>
+      <table>
+        <thead><tr><th>File</th><th>What SqlGuard checks</th><th>Quick fix</th></tr></thead>
+        <tbody>
+          <tr><td><code>.sql</code> scripts<br>(plain queries, Flyway <code>V1__init.sql</code>, Liquibase migrations, dumps)</td><td><code>DELETE</code> / <code>UPDATE</code> without <code>WHERE</code>, <code>SELECT *</code> / <code>SELECT t.*</code>, dynamic SQL and string concatenation, <code>DROP TABLE</code> / <code>DROP COLUMN</code> / <code>TRUNCATE</code> without <code>IF EXISTS</code>, <code>ADD COLUMN ... NOT NULL</code> without <code>DEFAULT</code>, leading-wildcard <code>LIKE</code>, hard-coded password / token / API key literals</td><td>Add IF EXISTS · Remove NOT NULL (make column nullable) · Ignore this line (sqlguard:ignore)</td></tr>
+          <tr><td>Strings and comments</td><td>SQL inside <code>'...'</code> string literals and <code>--</code> / <code>/* */</code> comments is never mistaken for a statement (<code>VALUES ('DELETE FROM users')</code> is clean)</td><td>-</td></tr>
+          <tr><td>Whole project</td><td>SqlGuard tool window: background scan of every .sql file - double-click to jump, <b>Copy report</b>, no secret literals stored</td><td>Tools | SqlGuard: Analyze SQL Scripts</td></tr>
+        </tbody>
+      </table>
+      <p class="sub" style="margin-top:18px">Findings appear as editor warnings. In IntelliJ IDEA Ultimate / DataGrip, <code>.sql</code> files without an attached data source use the generic SQL dialect, where the database plugin hides warning-level highlights - SqlGuard therefore registers its highlights as weak warnings, so they show up in every .sql file.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap more">
+      <div class="shot"><img src="images/screenshot-2-ddl-injection-secrets.png" alt="SqlGuard flagging ALTER TABLE ADD COLUMN NOT NULL without DEFAULT, DROP COLUMN and TRUNCATE without IF EXISTS, a hard-coded password after IDENTIFIED BY, string concatenation and EXECUTE IMMEDIATE, plus Stripe key, JWT and private key literals"></div>
+      <div>
+        <h2>Risky migrations, dynamic SQL and secrets in the same pass</h2>
+        <p class="sub">Migrations get ready-made fixes: <code>Add IF EXISTS</code> for <code>DROP</code> / <code>TRUNCATE</code> and <code>Remove NOT NULL</code> for new columns. Secrets after <code>IDENTIFIED BY</code>, <code>PASSWORD =</code> or inside string literals are flagged without echoing the value, and SQL built with <code>||</code>, <code>+</code> or <code>CONCAT()</code> points to bind parameters instead.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap more alt">
+      <div class="shot"><img src="images/screenshot-3-project-report.png" alt="SqlGuard tool window showing the project-wide SQL report with 12 findings"></div>
+      <div>
+        <h2>One report for the whole project</h2>
+        <p class="sub">Run <b>Tools | SqlGuard: Analyze SQL Scripts</b> to scan in the background. Double-click a finding to jump to the exact line, or copy a plain-text report. Use <code>-- sqlguard:ignore</code> on a line or <code>-- sqlguard:ignore-file</code> at the top of a file. Toggle inspection, safety checks, query quality checks, migration (DDL) checks, dynamic SQL checks and secret checks in <b>Settings | Tools | SqlGuard</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <h2>Privacy</h2>
+      <p class="sub">SqlGuard runs entirely inside your IDE. It makes no network calls, has no accounts, no telemetry and never uploads your files, SQL scripts, secrets or configuration. Read the <a href="privacy.html">Privacy Notice</a> and the <a href="eula.html">EULA</a>.</p>
+      <h2>Pairs with EnvGuard, ConfigDrift, ComposeGuard and ApiSpecGuard</h2>
+      <p class="sub">Use <a href="/envguard/">EnvGuard - Secret &amp; Env Leak Guard</a> to keep secrets out of Git, <a href="/configdrift/">ConfigDrift - Env &amp; Config Drift Inspector</a> to keep <code>.env</code>, <code>application.yml</code> and config files in sync with your services, <a href="/composeguard/">ComposeGuard - Docker Compose &amp; Dockerfile Security Inspector</a> to catch Docker Compose and Dockerfile mistakes, and <a href="/apispecguard/">ApiSpecGuard - OpenAPI &amp; Swagger Security &amp; Quality Inspector</a> to review API specifications. All five are free JetBrains plugins.</p>
+      <p class="disc">SqlGuard is free. It was built with AI assistance and reviewed and tested by the author before release.</p>
+    </div>
+  </section>
+
+  <section id="more-tools">
+    <div class="wrap">
+      <h2>More developer tools from Miren Studio</h2>
+      <p class="sub">Free JetBrains plugins and one-time paid toolkits for developers, indie makers and WordPress site owners - no subscriptions.</p>
+      <div class="tools">
+        <a class="tool" href="/envguard/">
+          <h3>EnvGuard — Secret &amp; Env Leak Guard <span class="p">Free</span></h3>
+          <p>Real-time secret inspection for JetBrains IDEs — API keys, tokens, passwords and private keys flagged while you type, with masked previews, .env.example generation and a project-wide secret scan.</p>
+          <span class="go">See EnvGuard &rarr;</span>
+        </a>
+        <a class="tool" href="/configdrift/">
+          <h3>ConfigDrift — Env &amp; Config Drift Inspector <span class="p">Free</span></h3>
+          <p>Keeps .env, .env.example, docker-compose, Spring application.yml and config JSON in sync: missing keys, type mismatches, undefined references and hard-coded secrets.</p>
+          <span class="go">See ConfigDrift &rarr;</span>
+        </a>
+        <a class="tool" href="/composeguard/">
+          <h3>ComposeGuard — Docker Compose &amp; Dockerfile Security Inspector <span class="p">Free</span></h3>
+          <p>Catch Docker Compose and Dockerfile mistakes before they reach production: unpinned :latest images, hard-coded secrets, host port collisions, privileged containers, docker.sock mounts, missing healthchecks and restart policies, ADD vs COPY and curl | sh.</p>
+          <span class="go">See ComposeGuard &rarr;</span>
+        </a>
+        <a class="tool" href="/apispecguard/">
+          <h3>ApiSpecGuard — OpenAPI &amp; Swagger Security &amp; Quality Inspector <span class="p">Free</span></h3>
+          <p>OpenAPI and Swagger security and quality checks inside JetBrains IDEs — operations without security, plain http:// servers, missing operationId / summary / error responses, hard-coded example credentials and undeclared path parameters.</p>
+          <span class="go">See ApiSpecGuard &rarr;</span>
+        </a>
+        <a class="tool" href="https://meriadol.gumroad.com/l/ai-context-guard-pro" rel="noopener">
+          <h3>AI Context Guard Pro <span class="p">$15</span></h3>
+          <p>Stop API keys, JWTs and private keys leaking into AI coding context. Pro adds team rules, SARIF CI reports and multi-repo batch sync.</p>
+          <span class="go">Get AI Context Guard Pro on Gumroad &rarr;</span>
+        </a>
+        <a class="tool" href="https://meriadol.gumroad.com/l/threejs-shaders-pack" rel="noopener">
+          <h3>Three.js &amp; R3F Production Shaders Pack <span class="p">$24</span></h3>
+          <p>24 production GLSL shaders - hologram, liquid chrome, glass refraction, plasma, aurora, CRT, glitch and more - with a live preview studio.</p>
+          <span class="go">Get the Shaders Pack on Gumroad &rarr;</span>
+        </a>
+        <a class="tool" href="https://meriadol.gumroad.com/l/abilityguard" rel="noopener">
+          <h3>AbilityGuard <span class="p">$24</span></h3>
+          <p>Allow, require admin approval or block every WordPress Abilities API call AI agents make - with a searchable CSV audit log. No external service.</p>
+          <span class="go">Get AbilityGuard on Gumroad &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>SqlGuard - SQL Security, Migration &amp; Query Quality Inspector · Meriadol · <a href="mailto:meriadol83@gmail.com">meriadol83@gmail.com</a> · <a href="privacy.html">Privacy</a> · <a href="eula.html">EULA</a></p>
+    <p>More developer tools: <a href="/envguard/">EnvGuard</a> · <a href="/configdrift/">ConfigDrift</a> · <a href="/composeguard/">ComposeGuard</a> · <a href="/apispecguard/">ApiSpecGuard</a> · <a href="/varlens/">VarLens</a> · <a href="/actionledger/">ActionLedger</a> · <a href="/aiguard/">AI Context Guard</a> · <a href="/containerpilot/">ContainerPilot</a> · <a href="/abilityguard/">AbilityGuard</a> · <a href="/tableclip/">TableClip</a> · <a href="/tubenote/">TubeNote</a> · <a href="/portfolio/">Portfolio</a></p>
+    <p>JetBrains, IntelliJ IDEA, DataGrip, WebStorm, PyCharm and JetBrains Marketplace are trademarks of JetBrains s.r.o. This site is operated by Meriadol only; JetBrains is not a party to it.</p>
+  </div>
+</footer>
+</body>
+</html>
