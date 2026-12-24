@@ -11,6 +11,7 @@
   <url><loc>https://meriadol83.github.io/2027-insurance-rates.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meriadol83.github.io/about.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://meriadol83.github.io/privacy.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://meriadol83.github.io/terms.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://meriadol83.github.io/contact.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://meriadol83.github.io/finops-invoice-kit/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://meriadol83.github.io/finops-invoice-kit/demo/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -119,10 +120,6 @@
   <url><loc>https://meriadol83.github.io/miren-finops-excel/privacy.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://meriadol83.github.io/miren-finops-excel/terms.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://meriadol83.github.io/threejs-shader-pack/demo.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://meriadol83.github.io/threejs-tsl-pack/previews/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://meriadol83.github.io/threejs-env-pack/previews/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://meriadol83.github.io/threejs-hud-pack/previews/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://meriadol83.github.io/threejs-vfx-pack/previews/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://meriadol83.github.io/vat-compliance/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meriadol83.github.io/api/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
