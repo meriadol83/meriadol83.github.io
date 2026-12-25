@@ -2,7 +2,7 @@
   "api": "Korea Public Data API",
   "endpoint": "grant",
   "schema_version": "1.0",
-  "generated_at": "2026-12-25T07:15:52+09:00",
+  "generated_at": "2026-12-26T07:12:16+09:00",
   "timezone": "Asia/Seoul",
   "count": 15,
   "sources": "기업마당 · K-Startup · 소상공인24 (접수 중인 지원사업)",
@@ -24,7 +24,7 @@
       "region_group": "수도권",
       "posted_at": "2026-12-08",
       "deadline": "2026-12-27",
-      "days_left": 2,
+      "days_left": 1,
       "period_text": "2026-12-08 ~ 2026-12-27",
       "target": "창업을 준비하는 경인권(경기도, 인천) 예비창업자 - 공고일 기준 신청자 명의의 사업자 등록(개인, 법인)이 없는 자",
       "summary": "인천대학교 창업지원단은 우수한 예비창업자를 발굴하기 위해 창업역량을 강화하고 고도화된 아이템 개발 및 비즈니스모델 전략 수립을 위하여 『INU 창업준비 아카데미(2기)』 창업교육을 실시하오니, 많은 관심과 참여 바랍니다.",
@@ -33,7 +33,7 @@
       "apply_method": "",
       "official_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179935",
       "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179935",
-      "verified_at": "2026-12-25"
+      "verified_at": "2026-12-26"
     },
     {
       "id": "179991",
@@ -50,7 +50,7 @@
       "region_group": "수도권",
       "posted_at": "2026-12-21",
       "deadline": "2026-12-28",
-      "days_left": 3,
+      "days_left": 2,
       "period_text": "2026-12-21 ~ 2026-12-28",
       "target": "- 관내 거주 또는 휴학 중인 청년(만19~39세) (창업팀 전원) - 공고일 기준 무직, 사업자 폐지 상태 (대표자)",
       "summary": "2027년 상반기 성남시청소년청년재단 야탑유스센터와 함께할 청년 카페 초기창업팀을 다음과 같이 모집하오니 청년들의 많은 관심과 참여 바랍니다.",
@@ -59,7 +59,7 @@
       "apply_method": "",
       "official_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179991",
       "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179991",
-      "verified_at": "2026-12-25"
+      "verified_at": "2026-12-26"
     },
     {
       "id": "180002",
@@ -76,7 +76,7 @@
       "region_group": "수도권",
       "posted_at": "2026-12-15",
       "deadline": "2026-12-28",
-      "days_left": 3,
+      "days_left": 2,
       "period_text": "2026-12-15 ~ 2026-12-28",
       "target": "중앙대학교 소속 또는 서울 서남권(강서·양천·영등포·구로·금천·동작·관악) 예비창업자 및 창업 3년 미만 초기창업자",
       "summary": "중앙대학교 앵커사업단과 함께 서울 서남권 예비·초기창업자의 성장을 지원하는 '지역연계 창업역량 강화 프로그램' 참가팀을 모집합니다",
@@ -85,7 +85,7 @@
       "apply_method": "",
       "official_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180002",
       "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180002",
-      "verified_at": "2026-12-25"
+      "verified_at": "2026-12-26"
     },
     {
       "id": "180000",
@@ -102,7 +102,7 @@
       "region_group": "전국",
       "posted_at": "2026-12-16",
       "deadline": "2026-12-29",
-      "days_left": 4,
+      "days_left": 3,
       "period_text": "2026-12-29",
       "target": "대ㆍ중견기업 자격요건 및 추천 스타트업 요건을 충족하는 국내ㆍ외 대ㆍ중견기업",
       "summary": "초격차 분야 유망기업의 혁신성장을 지원하고 우수 창업기업을 발굴하기 위해 「초격차 스타트업 프로젝트」민간검증 트랙 추천기업을 모집하오니 국내ㆍ외 대ㆍ중견기업의 많은 관심과 참여 바랍니다.",
@@ -111,7 +111,7 @@
       "apply_method": "",
       "official_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180000",
       "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180000",
-      "verified_at": "2026-12-25"
+      "verified_at": "2026-12-26"
     },
     {
       "id": "180027",
@@ -129,7 +129,7 @@
       "region_group": "전국",
       "posted_at": "2026-12-24",
       "deadline": "2026-12-30",
-      "days_left": 5,
+      "days_left": 4,
       "period_text": "2026-12-24 ~ 2026-12-30",
       "target": "• 공고일(2026. 12. 24.) 기준 사업자등록을 마친 창업 7년 이내 한국 기업(법인 또는 개인사업자) • 3개 분야(산업자동화, 사이버보안, 그린에너지) 중 하나 이상의 기술·제품·서비스를 핵심 사업으로 보유한 기업- 요르단 및 중동 시장 진출 의지가 있고, 현지 기업·기관과…",
       "summary": "한국생산성본부(KPC)는 한국국제협력단(KOICA) 재원 「한-요르단 공학기술훈련원(KJTIET) 설립사업」 PMC 수행기관으로서, 2027년 1월 12일 요르단대학교에서 열리는 제1회 기술융합포럼에 참가할 산업자동화·사이버보안·그린에너지 분야 한국 스타트업을 다음과 같이 모집합니다.",
@@ -138,7 +138,7 @@
       "apply_method": "",
       "official_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180027",
       "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180027",
-      "verified_at": "2026-12-25"
+      "verified_at": "2026-12-26"
     },
     {
       "id": "179675",
@@ -155,7 +155,7 @@
       "region_group": "전국",
       "posted_at": "2026-11-01",
       "deadline": "2026-12-31",
-      "days_left": 6,
+      "days_left": 5,
       "period_text": "2026-11-01 ~ 2026-12-31",
       "target": "1. 대중견기업 오픈이노베이션 프로그램 운영자 2. 중견기업 및 중소기업 신사업 스핀오프 사업부",
       "summary": "새로운 성장동력인 국가전략기술 분야의 시장 선점을 위해 공공기술을 활용하여 신속한 사업화를 추진하는 기업을 지원합니다.",
@@ -164,7 +164,7 @@
       "apply_method": "",
       "official_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179675",
       "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179675",
-      "verified_at": "2026-12-25"
+      "verified_at": "2026-12-26"
     },
     {
       "id": "178445",
@@ -181,7 +181,7 @@
       "region_group": "수도권",
       "posted_at": "2026-07-07",
       "deadline": "2026-12-31",
-      "days_left": 6,
+      "days_left": 5,
       "period_text": "2026-07-07 ~ 2026-12-31",
       "target": "서울시 소재 녹색분야 중소기업 및 예비창업자 ① 「중소기업기본법」 제2조의 중소기업으로서, 본사 또는 지사 (예비창업자의 경우 주소지) 의 서울시 소재",
       "summary": "국가녹색기술연구소 서울기후테크산업지원센터는 서울시 내 중소기업 및 예비창업자를 위하여 다음과 같이 다양한 전문가 풀을 활용한 맞춤형 멘토링을 무료로 진행하고자 합니다. 많은 참여 부탁드립니다.",
@@ -190,7 +190,7 @@
       "apply_method": "",
       "official_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178445",
       "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178445",
-      "verified_at": "2026-12-25"
+      "verified_at": "2026-12-26"
     },
     {
       "id": "SBIZ-679",
@@ -207,7 +207,7 @@
       "region_group": "전국",
       "posted_at": "2026-04-20",
       "deadline": "2026-12-31",
-      "days_left": 6,
+      "days_left": 5,
       "period_text": "2026-04-20 ~ 2026-12-31",
       "target": "소상공인(정책자금 융자 신청 자격 충족 사업체)",
       "summary": "2026년도 소상공인 정책자금 융자계획 변경(2차) 공고. 제1차 추가경정예산(+3,200억원)을 반영해 긴급경영안정자금 중 일시적경영애로자금 700억원, 신용취약소상공인자금 1,000억원, 청년고용연계자금 1,500억원을 늘렸습니다. 세부 자금별 금리·한도는 변경 공고문 참고.",
@@ -216,7 +216,7 @@
       "apply_method": "",
       "official_url": "https://www.sbiz24.kr/#/pbanc/679",
       "source_url": "https://www.sbiz24.kr/#/pbanc/679",
-      "verified_at": "2026-12-25"
+      "verified_at": "2026-12-26"
     },
     {
       "id": "SBIZ-664",
@@ -234,7 +234,7 @@
       "region_group": "전국",
       "posted_at": "2026-04-01",
       "deadline": "2026-12-31",
-      "days_left": 6,
+      "days_left": 5,
       "period_text": "2026-04-01 ~ 2026-12-31",
       "target": "소상공인기본법 제2조 소상공인(증권형은 법인 주식회사만)",
       "summary": "창의·혁신적인 비기술 기반 아이템을 가진 소상공인의 크라우드펀딩을 통한 자금조달을 지원합니다. 대출형·증권형·리워드형 3가지 유형, 지원규모 1,333개사(예산 소진 시까지). 펀딩플랫폼사를 통해 신청·평가가 진행되며 당해연도 동일유형 중복지원은 불가합니다.",
@@ -243,7 +243,7 @@
       "apply_method": "",
       "official_url": "https://www.sbiz24.kr/#/pbanc/664",
       "source_url": "https://www.sbiz24.kr/#/pbanc/664",
-      "verified_at": "2026-12-25"
+      "verified_at": "2026-12-26"
     },
     {
       "id": "SBIZ-560",
@@ -260,7 +260,7 @@
       "region_group": "전국",
       "posted_at": "2025-12-01",
       "deadline": "2026-12-31",
-      "days_left": 6,
+      "days_left": 5,
       "period_text": "2025-12-01 ~ 2026-12-31",
       "target": "소상공인(세부 사업별 지원 자격 충족 사업체)",
       "summary": "영세 소상공인의 경영 부담을 줄이고 유망 소상공인의 성장 가능성을 극대화하기 위한 2026년 소상공인 지원사업 통합 공고입니다. 7개 분야 26개 사업, 1조 3,410억원 규모로 세부 사업별 지원 대상·내용·신청 기간은 첨부 공고문을 확인해야 합니다.",
@@ -269,7 +269,7 @@
       "apply_method": "",
       "official_url": "https://www.sbiz24.kr/#/pbanc/560",
       "source_url": "https://www.sbiz24.kr/#/pbanc/560",
-      "verified_at": "2026-12-25"
+      "verified_at": "2026-12-26"
     },
     {
       "id": "176855",
@@ -286,7 +286,7 @@
       "region_group": "수도권",
       "posted_at": "2026-03-18",
       "deadline": "2026-12-31",
-      "days_left": 6,
+      "days_left": 5,
       "period_text": "2026-03-18 ~ 2026-12-31",
       "target": "제1,2판교테크노밸리 내 중소,중견기업 임직원(만 39세 이하)",
       "summary": "판교테크노밸리 입주기업 임직원의 주거 안정 및 주거비 부담 완화를 위한 「판교테크노밸리 입주기업 임대보증금 지원사업」을 다음과 같이 공고하오니 참여를 희망하는 기업은 안내에 따라 신청하시기 바랍니다.",
@@ -295,7 +295,7 @@
       "apply_method": "",
       "official_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176855",
       "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176855",
-      "verified_at": "2026-12-25"
+      "verified_at": "2026-12-26"
     },
     {
       "id": "SBIZ-662",
@@ -312,7 +312,7 @@
       "region_group": "전국",
       "posted_at": "2026-04-01",
       "deadline": "2026-12-31",
-      "days_left": 6,
+      "days_left": 5,
       "period_text": "2026-04-01 ~ 2026-12-31",
       "target": "소상공인기본법 제2조 소상공인(운영사 투자 유치·투자제안서 제출 기업)",
       "summary": "민간투자와 연계해 생활기반(비기술)의 창의적 아이템을 가진 소상공인을 선도기업으로 키우는 사업입니다. LIPSⅠ은 민간투자금의 최대 5배·최대 5억원 한도 매칭융자(정책자금)를, LIPSⅡ는 투자금의 최대 3배(최대 2억원, 자부담 30%) 사업화 자금을 지원합니다.",
@@ -321,7 +321,7 @@
       "apply_method": "",
       "official_url": "https://www.sbiz24.kr/#/pbanc/662",
       "source_url": "https://www.sbiz24.kr/#/pbanc/662",
-      "verified_at": "2026-12-25"
+      "verified_at": "2026-12-26"
     },
     {
       "id": "176497",
@@ -339,7 +339,7 @@
       "region_group": "지방",
       "posted_at": "2026-07-15",
       "deadline": "2026-12-31",
-      "days_left": 6,
+      "days_left": 5,
       "period_text": "2026-07-15 ~ 2026-12-31",
       "target": "- 부산시 소재(본사 기준), 공고일 기준 업력 7년 이내(신산업분야는 10년 이내) 기술창업기업 - 해외 프로그램(전시회, 상담회, 컨퍼런스 등) 참가 예정인 기업",
       "summary": "- 부산시 소재(본사 기준), 공고일 기준 업력 7년 이내(신산업분야는 10년 이내) 기술창업기업 - 해외 프로그램(전시회, 상담회, 컨퍼런스 등) 참가 예정인 기업",
@@ -348,7 +348,7 @@
       "apply_method": "",
       "official_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176497",
       "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176497",
-      "verified_at": "2026-12-25"
+      "verified_at": "2026-12-26"
     },
     {
       "id": "176953",
@@ -365,7 +365,7 @@
       "region_group": "지방",
       "posted_at": "2026-03-17",
       "deadline": "2026-12-31",
-      "days_left": 6,
+      "days_left": 5,
       "period_text": "2026-03-17 ~ 2026-12-31",
       "target": "사업자등록증상 부산 소재 관광ㆍ마이스 유관 기업",
       "summary": "부산 관광·마이스 산업 분야 지원사업을 다음과 같이 공고하오니, 참여를 희망하는 기업은 안내에 따라 신청하시기 바랍니다.",
@@ -374,7 +374,7 @@
       "apply_method": "",
       "official_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176953",
       "source_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176953",
-      "verified_at": "2026-12-25"
+      "verified_at": "2026-12-26"
     },
     {
       "id": "SBIZ-869",
@@ -393,7 +393,7 @@
       "region_group": "전국",
       "posted_at": "2026-12-14",
       "deadline": "2027-02-28",
-      "days_left": 65,
+      "days_left": 64,
       "period_text": "2026-12-14 ~ 2027-02-28",
       "target": "스마트역량교육 수강 희망자(소공인 및 예비소공인(예비창업자))",
       "summary": "(예비)소공인의 스마트 인식 개선 및 AI 활용·디지털 역량 강화를 통한 생산성 향상과 스마트제조 도입 준비를 지원합니다. 온라인 상시교육과 8개 권역 오프라인 교육으로 운영됩니다(오프라인 1,500명 내외, 온라인 인원 제한 없음). 수료자는 2027년 스마트제조지원사업 모집 시 가점이 부여되며, 교육 과정은 매월 세부 공고로 개설되어 상세분야 목록에서 모집 중인 과정을 골라 신청합니다.",
@@ -402,7 +402,7 @@
       "apply_method": "",
       "official_url": "https://www.sbiz24.kr/#/pbanc/869",
       "source_url": "https://www.sbiz24.kr/#/pbanc/869",
-      "verified_at": "2026-12-25"
+      "verified_at": "2026-12-26"
     }
   ]
 }
