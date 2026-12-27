@@ -64,6 +64,52 @@
                       "type": "string"
                     }
                   }
+                },
+                "example": {
+                  "status": "ok",
+                  "name": "Korea Business Calendar API",
+                  "version": "1.0.0",
+                  "timezone": "Asia/Seoul",
+                  "coverage": {
+                    "holidays": "2026-2031",
+                    "deadlines": "2026-2031",
+                    "calendar": "2026-2031"
+                  },
+                  "holidaySource": "python-holidays KR / 공휴일에 관한 법률, 관공서의 공휴일에 관한 규정",
+                  "deadlineSource": "국세기본법·소득세법·부가가치세법·법인세법·지방세법 등",
+                  "generatedAt": "2026-12-27T14:14:38+09:00",
+                  "counts": {
+                    "2026": {
+                      "holidays": 22,
+                      "deadlines": 37,
+                      "businessDays": 245
+                    },
+                    "2027": {
+                      "holidays": 24,
+                      "deadlines": 37,
+                      "businessDays": 246
+                    },
+                    "2028": {
+                      "holidays": 18,
+                      "deadlines": 37,
+                      "businessDays": 243
+                    },
+                    "2029": {
+                      "holidays": 20,
+                      "deadlines": 37,
+                      "businessDays": 245
+                    },
+                    "2030": {
+                      "holidays": 21,
+                      "deadlines": 37,
+                      "businessDays": 243
+                    },
+                    "2031": {
+                      "holidays": 18,
+                      "deadlines": 37,
+                      "businessDays": 244
+                    }
+                  }
                 }
               }
             }
@@ -99,6 +145,51 @@
                       "type": "object"
                     }
                   }
+                },
+                "example": {
+                  "api": "Korea Business Calendar API",
+                  "version": "1.0.0",
+                  "years": [
+                    2026,
+                    2027,
+                    2028,
+                    2029,
+                    2030,
+                    2031
+                  ],
+                  "counts": {
+                    "2026": {
+                      "holidays": 22,
+                      "deadlines": 37,
+                      "businessDays": 245
+                    },
+                    "2027": {
+                      "holidays": 24,
+                      "deadlines": 37,
+                      "businessDays": 246
+                    },
+                    "2028": {
+                      "holidays": 18,
+                      "deadlines": 37,
+                      "businessDays": 243
+                    },
+                    "2029": {
+                      "holidays": 20,
+                      "deadlines": 37,
+                      "businessDays": 245
+                    },
+                    "2030": {
+                      "holidays": 21,
+                      "deadlines": 37,
+                      "businessDays": 243
+                    },
+                    "2031": {
+                      "holidays": 18,
+                      "deadlines": 37,
+                      "businessDays": 244
+                    }
+                  },
+                  "generatedAt": "2026-12-27T14:14:38+09:00"
                 }
               }
             }
@@ -188,6 +279,44 @@
                       "type": "string"
                     }
                   }
+                },
+                "example": {
+                  "year": 2027,
+                  "count": 24,
+                  "generatedAt": "2026-12-27T14:14:38+09:00",
+                  "source": "관공서의 공휴일에 관한 규정 / 공휴일에 관한 법률 (대체공휴일 포함)",
+                  "items": [
+                    {
+                      "kind": "holiday",
+                      "date": "2027-01-01",
+                      "year": 2027,
+                      "month": 1,
+                      "dayOfWeek": "Fri",
+                      "dayOfWeekKo": "금",
+                      "isWeekend": false,
+                      "isPublicHoliday": true,
+                      "isSubstitute": false,
+                      "name": "신정연휴",
+                      "nameKo": "신정연휴",
+                      "nameEn": "New Year's Day",
+                      "category": "newyear"
+                    },
+                    {
+                      "kind": "holiday",
+                      "date": "2027-10-11",
+                      "year": 2027,
+                      "month": 10,
+                      "dayOfWeek": "Mon",
+                      "dayOfWeekKo": "월",
+                      "isWeekend": false,
+                      "isPublicHoliday": true,
+                      "isSubstitute": true,
+                      "name": "한글날 대체 휴일",
+                      "nameKo": "한글날 대체 휴일",
+                      "nameEn": "Hangul Day (substitute holiday)",
+                      "category": "national"
+                    }
+                  ]
                 }
               }
             }
@@ -293,6 +422,35 @@
                       "type": "string"
                     }
                   }
+                },
+                "example": {
+                  "year": 2027,
+                  "count": 37,
+                  "generatedAt": "2026-12-27T14:14:38+09:00",
+                  "source": "국세기본법·소득세법·부가가치세법·법인세법·지방세법 등 고시 일정",
+                  "items": [
+                    {
+                      "kind": "deadline",
+                      "date": "2027-01-11",
+                      "year": 2027,
+                      "month": 1,
+                      "dayOfWeek": "Mon",
+                      "dayOfWeekKo": "월",
+                      "isWeekend": false,
+                      "name": "4대보험료 납부 (국민연금·건강보험·고용보험·산재보험)",
+                      "nameKo": "4대보험료 납부 (국민연금·건강보험·고용보험·산재보험)",
+                      "nameEn": "Four social insurances payment",
+                      "category": "insurance",
+                      "frequency": "monthly",
+                      "appliesTo": "근로자를 고용한 사업장",
+                      "legalBasis": "국민연금법 §89, 국민건강보험법 §78, 고용산재보험료징수법 §16의7",
+                      "periodStart": "2026-12-01",
+                      "periodEnd": "2027-01-10",
+                      "dueDate": "2027-01-10",
+                      "adjusted": true,
+                      "note": "전월분 보험료를 다음 달 10일까지 납부. 건강보험료는 요양보험료를 포함."
+                    }
+                  ]
                 }
               }
             }
@@ -377,6 +535,24 @@
                       "type": "string"
                     }
                   }
+                },
+                "example": {
+                  "year": 2027,
+                  "businessDays": 246,
+                  "generatedAt": "2026-12-27T14:14:38+09:00",
+                  "months": [
+                    {
+                      "year": 2027,
+                      "month": 1,
+                      "totalDays": 31,
+                      "businessDays": 20,
+                      "weekendDays": 10,
+                      "holidaysInMonth": 1,
+                      "firstBusinessDay": "2027-01-04",
+                      "lastBusinessDay": "2027-01-29",
+                      "name": "2027-01"
+                    }
+                  ]
                 }
               }
             }
