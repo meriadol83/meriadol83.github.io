@@ -4,7 +4,7 @@
  "notes": [
   "Patterns validate format only, after uppercasing and stripping spaces, dots and dashes.",
   "Greece uses the EL prefix on VAT identifiers (GR is the ISO country code).",
-  "checksum names the local check-digit algorithm implemented by the companion Apify actor when it is not null; format-only countries have checksum null.",
+  "The checksum field names the local check digit algorithm where one exists. This API validates format only and does not run the checksum. Countries without a named algorithm have checksum null.",
   "A format-valid number is not proof that the business is VAT-registered; confirm registration with VIES or the national registry."
  ],
  "formats": [

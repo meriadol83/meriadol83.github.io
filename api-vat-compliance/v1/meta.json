@@ -1,7 +1,7 @@
 {
  "name": "Global VAT & E-Invoicing Compliance API",
  "version": "1.0.0",
- "generated": "2026-12-18",
+ "generated": "2026-12-28",
  "ratesDataSource": "European Commission TEDB",
  "ratesDataVersion": "2026-12-17",
  "einvoicingChecked": "2026-12-18",
@@ -10,7 +10,7 @@
   "euMemberStates": 27,
   "nonEuJurisdictions": 18,
   "einvoicingMandateRecords": 28,
-  "checksumVerifiedCountries": [
+  "checksumAlgorithmCountries": [
    "BE",
    "DE",
    "FI",
@@ -22,6 +22,7 @@
    "SE"
   ]
  },
+ "validationNote": "The checksum field names the local check digit algorithm where one exists. This API validates format only and does not run the checksum.",
  "endpoints": {
   "meta": "/v1/meta.json",
   "vatRates": "/v1/vat-rates.json",

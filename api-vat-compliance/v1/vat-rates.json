@@ -4,6 +4,7 @@
  "sourceUrl": "https://vatnode.dev/vat-rates",
  "count": 45,
  "euCount": 27,
+ "regionalRatesNote": "regionalRates lists rates that apply only in a specific region or overseas territory (not nationwide reduced rates).",
  "disclaimer": "VAT rates change; confirm with the national tax administration before relying on them for a filing.",
  "rates": [
   {
@@ -19,6 +20,7 @@
     1.0,
     2.5
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "1 letter + 6 digits + 1 letter",
@@ -38,6 +40,7 @@
     6.0,
     10.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "1 letter + 8 digits + 1 letter",
@@ -55,7 +58,9 @@
    "standardRate": 20.0,
    "reducedRates": [
     10.0,
-    13.0,
+    13.0
+   ],
+   "regionalRates": [
     19.0
    ],
    "superReducedRate": 4.9,
@@ -74,6 +79,7 @@
    "vatAbbreviation": "PDV",
    "standardRate": 17.0,
    "reducedRates": [],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "12 digits",
@@ -93,6 +99,7 @@
     6.0,
     12.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": 12.0,
    "vatIdFormat": "BE + 0/1 + 9 digits",
@@ -111,6 +118,7 @@
    "reducedRates": [
     9.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "BG + 9–10 digits",
@@ -130,6 +138,7 @@
     2.6,
     3.8
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "CHE-NNN.NNN.NNN (+ MWST/TVA/IVA)",
@@ -149,6 +158,7 @@
     5.0,
     9.0
    ],
+   "regionalRates": [],
    "superReducedRate": 3.0,
    "parkingRate": 9.0,
    "vatIdFormat": "CY + 8 digits + 1 letter",
@@ -167,6 +177,7 @@
    "reducedRates": [
     12.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "CZ + 8–10 digits",
@@ -185,6 +196,7 @@
    "reducedRates": [
     7.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "DE + 9 digits",
@@ -201,6 +213,7 @@
    "vatAbbreviation": "moms",
    "standardRate": 25.0,
    "reducedRates": [],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "DK + 8 digits",
@@ -220,6 +233,7 @@
     9.0,
     13.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "EE + 9 digits",
@@ -238,6 +252,7 @@
    "reducedRates": [
     10.0
    ],
+   "regionalRates": [],
    "superReducedRate": 4.0,
    "parkingRate": null,
    "vatIdFormat": "ES + letter + 7 digits + letter/digit, or ES + 8 digits + letter",
@@ -257,6 +272,7 @@
     10.0,
     13.5
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "FI + 8 digits",
@@ -273,11 +289,13 @@
    "vatAbbreviation": "TVA",
    "standardRate": 20.0,
    "reducedRates": [
+    5.5,
+    10.0
+   ],
+   "regionalRates": [
     0.9,
     1.05,
-    5.5,
     8.5,
-    10.0,
     13.0
    ],
    "superReducedRate": 2.1,
@@ -298,6 +316,7 @@
    "reducedRates": [
     5.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "GB + 9 digits, 12 digits, or GD/HA + 3 digits",
@@ -314,6 +333,7 @@
    "vatAbbreviation": "დღგ",
    "standardRate": 18.0,
    "reducedRates": [],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "9 digits",
@@ -334,6 +354,7 @@
     13.0,
     17.0
    ],
+   "regionalRates": [],
    "superReducedRate": 4.0,
    "parkingRate": 13.0,
    "vatIdFormat": "EL + 9 digits",
@@ -353,6 +374,7 @@
     5.0,
     13.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "HR + 11 digits",
@@ -372,6 +394,7 @@
     5.0,
     18.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "HU + 8 digits",
@@ -391,7 +414,8 @@
     9.0,
     13.5
    ],
-   "superReducedRate": null,
+   "regionalRates": [],
+   "superReducedRate": 4.8,
    "parkingRate": null,
    "vatIdFormat": "IE + 7 digits + 1–2 letters, or IE + 1 digit + letter/+/* + 5 digits + 1 letter",
    "vatIdPattern": "^IE\\d{7}[A-W][AH]?$|^IE\\d[A-Z+*]\\d{5}[A-W]$",
@@ -409,6 +433,7 @@
    "reducedRates": [
     11.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "5–6 digits",
@@ -428,6 +453,7 @@
     5.0,
     10.0
    ],
+   "regionalRates": [],
    "superReducedRate": 4.0,
    "parkingRate": null,
    "vatIdFormat": "IT + 11 digits",
@@ -447,6 +473,7 @@
     2.6,
     3.8
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "5 digits",
@@ -466,6 +493,7 @@
     5.0,
     12.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "LT + 9 or 12 digits",
@@ -485,6 +513,7 @@
     8.0,
     14.0
    ],
+   "regionalRates": [],
    "superReducedRate": 3.0,
    "parkingRate": 14.0,
    "vatIdFormat": "LU + 8 digits",
@@ -504,6 +533,7 @@
     5.0,
     12.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "LV + 11 digits",
@@ -523,6 +553,7 @@
     5.5,
     10.0
    ],
+   "regionalRates": [],
    "superReducedRate": 2.1,
    "parkingRate": null,
    "vatIdFormat": "FR + 2 alphanumeric + 9 digits",
@@ -541,6 +572,7 @@
    "reducedRates": [
     8.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "7 digits",
@@ -560,6 +592,7 @@
     7.0,
     15.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "8 digits",
@@ -579,6 +612,7 @@
     5.0,
     10.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "MK + 13 digits",
@@ -598,6 +632,7 @@
     5.0,
     7.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": 12.0,
    "vatIdFormat": "MT + 8 digits",
@@ -616,6 +651,7 @@
    "reducedRates": [
     9.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "NL + 9 digits + B + 2 digits",
@@ -635,6 +671,7 @@
     12.0,
     15.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "9 digits + MVA",
@@ -654,6 +691,7 @@
     5.0,
     8.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "PL + 10 digits",
@@ -671,7 +709,9 @@
    "standardRate": 23.0,
    "reducedRates": [
     6.0,
-    13.0,
+    13.0
+   ],
+   "regionalRates": [
     16.0,
     22.0
    ],
@@ -693,6 +733,7 @@
    "reducedRates": [
     11.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "RO + 2–10 digits",
@@ -711,6 +752,7 @@
    "reducedRates": [
     10.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "9 digits",
@@ -730,6 +772,7 @@
     6.0,
     12.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "SE + 10 digits + 01",
@@ -749,6 +792,7 @@
     5.0,
     9.5
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "SI + 8 digits",
@@ -768,6 +812,7 @@
     5.0,
     19.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "SK + 10 digits",
@@ -787,6 +832,7 @@
     1.0,
     10.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "10 digits",
@@ -806,6 +852,7 @@
     7.0,
     14.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "9 digits",
@@ -824,6 +871,7 @@
    "reducedRates": [
     5.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "XI + 9 digits, 12 digits, or GD/HA + 3 digits",
@@ -842,6 +890,7 @@
    "reducedRates": [
     8.0
    ],
+   "regionalRates": [],
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "9 digits",
