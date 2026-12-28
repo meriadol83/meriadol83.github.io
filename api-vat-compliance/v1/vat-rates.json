@@ -4,7 +4,7 @@
  "sourceUrl": "https://vatnode.dev/vat-rates",
  "count": 45,
  "euCount": 27,
- "regionalRatesNote": "regionalRates lists rates that apply only in a specific region or overseas territory (not nationwide reduced rates).",
+ "regionalRatesNote": "regionalRates lists rates that apply only in a specific region or overseas territory (not nationwide reduced rates); regionalRatesScope on each rate record names the area. Greece's island rates (17, 9 and 4) apply only on eligible islands (AADE lists Leros, Lesvos, Kos, Samos and Chios), where the national 24%, 13% and 6% rates are reduced by 30%; the island 4% has the same value as Greece's nationwide 4% super-reduced rate, which remains in superReducedRate.",
  "disclaimer": "VAT rates change; confirm with the national tax administration before relying on them for a filing.",
  "rates": [
   {
@@ -21,6 +21,7 @@
     2.5
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "1 letter + 6 digits + 1 letter",
@@ -41,6 +42,7 @@
     10.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "1 letter + 8 digits + 1 letter",
@@ -63,8 +65,9 @@
    "regionalRates": [
     19.0
    ],
+   "regionalRatesScope": "Jungholz and Mittelberg",
    "superReducedRate": 4.9,
-   "parkingRate": null,
+   "parkingRate": 13.0,
    "vatIdFormat": "ATU + 8 digits",
    "vatIdPattern": "^ATU\\d{8}$",
    "checksum": null
@@ -80,6 +83,7 @@
    "standardRate": 17.0,
    "reducedRates": [],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "12 digits",
@@ -100,6 +104,7 @@
     12.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": 12.0,
    "vatIdFormat": "BE + 0/1 + 9 digits",
@@ -119,6 +124,7 @@
     9.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "BG + 9–10 digits",
@@ -139,6 +145,7 @@
     3.8
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "CHE-NNN.NNN.NNN (+ MWST/TVA/IVA)",
@@ -159,8 +166,9 @@
     9.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": 3.0,
-   "parkingRate": 9.0,
+   "parkingRate": null,
    "vatIdFormat": "CY + 8 digits + 1 letter",
    "vatIdPattern": "^CY\\d{8}[A-Z]$",
    "checksum": null
@@ -178,6 +186,7 @@
     12.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "CZ + 8–10 digits",
@@ -197,6 +206,7 @@
     7.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "DE + 9 digits",
@@ -214,6 +224,7 @@
    "standardRate": 25.0,
    "reducedRates": [],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "DK + 8 digits",
@@ -234,6 +245,7 @@
     13.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "EE + 9 digits",
@@ -253,6 +265,7 @@
     10.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": 4.0,
    "parkingRate": null,
    "vatIdFormat": "ES + letter + 7 digits + letter/digit, or ES + 8 digits + letter",
@@ -273,6 +286,7 @@
     13.5
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "FI + 8 digits",
@@ -298,6 +312,7 @@
     8.5,
     13.0
    ],
+   "regionalRatesScope": "Overseas departments and Corsica",
    "superReducedRate": 2.1,
    "parkingRate": null,
    "vatIdFormat": "FR + 2 alphanumeric + 9 digits",
@@ -317,6 +332,7 @@
     5.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "GB + 9 digits, 12 digits, or GD/HA + 3 digits",
@@ -334,6 +350,7 @@
    "standardRate": 18.0,
    "reducedRates": [],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "9 digits",
@@ -351,12 +368,16 @@
    "standardRate": 24.0,
    "reducedRates": [
     6.0,
-    13.0,
-    17.0
+    13.0
    ],
-   "regionalRates": [],
+   "regionalRates": [
+    17.0,
+    9.0,
+    4.0
+   ],
+   "regionalRatesScope": "Eligible Greek islands (AADE lists Leros, Lesvos, Kos, Samos and Chios): the national 24%, 13% and 6% rates reduced by 30%",
    "superReducedRate": 4.0,
-   "parkingRate": 13.0,
+   "parkingRate": null,
    "vatIdFormat": "EL + 9 digits",
    "vatIdPattern": "^EL\\d{9}$",
    "checksum": null
@@ -375,6 +396,7 @@
     13.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "HR + 11 digits",
@@ -395,6 +417,7 @@
     18.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "HU + 8 digits",
@@ -415,6 +438,7 @@
     13.5
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": 4.8,
    "parkingRate": null,
    "vatIdFormat": "IE + 7 digits + 1–2 letters, or IE + 1 digit + letter/+/* + 5 digits + 1 letter",
@@ -434,6 +458,7 @@
     11.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "5–6 digits",
@@ -454,6 +479,7 @@
     10.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": 4.0,
    "parkingRate": null,
    "vatIdFormat": "IT + 11 digits",
@@ -474,6 +500,7 @@
     3.8
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "5 digits",
@@ -494,6 +521,7 @@
     12.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "LT + 9 or 12 digits",
@@ -514,6 +542,7 @@
     14.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": 3.0,
    "parkingRate": 14.0,
    "vatIdFormat": "LU + 8 digits",
@@ -534,6 +563,7 @@
     12.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "LV + 11 digits",
@@ -554,6 +584,7 @@
     10.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": 2.1,
    "parkingRate": null,
    "vatIdFormat": "FR + 2 alphanumeric + 9 digits",
@@ -573,6 +604,7 @@
     8.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "7 digits",
@@ -593,6 +625,7 @@
     15.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "8 digits",
@@ -613,6 +646,7 @@
     10.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "MK + 13 digits",
@@ -633,6 +667,7 @@
     7.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": 12.0,
    "vatIdFormat": "MT + 8 digits",
@@ -652,6 +687,7 @@
     9.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "NL + 9 digits + B + 2 digits",
@@ -672,6 +708,7 @@
     15.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "9 digits + MVA",
@@ -692,6 +729,7 @@
     8.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "PL + 10 digits",
@@ -715,6 +753,7 @@
     16.0,
     22.0
    ],
+   "regionalRatesScope": "Azores and Madeira",
    "superReducedRate": null,
    "parkingRate": 13.0,
    "vatIdFormat": "PT + 9 digits",
@@ -734,6 +773,7 @@
     11.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "RO + 2–10 digits",
@@ -753,6 +793,7 @@
     10.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "9 digits",
@@ -773,6 +814,7 @@
     12.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "SE + 10 digits + 01",
@@ -793,6 +835,7 @@
     9.5
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "SI + 8 digits",
@@ -813,6 +856,7 @@
     19.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "SK + 10 digits",
@@ -833,6 +877,7 @@
     10.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "10 digits",
@@ -853,6 +898,7 @@
     14.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "9 digits",
@@ -872,6 +918,7 @@
     5.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "XI + 9 digits, 12 digits, or GD/HA + 3 digits",
@@ -891,6 +938,7 @@
     8.0
    ],
    "regionalRates": [],
+   "regionalRatesScope": null,
    "superReducedRate": null,
    "parkingRate": null,
    "vatIdFormat": "9 digits",
