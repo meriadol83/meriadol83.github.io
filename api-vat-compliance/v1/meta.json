@@ -1,7 +1,7 @@
 {
  "name": "Global VAT & E-Invoicing Compliance API",
  "version": "1.0.0",
- "generated": "2026-12-28",
+ "generated": "2026-12-29",
  "ratesDataSource": "European Commission TEDB",
  "ratesDataVersion": "2026-12-17",
  "einvoicingChecked": "2026-12-18",

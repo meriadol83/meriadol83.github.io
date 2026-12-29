@@ -26,6 +26,14 @@
   {
    "name": "Polish Ministry of Finance KSeF rollout portal (updated 29 May 2026)",
    "url": "https://ksef.podatki.gov.pl/etapy-wdrozenia-ksef/"
+  },
+  {
+   "name": "Polish Ministry of Finance KSeF mandatory scope (gross PLN 10,000 monthly threshold)",
+   "url": "https://ksef.podatki.gov.pl/informacje-ogolne-ksef-20/zakres-obowiazkowego-ksef"
+  },
+  {
+   "name": "AADE circular E.2113/2025 and press release of 31 Dec 2025 (30% island VAT reduction from 1 January 2026)",
+   "url": "https://www.aade.gr/sites/default/files/2025-12/dt_31.12.2025_0.pdf"
   }
  ],
  "euWide": {
@@ -34,9 +42,29 @@
    "inForce": "2025-04-14",
    "memberStateDomesticMandateFreedomFrom": "2025-04-14",
    "crossBorderEuB2BStructuredEInvoiceFrom": "2030-07-01",
-   "digitalReportingDeadlineDays": 10,
+   "digitalReportingDeadlines": [
+    {
+     "role": "supplier",
+     "event": "invoice issued or due",
+     "deadline": "when the invoice is issued or should have been issued",
+     "legalBasis": "Directive 2006/112/EC Article 263(1), first subparagraph"
+    },
+    {
+     "role": "supplier (self-billing: invoice issued by the acquirer or recipient on behalf of the supplier)",
+     "event": "invoice issued or due",
+     "deadline": "no later than 5 days after the invoice is issued or should have been issued",
+     "legalBasis": "Directive 2006/112/EC Article 263(1), second subparagraph"
+    },
+    {
+     "role": "recipient (where recipient reporting applies)",
+     "event": "invoice received",
+     "deadline": "no later than 5 days after the invoice is received",
+     "legalBasis": "Directive 2006/112/EC Article 263(2)"
+    }
+   ],
+   "digitalReportingDeadlineRule": "For covered supplies, suppliers report when the invoice is issued or due. For self-billing, report within five days of issue or due date. Where recipient reporting applies, report within five days of receipt.",
    "format": "EN 16931",
-   "notes": "From 1 July 2030, intra-EU cross-border B2B supplies need a structured e-invoice (EN 16931) and digital reporting within 10 days. Member states that ran real-time reporting systems on 1 Jan 2024 may align by 1 Jan 2035."
+   "notes": "From 1 July 2030, intra-EU cross-border B2B supplies need a structured e-invoice (EN 16931) and digital reporting. Reporting deadlines depend on role and event (Directive 2006/112/EC Article 263, as replaced by Council Directive (EU) 2025/516): suppliers report when the invoice is issued or should have been issued; where the invoice is issued by the acquirer or recipient on behalf of the supplier (self-billing), no later than 5 days after the invoice is issued or should have been issued; where recipient reporting applies, no later than 5 days after the invoice is received. Member states that ran real-time reporting systems on 1 Jan 2024 may align by 1 Jan 2035."
   }
  },
  "count": 28,
@@ -514,11 +542,11 @@
     },
     {
      "from": "2026-04-01",
-     "scope": "all other entrepreneurs except those with monthly invoiced sales <= PLN 10,000 net of tax"
+     "scope": "Remaining businesses, except where monthly sales documented by invoices outside KSeF total no more than PLN 10,000 including VAT through December 2026."
     },
     {
      "from": "2027-01-01",
-     "scope": "smallest businesses (monthly invoiced sales <= PLN 10,000)"
+     "scope": "smallest businesses (monthly sales documented by invoices outside KSeF total no more than PLN 10,000 including VAT)"
     }
    ],
    "channelModel": "clearance",
