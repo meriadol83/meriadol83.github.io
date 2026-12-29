@@ -69,17 +69,23 @@
     return isFinite(n) ? n + 1 : fallback;
   }
 
+  function syncNumberCounter(inv) {
+    if (!inv) return;
+    var s = state.settings;
+    if (inv.type === 'quote') {
+      s.nextQuoteNumber = Math.max(s.nextQuoteNumber || 101, nextCounterFrom(inv.number, 101));
+    } else {
+      s.nextInvoiceNumber = Math.max(s.nextInvoiceNumber || 1001, nextCounterFrom(inv.number, 1001));
+    }
+  }
+
   function saveState() {
     if (editor && editor.isNew && editor.inv) {
       state.invoices.push(editor.inv);
-      if (editor.inv.type === 'invoice') {
-        state.settings.nextInvoiceNumber = Math.max(state.settings.nextInvoiceNumber || 1001, nextCounterFrom(editor.inv.number, 1001));
-      } else if (editor.inv.type === 'quote') {
-        state.settings.nextQuoteNumber = Math.max(state.settings.nextQuoteNumber || 101, nextCounterFrom(editor.inv.number, 101));
-      }
       editor.isNew = false;
       try { history.replaceState(null, '', '#/editor?id=' + encodeURIComponent(editor.inv.id)); } catch (e) { /* ignore */ }
     }
+    if (editor && editor.inv) syncNumberCounter(editor.inv);
     applyTheme();
     Store.save(state);
   }
