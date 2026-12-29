@@ -62,10 +62,21 @@
     renderRoute();
   }
 
+  function nextCounterFrom(number, fallback) {
+    /* Only the trailing digit sequence is the counter: INV-2026-10001 -> 10002, INV-2026-42 -> 43 */
+    var m = /(\d+)\s*$/.exec(String(number === undefined || number === null ? '' : number).trim());
+    var n = m ? parseInt(m[1], 10) : NaN;
+    return isFinite(n) ? n + 1 : fallback;
+  }
+
   function saveState() {
     if (editor && editor.isNew && editor.inv) {
       state.invoices.push(editor.inv);
-      if (editor.inv.type === 'invoice') state.settings.nextInvoiceNumber = Math.max(state.settings.nextInvoiceNumber || 1001, parseInt(String(editor.inv.number).replace(/\D/g, '').slice(-4), 10) + 1 || 1001);
+      if (editor.inv.type === 'invoice') {
+        state.settings.nextInvoiceNumber = Math.max(state.settings.nextInvoiceNumber || 1001, nextCounterFrom(editor.inv.number, 1001));
+      } else if (editor.inv.type === 'quote') {
+        state.settings.nextQuoteNumber = Math.max(state.settings.nextQuoteNumber || 101, nextCounterFrom(editor.inv.number, 101));
+      }
       editor.isNew = false;
       try { history.replaceState(null, '', '#/editor?id=' + encodeURIComponent(editor.inv.id)); } catch (e) { /* ignore */ }
     }
@@ -144,9 +155,9 @@
       var t = F.computeTotals(inv);
       var eff = F.effectiveStatus(inv);
       var action = (eff === 'sent' || eff === 'overdue')
-        ? '<button class="btn btn-sm" data-action="mark-paid" data-id="' + inv.id + '">Mark paid</button>' : '';
+        ? '<button class="btn btn-sm" data-action="mark-paid" data-id="' + escapeHtml(inv.id) + '">Mark paid</button>' : '';
       return '<tr>' +
-        '<td><a class="row-link" href="#/editor?id=' + inv.id + '">' + escapeHtml(inv.number) + '</a></td>' +
+        '<td><a class="row-link" href="#/editor?id=' + encodeURIComponent(inv.id) + '">' + escapeHtml(inv.number) + '</a></td>' +
         '<td>' + escapeHtml(c.name) + '</td>' +
         '<td class="muted">' + F.fmtDate(inv.issueDate, locale) + '</td>' +
         '<td class="muted">' + F.fmtDate(inv.dueDate, locale) + '</td>' +
@@ -171,7 +182,7 @@
         kpiCard('Monthly recurring revenue', money(m.mrr), m.recurringCount + ' active recurring contracts', '#4f7cff') +
         kpiCard('Annual run-rate (ARR)', money(m.arr), 'MRR × 12', '#a855f7') +
         kpiCard('Outstanding', money(m.outstanding), outstandingCount + ' open invoice' + (outstandingCount === 1 ? '' : 's'), '#38bdf8') +
-        kpiCard('Overdue', money(m.overdue), m.overdue > 0 ? 'Past the due date — follow up' : 'Nothing past due 🎉', m.overdue > 0 ? '#ef4444' : '#22c55e') +
+        kpiCard('Overdue', money(m.overdue), m.overdue > 0 ? 'Past the due date — follow up' : 'Nothing past due', m.overdue > 0 ? '#ef4444' : '#22c55e') +
       '</div>' +
 
       '<div class="grid mini-grid">' +
@@ -263,17 +274,17 @@
       var c = clientOf(inv);
       var t = F.computeTotals(inv);
       var eff = F.effectiveStatus(inv, today);
-      var actions = '<a class="btn btn-sm" href="#/editor?id=' + inv.id + '">Open</a>';
-      if (!isQuote && (eff === 'sent' || eff === 'overdue')) actions += '<button class="btn btn-sm" data-action="mark-paid" data-id="' + inv.id + '">Mark paid</button>';
+      var actions = '<a class="btn btn-sm" href="#/editor?id=' + encodeURIComponent(inv.id) + '">Open</a>';
+      if (!isQuote && (eff === 'sent' || eff === 'overdue')) actions += '<button class="btn btn-sm" data-action="mark-paid" data-id="' + escapeHtml(inv.id) + '">Mark paid</button>';
       if (isQuote && eff === 'sent') {
-        actions += '<button class="btn btn-sm" data-action="mark-accepted" data-id="' + inv.id + '">Accept</button>';
-        actions += '<button class="btn btn-sm btn-primary" data-action="convert-quote" data-id="' + inv.id + '">→ Invoice</button>';
+        actions += '<button class="btn btn-sm" data-action="mark-accepted" data-id="' + escapeHtml(inv.id) + '">Accept</button>';
+        actions += '<button class="btn btn-sm btn-primary" data-action="convert-quote" data-id="' + escapeHtml(inv.id) + '">→ Invoice</button>';
       }
-      if (isQuote && (eff === 'accepted' || eff === 'expired')) actions += '<button class="btn btn-sm btn-primary" data-action="convert-quote" data-id="' + inv.id + '">→ Invoice</button>';
-      actions += '<button class="btn btn-sm" data-action="print-doc" data-id="' + inv.id + '">PDF</button>';
+      if (isQuote && (eff === 'accepted' || eff === 'expired')) actions += '<button class="btn btn-sm btn-primary" data-action="convert-quote" data-id="' + escapeHtml(inv.id) + '">→ Invoice</button>';
+      actions += '<button class="btn btn-sm" data-action="print-doc" data-id="' + escapeHtml(inv.id) + '">PDF</button>';
 
       return '<tr>' +
-        '<td><a class="row-link" href="#/editor?id=' + inv.id + '">' + escapeHtml(inv.number) + '</a></td>' +
+        '<td><a class="row-link" href="#/editor?id=' + encodeURIComponent(inv.id) + '">' + escapeHtml(inv.number) + '</a></td>' +
         '<td>' + escapeHtml(c.name) + '</td>' +
         '<td class="muted">' + F.fmtDate(inv.issueDate, locale) + '</td>' +
         '<td class="muted">' + F.fmtDate(inv.dueDate, locale) + '</td>' +
@@ -347,7 +358,7 @@
     var locale = state.settings.locale;
     var cards = state.clients.map(function (c) {
       var t = clientTotals(c.id);
-      var initials = (c.name || '?').split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
+      var initials = (c.name || '?').split(/\s+/).map(function (w) { return (w.match(/[A-Za-z0-9\u00C0-\uFFFF]/) || [''])[0]; }).join('').slice(0, 2).toUpperCase() || '?';
       return '<div class="client-card">' +
         '<div class="client-title"><span class="avatar">' + escapeHtml(initials) + '</span>' +
           '<div><h3>' + escapeHtml(c.name) + '</h3><div class="contact">' + escapeHtml(c.contact || '') + (c.email ? ' · ' + escapeHtml(c.email) : '') + '</div></div></div>' +
@@ -357,8 +368,8 @@
         '<div class="stat-row"><span>Open balance</span><b>' + F.fmtMoney(t.open, t.base, locale) + '</b></div>' +
         '<div class="stat-row"><span>Invoices · currency</span><b>' + t.count + ' · ' + escapeHtml(c.currency || '') + '</b></div>' +
         '<div class="card-actions">' +
-          '<button class="btn btn-sm" data-action="edit-client" data-id="' + c.id + '">Edit</button>' +
-          '<button class="btn btn-sm btn-danger" data-action="delete-client" data-id="' + c.id + '">Delete</button>' +
+          '<button class="btn btn-sm" data-action="edit-client" data-id="' + escapeHtml(c.id) + '">Edit</button>' +
+          '<button class="btn btn-sm btn-danger" data-action="delete-client" data-id="' + escapeHtml(c.id) + '">Delete</button>' +
         '</div></div>';
     }).join('');
 
@@ -398,7 +409,8 @@
     var nameInput = $('#cf-name', backdrop);
     setTimeout(function () { nameInput.focus(); }, 30);
 
-    function close() { if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop); }
+    var detachKeys = modalKeyGuard(backdrop, function () { close(); });
+    function close() { detachKeys(); if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop); }
     backdrop.addEventListener('click', function (e) {
       if (e.target === backdrop || e.target.getAttribute('data-modal') === 'cancel') close();
       if (e.target.getAttribute('data-modal') === 'save') {
@@ -465,11 +477,11 @@
             '<div class="field"><label for="s-tax-default">Default tax rate %</label><input id="s-tax-default" type="number" step="any" value="' + s.defaultTaxRate + '"></div>' +
             '<div class="field"><label for="s-terms-days">Payment terms (days)</label><input id="s-terms-days" type="number" min="0" value="' + s.defaultTermsDays + '"></div>' +
           '</div>' +
-          '<div class="field-row-3">' +
+          '<div class="field-row">' +
             '<div class="field"><label for="s-inv-prefix">Invoice prefix</label><input id="s-inv-prefix" value="' + escapeHtml(s.invoicePrefix) + '"></div>' +
             '<div class="field"><label for="s-inv-next">Next invoice number</label><input id="s-inv-next" type="number" value="' + s.nextInvoiceNumber + '"></div>' +
           '</div>' +
-          '<div class="field-row-3">' +
+          '<div class="field-row">' +
             '<div class="field"><label for="s-qte-prefix">Quote prefix</label><input id="s-qte-prefix" value="' + escapeHtml(s.quotePrefix) + '"></div>' +
             '<div class="field"><label for="s-qte-next">Next quote number</label><input id="s-qte-next" type="number" value="' + s.nextQuoteNumber + '"></div>' +
           '</div>' +
@@ -478,7 +490,7 @@
         '</div>' +
 
         '<div class="card settings-section"><h2>Currencies &amp; exchange rates</h2>' +
-          '<p class="desc">Each rate is how many units of the base currency (' + escapeHtml(s.baseCurrency) + ') equal 1 unit of that currency. Rates are manual — update them whenever you like.</p>' +
+          '<p class="desc">Each rate is how many units of the base currency (' + escapeHtml(s.baseCurrency) + ') equal 1 unit of that currency. Rates are manual — update them whenever you like. Changing the base currency rebases all rates automatically.</p>' +
           '<div class="fx-grid">' + fxRows + '</div>' +
         '</div>' +
 
@@ -543,6 +555,9 @@
   function collectSettings() {
     var s = state.settings;
     var c = s.company;
+    var oldBase = s.baseCurrency;
+    var rates = {};
+    Object.keys(s.currencies).forEach(function (code) { rates[code] = Number(s.currencies[code].rateToBase) || 0; });
     c.name = $('#s-name').value.trim() || 'Your Company';
     c.initials = ($('#s-initials').value.trim() || c.name.slice(0, 1)).toUpperCase();
     c.email = $('#s-email').value.trim();
@@ -550,7 +565,9 @@
     c.address = $('#s-address').value;
     c.taxId = $('#s-tax').value.trim();
     s.locale = $('#s-locale').value.trim() || 'en-US';
-    s.baseCurrency = $('#s-base').value;
+    var newBase = $('#s-base').value;
+    if (!s.currencies[newBase]) newBase = oldBase;
+    s.baseCurrency = newBase;
     s.defaultTaxRate = parseNum($('#s-tax-default').value);
     s.defaultTermsDays = Math.max(0, parseInt($('#s-terms-days').value, 10) || 0);
     s.invoicePrefix = $('#s-inv-prefix').value.trim() || 'INV-';
@@ -559,13 +576,27 @@
     s.nextQuoteNumber = parseInt($('#s-qte-next').value, 10) || s.nextQuoteNumber;
     s.defaultNotes = $('#s-default-notes').value;
     s.defaultTerms = $('#s-default-terms').value;
+    /* The inputs show rates in the OLD base currency: read them first, then rebase if the base changed. */
     $$('[data-fx]', view).forEach(function (inp) {
       var code = inp.getAttribute('data-fx');
-      if (code === s.baseCurrency) { s.currencies[code].rateToBase = 1; return; }
+      if (code === newBase) return;
       var r = parseNum(inp.value);
-      if (r > 0) s.currencies[code].rateToBase = r;
+      if (r > 0) rates[code] = r;
     });
-    if (s.currencies[s.baseCurrency]) s.currencies[s.baseCurrency].rateToBase = 1;
+    if (newBase !== oldBase && rates[newBase] > 0) {
+      /* 1 old-base unit = (1 / pivot) new-base units, so every old-base rate is divided by the pivot. */
+      var pivot = rates[newBase];
+      Object.keys(s.currencies).forEach(function (code) {
+        if (code === newBase) { s.currencies[code].rateToBase = 1; return; }
+        if (rates[code] > 0) s.currencies[code].rateToBase = Math.round((rates[code] / pivot) * 1e6) / 1e6;
+      });
+    } else {
+      Object.keys(s.currencies).forEach(function (code) {
+        if (code === newBase) { s.currencies[code].rateToBase = 1; return; }
+        if (rates[code] > 0) s.currencies[code].rateToBase = rates[code];
+      });
+    }
+    return { baseChanged: newBase !== oldBase, base: newBase };
   }
 
   /* ================================================================ *
@@ -617,7 +648,7 @@
     var isQuote = inv.type === 'quote';
     var locale = s.locale;
     var clientOpts = state.clients.map(function (c) {
-      return '<option value="' + c.id + '"' + (c.id === inv.clientId ? ' selected' : '') + '>' + escapeHtml(c.name) + ' (' + escapeHtml(c.currency || '') + ')</option>';
+      return '<option value="' + escapeHtml(c.id) + '"' + (c.id === inv.clientId ? ' selected' : '') + '>' + escapeHtml(c.name) + ' (' + escapeHtml(c.currency || '') + ')</option>';
     }).join('');
     var currencyOpts = Object.keys(s.currencies).map(function (code) {
       return '<option value="' + code + '"' + (code === inv.currency ? ' selected' : '') + '>' + code + ' — ' + escapeHtml(s.currencies[code].name) + '</option>';
@@ -741,9 +772,9 @@
     var rows = editor.inv.items.map(function (it, i) {
       return '<div class="item-row" data-index="' + i + '">' +
         '<input data-prop="description" placeholder="Item description" value="' + escapeHtml(it.description || '') + '" aria-label="Item ' + (i + 1) + ' description">' +
-        '<input data-prop="qty" type="number" step="any" value="' + it.qty + '" aria-label="Quantity">' +
-        '<input data-prop="rate" type="number" step="any" value="' + it.rate + '" aria-label="Rate">' +
-        '<input data-prop="taxRate" type="number" step="any" value="' + it.taxRate + '" aria-label="Tax percent">' +
+        '<input data-prop="qty" type="number" step="any" placeholder="Qty" value="' + it.qty + '" aria-label="Quantity">' +
+        '<input data-prop="rate" type="number" step="any" placeholder="Rate" value="' + it.rate + '" aria-label="Rate">' +
+        '<input data-prop="taxRate" type="number" step="any" placeholder="Tax %" value="' + it.taxRate + '" aria-label="Tax percent">' +
         '<span class="item-amount" data-amount="' + i + '">—</span>' +
         '<button type="button" class="btn item-remove" data-remove-item="' + i + '" aria-label="Remove item ' + (i + 1) + '">×</button>' +
         '</div>';
@@ -805,7 +836,7 @@
     $$('[data-amount]').forEach(function (span) {
       var i = Number(span.getAttribute('data-amount'));
       var ln = totals.lines[i];
-      span.textContent = ln ? money(ln.gross + ln.tax) : '—';
+      span.textContent = ln ? money(ln.gross) : '—';
     });
     fitPreview();
   }
@@ -887,6 +918,32 @@
     global.print();
   }
 
+  /* Shared dialog keyboard support: Escape closes, Tab is trapped inside the dialog,
+     and focus returns to the control that opened it. */
+  function modalKeyGuard(backdrop, onClose) {
+    var previous = document.activeElement;
+    function focusables() {
+      return $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', backdrop)
+        .filter(function (el) { return el.offsetParent !== null; });
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') { e.preventDefault(); onClose(); return; }
+      if (e.key !== 'Tab') return;
+      var list = focusables();
+      if (!list.length) return;
+      var first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === backdrop)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    document.addEventListener('keydown', onKey, true);
+    return function () {
+      document.removeEventListener('keydown', onKey, true);
+      if (previous && typeof previous.focus === 'function' && document.body.contains(previous)) {
+        try { previous.focus(); } catch (e) { /* ignore */ }
+      }
+    };
+  }
+
   function confirmDialog(title, message, okLabel, onOk) {
     var backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
@@ -894,9 +951,13 @@
       '<h2>' + escapeHtml(title) + '</h2><p style="color:var(--muted);margin:0 0 8px">' + escapeHtml(message) + '</p>' +
       '<div class="modal-actions"><button class="btn" data-cancel>Cancel</button><button class="btn btn-danger" data-ok>' + escapeHtml(okLabel) + '</button></div></div>';
     document.body.appendChild(backdrop);
+    var detachKeys = modalKeyGuard(backdrop, function () { remove(); });
+    function remove() { detachKeys(); if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop); }
+    var cancelBtn = backdrop.querySelector('[data-cancel]');
+    if (cancelBtn) setTimeout(function () { cancelBtn.focus(); }, 30);
     backdrop.addEventListener('click', function (e) {
-      if (e.target === backdrop || e.target.hasAttribute('data-cancel')) { backdrop.parentNode.removeChild(backdrop); return; }
-      if (e.target.hasAttribute('data-ok')) { backdrop.parentNode.removeChild(backdrop); onOk(); }
+      if (e.target === backdrop || e.target.hasAttribute('data-cancel')) { remove(); return; }
+      if (e.target.hasAttribute('data-ok')) { remove(); onOk(); }
     });
   }
 
@@ -979,7 +1040,10 @@
         });
         break;
       case 'save-settings':
-        collectSettings(); applyTheme(); Store.save(state); toast('Settings saved', 'good'); renderRoute(); break;
+        var baseNote = collectSettings(); applyTheme(); Store.save(state);
+        if (baseNote && baseNote.baseChanged) toast('Base currency → ' + baseNote.base + '. FX rates rebased — please verify them.', 'good');
+        else toast('Settings saved', 'good');
+        renderRoute(); break;
       default: break;
     }
   }

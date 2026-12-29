@@ -286,7 +286,12 @@ table.data .muted { color: var(--muted); }
 .items-editor { display: grid; gap: 8px; }
 .item-row { display: grid; grid-template-columns: minmax(0, 2.4fr) 62px 96px 62px 92px 30px; gap: 6px; align-items: center; }
 .item-row .head { font-size: 11px; color: var(--muted); font-weight: 600; }
-.item-row input { min-width: 0; padding: 6px 8px; }
+.item-row input {
+  min-width: 0; padding: 6px 8px; background: var(--input-bg); border: 1px solid var(--border);
+  border-radius: 9px; outline: none;
+}
+.item-row input:focus { border-color: var(--accent); }
+.item-row input::placeholder { color: var(--muted); opacity: .85; }
 .item-amount { text-align: right; font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--text-2); padding-right: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .item-remove { width: 28px; height: 28px; border-radius: 7px; padding: 0; font-size: 15px; line-height: 1; }
 .items-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
@@ -346,6 +351,7 @@ table.data .muted { color: var(--muted); }
 .sheet-items .col-amt { width: 92px; }
 .sheet-items .strong { font-weight: 700; }
 .sheet-items .muted { color: #9ca3af; }
+.sheet-items-note { font-size: 7.4pt; color: #6b7280; margin-top: 4px; font-style: italic; }
 .sheet-bottom { display: flex; justify-content: space-between; gap: 22px; margin-top: 14px; }
 .sheet-notes { flex: 1; min-width: 0; }
 .sheet-note-text { font-size: 8.4pt; color: #374151; white-space: normal; }
@@ -356,7 +362,7 @@ table.data .muted { color: var(--muted); }
 .sheet-totals td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 .sheet-totals tr.grand td { border-top: 2px solid #111827; padding-top: 7px; font-size: 11pt; font-weight: 800; color: #111827; }
 .sheet-totals tr.paid-row td { color: #15803d; }
-.sheet-totals tr.fx-row td { font-size: 7.8pt; color: #6b7280; border-top: 1px dotted #d1d5db; padding-top: 5px; }
+.sheet-totals tr.sheet-fx-row td { font-size: 7.8pt; color: #6b7280; border-top: 1px dotted #d1d5db; padding-top: 5px; }
 .sheet-foot {
   margin-top: auto; padding-top: 14px; border-top: 1px solid #e5e7eb;
   display: flex; justify-content: space-between; gap: 10px; font-size: 7.6pt; color: #9ca3af;
@@ -427,17 +433,29 @@ table.data .muted { color: var(--muted); }
   .topbar-inner { padding: 10px 14px; flex-wrap: wrap; gap: 8px 12px; }
   .brand-text span { display: none; }
   .brand-text b { font-size: 13.5px; white-space: nowrap; }
-  .topbar-actions { flex: none; }
-  .nav { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
-  .topbar-actions { gap: 6px; }
-  .topbar-actions .search-input { display: none; }
+  .topbar-actions { order: 4; flex: 1 1 100%; margin-left: 0; gap: 6px; }
+  .topbar-actions .search-input { display: block; flex: 1 1 auto; width: auto; min-width: 0; }
+  .nav { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; margin-left: 0; gap: 2px; }
+  .nav a { padding: 6px 8px; font-size: 12.5px; }
   .view { padding: 16px 14px 60px; }
   .kpi-grid, .mini-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .kpi-value { font-size: 21px; }
   .client-grid { grid-template-columns: 1fr; }
   .field-row, .field-row-3 { grid-template-columns: 1fr; }
-  .item-row { grid-template-columns: minmax(0, 1fr) 54px 86px 54px 86px 28px; gap: 4px; }
-  .item-row .head:nth-child(4), .item-row .head:nth-child(5) { display: none; }
+  .items-editor { gap: 10px; }
+  .item-row.headrow { display: none; }
+  .item-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr) 28px;
+    grid-template-areas: "desc desc desc desc desc" "qty rate tax amount remove";
+    gap: 6px; padding: 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-2);
+  }
+  .item-row > input[data-prop="description"] { grid-area: desc; }
+  .item-row > input[data-prop="qty"] { grid-area: qty; }
+  .item-row > input[data-prop="rate"] { grid-area: rate; }
+  .item-row > input[data-prop="taxRate"] { grid-area: tax; }
+  .item-row > .item-amount { grid-area: amount; }
+  .item-row > .item-remove { grid-area: remove; }
+  .item-row input { width: 100%; }
   .fx-grid { grid-template-columns: 1fr; }
   .preview-wrap { padding: 8px; }
   .page-head h1 { font-size: 20px; }

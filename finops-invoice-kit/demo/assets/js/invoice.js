@@ -43,7 +43,7 @@
         '<td class="num">' + (isIntQty ? qty : F.fmtNumber(qty, 2)) + '</td>' +
         '<td class="num">' + money(it.rate) + '</td>' +
         '<td class="num">' + (Number(it.taxRate) ? F.fmtNumber(it.taxRate, 2).replace(/\.00$/, '') + '%' : '—') + '</td>' +
-        '<td class="num strong">' + money(ln.gross + ln.tax) + '</td>' +
+        '<td class="num strong">' + money(ln.gross) + '</td>' +
         '</tr>';
     }).join('');
 
@@ -57,10 +57,7 @@
       '<tr><td>Tax</td><td class="num">' + money(totals.tax) + '</td></tr>' +
       '<tr class="grand"><td>Total due</td><td class="num">' + money(totals.total) + '</td></tr>' +
       (status === 'paid' ? '<tr class="paid-row"><td>Amount paid</td><td class="num">' + money(totals.total) + '</td></tr>' : '') +
-      (showBase ? '<tr class="fx-row"><td>Equivalent in ' + esc(base) + '</td><td class="num">' + F.fmtMoney(baseTotal, base, locale) + '</td></tr>' : '');
-
-    var contactLines = [comp.name, comp.address, comp.email, comp.phone, comp.taxId ? 'Tax ID: ' + comp.taxId : '']
-      .filter(Boolean).map(esc).join('\n');
+      (showBase ? '<tr class="sheet-fx-row"><td>Equivalent in ' + esc(base) + '</td><td class="num">' + F.fmtMoney(baseTotal, base, locale) + '</td></tr>' : '');
 
     var html =
       '<article class="sheet' + (opts.print ? ' is-print' : '') + '" data-type="' + esc(inv.type) + '">' +
@@ -105,6 +102,7 @@
           '</tr></thead>' +
           '<tbody>' + itemRows + '</tbody>' +
         '</table>' +
+        '<div class="sheet-items-note">Line amounts are before the discount and tax shown in the totals below.</div>' +
 
         '<section class="sheet-bottom">' +
           '<div class="sheet-notes">' +

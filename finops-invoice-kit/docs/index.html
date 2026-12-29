@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Documentation — Miren FinOps &amp; Invoice Studio v1.0</title>
+<title>Documentation — Miren FinOps &amp; Invoice Studio v1.0.1</title>
 <style>
   :root {
     --bg: #f6f8fc; --panel: #fff; --ink: #111827; --ink-2: #374151; --muted: #6b7280;
@@ -79,7 +79,7 @@
 <body>
 <div class="layout">
   <aside class="side">
-    <div class="logo"><div class="logo-mark">M</div><div><b>Miren FinOps</b><span>Invoice Studio · v1.0</span></div></div>
+    <div class="logo"><div class="logo-mark">M</div><div><b>Miren FinOps</b><span>Invoice Studio · v1.0.1</span></div></div>
     <h4>Getting started</h4>
     <a href="#intro">1. Introduction</a>
     <a href="#quickstart">2. Quick start</a>
@@ -100,8 +100,8 @@
   <main class="main">
     <div class="hero">
       <h1>Miren FinOps &amp; Invoice Studio</h1>
-      <p>Zero-dependency SaaS finance dashboard and A4 quote/invoice builder written in plain HTML5, CSS3 and ES6+ JavaScript. No frameworks, no build step, no CDN, no network calls — copy it into any project and it runs offline.</p>
-      <div class="meta"><span class="pill">v1.0.0</span><span class="pill">Vanilla JS · 0 dependencies</span><span class="pill">14 currencies</span><span class="pill">A4 print / PDF</span><span class="pill">localStorage persistence</span></div>
+      <p>Zero-dependency SaaS finance dashboard and A4 quote/invoice builder written in plain HTML5, CSS3 and strict ES5 JavaScript. No frameworks, no build step, no CDN, no network calls — copy it into any project and it runs offline.</p>
+      <div class="meta"><span class="pill">v1.0.1</span><span class="pill">Vanilla JS · 0 dependencies</span><span class="pill">14 currencies</span><span class="pill">A4 print / PDF</span><span class="pill">localStorage persistence</span></div>
     </div>
 
     <section id="intro">
@@ -136,7 +136,7 @@
 &lt;script src="assets/js/invoice.js"&gt;&lt;/script&gt;
 &lt;script src="assets/js/exporters.js"&gt;&lt;/script&gt;
 &lt;script src="assets/js/app.js"&gt;&lt;/script&gt;</code></pre>
-      <div class="note">Why classic scripts instead of <code>type="module"</code>? ES modules are blocked on <code>file://</code> by CORS in every major browser. Loading six small modules in order keeps the code modular while preserving double-click-to-run offline behaviour. All scripts still use ES6+ syntax (const/let, arrow functions, template literals in app.js, etc.).</div>
+      <div class="note">Why classic scripts instead of <code>type="module"</code>? ES modules are blocked on <code>file://</code> by CORS in every major browser. Loading six small modules in order keeps the code modular while preserving double-click-to-run offline behaviour. All scripts are written in strict ES5 syntax (<code>var</code>, <code>function () {}</code>, string concatenation) so they parse in every browser without a build step.</div>
     </section>
 
     <section id="structure">
@@ -155,7 +155,7 @@
 ├── sample-data/presets.json    Reference snapshot of the bundled sample workspace
 └── Documentation/              This guide (HTML + PDF) and screenshots</code></pre>
       <div class="grid2">
-        <div class="card"><b>~1,900 lines</b><span>Six JS modules + one stylesheet, readable and commented.</span></div>
+        <div class="card"><b>~2,700 lines</b><span>Six JS modules (2,197 lines), one stylesheet (463 lines) and a 50-line HTML shell — readable and commented.</span></div>
         <div class="card"><b>0 runtime dependencies</b><span>No jQuery, no chart library, no fonts, no tracking.</span></div>
       </div>
     </section>
@@ -216,7 +216,7 @@
         <tr><td><code>Store.reset()</code> / <code>Store.clear()</code></td><td>Restore the sample workspace / wipe to an empty workspace.</td></tr>
         <tr><td><code>Store.importJSON(text)</code> / <code>Store.exportJSON(state)</code></td><td>Validated backup restore / pretty-printed backup string.</td></tr>
         <tr><td><code>Store.subscribe(fn)</code></td><td>Register a listener fired after every save; returns an unsubscribe function.</td></tr>
-        <tr><td><code>Store.uid(prefix)</code>, <code>Store.STORAGE_KEY</code></td><td>ID generator and the storage key constant.</td></tr>
+        <tr><td><code>Store.uid(prefix)</code>, <code>Store.STORAGE_SLOT</code></td><td>ID generator and the storage key constant.</td></tr>
       </table>
 
       <h3>Miren.finance</h3>
@@ -267,9 +267,9 @@ window.print();</code></pre>
       <table>
         <tr><th>Member</th><th>What it does</th></tr>
         <tr><td><code>invoicesCSV(state)</code></td><td>One row per invoice/quote with subtotal, discount, tax, total, base-currency total, status and paid date.</td></tr>
-        <tr><td><code>lineItemsCSV(state)</code></td><td>One row per line item (invoice, client, description, qty, rate, tax %, line total).</td></tr>
+        <tr><td><code>lineItemsCSV(state)</code></td><td>One row per line item (invoice, client, description, qty, rate, tax %, line amount excl. tax, line discount, line tax, line total incl. tax).</td></tr>
         <tr><td><code>clientsCSV(state)</code></td><td>Client directory with total billed in base currency.</td></tr>
-        <tr><td><code>toCSV(rows)</code>, <code>download(name, text, mime)</code></td><td>RFC-4180 escaping and a Blob download helper (no server).</td></tr>
+        <tr><td><code>toCSV(rows)</code>, <code>download(name, text, mime)</code></td><td>RFC-4180 escaping (plus formula-injection neutralisation: leading <code>= + - @</code>, tab or CR in text cells gets a <code>'</code> prefix) and a Blob download helper (no server).</td></tr>
       </table>
 
       <h3>Miren.app</h3>
@@ -286,7 +286,8 @@ lineTax      = lineNet × taxRate / 100
 total        = Σ (lineNet + lineTax)
 baseAmount   = amount × currencies[currency].rateToBase</code></pre>
       <ul>
-        <li><strong>FX rates</strong> — <code>rateToBase</code> is “how many base-currency units equal 1 unit of this currency” (with USD base: EUR 1.09, GBP 1.27, KRW 0.00072…). Rates are manual and editable in Settings.</li>
+        <li><strong>Line amounts on the sheet</strong> — the invoice/quote sheet and the editor show each line as <code>qty × rate</code> (before the document-level discount and tax, <code>lines[i].gross</code>), so the rows add up to <strong>Subtotal</strong>; the discount and tax are then applied in the totals block (<code>Subtotal − Discount + Tax = Total due</code>). Negative qty or rate is allowed (useful for credit notes). The line-items CSV lists line amount (excl. tax), line discount, line tax and line total (incl. tax).</li>
+        <li><strong>FX rates</strong> — <code>rateToBase</code> is “how many base-currency units equal 1 unit of this currency” (with USD base: EUR 1.09, GBP 1.27, KRW 0.00072…). Rates are manual and editable in Settings. When you change the base currency, every rate is rebased automatically (divided by the old rate of the new base) and the app asks you to verify them.</li>
         <li><strong>MRR</strong> — for each client, the newest invoice flagged <code>recurring</code> that is not draft/void and was issued within the last 90 days; monthly ×1, quarterly ÷3, annual ÷12, weekly ×4.333. <strong>ARR = MRR × 12</strong>.</li>
         <li><strong>Outstanding</strong> — sent + overdue invoices (base currency). <strong>Overdue</strong> — the portion past its due date.</li>
         <li><strong>Receivables aging</strong> — open invoices bucketed by days past due: Current, 1–30, 31–60, 61–90, 90+.</li>
@@ -334,7 +335,7 @@ baseAmount   = amount × currencies[currency].rateToBase</code></pre>
       <ol>
         <li>Copy <code>assets/js/*</code> and <code>assets/css/app.css</code> into your project.</li>
         <li>Include the six scripts in order (see Quick start). They only touch the DOM inside <code>#view</code>, <code>#print-root</code> and <code>#toast-host</code>.</li>
-        <li>Give your storage key a new name in <code>store.js</code> (<code>STORAGE_KEY</code>) if the same origin hosts several copies.</li>
+        <li>Give your storage key a new name in <code>store.js</code> (<code>STORAGE_SLOT</code>) if the same origin hosts several copies.</li>
         <li><strong>Just want the document renderer?</strong> You only need <code>finance.js</code>, <code>store.js</code> (for helpers) and <code>invoice.js</code>: call <code>Miren.invoice.renderSheet(inv, state)</code> to get the HTML string and style it with the sheet rules from <code>app.css</code>.</li>
         <li><strong>Just want the charts?</strong> <code>charts.js</code> is standalone: <code>Miren.charts.line(el, {labels, series})</code> needs only CSS variables <code>--chart-grid</code>, <code>--chart-axis</code>, <code>--chart-track</code>.</li>
       </ol>
@@ -353,16 +354,18 @@ baseAmount   = amount × currencies[currency].rateToBase</code></pre>
 
     <section id="qa">
       <h2>10. QA &amp; browser support</h2>
-      <p>v1.0.0 was verified end-to-end with headless Chromium (Playwright) — 56 automated checks passed with zero console errors:</p>
+      <p>v1.0.1 was verified end-to-end with Node.js unit tests and headless Chromium — automated checks passed with zero console errors:</p>
       <ul>
         <li>Dashboard KPIs, 12-month series, aging totals, MRR/ARR invariants and chart rendering</li>
-        <li>Discount + mixed-tax math (unit assertions) and FX conversion</li>
+        <li>Discount + mixed-tax math (unit assertions: line amounts reconcile with subtotal, total due and CSV) and FX conversion / base-currency rebasing</li>
+        <li>Invoice numbering edge cases (5-digit and 2-digit counters, quote counter)</li>
+        <li>JSON import ID validation (DOM XSS) and CSV formula-injection neutralisation</li>
         <li>Invoice list filter/search, new invoice creation, live preview, auto-save to <code>localStorage</code></li>
         <li>Status transitions (sent → paid with payment date), quote → invoice conversion</li>
         <li>CSV exports, JSON backup, clear-all and JSON import restore</li>
         <li>Client create / delete / delete protection, settings persistence, theme persistence</li>
         <li>Print stylesheet isolation (A4 794 px sheet), PDF export, <code>file://</code> offline launch</li>
-        <li>Mobile viewport (390 × 844): no page-level horizontal overflow on dashboard, list or editor</li>
+        <li>Mobile viewport (390 × 844): no page-level horizontal overflow on dashboard, list or editor (line items reflow to a two-row card)</li>
       </ul>
       <p><strong>Browsers:</strong> Chrome / Edge 111+, Firefox 126+, Safari 16.4+ (uses <code>color-mix()</code>, CSS <code>zoom</code>, <code>Intl.NumberFormat</code> and <code>URLSearchParams</code>). <strong>Storage:</strong> if <code>localStorage</code> is unavailable (private mode), the app keeps working in memory and logs a warning.</p>
     </section>
@@ -387,7 +390,7 @@ baseAmount   = amount × currencies[currency].rateToBase</code></pre>
       <p>Not included by design (zero dependencies). The print stylesheet produces vector PDFs via the browser's own “Save as PDF”; hook your own API in <code>app.js</code> if you want server-side emails.</p>
     </section>
 
-    <footer>Miren FinOps &amp; Invoice Studio v1.0.0 — Documentation generated as HTML and PDF. © Miren Studio. All rights reserved under the included license.</footer>
+    <footer>Miren FinOps &amp; Invoice Studio v1.0.1 — Documentation generated as HTML and PDF. © Miren Studio. All rights reserved under the included license.</footer>
   </main>
 </div>
 </body>

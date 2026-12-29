@@ -9,7 +9,11 @@
   var F = NS.finance;
 
   function csvCell(v) {
+    var isNumber = typeof v === 'number' && isFinite(v);
     var s = v === null || v === undefined ? '' : String(v);
+    /* Neutralize spreadsheet formula injection (CWE-1236): a leading = + - @ tab or CR
+       would be executed as a formula by Excel / Google Sheets. Real numbers are exempt. */
+    if (!isNumber && /^[=+\-@\t\r]/.test(s)) s = "'" + s;
     if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
     return s;
   }
@@ -60,13 +64,13 @@
   }
 
   function lineItemsCSV(state) {
-    var rows = [['Invoice', 'Type', 'Client', 'Currency', 'Item #', 'Description', 'Qty', 'Rate', 'Tax %', 'Line total']];
+    var rows = [['Invoice', 'Type', 'Client', 'Currency', 'Item #', 'Description', 'Qty', 'Rate', 'Tax %', 'Line amount (excl. tax)', 'Line discount', 'Line tax', 'Line total (incl. tax)']];
     state.invoices.forEach(function (inv) {
       var t = F.computeTotals(inv);
       var c = F.getClient(state, inv.clientId);
       (inv.items || []).forEach(function (it, i) {
-        var ln = t.lines[i] || { gross: 0, tax: 0 };
-        rows.push([inv.number, inv.type, c ? c.name : '', inv.currency, i + 1, it.description, it.qty, it.rate, it.taxRate, F.round2(ln.gross + ln.tax)]);
+        var ln = t.lines[i] || { gross: 0, discount: 0, tax: 0, total: 0 };
+        rows.push([inv.number, inv.type, c ? c.name : '', inv.currency, i + 1, it.description, it.qty, it.rate, it.taxRate, ln.gross, ln.discount, ln.tax, ln.total]);
       });
     });
     return toCSV(rows);

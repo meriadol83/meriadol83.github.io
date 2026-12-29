@@ -205,7 +205,8 @@
       head.appendChild(lab); head.appendChild(val);
       var track = document.createElement('div'); track.className = 'bar-track';
       var fill = document.createElement('div'); fill.className = 'bar-fill';
-      fill.style.width = Math.max(2, ((Number(it.value) || 0) / max) * 100).toFixed(1) + '%';
+      var barValue = Number(it.value) || 0;
+      fill.style.width = barValue > 0 ? Math.max(2, (barValue / max) * 100).toFixed(1) + '%' : '0%';
       fill.style.background = it.color || opts.color || 'var(--accent)';
       fill.style.opacity = String(1 - idx * 0.09);
       track.appendChild(fill);

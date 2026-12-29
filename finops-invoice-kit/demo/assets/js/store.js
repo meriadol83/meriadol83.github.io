@@ -7,7 +7,7 @@
   'use strict';
 
   var NS = (global.Miren = global.Miren || {});
-  var STORAGE_KEY = 'miren.finops.v1';
+  var STORAGE_SLOT = 'miren.finops.v1';
   var SCHEMA_VERSION = 1;
 
   /* Exchange rates: 1 unit of the currency expressed in the base currency (USD). */
@@ -133,7 +133,7 @@
       ['invoice', 'c3', 0, 30, 'draft', null, 'USD', null, 0, [['Q4 compliance report add-on', 4, 450, 0]]],
 
       ['quote', 'c2', 80, 30, 'accepted', null, 'USD', null, 0, [['Point-of-sale margin dashboard', 1, 3100, 8.25]]],
-      ['quote', 'c6', 50, 30, 'expired', null, 'EUR', null, 0, [['Nordic storefront margin dashboard', 1, 3100, 19]]],
+      ['quote', 'c6', 50, 30, 'sent', null, 'EUR', null, 0, [['Nordic storefront margin dashboard', 1, 3100, 19]]],
       ['quote', 'c2', 55, 30, 'accepted', null, 'USD', null, 0, [['FY27 analytics roadmap & dashboard rebuild', 1, 8500, 0]]],
       ['quote', 'c3', 28, 30, 'sent', null, 'USD', null, 0, [['Patient billing portal — phase 2', 1, 9200, 0]]],
       ['quote', 'c10', 21, 28, 'sent', null, 'USD', null, 0, [['LP quarterly reporting automation', 1, 5400, 0]]],
@@ -188,6 +188,21 @@
 
   /* ------------------------------------------------------------------ */
 
+  function safeId(id, prefix) {
+    var s = String(id === undefined || id === null ? '' : id);
+    return /^[A-Za-z0-9_-]{1,64}$/.test(s) ? s : uid(prefix || 'id');
+  }
+
+  function uniqueSafeId(id, prefix, seen) {
+    var nid = safeId(id, prefix);
+    if (seen[nid]) nid = uid(prefix);
+    seen[nid] = true;
+    return nid;
+  }
+
+  /* Imported / stored IDs are only trusted when they are plain [A-Za-z0-9_-] tokens.
+     Anything else is regenerated, so a crafted backup JSON can never break out of an
+     HTML attribute (DOM XSS) later. */
   function normalize(raw) {
     var base = sampleDataEmpty();
     if (!raw || typeof raw !== 'object') return base;
@@ -200,17 +215,33 @@
     };
     out.settings.company = Object.assign({}, base.settings.company, (raw.settings && raw.settings.company) || {});
     out.settings.currencies = Object.assign({}, DEFAULT_CURRENCIES, (raw.settings && raw.settings.currencies) || {});
+
+    var seenClients = {}, clientIdMap = {}, seenInvoices = {}, seenItems = {};
+    out.clients = out.clients.map(function (c) {
+      var client = Object.assign({}, c);
+      var oldId = String(client.id === undefined || client.id === null ? '' : client.id);
+      var nid = uniqueSafeId(oldId, 'c', seenClients);
+      if (oldId && oldId !== nid) clientIdMap[oldId] = nid;
+      client.id = nid;
+      return client;
+    });
+
     out.invoices = out.invoices.map(function (inv) {
-      return Object.assign({
-        id: uid('inv'), type: 'invoice', number: '', clientId: '', issueDate: isoOf(new Date()),
+      var oldInvId = String(inv.id === undefined || inv.id === null ? '' : inv.id);
+      var nid = uniqueSafeId(oldInvId, 'inv', seenInvoices);
+      var rawClientId = String(inv.clientId === undefined || inv.clientId === null ? '' : inv.clientId);
+      var rec = Object.assign({
+        id: nid, type: 'invoice', number: '', clientId: '', issueDate: isoOf(new Date()),
         dueDate: isoOf(new Date()), status: 'draft', paidDate: null, currency: out.settings.baseCurrency,
         recurring: null, discountPct: 0, items: [], notes: '', terms: '', createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
       }, inv, {
+        id: nid,
+        clientId: clientIdMap[rawClientId] || (seenClients[rawClientId] ? rawClientId : ''),
         discountPct: Number(inv.discountPct) || 0,
         items: (inv.items || []).map(function (it) {
           return {
-            id: it.id || uid('li'),
+            id: uniqueSafeId(it.id, 'li', seenItems),
             description: it.description || '',
             qty: Number(it.qty) || 0,
             rate: Number(it.rate) || 0,
@@ -218,6 +249,15 @@
           };
         })
       });
+      /* Only the documented stored statuses are kept; expired / overdue are derived at read time. */
+      if (rec.type === 'quote') {
+        if (rec.status === 'expired') rec.status = 'sent';
+        else if (['draft', 'sent', 'accepted', 'declined'].indexOf(rec.status) === -1) rec.status = 'draft';
+      } else {
+        if (rec.status === 'overdue') rec.status = 'sent';
+        else if (['draft', 'sent', 'paid', 'void'].indexOf(rec.status) === -1) rec.status = 'draft';
+      }
+      return rec;
     });
     return out;
   }
@@ -233,7 +273,7 @@
   }
 
   var Store = {
-    STORAGE_KEY: STORAGE_KEY,
+    STORAGE_SLOT: STORAGE_SLOT,
     DEFAULT_CURRENCIES: DEFAULT_CURRENCIES,
     uid: uid,
     clone: clone,
@@ -241,10 +281,10 @@
 
     load: function () {
       try {
-        var raw = global.localStorage.getItem(STORAGE_KEY);
+        var raw = global.localStorage.getItem(STORAGE_SLOT);
         if (!raw) {
           var seeded = sampleData();
-          try { global.localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded)); } catch (e) { /* private mode */ }
+          try { global.localStorage.setItem(STORAGE_SLOT, JSON.stringify(seeded)); } catch (e) { /* private mode */ }
           return seeded;
         }
         return normalize(JSON.parse(raw));
@@ -257,7 +297,7 @@
     save: function (state) {
       state.savedAt = new Date().toISOString();
       try {
-        global.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        global.localStorage.setItem(STORAGE_SLOT, JSON.stringify(state));
       } catch (e) {
         console.warn('Miren FinOps: storage is unavailable; changes stay in memory only.', e);
       }

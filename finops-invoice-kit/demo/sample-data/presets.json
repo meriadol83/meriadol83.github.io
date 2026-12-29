@@ -1157,7 +1157,7 @@
       "clientId": "c6",
       "issueDate": "2026-11-01",
       "dueDate": "2026-12-01",
-      "status": "expired",
+      "status": "sent",
       "paidDate": null,
       "currency": "EUR",
       "recurring": null,

@@ -90,7 +90,6 @@
   /* ---- line & invoice totals ------------------------------------- */
   function computeTotals(inv) {
     var discountPct = Math.min(100, Math.max(0, Number(inv.discountPct) || 0));
-    var factor = 1 - discountPct / 100;
     var subtotal = 0, discount = 0, taxable = 0, tax = 0;
     var lines = (inv.items || []).map(function (it) {
       var qty = Number(it.qty) || 0;
@@ -104,7 +103,7 @@
       discount += lineDiscount;
       taxable += net;
       tax += lineTax;
-      return { id: it.id, gross: round2(gross), net: round2(net), tax: round2(lineTax), total: round2(net + lineTax) };
+      return { id: it.id, gross: round2(gross), discount: round2(lineDiscount), net: round2(net), tax: round2(lineTax), total: round2(net + lineTax) };
     });
     subtotal = round2(subtotal);
     discount = round2(discount);
@@ -195,7 +194,8 @@
         var payDate = inv.paidDate || inv.issueDate;
         var pidx = monthIndex[monthKey(parseDate(payDate))];
         if (pidx !== undefined) months[pidx].collected += baseTotal;
-        if (daysBetween(inv.issueDate, payDate) <= 365) collected12 += baseTotal;
+        var payAge = daysBetween(payDate, today);
+        if (payAge >= 0 && payAge <= 365) collected12 += baseTotal;
         payDaysSum += Math.max(0, daysBetween(inv.issueDate, payDate));
       } else if (eff === 'sent') {
         statusCounts.sent++;
