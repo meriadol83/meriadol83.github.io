@@ -32,7 +32,7 @@
    "effectiveFrom": "2026-04-01",
    "goodsValueDefinition": "Total customs value of the consignment (CIF basis).",
    "exceptions": [
-    "Certain categories of goods (for example leather products, knitted garments and similar items set by Cabinet Order) are not eligible for the low-value exemption.",
+    "Certain categories of goods set by Cabinet Order (for example leather goods) are not eligible for the low-value exemption.",
     "Tobacco and alcohol are subject to duties and taxes regardless of value.",
     "Goods with total value over ¥10,000 remain subject to customs duty and import consumption tax at the border after the 2028 reform."
    ]

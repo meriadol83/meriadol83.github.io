@@ -45,7 +45,8 @@
    "basis": "gross remuneration of non-commercial/professional activities performed or used in France",
    "legalBasis": "CGI art. 182 B; BOI-IR-DOMIC-10-20-20-50",
    "treaties": "Treaties may reduce or exempt the withholding. Rate for sports performances is 15%; rate is 75% for persons in non-cooperative states.",
-   "reporting": "Withhold at payment; declaration 2494 and payment by the 15th of the month following the quarter."
+   "reporting": "Withhold at payment; declaration 2494 and payment by the 15th of the month following the quarter.",
+   "rateNote": "The rate equals the standard corporate income tax rate under CGI article 219(II), 25% since 2022. Sports performances use 15%. Persons in non-cooperative states use 75%."
   },
   "reporting": {
    "payerRegistration": "No separate registration; online filing of DAS2 and declaration 2494.",
