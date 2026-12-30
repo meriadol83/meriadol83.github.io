@@ -1,0 +1,75 @@
+{
+ "api": "Global Withholding Tax API",
+ "version": "1.0.0",
+ "endpoint": "/v1/changes-2027.json",
+ "generated": "2026-12-30",
+ "changes": {
+  "window": "2026-04-01 to 2028-10-01 (dated changes verified on 2026-12-30)",
+  "count": 9,
+  "items": [
+   {
+    "iso2": "PT",
+    "name": "Portugal",
+    "date": "2025-01-01",
+    "change": "Rate for professions in the article 151 table reduced from 25% to 23%.",
+    "legalBasis": "CIRS art. 101(1)(b) as amended by Lei n.º 45-A/2024"
+   },
+   {
+    "iso2": "PT",
+    "name": "Portugal",
+    "date": "2025-07-01",
+    "change": "No withholding where the amount of each withholding is under €25.",
+    "legalBasis": "CIRS art. 101-B (as amended by Lei n.º 73-A/2025)"
+   },
+   {
+    "iso2": "US",
+    "name": "United States",
+    "date": "2026-01-01",
+    "change": "Form 1099-NEC and 1099-MISC reporting threshold rose from $600 to $2,000 for payments made after 31 December 2025 (Public Law 119-21).",
+    "legalBasis": "IRC 6041(a) as amended; IRS Publication 1099 (2026)"
+   },
+   {
+    "iso2": "IN",
+    "name": "India",
+    "date": "2026-04-01",
+    "change": "The Income-tax Act, 2025 applies: TDS on residents moves to section 393(1) with new payment codes; rates and thresholds stay the same as under the 1961 Act.",
+    "legalBasis": "Income-tax Act, 2025 ss.392, 393, 397; Finance Act, 2026"
+   },
+   {
+    "iso2": "GB",
+    "name": "United Kingdom",
+    "date": "2026-04-06",
+    "change": "Anti-fraud measures for CIS: HMRC can immediately remove gross payment status where a transaction is connected with fraudulent tax evasion, with a 30% penalty and a five-year wait to reapply.",
+    "legalBasis": "HMRC policy paper on tackling CIS fraud; Budget 2025"
+   },
+   {
+    "iso2": "JP",
+    "name": "Japan",
+    "date": "2027-01-01",
+    "change": "For payments made from 2027, the surtax on withheld income tax changes composition (defense special income tax introduced; reconstruction surtax reduced), with the combined 10.21% and 20.42% rates unchanged.",
+    "legalBasis": "国税庁 No.2795 and No.2884 (令和9年分以後の取扱い)"
+   },
+   {
+    "iso2": "KR",
+    "name": "South Korea",
+    "date": "2027-01-01",
+    "change": "Withholding rate on general personal-services business income falls from 3% to 2% (3.3% to 2.2% including local income tax). The rate depends on the payment date, not the date the work was performed: a 2026 service paid on or after 1 January 2027 is withheld at 2.2%.",
+    "legalBasis": "소득세법 제129조제1항제3호, 부칙 제16조 (법률 제22151호, 2026-12-22 공포)"
+   },
+   {
+    "iso2": "KR",
+    "name": "South Korea",
+    "date": "2027-01-01",
+    "change": "Medical and health services, insurance solicitors, door-to-door/multi-level sales agents and contract beverage-delivery sellers stay at 3% (3.3% combined). Payers must classify each payee's income type before applying the rate.",
+    "legalBasis": "소득세법 제129조제1항제3호 가목·나목"
+   },
+   {
+    "iso2": "US",
+    "name": "United States",
+    "date": "2027-01-01",
+    "change": "The reporting threshold is indexed for inflation: $2,100 for payments made in calendar year 2027.",
+    "legalBasis": "Rev. Proc. 2026-35, section 3.52"
+   }
+  ]
+ }
+}

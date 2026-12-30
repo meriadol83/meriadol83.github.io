@@ -1,0 +1,93 @@
+{
+ "api": "Global E-Commerce Customs & De Minimis Duty API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-ca.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "code": "CA",
+  "name": "Canada",
+  "type": "country",
+  "currency": "CAD",
+  "region": "North America",
+  "authority": "Canada Border Services Agency (CBSA)",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 20,
+    "currency": "CAD"
+   },
+   "thresholdCurrency": "CAD",
+   "oneLine": "Courier shipments from the US or Mexico: duty-free up to CAD 150, tax-free only up to CAD 40. From all other countries: duty and tax free up to CAD 20. By mail: CAD 20 from any country."
+  },
+  "lowValueImport": {
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 20,
+    "currency": "CAD"
+   },
+   "thresholdBasis": "value for duty per shipment (courier) or per parcel (mail)",
+   "dutyRelief": "remission of customs duties and excise taxes within the thresholds",
+   "currentRule": "Courier imports from the United States or Mexico: customs duty remission for shipments with a value for duty of CAD 150 or less; sales/excise tax remission only up to CAD 40; between CAD 40.01 and CAD 150 duties are relieved but taxes apply. Courier imports from other countries: duty and tax remission up to CAD 20. Mail shipments: duty and tax free up to CAD 20 from any country. Above these thresholds duties and taxes apply to the whole value. The Courier Low Value Shipment (CLVS) Program covers qualifying shipments up to CAD 3,300.",
+   "effectiveFrom": "2020-07-01",
+   "goodsValueDefinition": "Value for duty of the shipment; the whole shipment must be a single transaction (splitting a shipment to fall under the threshold is not accepted).",
+   "exceptions": [
+    "Ineligible: alcoholic beverages, cannabis, vaping products, tobacco products, publications in certain cases, and goods under tariff item 9816.00.00 or reduced under section 85 of the Customs Tariff.",
+    "Goods transshipped through the US or Mexico without entering the commerce of either country, or manufactured in the US but shipped from elsewhere, use the CAD 20 threshold.",
+    "Surtaxes (counter tariffs) on certain US goods apply from 8 September 2026."
+   ]
+  },
+  "importVatGst": {
+   "taxAtImport": "GST 5% or HST 13%-15% by province (and provincial sales tax where applicable) on the duty-paid value; excise taxes on specified goods.",
+   "lowValueTaxRule": "Courier from US/Mexico: taxes remitted up to CAD 40. All other cases: taxes apply above CAD 20 (or above CAD 40 for US/Mexico courier).",
+   "collection": "CBSA at the border or through the courier; CLVS participants account by the 24th of the month following release and pay by the last business day of that month."
+  },
+  "clearance": {
+   "entryTypes": [
+    "Courier Low Value Shipment (CLVS) Program — shipments up to CAD 3,300",
+    "Standard courier or mail import entry above the thresholds"
+   ],
+   "dataRequirements": [
+    "Commercial invoice with value, origin and description; HS classification.",
+    "CLVS participants report by CIRO category (A: CAD 0-20 other countries; B: CAD 0-40 US/Mexico; C: CAD 40.01-150 US/Mexico; D: CAD 20.01-3,300 dutiable)."
+   ]
+  },
+  "registration": [
+   "Non-resident sellers of goods into Canada may need GST/HST registration under the simplified non-resident vendor regime.",
+   "Couriers must be authorized participants in the CLVS Program for that stream."
+  ],
+  "changes": [
+   {
+    "date": "2026-09-08",
+    "change": "Surtaxes (counter tariffs) imposed on certain goods from the United States.",
+    "legalBasis": "CBSA 'Importing by mail or courier' notice"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Courier Imports Remission Order (SI/85-182)",
+    "publisher": "Justice Laws Website – Government of Canada",
+    "url": "https://laws-lois.justice.gc.ca/eng/regulations/SI-85-182/",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Memorandum D8-2-16: Courier Imports Remission",
+    "publisher": "Canada Border Services Agency",
+    "url": "https://www.cbsa-asfc.gc.ca/publications/dm-md/d8/d8-2-16-eng.html",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Increase to low-value shipment thresholds and other changes",
+    "publisher": "Canada Border Services Agency",
+    "url": "https://www.cbsa-asfc.gc.ca/services/cusma-aceum/lvs-efv-eng.html",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Memorandum D17-4-0: Courier Low Value Shipment Program (21 November 2026)",
+    "publisher": "Canada Border Services Agency",
+    "url": "https://www.cbsa-asfc.gc.ca/publications/dm-md/d17/d17-4-0-eng.pdf",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

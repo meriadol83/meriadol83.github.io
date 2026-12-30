@@ -1,0 +1,135 @@
+{
+ "api": "Global Withholding Tax API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-pt.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "iso2": "PT",
+  "name": "Portugal",
+  "currency": "EUR",
+  "region": "Europe",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "residentWithholdingApplies": true,
+   "residentGeneralRatePercent": 23.0,
+   "residentLocalSurtaxPercentOfTax": 0.0,
+   "residentCombinedPercent": 23.0,
+   "nonResidentRatePercent": 25.0,
+   "oneLine": "Category B self-employed income is withheld at 23% for listed professions, 11.5% for other services and 16.5% for intellectual property; non-resident income is withheld at 25% as a final tax. Small amounts under €25 are not withheld."
+  },
+  "residentContractor": {
+   "generalRule": "Clients with organised accounts (companies, public bodies, other self-employed with organised accounts) withhold IRS at source from category B income (recibos verdes). The rate depends on the activity: 23% for professions specifically listed in the article 151 table; 11.5% for other services (including the catch-all code 1519); 16.5% for intellectual or industrial property received by the original holder. The duty arises from the activity registered by the taxpayer, not the client's label.",
+   "rates": [
+    {
+     "label": "Professions listed in the CIRS article 151 table",
+     "incomeTaxPercent": 23.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 23.0,
+     "basis": "gross income",
+     "effectiveFrom": "2025-01-01",
+     "legalBasis": "CIRS art. 101(1)(b) (Lei n.º 45-A/2024)"
+    },
+    {
+     "label": "Other service income, including code 1519 'other service providers'",
+     "incomeTaxPercent": 11.5,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 11.5,
+     "basis": "gross income",
+     "effectiveFrom": "2026-01-01",
+     "legalBasis": "CIRS art. 101(1)(c)"
+    },
+    {
+     "label": "Intellectual or industrial property — original holder",
+     "incomeTaxPercent": 16.5,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 16.5,
+     "basis": "gross income",
+     "effectiveFrom": "2026-01-01",
+     "legalBasis": "CIRS art. 101(1)(a)"
+    },
+    {
+     "label": "Research and innovation regime (EBF art. 58-A)",
+     "incomeTaxPercent": 20.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 20.0,
+     "basis": "gross income",
+     "effectiveFrom": "2026-01-01",
+     "legalBasis": "CIRS art. 101(1)(d)"
+    }
+   ],
+   "exemptions": [
+    "Optional exemption (CIRS art. 101-B(1)): no withholding if the freelancer expects less than €15,000 of category B income this year and did not reach €15,000 last year; the invoice must state 'Sem retenção, nos termos do n.º 1 do artigo 101.º-B do Código do IRS.' The exemption ends the month after the €15,000 threshold is passed.",
+    "No withholding when the amount of each withholding is under €25 (since 1 July 2025).",
+    "Private individuals and self-employed clients in the simplified regime do not withhold; clients without organised accounts do not withhold."
+   ],
+   "thresholds": [
+    "€15,000 expected annual category B income for the optional no-withholding regime.",
+    "€25 per payment (no withholding below this amount)."
+   ]
+  },
+  "nonResidentContractor": {
+   "applies": true,
+   "incomeTaxPercent": 25.0,
+   "localSurtaxPercentOfIncomeTax": 0.0,
+   "combinedPercent": 25.0,
+   "basis": "gross Portuguese-source category B income",
+   "legalBasis": "CIRS art. 71(4)(a) (final rate)",
+   "treaties": "A double-tax treaty may reduce the rate.",
+   "reporting": "Withhold at payment; pay by the 20th of the following month."
+  },
+  "reporting": {
+   "payerRegistration": "No separate registration; the client withholds and files the declarative return.",
+   "remittanceDeadline": "By the 20th day of the month following payment (CIRS art. 98(3)).",
+   "remittanceDeadlines": [
+    {
+     "period": "Monthly",
+     "deadline": "20th of the following month"
+    },
+    {
+     "period": "Annual statement to the recipient",
+     "deadline": "20 January of the following year (CIRS art. 119)"
+    }
+   ],
+   "informationReturns": [
+    {
+     "form": "Annual withholding statement (declaração de retenções)",
+     "deadline": "January of the following year",
+     "notes": "The client must give the recipient a statement by 20 January."
+    }
+   ],
+   "recipientStatement": "Annual statement by 20 January."
+  },
+  "changes": [
+   {
+    "date": "2025-01-01",
+    "change": "Rate for professions in the article 151 table reduced from 25% to 23%.",
+    "legalBasis": "CIRS art. 101(1)(b) as amended by Lei n.º 45-A/2024"
+   },
+   {
+    "date": "2025-07-01",
+    "change": "No withholding where the amount of each withholding is under €25.",
+    "legalBasis": "CIRS art. 101-B (as amended by Lei n.º 73-A/2025)"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Código do IRS – Artigo 101.º Retenção sobre rendimentos de outras categorias",
+    "publisher": "Portal das Finanças",
+    "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs101.aspx",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Withholding Tax (Retenção na Fonte) 2026: Rates, Exemption",
+    "publisher": "FIZ Blog (27 April 2026)",
+    "url": "https://blog.fiz.co/en/retention-at-source-explained/",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Withholding tax Portugal freelancer: green receipts",
+    "publisher": "Tytle (16 October 2026)",
+    "url": "https://www.tytle.io/en/pt/blog/withholding-tax-green-receipts-portugal",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

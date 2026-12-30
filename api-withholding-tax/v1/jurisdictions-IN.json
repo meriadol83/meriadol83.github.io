@@ -1,0 +1,155 @@
+{
+ "api": "Global Withholding Tax API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-in.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "iso2": "IN",
+  "name": "India",
+  "currency": "INR",
+  "region": "Asia",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "residentWithholdingApplies": true,
+   "residentGeneralRatePercent": 10.0,
+   "residentLocalSurtaxPercentOfTax": 0.0,
+   "residentCombinedPercent": 10.0,
+   "nonResidentRatePercent": null,
+   "oneLine": "TDS on professional fees is 10% above ₹50,000 a year; contract work is 1% (individual/HUF contractor) or 2% (others); technical fees 2%; commission 2%. From 1 April 2026 the rates sit in section 393(1) of the Income-tax Act, 2025."
+  },
+  "residentContractor": {
+   "generalRule": "A specified payer deducts tax at source (TDS) on payments to residents for work and services. From 1 April 2026 the Income-tax Act, 2025 consolidates the older sections into section 393(1); rates and thresholds are unchanged from the 1961 Act. Once a payment or the annual total crosses the threshold, TDS applies to the whole amount.",
+   "rates": [
+    {
+     "label": "Fees for professional services (old section 194J; s.393(1) Sl.6(iii), code 1027)",
+     "incomeTaxPercent": 10.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 10.0,
+     "basis": "gross fees",
+     "effectiveFrom": "2026-04-01",
+     "threshold": "₹50,000 in the tax year",
+     "legalBasis": "Income-tax Act, 2025 s.393(1) [Sl.6(iii)]; Finance Act, 2026"
+    },
+    {
+     "label": "Fees for technical services (old 194J; code 1026)",
+     "incomeTaxPercent": 2.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 2.0,
+     "basis": "gross fees",
+     "effectiveFrom": "2026-04-01",
+     "threshold": "₹50,000 in the tax year",
+     "legalBasis": "Income-tax Act, 2025 s.393(1) [Sl.6(iii)]"
+    },
+    {
+     "label": "Contract work — contractor is an individual or HUF (old 194C; code 1023)",
+     "incomeTaxPercent": 1.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 1.0,
+     "basis": "gross contract payment",
+     "effectiveFrom": "2026-04-01",
+     "threshold": "₹30,000 for a single payment or ₹1,00,000 in the tax year",
+     "legalBasis": "Income-tax Act, 2025 s.393(1) [Sl.6(i)]"
+    },
+    {
+     "label": "Contract work — any other contractor (old 194C; code 1024)",
+     "incomeTaxPercent": 2.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 2.0,
+     "basis": "gross contract payment",
+     "effectiveFrom": "2026-04-01",
+     "threshold": "₹30,000 for a single payment or ₹1,00,000 in the tax year",
+     "legalBasis": "Income-tax Act, 2025 s.393(1) [Sl.6(i)]"
+    },
+    {
+     "label": "Commission or brokerage (old 194H; code 1006)",
+     "incomeTaxPercent": 2.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 2.0,
+     "basis": "gross commission",
+     "effectiveFrom": "2026-04-01",
+     "threshold": "₹20,000 in the tax year",
+     "legalBasis": "Income-tax Act, 2025 s.393(1) [Sl.1(ii)]"
+    },
+    {
+     "label": "Contract work, professional fees or commission paid by an individual/HUF not covered above (old 194M; code 6(ii))",
+     "incomeTaxPercent": 2.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 2.0,
+     "basis": "gross amount",
+     "effectiveFrom": "2026-04-01",
+     "threshold": "₹50 lakh in the tax year",
+     "legalBasis": "Income-tax Act, 2025 s.393(1) [Sl.6(ii)]"
+    }
+   ],
+   "exemptions": [
+    "A payer is a 'specified person' only if it is not an individual/HUF, or is an individual/HUF whose turnover exceeded ₹1 crore in business or ₹50 lakh in a profession in the previous year (s.402(37)).",
+    "Payments made by an individual purely for personal purposes are excluded from rows 6(i) and 6(iii) (s.393(4))."
+   ],
+   "thresholds": [
+    "Professional/technical fees: ₹50,000 in the tax year.",
+    "Contract work: ₹30,000 single payment or ₹1,00,000 in the tax year.",
+    "Commission or brokerage: ₹20,000 in the tax year.",
+    "No PAN: the higher of the applicable rate or 20% (s.397(2)(b)(i))."
+   ]
+  },
+  "nonResidentContractor": {
+   "applies": true,
+   "incomeTaxPercent": null,
+   "localSurtaxPercentOfIncomeTax": 0.0,
+   "combinedPercent": null,
+   "basis": "gross amount paid to a non-resident",
+   "legalBasis": "Income-tax Act, 2025 s.393(2) (old section 195): rates in force, or the treaty rate",
+   "treaties": "Payments to non-residents are taxed at the rates in force or under the applicable tax treaty (with PAN/Tax Residency Certificate and Form 15CA/15CB filing where required).",
+   "reporting": "Withhold at credit or payment, whichever is earlier; deposit by the 7th of the following month."
+  },
+  "reporting": {
+   "payerRegistration": "Deductor obtains TAN (tax deduction account number).",
+   "remittanceDeadline": "Deposit TDS by the 7th day of the following month (for March, by 30 April).",
+   "remittanceDeadlines": [
+    {
+     "period": "Monthly deposit",
+     "deadline": "7th of the following month (March: 30 April)"
+    },
+    {
+     "period": "Quarterly TDS statement",
+     "deadline": "31 July, 31 October, 31 January and 31 May"
+    }
+   ],
+   "informationReturns": [
+    {
+     "form": "Form 16A (TDS certificate)",
+     "deadline": "Within 15 days of the due date of filing the quarterly statement",
+     "notes": "Downloaded from the TRACES portal."
+    }
+   ],
+   "recipientStatement": "Form 16A certificate for tax deducted."
+  },
+  "changes": [
+   {
+    "date": "2026-04-01",
+    "change": "The Income-tax Act, 2025 applies: TDS on residents moves to section 393(1) with new payment codes; rates and thresholds stay the same as under the 1961 Act.",
+    "legalBasis": "Income-tax Act, 2025 ss.392, 393, 397; Finance Act, 2026"
+   }
+  ],
+  "sources": [
+   {
+    "title": "TDS Rate Chart FY 2026-27: New Sections + Free PDF",
+    "publisher": "IPA Delhi (reviewed 29 October 2026)",
+    "url": "https://www.tipa.in/income-tax/tds-rate-chart/",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "TDS Rates & Thresholds for FY 2026–27 (w.e.f. 01.04.2026) – As per Income Tax Act, 2025",
+    "publisher": "TaxGuru (28 March 2026)",
+    "url": "https://taxguru.in/income-tax/tds-rates-thresholds-fy-2026-27-effective-01-04-2026-income-tax-act-2025.html",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "TDS Rate Chart FY 2026-27 (Section 393) with Thresholds",
+    "publisher": "Vee Filing",
+    "url": "https://veefiling.com/guides/tds-rate-chart-fy-2026-27/",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

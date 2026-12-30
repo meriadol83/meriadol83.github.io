@@ -1,0 +1,91 @@
+{
+ "api": "Global E-Commerce Customs & De Minimis Duty API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-jp.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "code": "JP",
+  "name": "Japan",
+  "type": "country",
+  "currency": "JPY",
+  "region": "Asia",
+  "authority": "Japan Customs and National Tax Agency",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 10000,
+    "currency": "JPY"
+   },
+   "thresholdCurrency": "JPY",
+   "oneLine": "Consignments with a total customs value of ¥10,000 or less are exempt from customs duty and import consumption tax (except certain goods). From 1 April 2028, distance sales of goods priced ¥10,000 or less per item become taxable at the seller level (platform taxation above ¥5 billion)."
+  },
+  "lowValueImport": {
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 10000,
+    "currency": "JPY"
+   },
+   "thresholdBasis": "total customs value per consignment",
+   "dutyRelief": "duty and import consumption tax exempt within the threshold (except certain goods)",
+   "currentRule": "Under the current customs rules, import consignments with a total customs value of ¥10,000 or less are exempt from customs duty and import consumption tax, except certain specific categories of goods (for example leather goods). Where the total value exceeds ¥10,000, duty and import consumption tax apply to the consignment.",
+   "effectiveFrom": "2026-04-01",
+   "goodsValueDefinition": "Total customs value of the consignment (CIF basis).",
+   "exceptions": [
+    "Certain categories of goods (for example leather products, knitted garments and similar items set by Cabinet Order) are not eligible for the low-value exemption.",
+    "Tobacco and alcohol are subject to duties and taxes regardless of value.",
+    "Goods with total value over ¥10,000 remain subject to customs duty and import consumption tax at the border after the 2028 reform."
+   ]
+  },
+  "importVatGst": {
+   "taxAtImport": "Import consumption tax 10% (7.8% national + 2.2% local) on the customs value plus duty (and excise).",
+   "lowValueTaxRule": "From 1 April 2028, sales of 'specified low-value goods' (distance sales of goods priced ¥10,000 or less per item excluding tax) are treated as domestic taxable supplies of the seller. A business with taxable sales above ¥10 million must register as a registered seller of specified low-value goods and collect and remit consumption tax at the point of sale; registration applications open on 1 October 2027. Where the registered seller's registration number and related information appear in the import declaration, import consumption tax is exempted to avoid double taxation.",
+   "collection": "Seller-level collection from 1 April 2028; platform taxation applies from the same date to designated platforms (taxable goods sales over ¥5 billion)."
+  },
+  "clearance": {
+   "entryTypes": [
+    "Import declaration (customs value above ¥10,000 or non-eligible goods)",
+    "Low-value cargo treatment (total customs value ¥10,000 or less, eligible goods)"
+   ],
+   "dataRequirements": [
+    "From 1 April 2028: registered seller of specified low-value goods registration number and a statement that the goods relate to a specified low-value asset transfer, to claim the import consumption tax exemption."
+   ]
+  },
+  "registration": [
+   "Registration system for registered sellers of specified low-value goods (specific registration, separate from the qualified invoice issuer registration); applications open 1 October 2027.",
+   "Taxable sales threshold: ¥10 million per year for the consumption tax business exemption; platform operators over ¥5 billion of taxable goods sales may be designated for platform taxation."
+  ],
+  "changes": [
+   {
+    "date": "2027-10-01",
+    "change": "Applications open for registration as a registered seller of specified low-value goods.",
+    "legalBasis": "2026 Tax Reform Proposals (NTA 'Taxation on cross-border electronic commerce', July 2026)"
+   },
+   {
+    "date": "2028-04-01",
+    "change": "The ¥10,000 consumption tax exemption for low-value distance sales is replaced by seller-level consumption tax on specified low-value goods (per item price ≤ ¥10,000 excluding tax); platform taxation begins for designated platforms.",
+    "legalBasis": "2026 Tax Reform Proposals; NTA 'Taxation on cross-border electronic commerce' (July 2026)"
+   }
+  ],
+  "sources": [
+   {
+    "title": "(1)国境を越えた電子商取引に係る消費税の適正化 – 令和8年度税制改正の大綱",
+    "publisher": "財務省",
+    "url": "https://www.mof.go.jp/tax_policy/publication/brochure/zeisei2026_pdf/zeisei26_03.pdf",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Taxation on cross-border electronic commerce (July 2026)",
+    "publisher": "National Tax Agency",
+    "url": "https://www.nta.go.jp/english/taxes/consumption_tax/0026010-053_01.pdf",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "2026 Tax Reform Proposals: Key Amendments Related to Customs and Consumption Tax",
+    "publisher": "PwC Japan Group (January 2026)",
+    "url": "https://www.pwc.com/jp/en/taxnews/pdf/jtu-20260114-en.pdf",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "api": "Global E-Commerce Customs & De Minimis Duty API",
+ "version": "1.0.0",
+ "generated": "2026-12-30",
+ "baseUrl": "https://meriadol83.github.io/api-customs-de-minimis",
+ "description": "De minimis thresholds, low-value customs duty rules, import VAT/GST treatment, clearance requirements and HS 2022 lookup for cross-border e-commerce in 11 jurisdictions.",
+ "jurisdictionCount": 11,
+ "jurisdictions": [
+  {
+   "code": "US",
+   "name": "United States",
+   "status": "suspended"
+  },
+  {
+   "code": "EU",
+   "name": "European Union",
+   "status": "abolished"
+  },
+  {
+   "code": "KR",
+   "name": "South Korea",
+   "status": "active"
+  },
+  {
+   "code": "JP",
+   "name": "Japan",
+   "status": "active"
+  },
+  {
+   "code": "GB",
+   "name": "United Kingdom",
+   "status": "active"
+  },
+  {
+   "code": "CA",
+   "name": "Canada",
+   "status": "active"
+  },
+  {
+   "code": "AU",
+   "name": "Australia",
+   "status": "active"
+  },
+  {
+   "code": "SG",
+   "name": "Singapore",
+   "status": "active"
+  },
+  {
+   "code": "CN",
+   "name": "China",
+   "status": "active"
+  },
+  {
+   "code": "IN",
+   "name": "India",
+   "status": "active"
+  },
+  {
+   "code": "BR",
+   "name": "Brazil",
+   "status": "active"
+  }
+ ],
+ "hs": {
+  "edition": "HS 2022",
+  "chapters": 97,
+  "curatedEcommerceCodes": 62,
+  "headings": 1229,
+  "note": "Chapters and curated six-digit codes; national tariff extensions (8-10 digits) are not included."
+ },
+ "key2027Dates": [
+  {
+   "date": "2026-07-01",
+   "code": "EU",
+   "event": "€150 customs duty exemption abolished; temporary €3 duty per item on consignments up to €150 (until 2028-07-01)"
+  },
+  {
+   "date": "2026-11-01",
+   "code": "EU",
+   "event": "Product Identifiers mandatory for low-value e-commerce consignments"
+  },
+  {
+   "date": "2027-01-01",
+   "code": "KR",
+   "event": "E-commerce shipments filed on or after this date require the e-commerce business code, personal clearance code, one-time clearance code and 6-digit authentication number"
+  },
+  {
+   "date": "2027-01-20",
+   "code": "US",
+   "event": "Compliance date for excluding Chapter 98/99, FTA duty-free and PGA goods from the postal informal entry process"
+  },
+  {
+   "date": "2027-07-01",
+   "code": "KR",
+   "event": "Article 12 of Customs Notice 2026-51 applies"
+  },
+  {
+   "date": "2027-10-01",
+   "code": "JP",
+   "event": "Registration opens for registered sellers of specified low-value goods"
+  },
+  {
+   "date": "2028-04-01",
+   "code": "JP",
+   "event": "¥10,000 consumption tax exemption replaced by seller-level consumption tax on specified low-value goods; platform taxation begins"
+  },
+  {
+   "date": "2028-07-01",
+   "code": "EU",
+   "event": "EU Customs Data Hub planned; temporary €3 duty replaced by normal Common Customs Tariff duties"
+  },
+  {
+   "date": "2028-10-01",
+   "code": "GB",
+   "event": "£135 customs duty relief removed by this date at the latest (accelerated from March 2029)"
+  }
+ ],
+ "endpoints": [
+  {
+   "path": "/v1/meta.json",
+   "description": "Coverage, version and key 2026-2028 dates"
+  },
+  {
+   "path": "/v1/jurisdictions.json",
+   "description": "Low-value import summary for all 11 jurisdictions"
+  },
+  {
+   "path": "/v1/jurisdictions-{code}.json",
+   "description": "Full record for one jurisdiction: us, eu, kr, jp, gb, ca, au, sg, cn, in, br (lowercase; uppercase also served)"
+  },
+  {
+   "path": "/v1/hs-chapters.json",
+   "description": "HS 2022 chapters 01-97 with section and title"
+  },
+  {
+   "path": "/v1/ecommerce-hs-codes.json",
+   "description": "Curated HS 2022 six-digit codes for common e-commerce goods with aliases"
+  }
+ ],
+ "updatePolicy": "Thresholds and rules are re-checked against the cited authorities; lastVerified is recorded per jurisdiction.",
+ "disclaimer": "This data feed is general information for developers building cross-border checkout, landed-cost and customs tools. It is not legal or customs advice. Tariff classification, origin, valuation and the applicable rules can change; duty rates for a specific product depend on its full national tariff code and origin. Confirm with the cited customs authority or a customs broker before relying on a figure in a shipment or declaration."
+}

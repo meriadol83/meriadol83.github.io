@@ -1,0 +1,104 @@
+{
+ "api": "Global Withholding Tax API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-it.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "iso2": "IT",
+  "name": "Italy",
+  "currency": "EUR",
+  "region": "Europe",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "residentWithholdingApplies": true,
+   "residentGeneralRatePercent": 20.0,
+   "residentLocalSurtaxPercentOfTax": 0.0,
+   "residentCombinedPercent": 20.0,
+   "nonResidentRatePercent": 30.0,
+   "oneLine": "A 20% ritenuta d'acconto is withheld from compensation for autonomous work paid to resident professionals and occasional contractors; payments to nonresidents for work performed in Italy are withheld at 30% as a final tax."
+  },
+  "residentContractor": {
+   "generalRule": "Employers and committenti (sostituti d'imposta) withhold 20% as an advance on income tax from compensation for autonomous work (lavoro autonomo, including occasional work) paid to residents. The withholding base includes the 4% INPS Gestione Separata contribution charged to the client, but not the professional-cassa contribution. For copyright income received by the author, the taxable base is reduced by a flat 25% expense allowance (40% for authors under 35).",
+   "rates": [
+    {
+     "label": "Compensation for autonomous work, including occasional work (compensi per prestazioni di lavoro autonomo anche occasionale)",
+     "incomeTaxPercent": 20.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 20.0,
+     "basis": "100% of the compensation (including the 4% INPS contribution charged to the client)",
+     "effectiveFrom": "2026-01-01",
+     "legalBasis": "Agenzia delle Entrate, F24 ritenute reddito lavoro autonomo – Professionisti; DPR 600/1973 art. 25"
+    },
+    {
+     "label": "Copyright compensation paid to the author (cessione diritti d'autore)",
+     "incomeTaxPercent": 20.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 15.0,
+     "basis": "75% of the compensation (60% for authors under 35): effective 15% (or 12% under 35)",
+     "effectiveFrom": "2026-01-01",
+     "legalBasis": "Agenzia delle Entrate, F24 ritenute reddito lavoro autonomo – Professionisti (importi su cui si applica la ritenuta)"
+    }
+   ],
+   "exemptions": [
+    "Compensation paid by private individuals who are not acting in a business or professional capacity is not subject to withholding.",
+    "Compensation paid to non-residents is subject to the final 30% rate instead of the 20% advance rate."
+   ],
+   "thresholds": [
+    "No minimum payment amount."
+   ]
+  },
+  "nonResidentContractor": {
+   "applies": true,
+   "incomeTaxPercent": 30.0,
+   "localSurtaxPercentOfIncomeTax": 0.0,
+   "combinedPercent": 30.0,
+   "basis": "100% of compensation for work performed in Italy",
+   "legalBasis": "Agenzia delle Entrate: 'Compensi di qualsiasi natura per prestazioni di lavoro autonomo anche occasionale corrisposti a soggetti non residenti – 30% a titolo d'imposta'",
+   "treaties": "Treaties may reduce or exclude the withholding.",
+   "reporting": "Withhold at payment; pay with F24; report the non-resident income in the CU."
+  },
+  "reporting": {
+   "payerRegistration": "No separate registration; the payer is a sostituto d'imposta.",
+   "remittanceDeadline": "Pay the withholding with model F24 by the 16th day of the month following the payment month.",
+   "remittanceDeadlines": [
+    {
+     "period": "Monthly",
+     "deadline": "16th of the following month (F24)"
+    },
+    {
+     "period": "Certificazione Unica (CU)",
+     "deadline": "16 March of the following year"
+    }
+   ],
+   "informationReturns": [
+    {
+     "form": "Certificazione Unica (CU)",
+     "deadline": "16 March of the following year",
+     "notes": "Issued to the recipient and transmitted electronically."
+    }
+   ],
+   "recipientStatement": "Certificazione Unica."
+  },
+  "changes": [],
+  "sources": [
+   {
+    "title": "Professionisti – F24 Ritenute reddito lavoro autonomo – Aliquote",
+    "publisher": "Agenzia delle Entrate",
+    "url": "https://www.agenziaentrate.gov.it/portale/schede/pagamenti/versamento-modello-f24-ritenute-su-reddito-di-lavoro-autonomo-f24_rit_red_lav_aut/aliquote-f24_rit_red_lav_aut-professionisti",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Professionisti – F24 Ritenute reddito lavoro autonomo – Che cos'è",
+    "publisher": "Agenzia delle Entrate",
+    "url": "https://www.agenziaentrate.gov.it/portale/schede/pagamenti/versamento-modello-f24-ritenute-su-reddito-di-lavoro-autonomo-f24_rit_red_lav_aut/cosa-f24-red_lav_aut-professionisti",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Professionisti – Importi su cui si applica la ritenuta",
+    "publisher": "Agenzia delle Entrate",
+    "url": "https://www.agenziaentrate.gov.it/portale/schede/pagamenti/versamento-modello-f24-ritenute-su-reddito-di-lavoro-autonomo-f24_rit_red_lav_aut/importi-su-cui-si-applica-la-ritenuta-f24_rit_red_lav_aut-professionisti",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "api": "Global Withholding Tax API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-ca.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "iso2": "CA",
+  "name": "Canada",
+  "currency": "CAD",
+  "region": "North America",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "residentWithholdingApplies": true,
+   "residentGeneralRatePercent": 0.0,
+   "residentLocalSurtaxPercentOfTax": 0.0,
+   "residentCombinedPercent": 0.0,
+   "nonResidentRatePercent": 15.0,
+   "oneLine": "No withholding on fees paid to resident contractors; payers report fees of $500 or more on a T4A (box 048). Non-residents providing services in Canada are withheld at 15% under Regulation 105 and reported on T4A-NR."
+  },
+  "residentContractor": {
+   "generalRule": "Payers do not withhold CPP, EI or income tax from fees for services paid to Canadian residents. They report the payments on a T4A slip in box 048 (fees for services) when the total paid to a recipient in the calendar year is $500 or more.",
+   "rates": [
+    {
+     "label": "Fees for services paid to a resident",
+     "incomeTaxPercent": 0.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 0.0,
+     "basis": "n/a",
+     "effectiveFrom": "n/a",
+     "legalBasis": "CRA 'Payments of fees for services' (T4A box 048)"
+    }
+   ],
+   "exemptions": [
+    "No T4A slip required below $500 per recipient per calendar year (CRA administrative policy; penalties are assessed only under the CRA's stated policy, e.g. trucking CCPC payments from 2025)."
+   ],
+   "thresholds": [
+    "T4A box 048 reporting threshold: $500 in the calendar year."
+   ]
+  },
+  "nonResidentContractor": {
+   "applies": true,
+   "incomeTaxPercent": 15.0,
+   "localSurtaxPercentOfIncomeTax": 0.0,
+   "combinedPercent": 15.0,
+   "basis": "gross fees, commissions or other amounts paid to a non-resident for services performed in Canada",
+   "legalBasis": "Income Tax Act s.153(1)(g); Income Tax Regulations s.105",
+   "treaties": "A waiver or reduction can be obtained from the CRA (treaty-based or undue hardship). Under the R105-S simplified waiver for certain artists and athletes the payer withholds 23% of net income.",
+   "reporting": "Withhold at payment; remit by the 15th of the following month; file T4A-NR slips and summary by the last day of February."
+  },
+  "reporting": {
+   "payerRegistration": "No separate registration; payroll account may be needed for remitting.",
+   "remittanceDeadline": "Regulation 105 withholding: remit by the 15th day of the month following the month the amounts were deducted.",
+   "remittanceDeadlines": [
+    {
+     "period": "Regulation 105 remittance",
+     "deadline": "15th of the following month"
+    },
+    {
+     "period": "T4A and T4A-NR slips and summary",
+     "deadline": "Last day of February of the following year"
+    }
+   ],
+   "informationReturns": [
+    {
+     "form": "T4A (box 048) for residents; T4A-NR for non-residents",
+     "deadline": "Last day of February of the following year",
+     "notes": "T4A-NR reports gross income in box 18 and tax deducted in box 22."
+    }
+   ],
+   "recipientStatement": "T4A / T4A-NR copy to the recipient by the last day of February."
+  },
+  "changes": [],
+  "sources": [
+   {
+    "title": "Payments of fees for services – Calculate payroll deductions and contributions",
+    "publisher": "Canada Revenue Agency",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/special-payments/fees-other-amounts-services.html",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "T4A-NR – Payments to Non-Residents for Services Provided in Canada",
+    "publisher": "Canada Revenue Agency",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4445/t4a-payments-non-residents-services-provided-canada.html",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "IC75-6R2 – Required Withholding from Amounts Paid to Non-Residents Providing Services in Canada",
+    "publisher": "Canada Revenue Agency",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/ic75-6/required-withholding-amounts-paid-non-residents-providing-services-canada.html",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

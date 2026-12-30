@@ -1,0 +1,112 @@
+{
+ "api": "Global Withholding Tax API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-jp.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "iso2": "JP",
+  "name": "Japan",
+  "currency": "JPY",
+  "region": "Asia",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "residentWithholdingApplies": true,
+   "residentGeneralRatePercent": 10.21,
+   "residentLocalSurtaxPercentOfTax": 0.0,
+   "residentCombinedPercent": 10.21,
+   "nonResidentRatePercent": 20.42,
+   "oneLine": "Manuscript, lecture, design and similar fees paid to a resident are withheld at 10.21% up to ¥1,000,000 per payment and 20.42% on the excess; payments to a nonresident for personal services are withheld at 20.42%."
+  },
+  "residentContractor": {
+   "generalRule": "When a payer in Japan pays a resident remuneration such as a manuscript fee, lecture fee, design fee, model fee, or fees to lawyers, accountants and other qualified professionals, income tax and reconstruction special income tax are withheld at source. The withholding applies per payment; amounts up to ¥1,000,000 are at 10.21% and the part above ¥1,000,000 at 20.42%. From 2027 payments the surtax is split between the defense special income tax and the reconstruction special income tax, but the combined rates stay the same.",
+   "rates": [
+    {
+     "label": "Manuscript, lecture, design, model and qualified-professional fees (報酬・料金等)",
+     "incomeTaxPercent": 10.21,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 10.21,
+     "basis": "gross fee for the portion up to ¥1,000,000 per payment to the same person",
+     "effectiveFrom": "2026-04-01",
+     "legalBasis": "所得税法第204条・第205条; 国税庁 No.2795"
+    },
+    {
+     "label": "Portion of a single payment exceeding ¥1,000,000",
+     "incomeTaxPercent": 20.42,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 20.42,
+     "basis": "excess over ¥1,000,000: (payment - 1,000,000) × 20.42% + 102,100 yen",
+     "effectiveFrom": "2026-04-01",
+     "legalBasis": "所得税法第204条; 国税庁 No.2795"
+    }
+   ],
+   "exemptions": [
+    "No withholding when a single payment to the same person is small (around ¥50,000 or less) for certain items listed in 所得税基本通達 204-10.",
+    "When the fee amount and consumption tax are clearly stated separately on the invoice, withholding is calculated on the fee excluding consumption tax.",
+    "Travel and lodging paid directly by the payer to the transport or hotel provider within normal necessary amounts is not included in the fee."
+   ],
+   "thresholds": [
+    "No general minimum amount; the ¥1,000,000 break point splits the rate.",
+    "Approximate ¥50,000 de minimis for certain small payments (administrative guidance)."
+   ]
+  },
+  "nonResidentContractor": {
+   "applies": true,
+   "incomeTaxPercent": 20.42,
+   "localSurtaxPercentOfIncomeTax": 0.0,
+   "combinedPercent": 20.42,
+   "basis": "gross domestic-source payment for personal services, personal-service business consideration, and remuneration for other personal services",
+   "legalBasis": "所得税法第161条, 第212条; 国税庁 No.2884",
+   "treaties": "A tax treaty may reduce or exempt the rate when the recipient files 租税条約に関する届出書 through the payer before the first payment date. If the form arrives late, the payer withholds at the domestic rate.",
+   "reporting": "Withhold at payment; pay by the 10th of the following month; file 支払調書."
+  },
+  "reporting": {
+   "payerRegistration": "No registration; the payer files 源泉所得税の納付と支払調書.",
+   "remittanceDeadline": "By the 10th day of the month following the payment month (納期の特例 does not apply to 報酬・料金).",
+   "remittanceDeadlines": [
+    {
+     "period": "Monthly",
+     "deadline": "10th of the following month"
+    },
+    {
+     "period": "支払調書 (information return)",
+     "deadline": "31 January of the following year (e-filing 31 March)"
+    }
+   ],
+   "informationReturns": [
+    {
+     "form": "支払調書 (payment record)",
+     "deadline": "31 January of the following year (electronic 31 March)",
+     "notes": "Required for professional fees and similar remuneration."
+    }
+   ],
+   "recipientStatement": "The 支払調書 copy serves as the recipient's record; the payer also keeps a 源泉徴収簿."
+  },
+  "changes": [
+   {
+    "date": "2027-01-01",
+    "change": "For payments made from 2027, the surtax on withheld income tax changes composition (defense special income tax introduced; reconstruction surtax reduced), with the combined 10.21% and 20.42% rates unchanged.",
+    "legalBasis": "国税庁 No.2795 and No.2884 (令和9年分以後の取扱い)"
+   }
+  ],
+  "sources": [
+   {
+    "title": "No.2795 原稿料や講演料等を支払ったとき",
+    "publisher": "国税庁",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2795.htm",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "No.2884 非居住者等に対する源泉徴収・源泉徴収の税率",
+    "publisher": "国税庁",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2884.htm",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "No.2792 源泉徴収が必要な報酬・料金等とは",
+    "publisher": "国税庁",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2792.htm",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "api": "Global E-Commerce Customs & De Minimis Duty API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-cn.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "code": "CN",
+  "name": "China",
+  "type": "country",
+  "currency": "CNY",
+  "region": "Asia",
+  "authority": "General Administration of Customs of China (GACC)",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 5000,
+    "currency": "CNY"
+   },
+   "thresholdCurrency": "CNY",
+   "oneLine": "Cross-border e-commerce retail imports on the positive list are limited to RMB 5,000 per order and RMB 26,000 per person per year, with 0% tariff and import VAT/consumption tax at 70% of the statutory amount within the limits. Personal postal parcels have a RMB 2,000 per parcel limit."
+  },
+  "lowValueImport": {
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 5000,
+    "currency": "CNY"
+   },
+   "thresholdBasis": "per single transaction for cross-border e-commerce retail import (positive list); RMB 26,000 per person per year",
+   "dutyRelief": "temporary 0% import tariff within the limits; import VAT and consumption tax at 70% of the statutory amount",
+   "currentRule": "Cross-border e-commerce retail imported goods on the official positive list, bought by an individual for personal use, are limited to RMB 5,000 per transaction and RMB 26,000 per person per year. Within the limits: import tariff is temporarily 0%, and import VAT and consumption tax are levied at 70% of the statutory amount. A single indivisible item priced above RMB 5,000 but within the annual limit may still use the channel but pays full tariff, import VAT and consumption tax; the amount counts toward the annual limit. Purchases above the annual limit are handled as general trade and the goods may not be resold in China.",
+   "effectiveFrom": "2019-01-01",
+   "goodsValueDefinition": "Actual transaction price including the retail price, freight and insurance.",
+   "exceptions": [
+    "Goods must be on the Cross-border E-commerce Retail Import Commodity List (1,476 items since 1 March 2022); some items are restricted to bonded import or have annual quantity limits.",
+    "Personal postal parcels sent outside the cross-border channel: RMB 2,000 per parcel limit (from 1 December 2024), combined duty rates of 13%, 20% or 50%, no tax where the tax amount is RMB 50 or less.",
+    "Goods bought through the channel are for personal use only and cannot be resold in China."
+   ]
+  },
+  "importVatGst": {
+   "taxAtImport": "Import VAT (13%, 9% or 6% depending on the goods) and consumption tax where applicable; within the cross-border retail limits, both are levied at 70% of the statutory amount.",
+   "lowValueTaxRule": "Cross-border retail import within limits: VAT and consumption tax at 70%; import tariff 0%. Personal postal parcels: combined duty rates of 13%, 20% or 50%; no tax if the duty amount is RMB 50 or less.",
+   "collection": "E-commerce enterprise, platform or logistics enterprise collects and remits tax on behalf of the buyer for cross-border retail imports."
+  },
+  "clearance": {
+   "entryTypes": [
+    "Bonded import (customs supervision code 1210) or direct purchase import (code 9610) for cross-border e-commerce retail",
+    "Personal postal parcel (separate regime)"
+   ],
+   "dataRequirements": [
+    "Order, payment and logistics electronic information matched (三单比对) through a customs-connected platform or provided by the logistics company."
+   ]
+  },
+  "registration": [
+   "Cross-border e-commerce platforms, e-commerce enterprises and logistics enterprises must be registered with customs and exchange the required electronic data."
+  ],
+  "changes": [],
+  "sources": [
+   {
+    "title": "关于完善跨境电子商务零售进口税收政策的通知 (财关税〔2018〕49号)",
+    "publisher": "中国政府网",
+    "url": "https://www.gov.cn/zhengce/zhengceku/2018-12/31/content_5440499.htm",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "跨境电商零售进口知识集锦",
+    "publisher": "中国海关 (2023年第12期)",
+    "url": "http://chinacustoms.gmcmonline.com/202312/c/19082.shtml",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "China Cross-Border E-commerce Rules in 2026: What to Know",
+    "publisher": "QPSoftware (September 2026)",
+    "url": "https://qpsoftware.net/blog/new-china-cross-border-e-commerce-rules",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

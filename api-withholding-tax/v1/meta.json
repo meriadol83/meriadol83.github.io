@@ -1,0 +1,102 @@
+{
+ "api": "Global Withholding Tax API",
+ "version": "1.0.0",
+ "generated": "2026-12-30",
+ "baseUrl": "https://meriadol83.github.io/api-withholding-tax",
+ "description": "Withholding rates, exceptions, thresholds and reporting rules for payments to freelance and independent contractors in 12 jurisdictions, including the Korean 2027 rate cut from 3.3% to 2.2%.",
+ "jurisdictionCount": 12,
+ "jurisdictions": [
+  {
+   "iso2": "KR",
+   "name": "South Korea",
+   "currency": "KRW"
+  },
+  {
+   "iso2": "US",
+   "name": "United States",
+   "currency": "USD"
+  },
+  {
+   "iso2": "JP",
+   "name": "Japan",
+   "currency": "JPY"
+  },
+  {
+   "iso2": "IN",
+   "name": "India",
+   "currency": "INR"
+  },
+  {
+   "iso2": "IT",
+   "name": "Italy",
+   "currency": "EUR"
+  },
+  {
+   "iso2": "ES",
+   "name": "Spain",
+   "currency": "EUR"
+  },
+  {
+   "iso2": "PT",
+   "name": "Portugal",
+   "currency": "EUR"
+  },
+  {
+   "iso2": "DE",
+   "name": "Germany",
+   "currency": "EUR"
+  },
+  {
+   "iso2": "FR",
+   "name": "France",
+   "currency": "EUR"
+  },
+  {
+   "iso2": "GB",
+   "name": "United Kingdom",
+   "currency": "GBP"
+  },
+  {
+   "iso2": "CA",
+   "name": "Canada",
+   "currency": "CAD"
+  },
+  {
+   "iso2": "AU",
+   "name": "Australia",
+   "currency": "AUD"
+  }
+ ],
+ "focus2027": [
+  "KR: personal-services business income withholding 3% -> 2% (3.3% -> 2.2% including local income tax) for payments on or after 2027-01-01 (소득세법 제129조제1항제3호, 법률 제22151호)",
+  "US: Form 1099-NEC reporting threshold indexed to $2,100 for payments made in calendar 2027 (Rev. Proc. 2026-35)",
+  "IN: Income-tax Act, 2025 section 393(1) table applies from 1 April 2026 (old 194C/194J/194H/194M rates and thresholds unchanged)",
+  "JP: surtax composition changes from 2027 payments; combined 10.21% / 20.42% rates unchanged",
+  "GB: CIS anti-fraud measures from 6 April 2026",
+  "PT: 23% rate for listed professions since 2025; no withholding under EUR 25 since 1 July 2025"
+ ],
+ "endpoints": [
+  {
+   "path": "/v1/meta.json",
+   "description": "Coverage, version and key 2027 dates"
+  },
+  {
+   "path": "/v1/jurisdictions.json",
+   "description": "Summary table of all 12 jurisdictions"
+  },
+  {
+   "path": "/v1/jurisdictions-{iso2}.json",
+   "description": "Full record for one jurisdiction; lowercase ISO 3166-1 alpha-2 code (kr, us, jp, in, it, es, pt, de, fr, gb, ca, au)"
+  },
+  {
+   "path": "/v1/changes-2027.json",
+   "description": "Dated changes from 2026-04-01 to 2028-10-01 across all jurisdictions"
+  },
+  {
+   "path": "/v1/worked-examples.json",
+   "description": "Worked withholding examples with arithmetic"
+  }
+ ],
+ "updatePolicy": "Rates are re-checked against the cited primary authorities; lastVerified is recorded per jurisdiction.",
+ "disclaimer": "This data feed is general information for software developers building payroll, invoicing and marketplaces tools. It is not tax advice, and rates, thresholds and procedures can change. Tax treaties, the contractor's residence, the nature of the service and the payer's status can change the result. Verify with the cited authority or a qualified adviser before using a figure in a filing or payment."
+}

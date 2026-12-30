@@ -1,0 +1,114 @@
+{
+ "api": "Global E-Commerce Customs & De Minimis Duty API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-us.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "code": "US",
+  "name": "United States",
+  "type": "country",
+  "currency": "USD",
+  "region": "North America",
+  "authority": "U.S. Customs and Border Protection (CBP)",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "status": "suspended",
+   "dutyFreeThreshold": null,
+   "thresholdCurrency": "USD",
+   "oneLine": "The $800 de minimis exemption is suspended for all countries and all modes. Low-value commercial shipments need an entry and pay duties, taxes and fees by HTSUS classification and origin."
+  },
+  "lowValueImport": {
+   "status": "suspended",
+   "dutyFreeThreshold": null,
+   "thresholdBasis": "n/a",
+   "dutyRelief": "none",
+   "currentRule": "Duty-free de minimis treatment under 19 U.S.C. 1321(a)(2)(C) is suspended indefinitely for shipments valued at $800 or less, regardless of country of origin, mode of transportation or method of entry. All applicable duties, taxes, fees and charges apply based on HTSUS classification, country of origin and dutiable value. Formal or informal entry procedures must be used: informal entry is generally allowed up to $2,500; formal entry is required above $2,500 and for quota, AD/CVD and other restricted merchandise. Postal shipments valued at $2,500 or less and eligible for informal entry use the new mail informal entry process.",
+   "effectiveFrom": "2025-08-29",
+   "historicThreshold": {
+    "amount": 800,
+    "currency": "USD",
+    "appliedUntil": "2025-08-29"
+   },
+   "goodsValueDefinition": "Transaction value / dutiable value of the merchandise; $800 or less suspension covers all values.",
+   "exceptions": [
+    "Bona fide gifts valued at $100 or less ($200 if sent from someone in the U.S. Virgin Islands, Guam or American Samoa) remain exempt under 19 U.S.C. 1321(a)(2)(A).",
+    "Personal or household articles accompanying a traveler remain exempt under 19 U.S.C. 1321(a)(2)(B)."
+   ]
+  },
+  "importVatGst": {
+   "taxAtImport": "No federal VAT. Merchandise may be subject to federal excise taxes and state use tax; customs duties, user fees and other charges are collected at entry.",
+   "lowValueTaxRule": "All applicable duties, taxes, fees, exactions and charges must be paid on low-value shipments under the new rules.",
+   "collection": "Payment at entry through ACE; for mail informal entry, Pay.gov payment no later than the 7th day of the month following arrival."
+  },
+  "clearance": {
+   "entryTypes": [
+    "Formal entry (generally > $2,500, or quota/AD/CVD or other restricted goods)",
+    "Informal entry (generally $2,500 or less, eligible goods)",
+    "Mail informal entry for international postal shipments ($2,500 or less, eligible goods; effective 24 July 2026)"
+   ],
+   "dataRequirements": [
+    "Entry filed in ACE by a party with the right to make entry (owner, purchaser, consignee or licensed customs broker).",
+    "HTSUS classification, country of origin, value and applicable PGA data."
+   ],
+   "exclusionsFromMailInformalEntry": [
+    "Merchandise for which duty-free treatment is claimed under Chapter 98 HTSUS",
+    "Merchandise subject to duties under Chapter 98 or Chapter 99 HTSUS",
+    "Merchandise claimed duty-free under a free trade agreement",
+    "Merchandise subject to Partner Government Agency requirements",
+    "Compliance date for these exclusions extended to 20 January 2027 (19 CFR 145.12(a)(2)(v), (vi))"
+   ]
+  },
+  "registration": [
+   "No seller registration for low-value imports; an importer of record or customs broker files entry.",
+   "Payers use Pay.gov for mail informal entry duty payment."
+  ],
+  "changes": [
+   {
+    "date": "2025-08-29",
+    "change": "Executive Order 14324 suspended duty-free de minimis treatment for all countries.",
+    "legalBasis": "EO 14324 (30 July 2025); EO 14341 (30 July 2025)"
+   },
+   {
+    "date": "2026-02-21",
+    "change": "Executive Order continues the suspension of duty-free de minimis treatment for all countries.",
+    "legalBasis": "White House presidential action, 21 February 2026"
+   },
+   {
+    "date": "2026-06-24",
+    "change": "CBP final rule indefinitely suspends the de minimis administrative exemption for international mail and creates the mail informal entry process; postal suspension effective 24 June 2026 and process effective 24 July 2026.",
+    "legalBasis": "91 FR 37801 (24 June 2026)"
+   },
+   {
+    "date": "2027-01-20",
+    "change": "Compliance date for the exclusion of certain merchandise from the mail informal entry process (Chapter 98/99, FTA duty-free, PGA goods) extended from 22 October 2026 to 20 January 2027.",
+    "legalBasis": "Federal Register 2026-21600 (22 October 2026)"
+   }
+  ],
+  "sources": [
+   {
+    "title": "E-Commerce Frequently Asked Questions",
+    "publisher": "U.S. Customs and Border Protection",
+    "url": "https://www.cbp.gov/trade/basic-import-export/e-commerce/faqs",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "CBP modernizes low-value shipment processing",
+    "publisher": "U.S. Customs and Border Protection (24 June 2026)",
+    "url": "https://www.cbp.gov/newsroom/national-media-release/cbp-modernizes-low-value-shipment-processing",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Indefinite Suspension of the De Minimis Exemption for Mail Shipments and New Postal Informal Entry Process; Delayed Compliance Extension",
+    "publisher": "Federal Register (22 October 2026)",
+    "url": "https://www.federalregister.gov/documents/2026/10/22/2026-21600/indefinite-suspension-of-the-de-minimis-exemption-for-mail-shipments-and-new-postal-informal-entry",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Continuing the Suspension of Duty-Free De Minimis Treatment for All Countries",
+    "publisher": "The White House (21 February 2026)",
+    "url": "https://www.whitehouse.gov/presidential-actions/2026/02/continuing-the-suspension-of-duty-free-de-minimis-treatment-for-all-countries/",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

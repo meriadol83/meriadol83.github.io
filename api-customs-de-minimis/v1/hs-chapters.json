@@ -1,0 +1,692 @@
+{
+ "api": "Global E-Commerce Customs & De Minimis Duty API",
+ "version": "1.0.0",
+ "endpoint": "/v1/hs-chapters.json",
+ "generated": "2026-12-30",
+ "hsChapters": {
+  "edition": "HS 2022",
+  "count": 97,
+  "note": "Chapter 77 is reserved for possible future use. Chapter 98/99 national special classifications are not part of the international HS.",
+  "chapters": [
+   {
+    "chapter": "01",
+    "section": "I",
+    "sectionTitle": "Live animals; animal products",
+    "description": "Animals; live",
+    "reserved": false
+   },
+   {
+    "chapter": "02",
+    "section": "I",
+    "sectionTitle": "Live animals; animal products",
+    "description": "Meat and edible meat offal",
+    "reserved": false
+   },
+   {
+    "chapter": "03",
+    "section": "I",
+    "sectionTitle": "Live animals; animal products",
+    "description": "Fish and crustaceans, molluscs and other aquatic invertebrates",
+    "reserved": false
+   },
+   {
+    "chapter": "04",
+    "section": "I",
+    "sectionTitle": "Live animals; animal products",
+    "description": "Dairy produce; birds' eggs; natural honey; edible products of animal origin, not elsewhere specified or included",
+    "reserved": false
+   },
+   {
+    "chapter": "05",
+    "section": "I",
+    "sectionTitle": "Live animals; animal products",
+    "description": "Animal originated products; not elsewhere specified or included",
+    "reserved": false
+   },
+   {
+    "chapter": "06",
+    "section": "II",
+    "sectionTitle": "Vegetable products",
+    "description": "Trees and other plants, live; bulbs, roots and the like; cut flowers and ornamental foliage",
+    "reserved": false
+   },
+   {
+    "chapter": "07",
+    "section": "II",
+    "sectionTitle": "Vegetable products",
+    "description": "Vegetables and certain roots and tubers; edible",
+    "reserved": false
+   },
+   {
+    "chapter": "08",
+    "section": "II",
+    "sectionTitle": "Vegetable products",
+    "description": "Fruit and nuts, edible; peel of citrus fruit or melons",
+    "reserved": false
+   },
+   {
+    "chapter": "09",
+    "section": "II",
+    "sectionTitle": "Vegetable products",
+    "description": "Coffee, tea, mate and spices",
+    "reserved": false
+   },
+   {
+    "chapter": "10",
+    "section": "II",
+    "sectionTitle": "Vegetable products",
+    "description": "Cereals",
+    "reserved": false
+   },
+   {
+    "chapter": "11",
+    "section": "II",
+    "sectionTitle": "Vegetable products",
+    "description": "Products of the milling industry; malt, starches, inulin, wheat gluten",
+    "reserved": false
+   },
+   {
+    "chapter": "12",
+    "section": "II",
+    "sectionTitle": "Vegetable products",
+    "description": "Oil seeds and oleaginous fruits; miscellaneous grains, seeds and fruit, industrial or medicinal plants; straw and fodder",
+    "reserved": false
+   },
+   {
+    "chapter": "13",
+    "section": "II",
+    "sectionTitle": "Vegetable products",
+    "description": "Lac; gums, resins and other vegetable saps and extracts",
+    "reserved": false
+   },
+   {
+    "chapter": "14",
+    "section": "II",
+    "sectionTitle": "Vegetable products",
+    "description": "Vegetable plaiting materials; vegetable products not elsewhere specified or included",
+    "reserved": false
+   },
+   {
+    "chapter": "15",
+    "section": "III",
+    "sectionTitle": "Animal or vegetable fats and oils and their cleavage products; prepared edible fats; animal or vegetable waxes",
+    "description": "Animal, vegetable or microbial fats and oils and their cleavage products; prepared edible fats; animal or vegetable waxes",
+    "reserved": false
+   },
+   {
+    "chapter": "16",
+    "section": "IV",
+    "sectionTitle": "Prepared foodstuffs; beverages, spirits and vinegar; tobacco and manufactured tobacco substitutes",
+    "description": "Meat, fish, crustaceans, molluscs or other aquatic invertebrates, or insects; preparations thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "17",
+    "section": "IV",
+    "sectionTitle": "Prepared foodstuffs; beverages, spirits and vinegar; tobacco and manufactured tobacco substitutes",
+    "description": "Sugars and sugar confectionery",
+    "reserved": false
+   },
+   {
+    "chapter": "18",
+    "section": "IV",
+    "sectionTitle": "Prepared foodstuffs; beverages, spirits and vinegar; tobacco and manufactured tobacco substitutes",
+    "description": "Cocoa and cocoa preparations",
+    "reserved": false
+   },
+   {
+    "chapter": "19",
+    "section": "IV",
+    "sectionTitle": "Prepared foodstuffs; beverages, spirits and vinegar; tobacco and manufactured tobacco substitutes",
+    "description": "Preparations of cereals, flour, starch or milk; pastrycooks' products",
+    "reserved": false
+   },
+   {
+    "chapter": "20",
+    "section": "IV",
+    "sectionTitle": "Prepared foodstuffs; beverages, spirits and vinegar; tobacco and manufactured tobacco substitutes",
+    "description": "Preparations of vegetables, fruit, nuts or other parts of plants",
+    "reserved": false
+   },
+   {
+    "chapter": "21",
+    "section": "IV",
+    "sectionTitle": "Prepared foodstuffs; beverages, spirits and vinegar; tobacco and manufactured tobacco substitutes",
+    "description": "Miscellaneous edible preparations",
+    "reserved": false
+   },
+   {
+    "chapter": "22",
+    "section": "IV",
+    "sectionTitle": "Prepared foodstuffs; beverages, spirits and vinegar; tobacco and manufactured tobacco substitutes",
+    "description": "Beverages, spirits and vinegar",
+    "reserved": false
+   },
+   {
+    "chapter": "23",
+    "section": "IV",
+    "sectionTitle": "Prepared foodstuffs; beverages, spirits and vinegar; tobacco and manufactured tobacco substitutes",
+    "description": "Food industries, residues and wastes thereof; prepared animal fodder",
+    "reserved": false
+   },
+   {
+    "chapter": "24",
+    "section": "IV",
+    "sectionTitle": "Prepared foodstuffs; beverages, spirits and vinegar; tobacco and manufactured tobacco substitutes",
+    "description": "Tobacco and manufactured tobacco substitutes; products, whether or not containing nicotine, intended for inhalation without combustion; other nicotine containing products intended for the intake of nicotine into the human body",
+    "reserved": false
+   },
+   {
+    "chapter": "25",
+    "section": "V",
+    "sectionTitle": "Mineral products",
+    "description": "Salt; sulphur; earths, stone; plastering materials, lime and cement",
+    "reserved": false
+   },
+   {
+    "chapter": "26",
+    "section": "V",
+    "sectionTitle": "Mineral products",
+    "description": "Ores, slag and ash",
+    "reserved": false
+   },
+   {
+    "chapter": "27",
+    "section": "V",
+    "sectionTitle": "Mineral products",
+    "description": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+    "reserved": false
+   },
+   {
+    "chapter": "28",
+    "section": "VI",
+    "sectionTitle": "Products of the chemical or allied industries",
+    "description": "Inorganic chemicals; organic and inorganic compounds of precious metals; of rare earth metals, of radio-active elements and of isotopes",
+    "reserved": false
+   },
+   {
+    "chapter": "29",
+    "section": "VI",
+    "sectionTitle": "Products of the chemical or allied industries",
+    "description": "Organic chemicals",
+    "reserved": false
+   },
+   {
+    "chapter": "30",
+    "section": "VI",
+    "sectionTitle": "Products of the chemical or allied industries",
+    "description": "Pharmaceutical products",
+    "reserved": false
+   },
+   {
+    "chapter": "31",
+    "section": "VI",
+    "sectionTitle": "Products of the chemical or allied industries",
+    "description": "Fertilizers",
+    "reserved": false
+   },
+   {
+    "chapter": "32",
+    "section": "VI",
+    "sectionTitle": "Products of the chemical or allied industries",
+    "description": "Tanning or dyeing extracts; tannins and their derivatives; dyes, pigments and other colouring matter; paints, varnishes; putty, other mastics; inks",
+    "reserved": false
+   },
+   {
+    "chapter": "33",
+    "section": "VI",
+    "sectionTitle": "Products of the chemical or allied industries",
+    "description": "Essential oils and resinoids; perfumery, cosmetic or toilet preparations",
+    "reserved": false
+   },
+   {
+    "chapter": "34",
+    "section": "VI",
+    "sectionTitle": "Products of the chemical or allied industries",
+    "description": "Soap, organic surface-active agents; washing, lubricating, polishing or scouring preparations; artificial or prepared waxes, candles and similar articles, modelling pastes, dental waxes and dental preparations with a basis of plaster",
+    "reserved": false
+   },
+   {
+    "chapter": "35",
+    "section": "VI",
+    "sectionTitle": "Products of the chemical or allied industries",
+    "description": "Albuminoidal substances; modified starches; glues; enzymes",
+    "reserved": false
+   },
+   {
+    "chapter": "36",
+    "section": "VI",
+    "sectionTitle": "Products of the chemical or allied industries",
+    "description": "Explosives; pyrotechnic products; matches; pyrophoric alloys; certain combustible preparations",
+    "reserved": false
+   },
+   {
+    "chapter": "37",
+    "section": "VI",
+    "sectionTitle": "Products of the chemical or allied industries",
+    "description": "Photographic or cinematographic goods",
+    "reserved": false
+   },
+   {
+    "chapter": "38",
+    "section": "VI",
+    "sectionTitle": "Products of the chemical or allied industries",
+    "description": "Chemical products n.e.c.",
+    "reserved": false
+   },
+   {
+    "chapter": "39",
+    "section": "VII",
+    "sectionTitle": "Plastics and articles thereof; rubber and articles thereof",
+    "description": "Plastics and articles thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "40",
+    "section": "VII",
+    "sectionTitle": "Plastics and articles thereof; rubber and articles thereof",
+    "description": "Rubber and articles thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "41",
+    "section": "VIII",
+    "sectionTitle": "Raw hides and skins, leather, furskins and articles thereof; saddlery and harness; travel goods, handbags and similar containers; articles of animal gut (other than silk-worm gut)",
+    "description": "Raw hides and skins (other than furskins) and leather",
+    "reserved": false
+   },
+   {
+    "chapter": "42",
+    "section": "VIII",
+    "sectionTitle": "Raw hides and skins, leather, furskins and articles thereof; saddlery and harness; travel goods, handbags and similar containers; articles of animal gut (other than silk-worm gut)",
+    "description": "Articles of leather; saddlery and harness; travel goods, handbags and similar containers; articles of animal gut (other than silk-worm gut)",
+    "reserved": false
+   },
+   {
+    "chapter": "43",
+    "section": "VIII",
+    "sectionTitle": "Raw hides and skins, leather, furskins and articles thereof; saddlery and harness; travel goods, handbags and similar containers; articles of animal gut (other than silk-worm gut)",
+    "description": "Furskins and artificial fur; manufactures thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "44",
+    "section": "IX",
+    "sectionTitle": "Wood and articles of wood; wood charcoal; cork and articles of cork; manufactures of straw, of esparto or of other plaiting materials; basketware and wickerwork",
+    "description": "Wood and articles of wood; wood charcoal",
+    "reserved": false
+   },
+   {
+    "chapter": "45",
+    "section": "IX",
+    "sectionTitle": "Wood and articles of wood; wood charcoal; cork and articles of cork; manufactures of straw, of esparto or of other plaiting materials; basketware and wickerwork",
+    "description": "Cork and articles of cork",
+    "reserved": false
+   },
+   {
+    "chapter": "46",
+    "section": "IX",
+    "sectionTitle": "Wood and articles of wood; wood charcoal; cork and articles of cork; manufactures of straw, of esparto or of other plaiting materials; basketware and wickerwork",
+    "description": "Manufactures of straw, esparto or other plaiting materials; basketware and wickerwork",
+    "reserved": false
+   },
+   {
+    "chapter": "47",
+    "section": "X",
+    "sectionTitle": "Pulp of wood or of other fibrous cellulosic material; recovered (waste and scrap) paper or paperboard; paper and paperboard and articles thereof",
+    "description": "Pulp of wood or other fibrous cellulosic material; recovered (waste and scrap) paper or paperboard",
+    "reserved": false
+   },
+   {
+    "chapter": "48",
+    "section": "X",
+    "sectionTitle": "Pulp of wood or of other fibrous cellulosic material; recovered (waste and scrap) paper or paperboard; paper and paperboard and articles thereof",
+    "description": "Paper and paperboard; articles of paper pulp, of paper or paperboard",
+    "reserved": false
+   },
+   {
+    "chapter": "49",
+    "section": "X",
+    "sectionTitle": "Pulp of wood or of other fibrous cellulosic material; recovered (waste and scrap) paper or paperboard; paper and paperboard and articles thereof",
+    "description": "Printed books, newspapers, pictures and other products of the printing industry; manuscripts, typescripts and plans",
+    "reserved": false
+   },
+   {
+    "chapter": "50",
+    "section": "XI",
+    "sectionTitle": "Textiles and textile articles",
+    "description": "Silk",
+    "reserved": false
+   },
+   {
+    "chapter": "51",
+    "section": "XI",
+    "sectionTitle": "Textiles and textile articles",
+    "description": "Wool, fine or coarse animal hair; horsehair yarn and woven fabric",
+    "reserved": false
+   },
+   {
+    "chapter": "52",
+    "section": "XI",
+    "sectionTitle": "Textiles and textile articles",
+    "description": "Cotton",
+    "reserved": false
+   },
+   {
+    "chapter": "53",
+    "section": "XI",
+    "sectionTitle": "Textiles and textile articles",
+    "description": "Vegetable textile fibres; paper yarn and woven fabrics of paper yarn",
+    "reserved": false
+   },
+   {
+    "chapter": "54",
+    "section": "XI",
+    "sectionTitle": "Textiles and textile articles",
+    "description": "Man-made filaments; strip and the like of man-made textile materials",
+    "reserved": false
+   },
+   {
+    "chapter": "55",
+    "section": "XI",
+    "sectionTitle": "Textiles and textile articles",
+    "description": "Man-made staple fibres",
+    "reserved": false
+   },
+   {
+    "chapter": "56",
+    "section": "XI",
+    "sectionTitle": "Textiles and textile articles",
+    "description": "Wadding, felt and nonwovens, special yarns; twine, cordage, ropes and cables and articles thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "57",
+    "section": "XI",
+    "sectionTitle": "Textiles and textile articles",
+    "description": "Carpets and other textile floor coverings",
+    "reserved": false
+   },
+   {
+    "chapter": "58",
+    "section": "XI",
+    "sectionTitle": "Textiles and textile articles",
+    "description": "Fabrics; special woven fabrics, tufted textile fabrics, lace, tapestries, trimmings, embroidery",
+    "reserved": false
+   },
+   {
+    "chapter": "59",
+    "section": "XI",
+    "sectionTitle": "Textiles and textile articles",
+    "description": "Textile fabrics; impregnated, coated, covered or laminated; textile articles of a kind suitable for industrial use",
+    "reserved": false
+   },
+   {
+    "chapter": "60",
+    "section": "XI",
+    "sectionTitle": "Textiles and textile articles",
+    "description": "Fabrics; knitted or crocheted",
+    "reserved": false
+   },
+   {
+    "chapter": "61",
+    "section": "XI",
+    "sectionTitle": "Textiles and textile articles",
+    "description": "Apparel and clothing accessories; knitted or crocheted",
+    "reserved": false
+   },
+   {
+    "chapter": "62",
+    "section": "XI",
+    "sectionTitle": "Textiles and textile articles",
+    "description": "Apparel and clothing accessories; not knitted or crocheted",
+    "reserved": false
+   },
+   {
+    "chapter": "63",
+    "section": "XI",
+    "sectionTitle": "Textiles and textile articles",
+    "description": "Textiles, made up articles; sets; worn clothing and worn textile articles; rags",
+    "reserved": false
+   },
+   {
+    "chapter": "64",
+    "section": "XII",
+    "sectionTitle": "Footwear, headgear, umbrellas, sun umbrellas, walking-sticks, seat-sticks, whips, riding-crops and parts thereof; prepared feathers and articles made therewith; artificial flowers; articles of human hair",
+    "description": "Footwear; gaiters and the like; parts of such articles",
+    "reserved": false
+   },
+   {
+    "chapter": "65",
+    "section": "XII",
+    "sectionTitle": "Footwear, headgear, umbrellas, sun umbrellas, walking-sticks, seat-sticks, whips, riding-crops and parts thereof; prepared feathers and articles made therewith; artificial flowers; articles of human hair",
+    "description": "Headgear and parts thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "66",
+    "section": "XII",
+    "sectionTitle": "Footwear, headgear, umbrellas, sun umbrellas, walking-sticks, seat-sticks, whips, riding-crops and parts thereof; prepared feathers and articles made therewith; artificial flowers; articles of human hair",
+    "description": "Umbrellas, sun umbrellas, walking-sticks, seat sticks, whips, riding crops; and parts thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "67",
+    "section": "XII",
+    "sectionTitle": "Footwear, headgear, umbrellas, sun umbrellas, walking-sticks, seat-sticks, whips, riding-crops and parts thereof; prepared feathers and articles made therewith; artificial flowers; articles of human hair",
+    "description": "Feathers and down, prepared; and articles made of feather or of down; artificial flowers; articles of human hair",
+    "reserved": false
+   },
+   {
+    "chapter": "68",
+    "section": "XIII",
+    "sectionTitle": "Articles of stone, plaster, cement, asbestos, mica or similar materials; ceramic products; glass and glassware",
+    "description": "Stone, plaster, cement, asbestos, mica or similar materials; articles thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "69",
+    "section": "XIII",
+    "sectionTitle": "Articles of stone, plaster, cement, asbestos, mica or similar materials; ceramic products; glass and glassware",
+    "description": "Ceramic products",
+    "reserved": false
+   },
+   {
+    "chapter": "70",
+    "section": "XIII",
+    "sectionTitle": "Articles of stone, plaster, cement, asbestos, mica or similar materials; ceramic products; glass and glassware",
+    "description": "Glass and glassware",
+    "reserved": false
+   },
+   {
+    "chapter": "71",
+    "section": "XIV",
+    "sectionTitle": "Natural or cultured pearls, precious or semi-precious stones, precious metals, metals clad with precious metal and articles thereof; imitation jewellery; coin",
+    "description": "Natural, cultured pearls; precious, semi-precious stones; precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin",
+    "reserved": false
+   },
+   {
+    "chapter": "72",
+    "section": "XV",
+    "sectionTitle": "Base metals and articles of base metal",
+    "description": "Iron and steel",
+    "reserved": false
+   },
+   {
+    "chapter": "73",
+    "section": "XV",
+    "sectionTitle": "Base metals and articles of base metal",
+    "description": "Iron or steel articles",
+    "reserved": false
+   },
+   {
+    "chapter": "74",
+    "section": "XV",
+    "sectionTitle": "Base metals and articles of base metal",
+    "description": "Copper and articles thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "75",
+    "section": "XV",
+    "sectionTitle": "Base metals and articles of base metal",
+    "description": "Nickel and articles thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "76",
+    "section": "XV",
+    "sectionTitle": "Base metals and articles of base metal",
+    "description": "Aluminium and articles thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "77",
+    "section": "XV",
+    "sectionTitle": "Base metals and articles of base metal",
+    "description": "Reserved for possible future use of the Harmonized System",
+    "reserved": true
+   },
+   {
+    "chapter": "78",
+    "section": "XV",
+    "sectionTitle": "Base metals and articles of base metal",
+    "description": "Lead and articles thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "79",
+    "section": "XV",
+    "sectionTitle": "Base metals and articles of base metal",
+    "description": "Zinc and articles thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "80",
+    "section": "XV",
+    "sectionTitle": "Base metals and articles of base metal",
+    "description": "Tin; articles thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "81",
+    "section": "XV",
+    "sectionTitle": "Base metals and articles of base metal",
+    "description": "Metals; n.e.c., cermets and articles thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "82",
+    "section": "XV",
+    "sectionTitle": "Base metals and articles of base metal",
+    "description": "Tools, implements, cutlery, spoons and forks, of base metal; parts thereof, of base metal",
+    "reserved": false
+   },
+   {
+    "chapter": "83",
+    "section": "XV",
+    "sectionTitle": "Base metals and articles of base metal",
+    "description": "Metal; miscellaneous products of base metal",
+    "reserved": false
+   },
+   {
+    "chapter": "84",
+    "section": "XVI",
+    "sectionTitle": "Machinery and mechanical appliances; electrical equipment; parts thereof; sound recorders and reproducers, television image and sound recorders and reproducers, and parts and accessories of such articles",
+    "description": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "85",
+    "section": "XVI",
+    "sectionTitle": "Machinery and mechanical appliances; electrical equipment; parts thereof; sound recorders and reproducers, television image and sound recorders and reproducers, and parts and accessories of such articles",
+    "description": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+    "reserved": false
+   },
+   {
+    "chapter": "86",
+    "section": "XVII",
+    "sectionTitle": "Vehicles, aircraft, vessels and associated transport equipment",
+    "description": "Railway, tramway locomotives, rolling-stock and parts thereof; railway or tramway track fixtures and fittings and parts thereof; mechanical (including electro-mechanical) traffic signalling equipment of all kinds",
+    "reserved": false
+   },
+   {
+    "chapter": "87",
+    "section": "XVII",
+    "sectionTitle": "Vehicles, aircraft, vessels and associated transport equipment",
+    "description": "Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "88",
+    "section": "XVII",
+    "sectionTitle": "Vehicles, aircraft, vessels and associated transport equipment",
+    "description": "Aircraft, spacecraft, and parts thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "89",
+    "section": "XVII",
+    "sectionTitle": "Vehicles, aircraft, vessels and associated transport equipment",
+    "description": "Ships, boats and floating structures",
+    "reserved": false
+   },
+   {
+    "chapter": "90",
+    "section": "XVIII",
+    "sectionTitle": "Optical, photographic, cinematographic, measuring, checking, precision, medical or surgical instruments and apparatus; clocks and watches; musical instruments; parts and accessories thereof",
+    "description": "Optical, photographic, cinematographic, measuring, checking, medical or surgical instruments and apparatus; parts and accessories",
+    "reserved": false
+   },
+   {
+    "chapter": "91",
+    "section": "XVIII",
+    "sectionTitle": "Optical, photographic, cinematographic, measuring, checking, precision, medical or surgical instruments and apparatus; clocks and watches; musical instruments; parts and accessories thereof",
+    "description": "Clocks and watches and parts thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "92",
+    "section": "XVIII",
+    "sectionTitle": "Optical, photographic, cinematographic, measuring, checking, precision, medical or surgical instruments and apparatus; clocks and watches; musical instruments; parts and accessories thereof",
+    "description": "Musical instruments; parts and accessories of such articles",
+    "reserved": false
+   },
+   {
+    "chapter": "93",
+    "section": "XIX",
+    "sectionTitle": "Arms and ammunition; parts and accessories thereof",
+    "description": "Arms and ammunition; parts and accessories thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "94",
+    "section": "XX",
+    "sectionTitle": "Miscellaneous manufactured articles",
+    "description": "Furniture; bedding, mattresses, mattress supports, cushions and similar stuffed furnishings; lamps and lighting fittings, n.e.c.; illuminated signs, illuminated name-plates and the like; prefabricated buildings",
+    "reserved": false
+   },
+   {
+    "chapter": "95",
+    "section": "XX",
+    "sectionTitle": "Miscellaneous manufactured articles",
+    "description": "Toys, games and sports requisites; parts and accessories thereof",
+    "reserved": false
+   },
+   {
+    "chapter": "96",
+    "section": "XX",
+    "sectionTitle": "Miscellaneous manufactured articles",
+    "description": "Miscellaneous manufactured articles",
+    "reserved": false
+   },
+   {
+    "chapter": "97",
+    "section": "XXI",
+    "sectionTitle": "Works of art, collectors' pieces and antiques",
+    "description": "Works of art; collectors' pieces and antiques",
+    "reserved": false
+   }
+  ]
+ }
+}

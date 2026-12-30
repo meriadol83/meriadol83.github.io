@@ -1,0 +1,109 @@
+{
+ "api": "Global E-Commerce Customs & De Minimis Duty API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-eu.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "code": "EU",
+  "name": "European Union",
+  "type": "customs-union",
+  "currency": "EUR",
+  "region": "Europe",
+  "authority": "European Commission (DG TAXUD) and national customs authorities",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "status": "abolished",
+   "dutyFreeThreshold": null,
+   "thresholdCurrency": "EUR",
+   "oneLine": "The €150 customs duty exemption ended on 1 July 2026. Consignments of €150 or less in distance sales pay a temporary €3 customs duty per item (per declaration line) until 1 July 2028, when normal tariffs apply."
+  },
+  "lowValueImport": {
+   "status": "abolished",
+   "dutyFreeThreshold": null,
+   "thresholdBasis": "n/a",
+   "dutyRelief": "temporary €3 flat duty per item",
+   "currentRule": "Council Regulation (EU) 2026/382 abolished the customs duty relief for consignments with an intrinsic value of €150 or less from 1 July 2026. A temporary customs duty of €3 per item applies to consignments of €150 or less corresponding to distance sales (B2C) of imported goods, regardless of the VAT regime used (IOSS, special arrangements or standard import VAT) and the declaration type (H1, H6 or H7). The €3 duty applies until 1 July 2028, when the EU Customs Data Hub should launch and normal Common Customs Tariff duties apply (unless extended). It also applies to products previously excluded from the duty exemption (alcohol, perfumes, tobacco and similar).",
+   "effectiveFrom": "2026-07-01",
+   "historicThreshold": {
+    "amount": 150,
+    "currency": "EUR",
+    "appliedUntil": "2026-06-30"
+   },
+   "goodsValueDefinition": "Intrinsic value of the goods (price paid, excluding transport and insurance unless included in the price and not shown separately, excluding taxes and charges).",
+   "itemDefinition": "An item is one or more goods in a consignment sharing the same tariff classification, description and, where applicable, origin. Because of current IT system limits, the €3 duty is applied per declaration line (for example, H6/H7 can group goods sharing the same CN code; H1 requires more detail and can produce more lines).",
+   "exceptions": [
+    "Goods benefiting from preferential trade agreements or Customs Union measures may be excluded where VAT was not collected using IOSS and they are declared in H1.",
+    "The €3 duty applies to distance sales that meet four cumulative conditions: taxable supplier to EU consumer; goods located outside the EU at the time of supply; goods dispatched or transported to the customer by or on behalf of the supplier."
+   ]
+  },
+  "importVatGst": {
+   "taxAtImport": "Import VAT is due at the destination member state's standard or reduced rate.",
+   "lowValueTaxRule": "The €22 VAT exemption was abolished on 1 July 2021. For consignments with intrinsic value of €150 or less, sellers registered in the Import One-Stop Shop (IOSS) charge VAT at the destination rate at the point of sale. On 9 November 2026 the Council agreed to remove the €150 threshold for the VAT Import One-Stop Shop; the timing of that change is set by the reform legislation.",
+   "collection": "IOSS or special arrangements for ≤ €150 e-commerce sales; import VAT at the border otherwise."
+  },
+  "clearance": {
+   "entryTypes": [
+    "H1 — standard customs declaration",
+    "H6 — low-value consignment for a single importer",
+    "H7 — low-value consignment with multiple goods (simplified e-commerce declaration)"
+   ],
+   "dataRequirements": [
+    "Product Identifiers (PIDs) mandatory from 1 November 2026 (voluntary from 1 July 2026).",
+    "IOSS VAT number or import VAT payment evidence.",
+    "Tariff classification at the level required by the declaration type."
+   ]
+  },
+  "registration": [
+   "Non-EU sellers may register for IOSS to collect VAT on sales of €150 or less.",
+   "Declarant (seller, importer, IOSS holder, special arrangements user or indirect representative) is responsible for the €3 duty."
+  ],
+  "changes": [
+   {
+    "date": "2026-07-01",
+    "change": "€150 duty exemption abolished; temporary €3 customs duty per item introduced for consignments up to €150 in distance sales.",
+    "legalBasis": "Council Regulation (EU) 2026/382; Commission Implementing Regulation (EU) 2026/1200 (OJ 8 June 2026)"
+   },
+   {
+    "date": "2026-11-01",
+    "change": "Product Identifiers (PIDs) become mandatory on low-value e-commerce consignments.",
+    "legalBasis": "Commission guidance on the temporary flat fee on low-value imports (8 June 2026, updated 20 July 2026)"
+   },
+   {
+    "date": "2026-11-09",
+    "change": "Council agreed to remove the €150 threshold for the VAT Import One-Stop Shop.",
+    "legalBasis": "Council agreement reported by the European Commission, 9 November 2026"
+   },
+   {
+    "date": "2028-07-01",
+    "change": "EU Customs Data Hub deployment planned; temporary €3 duty replaced by normal Common Customs Tariff duties (unless extended).",
+    "legalBasis": "Council Regulation (EU) 2026/382; Council press release 11 February 2026"
+   }
+  ],
+  "sources": [
+   {
+    "title": "EU applies €3 customs duty per item on low-value e-commerce consignments",
+    "publisher": "European Commission – Access2Markets (30 June 2026)",
+    "url": "https://trade.ec.europa.eu/access-to-markets/en/news/eu-applies-eu3-customs-duty-item-low-value-e-commerce-consignments",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Guidance and legal text on temporary flat fee on low-value imports which will apply until 1 July 2028",
+    "publisher": "European Commission – Taxation and Customs Union (8 June 2026, updated 20 July 2026)",
+    "url": "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Council gives final green light to new customs duty rules for small parcels",
+    "publisher": "Council of the EU (11 February 2026)",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/02/11/council-gives-final-green-light-to-new-customs-duty-rules-for-small-parcels/",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Commission welcomes Council agreement on removing the €150 threshold for the VAT Import One-Stop Shop",
+    "publisher": "European Commission – Taxation and Customs Union (9 November 2026)",
+    "url": "https://taxation-customs.ec.europa.eu/news/commission-welcomes-council-agreement-removing-eur150-threshold-vat-import-one-stop-shop-2026-11-09_en",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

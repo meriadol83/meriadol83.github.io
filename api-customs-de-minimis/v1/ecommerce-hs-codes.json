@@ -1,0 +1,891 @@
+{
+ "api": "Global E-Commerce Customs & De Minimis Duty API",
+ "version": "1.0.0",
+ "endpoint": "/v1/ecommerce-hs-codes.json",
+ "generated": "2026-12-30",
+ "hsCodes": {
+  "edition": "HS 2022",
+  "count": 62,
+  "descriptionSource": "UN Comtrade wording of the WCO HS 2022 nomenclature via github.com/datasets/harmonized-system (ODC-PDDL). For customs work, use the WCO legal text and the national tariff.",
+  "codes": [
+   {
+    "hs6": "650500",
+    "heading": "6505",
+    "chapter": "65",
+    "chapterDescription": "Headgear and parts thereof",
+    "section": "XII",
+    "category": "accessories",
+    "description": "Hats and other headgear; knitted or crocheted, or made up from lace, felt or other textile fabric, in the piece (but not in strips), whether or not lined or trimmed; hair-nets of any material, whether or not lined or trimmed",
+    "searchAliases": [
+     "cap",
+     "hat",
+     "bucket hat"
+    ]
+   },
+   {
+    "hs6": "660191",
+    "heading": "6601",
+    "chapter": "66",
+    "chapterDescription": "Umbrellas, sun umbrellas, walking-sticks, seat sticks, whips, riding crops; and parts thereof",
+    "section": "XII",
+    "category": "accessories",
+    "description": "Umbrellas and sun umbrellas; having a telescopic shaft, (excluding garden or similar umbrellas)",
+    "searchAliases": [
+     "umbrella",
+     "folding umbrella"
+    ]
+   },
+   {
+    "hs6": "610342",
+    "heading": "6103",
+    "chapter": "61",
+    "chapterDescription": "Apparel and clothing accessories; knitted or crocheted",
+    "section": "XI",
+    "category": "apparel",
+    "description": "Trousers, bib and brace overalls, breeches and shorts; men's or boys', of cotton, knitted or crocheted",
+    "searchAliases": [
+     "men's trousers",
+     "joggers",
+     "shorts knitted"
+    ]
+   },
+   {
+    "hs6": "610610",
+    "heading": "6106",
+    "chapter": "61",
+    "chapterDescription": "Apparel and clothing accessories; knitted or crocheted",
+    "section": "XI",
+    "category": "apparel",
+    "description": "Blouses, shirts and shirt-blouses; women's or girls', of cotton, knitted or crocheted",
+    "searchAliases": [
+     "women's blouse",
+     "women's shirt"
+    ]
+   },
+   {
+    "hs6": "610910",
+    "heading": "6109",
+    "chapter": "61",
+    "chapterDescription": "Apparel and clothing accessories; knitted or crocheted",
+    "section": "XI",
+    "category": "apparel",
+    "description": "T-shirts, singlets and other vests; of cotton, knitted or crocheted",
+    "searchAliases": [
+     "t-shirt",
+     "T-shirt cotton",
+     "singlet",
+     "vest"
+    ]
+   },
+   {
+    "hs6": "610990",
+    "heading": "6109",
+    "chapter": "61",
+    "chapterDescription": "Apparel and clothing accessories; knitted or crocheted",
+    "section": "XI",
+    "category": "apparel",
+    "description": "T-shirts, singlets and other vests; of textile materials (other than cotton), knitted or crocheted",
+    "searchAliases": [
+     "t-shirt synthetic",
+     "polyester T-shirt"
+    ]
+   },
+   {
+    "hs6": "611020",
+    "heading": "6110",
+    "chapter": "61",
+    "chapterDescription": "Apparel and clothing accessories; knitted or crocheted",
+    "section": "XI",
+    "category": "apparel",
+    "description": "Jerseys, pullovers, cardigans, waistcoats and similar articles; of cotton, knitted or crocheted",
+    "searchAliases": [
+     "sweater",
+     "hoodie",
+     "cardigan",
+     "pullover",
+     "jumper"
+    ]
+   },
+   {
+    "hs6": "620342",
+    "heading": "6203",
+    "chapter": "62",
+    "chapterDescription": "Apparel and clothing accessories; not knitted or crocheted",
+    "section": "XI",
+    "category": "apparel",
+    "description": "Trousers, bib and brace overalls, breeches and shorts; men's or boys', of cotton (not knitted or crocheted)",
+    "searchAliases": [
+     "men's jeans",
+     "men's cotton trousers",
+     "chinos"
+    ]
+   },
+   {
+    "hs6": "620462",
+    "heading": "6204",
+    "chapter": "62",
+    "chapterDescription": "Apparel and clothing accessories; not knitted or crocheted",
+    "section": "XI",
+    "category": "apparel",
+    "description": "Trousers, bib and brace overalls, breeches and shorts; women's or girls', of cotton (not knitted or crocheted)",
+    "searchAliases": [
+     "women's jeans",
+     "women's cotton trousers"
+    ]
+   },
+   {
+    "hs6": "620520",
+    "heading": "6205",
+    "chapter": "62",
+    "chapterDescription": "Apparel and clothing accessories; not knitted or crocheted",
+    "section": "XI",
+    "category": "apparel",
+    "description": "Shirts; men's or boys', of cotton (not knitted or crocheted)",
+    "searchAliases": [
+     "men's shirt",
+     "dress shirt"
+    ]
+   },
+   {
+    "hs6": "841451",
+    "heading": "8414",
+    "chapter": "84",
+    "chapterDescription": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+    "section": "XVI",
+    "category": "appliances",
+    "description": "Fans; table, floor, wall, window, ceiling or roof fans, with a self-contained electric motor of an output not exceeding 125W",
+    "searchAliases": [
+     "desk fan",
+     "table fan",
+     "ceiling fan"
+    ]
+   },
+   {
+    "hs6": "850940",
+    "heading": "8509",
+    "chapter": "85",
+    "chapterDescription": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+    "section": "XVI",
+    "category": "appliances",
+    "description": "Electro-mechanical domestic appliances; food grinders and mixers, fruit or vegetable juice extractors, with self-contained electric motor",
+    "searchAliases": [
+     "blender",
+     "food mixer",
+     "juicer"
+    ]
+   },
+   {
+    "hs6": "850980",
+    "heading": "8509",
+    "chapter": "85",
+    "chapterDescription": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+    "section": "XVI",
+    "category": "appliances",
+    "description": "Electro-mechanical domestic appliances; with self-contained electric motor, other than vacuum cleaners of heading 85.08, n.e.c. in heading no. 8509",
+    "searchAliases": [
+     "kitchen appliance",
+     "electric toothbrush charger base",
+     "other domestic appliance"
+    ]
+   },
+   {
+    "hs6": "851010",
+    "heading": "8510",
+    "chapter": "85",
+    "chapterDescription": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+    "section": "XVI",
+    "category": "appliances",
+    "description": "Shavers; with self-contained electric motor",
+    "searchAliases": [
+     "electric shaver",
+     "electric razor"
+    ]
+   },
+   {
+    "hs6": "851631",
+    "heading": "8516",
+    "chapter": "85",
+    "chapterDescription": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+    "section": "XVI",
+    "category": "appliances",
+    "description": "Hair-dressing apparatus; electro-thermic hair dryers",
+    "searchAliases": [
+     "hair dryer",
+     "hair-dressing apparatus"
+    ]
+   },
+   {
+    "hs6": "851671",
+    "heading": "8516",
+    "chapter": "85",
+    "chapterDescription": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+    "section": "XVI",
+    "category": "appliances",
+    "description": "Electro-thermic appliances; coffee or tea makers, of a kind used for domestic purposes",
+    "searchAliases": [
+     "coffee maker",
+     "tea maker",
+     "electric kettle (see 8516.10 for kettles)"
+    ]
+   },
+   {
+    "hs6": "851821",
+    "heading": "8518",
+    "chapter": "85",
+    "chapterDescription": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+    "section": "XVI",
+    "category": "audio",
+    "description": "Loudspeakers; single, mounted in their enclosures",
+    "searchAliases": [
+     "Bluetooth speaker",
+     "loudspeaker",
+     "portable speaker"
+    ]
+   },
+   {
+    "hs6": "851830",
+    "heading": "8518",
+    "chapter": "85",
+    "chapterDescription": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+    "section": "XVI",
+    "category": "audio",
+    "description": "Headphones and earphones, whether or not combined with a microphone, and sets consisting of a microphone and one or more loudspeakers",
+    "searchAliases": [
+     "headphones",
+     "earphones",
+     "earbuds",
+     "headset"
+    ]
+   },
+   {
+    "hs6": "611120",
+    "heading": "6111",
+    "chapter": "61",
+    "chapterDescription": "Apparel and clothing accessories; knitted or crocheted",
+    "section": "XI",
+    "category": "baby",
+    "description": "Garments and clothing accessories; babies', of cotton, knitted or crocheted",
+    "searchAliases": [
+     "baby clothes",
+     "baby cotton garments",
+     "onesie"
+    ]
+   },
+   {
+    "hs6": "420221",
+    "heading": "4202",
+    "chapter": "42",
+    "chapterDescription": "Articles of leather; saddlery and harness; travel goods, handbags and similar containers; articles of animal gut (other than silk-worm gut)",
+    "section": "VIII",
+    "category": "bags",
+    "description": "Cases and containers; handbags (whether or not with shoulder strap and including those without handle), with outer surface of leather or of composition leather",
+    "searchAliases": [
+     "leather handbag",
+     "leather bag",
+     "shoulder bag"
+    ]
+   },
+   {
+    "hs6": "420222",
+    "heading": "4202",
+    "chapter": "42",
+    "chapterDescription": "Articles of leather; saddlery and harness; travel goods, handbags and similar containers; articles of animal gut (other than silk-worm gut)",
+    "section": "VIII",
+    "category": "bags",
+    "description": "Cases and containers; handbags (whether or not with shoulder strap and including those without handle), with outer surface of sheeting of plastics or of textile materials",
+    "searchAliases": [
+     "handbag",
+     "tote bag",
+     "handbag of plastic or textile"
+    ]
+   },
+   {
+    "hs6": "420232",
+    "heading": "4202",
+    "chapter": "42",
+    "chapterDescription": "Articles of leather; saddlery and harness; travel goods, handbags and similar containers; articles of animal gut (other than silk-worm gut)",
+    "section": "VIII",
+    "category": "bags",
+    "description": "Cases and containers; of a kind normally carried in the pocket or in the handbag, with outer surface of sheeting of plastics or of textile materials",
+    "searchAliases": [
+     "wallet",
+     "card holder",
+     "purse",
+     "pouch"
+    ]
+   },
+   {
+    "hs6": "420292",
+    "heading": "4202",
+    "chapter": "42",
+    "chapterDescription": "Articles of leather; saddlery and harness; travel goods, handbags and similar containers; articles of animal gut (other than silk-worm gut)",
+    "section": "VIII",
+    "category": "bags",
+    "description": "Cases and containers; n.e.c. in heading 4202, with outer surface of sheeting of plastics or of textile materials",
+    "searchAliases": [
+     "backpack",
+     "travel bag",
+     "laptop bag",
+     "school bag"
+    ]
+   },
+   {
+    "hs6": "330300",
+    "heading": "3303",
+    "chapter": "33",
+    "chapterDescription": "Essential oils and resinoids; perfumery, cosmetic or toilet preparations",
+    "section": "VI",
+    "category": "beauty",
+    "description": "Perfumes and toilet waters",
+    "searchAliases": [
+     "perfume",
+     "toilet water",
+     "fragrance"
+    ]
+   },
+   {
+    "hs6": "330410",
+    "heading": "3304",
+    "chapter": "33",
+    "chapterDescription": "Essential oils and resinoids; perfumery, cosmetic or toilet preparations",
+    "section": "VI",
+    "category": "beauty",
+    "description": "Cosmetic and toilet preparations; lip make-up",
+    "searchAliases": [
+     "lipstick",
+     "lip gloss",
+     "lip make-up"
+    ]
+   },
+   {
+    "hs6": "330420",
+    "heading": "3304",
+    "chapter": "33",
+    "chapterDescription": "Essential oils and resinoids; perfumery, cosmetic or toilet preparations",
+    "section": "VI",
+    "category": "beauty",
+    "description": "Cosmetic and toilet preparations; eye make-up",
+    "searchAliases": [
+     "eye make-up",
+     "mascara",
+     "eyeshadow"
+    ]
+   },
+   {
+    "hs6": "330499",
+    "heading": "3304",
+    "chapter": "33",
+    "chapterDescription": "Essential oils and resinoids; perfumery, cosmetic or toilet preparations",
+    "section": "VI",
+    "category": "beauty",
+    "description": "Cosmetic and toilet preparations; n.e.c. in heading no. 3304, for the care of the skin (excluding medicaments, including sunscreen or sun tan preparations)",
+    "searchAliases": [
+     "skincare",
+     "face cream",
+     "serum",
+     "moisturiser",
+     "sunscreen"
+    ]
+   },
+   {
+    "hs6": "330510",
+    "heading": "3305",
+    "chapter": "33",
+    "chapterDescription": "Essential oils and resinoids; perfumery, cosmetic or toilet preparations",
+    "section": "VI",
+    "category": "beauty",
+    "description": "Hair preparations; shampoos",
+    "searchAliases": [
+     "shampoo"
+    ]
+   },
+   {
+    "hs6": "340130",
+    "heading": "3401",
+    "chapter": "34",
+    "chapterDescription": "Soap, organic surface-active agents; washing, lubricating, polishing or scouring preparations; artificial or prepared waxes, candles and similar articles, modelling pastes, dental waxes and dental preparations with a basis of plaster",
+    "section": "VI",
+    "category": "beauty",
+    "description": "Organic surface-active products and preparations for washing the skin, in the form of liquid or cream and put up for retail sale, whether or not containing soap",
+    "searchAliases": [
+     "face wash",
+     "cleanser",
+     "shower gel",
+     "liquid soap"
+    ]
+   },
+   {
+    "hs6": "852589",
+    "heading": "8525",
+    "chapter": "85",
+    "chapterDescription": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+    "section": "XVI",
+    "category": "cameras",
+    "description": "Television cameras; n.e.c. in item no 8525.8",
+    "searchAliases": [
+     "digital camera",
+     "action camera",
+     "webcam",
+     "video camera"
+    ]
+   },
+   {
+    "hs6": "847130",
+    "heading": "8471",
+    "chapter": "84",
+    "chapterDescription": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+    "section": "XVI",
+    "category": "computers",
+    "description": "Automatic data processing machines; portable, weighing not more than 10kg, consisting of at least a central processing unit, a keyboard and a display",
+    "searchAliases": [
+     "laptop",
+     "notebook computer",
+     "tablet computer",
+     "portable computer"
+    ]
+   },
+   {
+    "hs6": "847150",
+    "heading": "8471",
+    "chapter": "84",
+    "chapterDescription": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+    "section": "XVI",
+    "category": "computers",
+    "description": "Units of automatic data processing machines; processing units other than those of item no. 8471.41 or 8471.49, whether or not containing in the same housing one or two of the following types of unit: storage units, input units or output units",
+    "searchAliases": [
+     "desktop PC",
+     "CPU unit",
+     "mini PC"
+    ]
+   },
+   {
+    "hs6": "847160",
+    "heading": "8471",
+    "chapter": "84",
+    "chapterDescription": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+    "section": "XVI",
+    "category": "computers",
+    "description": "Units of automatic data processing machines; input or output units, whether or not containing storage units in the same housing",
+    "searchAliases": [
+     "keyboard",
+     "mouse",
+     "monitor stand",
+     "input/output unit"
+    ]
+   },
+   {
+    "hs6": "851762",
+    "heading": "8517",
+    "chapter": "85",
+    "chapterDescription": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+    "section": "XVI",
+    "category": "computers",
+    "description": "Communication apparatus (excluding telephone sets or base stations); machines for the reception, conversion and transmission or regeneration of voice, images or other data, including switching and routing apparatus",
+    "searchAliases": [
+     "router",
+     "network switch",
+     "Wi-Fi router",
+     "modem"
+    ]
+   },
+   {
+    "hs6": "852351",
+    "heading": "8523",
+    "chapter": "85",
+    "chapterDescription": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+    "section": "XVI",
+    "category": "computers",
+    "description": "Semiconductor media; solid-state non-volatile storage devices, whether or not recorded, excluding products of Chapter 37",
+    "searchAliases": [
+     "SSD",
+     "USB flash drive",
+     "memory card",
+     "solid-state drive"
+    ]
+   },
+   {
+    "hs6": "852852",
+    "heading": "8528",
+    "chapter": "85",
+    "chapterDescription": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+    "section": "XVI",
+    "category": "computers",
+    "description": "Monitors; other than cathode-ray tube; capable of directly connecting to and designed for use with an automatic data processing machine of heading 84.71",
+    "searchAliases": [
+     "computer monitor",
+     "LCD monitor",
+     "display"
+    ]
+   },
+   {
+    "hs6": "900410",
+    "heading": "9004",
+    "chapter": "90",
+    "chapterDescription": "Optical, photographic, cinematographic, measuring, checking, medical or surgical instruments and apparatus; parts and accessories",
+    "section": "XVIII",
+    "category": "eyewear",
+    "description": "Sunglasses; corrective, protective or other",
+    "searchAliases": [
+     "sunglasses",
+     "shades"
+    ]
+   },
+   {
+    "hs6": "640291",
+    "heading": "6402",
+    "chapter": "64",
+    "chapterDescription": "Footwear; gaiters and the like; parts of such articles",
+    "section": "XII",
+    "category": "footwear",
+    "description": "Footwear; n.e.c. in heading no. 6402, covering the ankle, with outer soles and uppers of rubber or plastics",
+    "searchAliases": [
+     "boots",
+     "rain boots",
+     "rubber ankle-covering footwear"
+    ]
+   },
+   {
+    "hs6": "640399",
+    "heading": "6403",
+    "chapter": "64",
+    "chapterDescription": "Footwear; gaiters and the like; parts of such articles",
+    "section": "XII",
+    "category": "footwear",
+    "description": "Footwear; n.e.c. in heading no. 6403, (not covering the ankle), outer soles of rubber, plastics or composition leather, uppers of leather",
+    "searchAliases": [
+     "leather shoes",
+     "loafers",
+     "heels",
+     "leather sandals"
+    ]
+   },
+   {
+    "hs6": "640411",
+    "heading": "6404",
+    "chapter": "64",
+    "chapterDescription": "Footwear; gaiters and the like; parts of such articles",
+    "section": "XII",
+    "category": "footwear",
+    "description": "Sports footwear; tennis shoes, basketball shoes, gym shoes, training shoes and the like, with outer soles of rubber or plastics and uppers of textile materials",
+    "searchAliases": [
+     "sneakers",
+     "trainers",
+     "sports shoes",
+     "running shoes"
+    ]
+   },
+   {
+    "hs6": "392410",
+    "heading": "3924",
+    "chapter": "39",
+    "chapterDescription": "Plastics and articles thereof",
+    "section": "VII",
+    "category": "home-and-kitchen",
+    "description": "Plastics; tableware and kitchenware",
+    "searchAliases": [
+     "plastic tableware",
+     "plastic food container",
+     "lunch box"
+    ]
+   },
+   {
+    "hs6": "732393",
+    "heading": "7323",
+    "chapter": "73",
+    "chapterDescription": "Iron or steel articles",
+    "section": "XV",
+    "category": "home-and-kitchen",
+    "description": "Steel, stainless; table, kitchen and other household articles and parts thereof",
+    "searchAliases": [
+     "stainless steel kitchenware",
+     "steel bottle",
+     "steel pan"
+    ]
+   },
+   {
+    "hs6": "940542",
+    "heading": "9405",
+    "chapter": "94",
+    "chapterDescription": "Furniture; bedding, mattresses, mattress supports, cushions and similar stuffed furnishings; lamps and lighting fittings, n.e.c.; illuminated signs, illuminated name-plates and the like; prefabricated buildings",
+    "section": "XX",
+    "category": "lighting",
+    "description": "Luminaires and light fittings; electric, designed for use solely with light-emitting diode (LED) light sources",
+    "searchAliases": [
+     "LED light",
+     "LED lamp",
+     "LED luminaire"
+    ]
+   },
+   {
+    "hs6": "960321",
+    "heading": "9603",
+    "chapter": "96",
+    "chapterDescription": "Miscellaneous manufactured articles",
+    "section": "XX",
+    "category": "personal-care",
+    "description": "Brushes; toothbrushes",
+    "searchAliases": [
+     "toothbrush"
+    ]
+   },
+   {
+    "hs6": "961900",
+    "heading": "9619",
+    "chapter": "96",
+    "chapterDescription": "Miscellaneous manufactured articles",
+    "section": "XX",
+    "category": "personal-care",
+    "description": "Sanitary towels (pads) and tampons, napkins (diapers), napkin liners and similar articles, of any material",
+    "searchAliases": [
+     "sanitary pads",
+     "tampons",
+     "nappies",
+     "diapers"
+    ]
+   },
+   {
+    "hs6": "851713",
+    "heading": "8517",
+    "chapter": "85",
+    "chapterDescription": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+    "section": "XVI",
+    "category": "phones-and-tablets",
+    "description": "Telephone sets; smartphones for cellular or other wireless networks",
+    "searchAliases": [
+     "smartphone",
+     "mobile phone",
+     "cell phone",
+     "5G phone"
+    ]
+   },
+   {
+    "hs6": "851714",
+    "heading": "8517",
+    "chapter": "85",
+    "chapterDescription": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+    "section": "XVI",
+    "category": "phones-and-tablets",
+    "description": "Telephone sets; other than smartphones, for cellular or other wireless networks",
+    "searchAliases": [
+     "feature phone",
+     "mobile phone other than smartphone"
+    ]
+   },
+   {
+    "hs6": "850440",
+    "heading": "8504",
+    "chapter": "85",
+    "chapterDescription": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+    "section": "XVI",
+    "category": "power-and-cables",
+    "description": "Electrical static converters",
+    "searchAliases": [
+     "charger",
+     "power adapter",
+     "AC adapter",
+     "static converter",
+     "USB-C charger"
+    ]
+   },
+   {
+    "hs6": "850650",
+    "heading": "8506",
+    "chapter": "85",
+    "chapterDescription": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+    "section": "XVI",
+    "category": "power-and-cables",
+    "description": "Cells and batteries; primary, lithium",
+    "searchAliases": [
+     "coin battery",
+     "lithium primary battery",
+     "button cell"
+    ]
+   },
+   {
+    "hs6": "850760",
+    "heading": "8507",
+    "chapter": "85",
+    "chapterDescription": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+    "section": "XVI",
+    "category": "power-and-cables",
+    "description": "Electric accumulators; lithium-ion, including separators, whether or not rectangular (including square)",
+    "searchAliases": [
+     "power bank",
+     "lithium-ion battery",
+     "rechargeable battery pack"
+    ]
+   },
+   {
+    "hs6": "854143",
+    "heading": "8541",
+    "chapter": "85",
+    "chapterDescription": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+    "section": "XVI",
+    "category": "power-and-cables",
+    "description": "Electrical apparatus; photosensitive semiconductor devices, photovoltaic cells assembled in modules or made up into panels",
+    "searchAliases": [
+     "solar panel",
+     "photovoltaic module"
+    ]
+   },
+   {
+    "hs6": "854442",
+    "heading": "8544",
+    "chapter": "85",
+    "chapterDescription": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+    "section": "XVI",
+    "category": "power-and-cables",
+    "description": "Insulated electric conductors; for a voltage not exceeding 1000 volts, fitted with connectors",
+    "searchAliases": [
+     "USB cable",
+     "charging cable",
+     "HDMI cable",
+     "connector cable"
+    ]
+   },
+   {
+    "hs6": "871200",
+    "heading": "8712",
+    "chapter": "87",
+    "chapterDescription": "Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",
+    "section": "XVII",
+    "category": "sports",
+    "description": "Bicycles and other cycles; including delivery tricycles, not motorised",
+    "searchAliases": [
+     "bicycle",
+     "kids bike",
+     "cycle"
+    ]
+   },
+   {
+    "hs6": "950662",
+    "heading": "9506",
+    "chapter": "95",
+    "chapterDescription": "Toys, games and sports requisites; parts and accessories thereof",
+    "section": "XX",
+    "category": "sports",
+    "description": "Balls; inflatable",
+    "searchAliases": [
+     "ball",
+     "football",
+     "basketball",
+     "soccer ball"
+    ]
+   },
+   {
+    "hs6": "950691",
+    "heading": "9506",
+    "chapter": "95",
+    "chapterDescription": "Toys, games and sports requisites; parts and accessories thereof",
+    "section": "XX",
+    "category": "sports",
+    "description": "Athletics and gymnastics equipment",
+    "searchAliases": [
+     "fitness equipment",
+     "exercise machine",
+     "yoga mat (see 9506.91)",
+     "gym equipment"
+    ]
+   },
+   {
+    "hs6": "482010",
+    "heading": "4820",
+    "chapter": "48",
+    "chapterDescription": "Paper and paperboard; articles of paper pulp, of paper or paperboard",
+    "section": "X",
+    "category": "stationery",
+    "description": "Paper and paperboard; registers, account books, note books, order books, receipt books, letter pads, memorandum pads, diaries and similar articles",
+    "searchAliases": [
+     "notebook",
+     "diary",
+     "notepad",
+     "register"
+    ]
+   },
+   {
+    "hs6": "960810",
+    "heading": "9608",
+    "chapter": "96",
+    "chapterDescription": "Miscellaneous manufactured articles",
+    "section": "XX",
+    "category": "stationery",
+    "description": "Pens; ball point",
+    "searchAliases": [
+     "ballpoint pen",
+     "ball pen"
+    ]
+   },
+   {
+    "hs6": "960910",
+    "heading": "9609",
+    "chapter": "96",
+    "chapterDescription": "Miscellaneous manufactured articles",
+    "section": "XX",
+    "category": "stationery",
+    "description": "Pencils and crayons; with leads encased in sheath",
+    "searchAliases": [
+     "pencil",
+     "crayon"
+    ]
+   },
+   {
+    "hs6": "950300",
+    "heading": "9503",
+    "chapter": "95",
+    "chapterDescription": "Toys, games and sports requisites; parts and accessories thereof",
+    "section": "XX",
+    "category": "toys-and-games",
+    "description": "Tricycles, scooters, pedal cars and similar wheeled toys; dolls' carriages; dolls; other toys; reduced-size (scale) models and similar recreational models, working or not; puzzles of all kinds",
+    "searchAliases": [
+     "toy",
+     "doll",
+     "building blocks",
+     "puzzle",
+     "action figure"
+    ]
+   },
+   {
+    "hs6": "950450",
+    "heading": "9504",
+    "chapter": "95",
+    "chapterDescription": "Toys, games and sports requisites; parts and accessories thereof",
+    "section": "XX",
+    "category": "toys-and-games",
+    "description": "Games; video game consoles and machines, other than those of subheading 9504.30",
+    "searchAliases": [
+     "video game console",
+     "game console"
+    ]
+   },
+   {
+    "hs6": "711719",
+    "heading": "7117",
+    "chapter": "71",
+    "chapterDescription": "Natural, cultured pearls; precious, semi-precious stones; precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin",
+    "section": "XIV",
+    "category": "watches-and-jewellery",
+    "description": "Jewellery; imitation, (excluding cuff links and studs), of base metal, whether or not plated with precious metal",
+    "searchAliases": [
+     "costume jewellery",
+     "imitation jewellery",
+     "earrings",
+     "necklace"
+    ]
+   },
+   {
+    "hs6": "910211",
+    "heading": "9102",
+    "chapter": "91",
+    "chapterDescription": "Clocks and watches and parts thereof",
+    "section": "XVIII",
+    "category": "watches-and-jewellery",
+    "description": "Wrist-watches; electrically operated, with or without a stop-watch, (other than those of heading no. 9101) with mechanical display only",
+    "searchAliases": [
+     "wrist watch",
+     "digital watch",
+     "smartwatch (reported under heading 9102 where it has smart functions)"
+    ]
+   }
+  ]
+ }
+}

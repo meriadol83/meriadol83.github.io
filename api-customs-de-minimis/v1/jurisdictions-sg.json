@@ -1,0 +1,78 @@
+{
+ "api": "Global E-Commerce Customs & De Minimis Duty API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-sg.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "code": "SG",
+  "name": "Singapore",
+  "type": "country",
+  "currency": "SGD",
+  "region": "Asia",
+  "authority": "Singapore Customs and Inland Revenue Authority of Singapore (IRAS)",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 400,
+    "currency": "SGD"
+   },
+   "thresholdCurrency": "SGD",
+   "oneLine": "GST import relief applies to air/post consignments with a CIF value of S$400 or less (except liquor and tobacco). GST at 9% on low-value goods (sales value S$400 or less) is collected at the point of sale by GST-registered overseas sellers and marketplaces."
+  },
+  "lowValueImport": {
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 400,
+    "currency": "SGD"
+   },
+   "thresholdBasis": "CIF value per consignment (cost + insurance + freight) for import relief; sales value per item for the low-value goods regime",
+   "dutyRelief": "GST import relief up to S$400 CIF for air/post imports (not liquor/tobacco); dutiable goods remain dutiable",
+   "currentRule": "Import GST relief is granted on goods imported by post or air (excluding intoxicating liquors and tobacco) with a total CIF value of S$400 or less. If CIF value exceeds S$400, GST applies to the entire value. For goods imported by sea or land, import GST applies regardless of CIF value. Under the Overseas Vendor Registration (OVR) regime, GST-registered overseas sellers and marketplaces charge GST at the point of sale on low-value goods (non-dutiable goods with sales value S$400 or less, imported by air or post) sold to non-GST-registered customers, and pass the GST registration number and GST-paid information to the courier.",
+   "effectiveFrom": "2023-01-01",
+   "goodsValueDefinition": "Sales value: the selling price of the goods excluding transport, insurance, GST and customs duty. CIF value: cost + insurance + freight (postage counts as freight/insurance).",
+   "exceptions": [
+    "Intoxicating liquors and tobacco are excluded from the S$400 GST import relief and from the low-value goods regime.",
+    "Dutiable goods are outside the low-value goods regime unless customs duty is waived.",
+    "Sea or land imports: import GST applies at any value; the OVR low-value goods regime applies only to air or post."
+   ]
+  },
+  "importVatGst": {
+   "taxAtImport": "GST 9% on CIF value plus duties and other charges.",
+   "lowValueTaxRule": "Point-of-sale GST at 9% on low-value goods (sales value S$400 or less, air/post) sold by GST-registered overseas sellers or marketplaces to non-GST-registered customers. If the seller is not GST-registered, import GST applies only when CIF value exceeds S$400.",
+   "collection": "Overseas seller/marketplace at checkout (OVR) or Singapore Customs at import."
+  },
+  "clearance": {
+   "entryTypes": [
+    "Import permit for controlled or dutiable goods; low-value consignments without an import permit where CIF ≤ S$400 and non-controlled"
+   ],
+   "dataRequirements": [
+    "OVR vendors pass whether GST was paid for each item and their GST registration number down the logistics chain for the import permit."
+   ]
+  },
+  "registration": [
+   "Overseas Vendor Registration (OVR) regime administered by IRAS: GST registration for overseas suppliers and marketplaces; GST registration threshold S$1 million of global turnover and S$100,000 of digital sales to Singapore (for services); for goods, registration is required if turnover exceeds the threshold set by IRAS."
+  ],
+  "changes": [],
+  "sources": [
+   {
+    "title": "Buying Goods From Overseas",
+    "publisher": "Inland Revenue Authority of Singapore (29 December 2026)",
+    "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/consumers/buying-goods-from-overseas",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "GST on Low-Value Goods",
+    "publisher": "Singapore Customs (25 March 2026)",
+    "url": "https://www.customs.gov.sg/personal-shipment/buying-from-overseas/gst-on-low-value-goods/",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Overseas Vendor Registration Regime",
+    "publisher": "Singapore Customs (23 February 2026)",
+    "url": "https://www.customs.gov.sg/permits-and-licences/mandatory-requirements/overseas-vendor-registration-regime/",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

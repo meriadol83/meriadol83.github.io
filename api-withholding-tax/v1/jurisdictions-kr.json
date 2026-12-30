@@ -1,0 +1,152 @@
+{
+ "api": "Global Withholding Tax API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-kr.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "iso2": "KR",
+  "name": "South Korea",
+  "currency": "KRW",
+  "region": "Asia",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "residentWithholdingApplies": true,
+   "residentGeneralRatePercent": 2.0,
+   "residentLocalSurtaxPercentOfTax": 10.0,
+   "residentCombinedPercent": 2.2,
+   "nonResidentRatePercent": 20.0,
+   "oneLine": "Personal-services business income is withheld at 2% income tax (2.2% with the 10% local income tax) on payments made on or after 1 January 2027, down from 3% (3.3%). Medical, insurance-agent, door-to-door sales and beverage-delivery commissions stay at 3% (3.3%)."
+  },
+  "residentContractor": {
+   "generalRule": "A payer that is a business operator (소득세법 시행령 제184조) withholds income tax when it pays a resident for VAT-exempt personal services (인적용역 사업소득). The rate applies to the gross amount paid. From 1 January 2027 the general rate is 2% income tax; the individual local income tax is 10% of the income tax withheld (0.2%), so the practical combined rate is 2.2%. Before 2027 the general rate was 3% (3.3% combined).",
+   "rates": [
+    {
+     "label": "Freelance personal services (원천징수대상 사업소득, 일반 인적용역)",
+     "incomeTaxPercent": 2.0,
+     "localSurtaxPercentOfIncomeTax": 10.0,
+     "combinedPercent": 2.2,
+     "basis": "gross amount paid",
+     "effectiveFrom": "2027-01-01",
+     "previousRatePercent": 3.0,
+     "previousCombinedPercent": 3.3,
+     "legalBasis": "소득세법 제129조제1항제3호 (법률 제22151호, 2026-12-22 공포, 시행 2027-01-01); 부칙 제16조; 지방소득세법 제103조의3"
+    },
+    {
+     "label": "Medical and health services prescribed by Presidential Decree (대통령령으로 정하는 의료보건 용역)",
+     "incomeTaxPercent": 3.0,
+     "localSurtaxPercentOfIncomeTax": 10.0,
+     "combinedPercent": 3.3,
+     "basis": "gross amount paid",
+     "effectiveFrom": "2027-01-01",
+     "legalBasis": "소득세법 제129조제1항제3호 가목"
+    },
+    {
+     "label": "Insurance solicitors, door-to-door and multi-level sales agents, contract beverage-delivery sellers (보험모집인·방문판매원·후원방문판매원·음료품 계약배달 판매원)",
+     "incomeTaxPercent": 3.0,
+     "localSurtaxPercentOfIncomeTax": 10.0,
+     "combinedPercent": 3.3,
+     "basis": "gross amount paid",
+     "effectiveFrom": "2027-01-01",
+     "legalBasis": "소득세법 제129조제1항제3호 나목"
+    },
+    {
+     "label": "Foreign professional athlete under contract with a professional sports club (외국인 직업운동가)",
+     "incomeTaxPercent": 20.0,
+     "localSurtaxPercentOfIncomeTax": 10.0,
+     "combinedPercent": 22.0,
+     "basis": "gross amount paid",
+     "effectiveFrom": "2027-01-01",
+     "legalBasis": "소득세법 제129조제1항제3호 다목"
+    }
+   ],
+   "exemptions": [
+    "Income that is not VAT-exempt (for example manufacturing or wholesale/retail business income) is outside withholding on 원천징수대상 사업소득 (소득세법 시행령 제184조제1항).",
+    "Payers that are not business operators, corporations, public bodies or similar entities listed in 소득세법 시행령 제184조제3항 are not withholding agents for this income."
+   ],
+   "thresholds": [
+    "No minimum payment amount for withholding on 원천징수대상 사업소득."
+   ]
+  },
+  "nonResidentContractor": {
+   "applies": true,
+   "incomeTaxPercent": 20.0,
+   "localSurtaxPercentOfIncomeTax": 10.0,
+   "combinedPercent": 22.0,
+   "basis": "gross payment for domestic-source personal services",
+   "legalBasis": "소득세법 제156조제1항제4호 (국내원천 인적용역소득, 제119조제6호)",
+   "treaties": "A tax treaty may reduce or exempt the rate when the non-resident files the required treaty application. Where services are provided abroad but a treaty deems the income to arise in Korea, the statute sets 3%.",
+   "reporting": "Withhold at payment; file and pay by the 10th of the following month."
+  },
+  "reporting": {
+   "payerRegistration": "No separate registration; the payer withholds and reports through Hometax.",
+   "remittanceDeadline": "By the 10th day of the month following the month of payment (소득세법 제128조제1항). A small business approved for semi-annual payment remits January-June by 10 July and July-December by 10 January of the next year.",
+   "remittanceDeadlines": [
+    {
+     "period": "Monthly (default)",
+     "deadline": "10th of the month following the payment month"
+    },
+    {
+     "period": "Semi-annual (approved taxpayers only)",
+     "deadline": "1-6월 지급분 7월 10일 / 7-12월 지급분 다음 해 1월 10일"
+    }
+   ],
+   "informationReturns": [
+    {
+     "form": "간이지급명세서(거주자의 사업소득)",
+     "deadline": "Last day of the month following the month of payment (monthly; 소득세법 제164조의3)",
+     "notes": "The annual 지급명세서 is waived when the monthly simplified statement is filed for every month."
+    },
+    {
+     "form": "지급명세서(사업소득)",
+     "deadline": "10 March of the following year (소득세법 제164조)",
+     "notes": "Required if the monthly simplified statement was not filed for all months."
+    }
+   ],
+   "recipientStatement": "No separate annual certificate is prescribed for this income in the statute; the payer issues the withholding statement through Hometax."
+  },
+  "changes": [
+   {
+    "date": "2027-01-01",
+    "change": "Withholding rate on general personal-services business income falls from 3% to 2% (3.3% to 2.2% including local income tax). The rate depends on the payment date, not the date the work was performed: a 2026 service paid on or after 1 January 2027 is withheld at 2.2%.",
+    "legalBasis": "소득세법 제129조제1항제3호, 부칙 제16조 (법률 제22151호, 2026-12-22 공포)"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Medical and health services, insurance solicitors, door-to-door/multi-level sales agents and contract beverage-delivery sellers stay at 3% (3.3% combined). Payers must classify each payee's income type before applying the rate.",
+    "legalBasis": "소득세법 제129조제1항제3호 가목·나목"
+   }
+  ],
+  "sources": [
+   {
+    "title": "소득세법 제129조(원천징수세율) [시행 2027. 1. 1.] [법률 제22151호, 2026. 12. 22., 일부개정]",
+    "publisher": "국가법령정보센터",
+    "url": "https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&joNo=012900&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "소득세법 일부개정법률 [법률 제22151호, 2026. 12. 22.] 제정·개정문 및 부칙 제16조",
+    "publisher": "국가법령정보센터",
+    "url": "https://law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=292829",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "소득세법 제164조의3(간이지급명세서의 제출)",
+    "publisher": "국가법령정보센터",
+    "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029624947",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "원천징수대상 사업소득 간이지급명세서(거주자의 사업소득) 제출 안내",
+    "publisher": "국세청",
+    "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238925",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "인적용역 원천징수 3.3%→2.2%…1월 지급분부터",
+    "publisher": "제주투데이 (2026-12-29)",
+    "url": "https://www.jejutwn.com/news/article.html?no=466035",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

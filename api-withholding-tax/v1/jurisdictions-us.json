@@ -1,0 +1,137 @@
+{
+ "api": "Global Withholding Tax API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-us.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "iso2": "US",
+  "name": "United States",
+  "currency": "USD",
+  "region": "North America",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "residentWithholdingApplies": true,
+   "residentGeneralRatePercent": 0.0,
+   "residentLocalSurtaxPercentOfTax": 0.0,
+   "residentCombinedPercent": 0.0,
+   "nonResidentRatePercent": 30.0,
+   "oneLine": "No withholding on payments to US independent contractors who give a valid TIN on Form W-9; backup withholding is 24% when the TIN is missing or wrong. Nonresident contractors are withheld at 30% on US-source services unless a treaty lowers it."
+  },
+  "residentContractor": {
+   "generalRule": "Payments to a US-person independent contractor are not subject to income tax withholding. The payer obtains Form W-9 and reports the payments on Form 1099-NEC. Backup withholding at 24% applies when the payee has not furnished a TIN, the IRS says the TIN is incorrect, or another backup withholding condition applies.",
+   "rates": [
+    {
+     "label": "Backup withholding (IRC 3406) on reportable nonemployee compensation",
+     "incomeTaxPercent": 24.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 24.0,
+     "basis": "gross reportable payment",
+     "effectiveFrom": "2018-01-01",
+     "legalBasis": "IRC 3406; Treasury Regulations; IRS Publication 15 and Publication 515"
+    },
+    {
+     "label": "Regular payments to a US contractor with a valid TIN",
+     "incomeTaxPercent": 0.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 0.0,
+     "basis": "n/a",
+     "effectiveFrom": "n/a",
+     "legalBasis": "No withholding provision; payee pays tax by estimated payments"
+    }
+   ],
+   "exemptions": [
+    "No withholding when the payee provides a correct TIN on Form W-9 and no IRS backup withholding notice applies.",
+    "Payments for goods, rents and other items are reported on Form 1099-MISC rather than 1099-NEC."
+   ],
+   "thresholds": [
+    "Form 1099-NEC: payments of $2,000 or more in calendar year 2026 (up from $600; the base was raised by Public Law 119-21). The threshold is indexed for inflation from 2027: $2,100 for payments made in calendar year 2027 (Rev. Proc. 2026-35).",
+    "Backup withholding must be reported on Form 1099-NEC regardless of amount when any tax was withheld."
+   ]
+  },
+  "nonResidentContractor": {
+   "applies": true,
+   "incomeTaxPercent": 30.0,
+   "localSurtaxPercentOfIncomeTax": 0.0,
+   "combinedPercent": 30.0,
+   "basis": "gross amount paid for independent personal services performed in the US",
+   "legalBasis": "IRC 1441 and 871; Form 1042 and 1042-S",
+   "treaties": "A tax treaty may exempt or reduce the rate. The contractor normally claims it with Form 8233 (or Form W-8BEN) before payment; report on Form 1042-S even if the treaty exempts the payment. Statutory exceptions exist for short stays (IRC 861(a)(3): present 90 days or fewer, pay $3,000 or less, foreign payer not engaged in a US trade or business) and for F/J/M/Q visa holders (IRC 872(b)(3)).",
+   "reporting": "Withhold at payment; file Form 1042 and 1042-S; deposit with EFTPS."
+  },
+  "reporting": {
+   "payerRegistration": "No registration; the payer needs the payee's TIN (Form W-9) or Form W-8BEN for foreign payees.",
+   "remittanceDeadline": "Withholding is deposited electronically through EFTPS on the schedule for the payer's deposit status; Form 945 is filed by 31 January of the following year.",
+   "remittanceDeadlines": [
+    {
+     "period": "Information return 1099-NEC",
+     "deadline": "31 January to the IRS and to the recipient; electronic filing to the IRS by 31 March"
+    },
+    {
+     "period": "Annual return of withheld tax (Form 945)",
+     "deadline": "31 January of the following year"
+    },
+    {
+     "period": "Nonresident returns (Form 1042 and 1042-S)",
+     "deadline": "15 March of the following year"
+    }
+   ],
+   "informationReturns": [
+    {
+     "form": "Form 1099-NEC",
+     "deadline": "31 January (recipient copy and paper filing); 31 March for e-filing",
+     "notes": "Box 1a nonemployee compensation; box 4 backup withholding."
+    },
+    {
+     "form": "Form 1042-S and Form 1042",
+     "deadline": "15 March of the following year",
+     "notes": "For payments to nonresidents."
+    }
+   ],
+   "recipientStatement": "Form 1099-NEC copy B to the contractor by 31 January; Form 1042-S to the nonresident by 15 March."
+  },
+  "changes": [
+   {
+    "date": "2026-01-01",
+    "change": "Form 1099-NEC and 1099-MISC reporting threshold rose from $600 to $2,000 for payments made after 31 December 2025 (Public Law 119-21).",
+    "legalBasis": "IRC 6041(a) as amended; IRS Publication 1099 (2026)"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "The reporting threshold is indexed for inflation: $2,100 for payments made in calendar year 2027.",
+    "legalBasis": "Rev. Proc. 2026-35, section 3.52"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Forms and associated taxes for independent contractors",
+    "publisher": "IRS",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/forms-and-associated-taxes-for-independent-contractors",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Publication 1099 (2026), General Instructions for Certain Information Returns",
+    "publisher": "IRS",
+    "url": "https://www.irs.gov/publications/p1099",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Instructions for Forms 1099-MISC and 1099-NEC (12/2026)",
+    "publisher": "IRS",
+    "url": "https://www.irs.gov/instructions/i1099mec",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Federal income tax withholding and reporting on other kinds of U.S. source income paid to nonresident aliens",
+    "publisher": "IRS",
+    "url": "https://www.irs.gov/individuals/international-taxpayers/federal-income-tax-withholding-and-reporting-on-other-kinds-of-us-source-income-paid-to-nonresident-aliens",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Backup withholding",
+    "publisher": "IRS",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/backup-withholding",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

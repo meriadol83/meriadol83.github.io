@@ -1,0 +1,86 @@
+{
+ "api": "Global E-Commerce Customs & De Minimis Duty API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-in.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "code": "IN",
+  "name": "India",
+  "type": "country",
+  "currency": "INR",
+  "region": "Asia",
+  "authority": "Central Board of Indirect Taxes and Customs (CBIC)",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "status": "active",
+   "dutyFreeThreshold": null,
+   "thresholdCurrency": "INR",
+   "oneLine": "India has no general value-based de minimis; duty is not collected only when the duty leviable is ₹100 or less. Personal-use imports and gifts by post or courier pay about 30.98% total (10% BCD + 10% SWS + 18% IGST) from 1 April 2026."
+  },
+  "lowValueImport": {
+   "status": "active",
+   "dutyFreeThreshold": null,
+   "thresholdBasis": "no general value threshold; duty is not collected where the duty leviable is ₹100 or less (Customs Act s.25(6))",
+   "dutyRelief": "none (duty below ₹100 not collected)",
+   "currentRule": "India has no general low-value value threshold. Section 25(6) of the Customs Act provides that no duty is collected where the amount of duty leviable is ₹100 or less. Courier shipments are classified by declaration: gifts and samples up to ₹10,000 per consignment (form CBE-XII), low-value dutiable consignments up to ₹1,00,000 invoice value (form CBE-XIII), and other dutiable consignments (form CBE-XIV). Duty applies to low-value dutiable consignments. Personal-use imports (where money is involved) and gifts are taxed at about 30.98% total: BCD 10% + social welfare surcharge 10% of BCD + IGST 18% (from 1 April 2026, BCD on gifts/personal imports reduced from 20% to 10%).",
+   "effectiveFrom": "2026-04-01",
+   "goodsValueDefinition": "CIF value (cost + insurance + freight).",
+   "exceptions": [
+    "Import of goods as gifts through post or courier (including e-commerce purchases) is restricted by DGFT Notification 35/2015-20 and CBIC Circular 4/2020; goods may be imported as gifts on payment of full applicable duty. Life-saving drugs/medicines and Rakhi are excepted.",
+    "Low-value courier consignments remain dutiable; the ₹10,000 gift/sample figure is a declaration category, not a duty exemption.",
+    "Commercial shipments need an Importer Exporter Code (IEC) and KYC."
+   ]
+  },
+  "importVatGst": {
+   "taxAtImport": "IGST at 5%, 18% or 40% (slabs changed from 22 September 2025) on CIF value + BCD + SWS; social welfare surcharge 10% of BCD.",
+   "lowValueTaxRule": "IGST applies on personal imports and gifts at the applicable slab (18% typical for personal-use goods); no general low-value VAT/GST exemption.",
+   "collection": "CBIC at the border through the courier/postal channel; duties paid by the recipient or courier."
+  },
+  "clearance": {
+   "entryTypes": [
+    "Courier declarations CBE-XI (documents), CBE-XII (gifts and samples up to ₹10,000), CBE-XIII (low-value dutiable up to ₹1,00,000), CBE-XIV (other dutiable)",
+    "Postal imports under the Postal Imports Regulations, 2025"
+   ],
+   "dataRequirements": [
+    "KYC of the importer/recipient.",
+    "Invoice, HS classification, country of origin; IEC for commercial imports."
+   ]
+  },
+  "registration": [
+   "Importer Exporter Code (IEC) for commercial imports; KYC for courier or postal imports."
+  ],
+  "changes": [
+   {
+    "date": "2026-04-01",
+    "change": "Basic customs duty on gifts and dutiable goods imported for personal use under heading 9804 reduced from 20% to 10% (total duty about 30.98% with 18% IGST).",
+    "legalBasis": "Union Budget 2026-27; Mumbai Customs Zone-I 'Postal Appraising' guidance"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Information – Postal Appraising Section",
+    "publisher": "Mumbai Customs Zone-I",
+    "url": "https://mumbaicustomszone1.gov.in/Info/PostalAppraising",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Circular No. 4/2020 – Customs: import of gifts",
+    "publisher": "CBIC",
+    "url": "https://www.courier.cbic.gov.in/advisory/2020/Circular-No-04-2020.pdf",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "De minimis in India: the ₹100 duty rule, no value threshold",
+    "publisher": "India Duty Calc (20 December 2026)",
+    "url": "https://indiadutycalc.com/en/de-minimis-india/",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Courier imports and gifts to India: limits and rules 2026",
+    "publisher": "India Duty Calc (20 December 2026)",
+    "url": "https://indiadutycalc.com/en/courier-and-gift-imports/",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

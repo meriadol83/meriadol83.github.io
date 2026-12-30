@@ -1,0 +1,72 @@
+{
+ "api": "Global E-Commerce Customs & De Minimis Duty API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-au.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "code": "AU",
+  "name": "Australia",
+  "type": "country",
+  "currency": "AUD",
+  "region": "Oceania",
+  "authority": "Australian Border Force (ABF) and Australian Taxation Office (ATO)",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 1000,
+    "currency": "AUD"
+   },
+   "thresholdCurrency": "AUD",
+   "oneLine": "Goods with a customs value of AUD 1,000 or less are free of duty and GST at the border (except tobacco and alcohol). GST on low-value goods is collected at the point of sale by GST-registered sellers."
+  },
+  "lowValueImport": {
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 1000,
+    "currency": "AUD"
+   },
+   "thresholdBasis": "customs value per consignment",
+   "dutyRelief": "duty and GST free at the border up to AUD 1,000 (except tobacco and alcohol)",
+   "currentRule": "For most goods with a value of AUD 1,000 or less, there are no duties, taxes or charges at the border. Tobacco, tobacco products and alcoholic beverages are always dutiable and taxable. Goods above AUD 1,000 require an import declaration and pay duty, GST 10% and the import processing charge. A self-assessed clearance (SAC) declaration is used for low-value air/sea consignments; international mail does not need a SAC.",
+   "effectiveFrom": "2018-07-01",
+   "goodsValueDefinition": "Customs value: the price paid for the goods, excluding international freight and insurance from the place of export.",
+   "exceptions": [
+    "Tobacco products and alcoholic beverages are subject to duty/GST at any value.",
+    "Multiple low-value goods sent in one consignment with a total customs value over AUD 1,000 are taxed at the border (the supplier may choose point-of-sale GST instead with the required customs information)."
+   ]
+  },
+  "importVatGst": {
+   "taxAtImport": "GST 10% on the value of the taxable importation (customs value + duty + international freight/insurance).",
+   "lowValueTaxRule": "Since 1 July 2018, GST applies at the point of sale on low-value imported goods (customs value AUD 1,000 or less) sold by GST-registered merchants, electronic distribution platform operators and redeliverers. Registration is required above AUD 75,000 GST turnover. GST is calculated on the price paid, including shipping and insurance.",
+   "collection": "Point-of-sale GST by registered sellers/platforms; border GST above AUD 1,000 or where no point-of-sale GST is charged."
+  },
+  "clearance": {
+   "entryTypes": [
+    "Self-assessed clearance (SAC) declaration — air/sea consignments up to AUD 1,000 (not needed for international mail)",
+    "Import declaration — consignments over AUD 1,000"
+   ],
+   "dataRequirements": [
+    "Supplier's GST registration number (ABN or ATO reference number) and GST paid indicator on customs documents where GST was charged at the point of sale, to prevent GST being charged twice at the border."
+   ]
+  },
+  "registration": [
+   "GST registration for non-resident suppliers, EDP operators and redeliverers if turnover is AUD 75,000 or more."
+  ],
+  "changes": [],
+  "sources": [
+   {
+    "title": "Import declarations",
+    "publisher": "Australian Border Force",
+    "url": "https://www.abf.gov.au/importing-exporting-and-manufacturing/importing/how-to-import/import-declaration",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "GST on low value imported goods",
+    "publisher": "Australian Taxation Office",
+    "url": "https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/gst-for-non-resident-businesses/gst-on-low-value-imported-goods",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

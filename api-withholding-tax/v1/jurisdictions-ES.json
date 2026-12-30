@@ -1,0 +1,124 @@
+{
+ "api": "Global Withholding Tax API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-es.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "iso2": "ES",
+  "name": "Spain",
+  "currency": "EUR",
+  "region": "Europe",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "residentWithholdingApplies": true,
+   "residentGeneralRatePercent": 15.0,
+   "residentLocalSurtaxPercentOfTax": 0.0,
+   "residentCombinedPercent": 15.0,
+   "nonResidentRatePercent": 24.0,
+   "oneLine": "Professional-activity invoices from residents carry a 15% IRPF withholding (7% for new professionals in the first three years); a non-resident professional is withheld at 24% (19% for EU/EEA residents)."
+  },
+  "residentContractor": {
+   "generalRule": "When a company, professional or business payer pays a resident for a professional activity (actividades profesionales), it withholds IRPF at 15% on the gross amount. New professionals may use 7% in the year they start and the following two years if they notify the payer in writing. Certain activities with gross income below €15,000 and more than 75% of total income also use 7%. Payments for image-rights exploitation are withheld at 24%.",
+   "rates": [
+    {
+     "label": "Professional activities — general rate (actividades profesionales)",
+     "incomeTaxPercent": 15.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 15.0,
+     "basis": "gross amount paid",
+     "effectiveFrom": "2026-01-01",
+     "legalBasis": "LIRPF art. 101.5.a; RIRPF art. 95.1"
+    },
+    {
+     "label": "New professionals (year of start and two following years)",
+     "incomeTaxPercent": 7.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 7.0,
+     "basis": "gross amount paid",
+     "effectiveFrom": "2026-01-01",
+     "legalBasis": "RIRPF art. 95.1 (requires written notice to the payer)"
+    },
+    {
+     "label": "Certain activities with prior-year gross income below €15,000 and over 75% of total income (IAE 851-869, 861-864, etc.)",
+     "incomeTaxPercent": 7.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 7.0,
+     "basis": "gross amount paid",
+     "effectiveFrom": "2026-01-01",
+     "legalBasis": "LIRPF art. 101.5.a; RIRPF art. 95.1"
+    },
+    {
+     "label": "Exploitation of the right to one's own image",
+     "incomeTaxPercent": 24.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 24.0,
+     "basis": "gross amount paid",
+     "effectiveFrom": "2026-01-01",
+     "legalBasis": "LIRPF art. 101.9"
+    }
+   ],
+   "exemptions": [
+    "Invoices for business activities (actividades empresariales) are not subject to professional withholding.",
+    "Payments by private individuals outside their business or professional activity are not subject to withholding.",
+    "Invoices to public entities or abroad may follow different rules."
+   ],
+   "thresholds": [
+    "No minimum amount for professional-activity withholding.",
+    "The 7% reduced rate for certain activities requires prior-year gross income below €15,000."
+   ]
+  },
+  "nonResidentContractor": {
+   "applies": true,
+   "incomeTaxPercent": 24.0,
+   "localSurtaxPercentOfIncomeTax": 0.0,
+   "combinedPercent": 24.0,
+   "basis": "gross income from economic activity in Spain (or consumed in Spain) without a permanent establishment",
+   "legalBasis": "Ley IRNR arts. 25 and 31; Reglamento IRNR",
+   "treaties": "EU/EEA residents with effective information exchange: 19%. Treaties generally exempt professional activity income without a fixed base; the treaty applies if proved.",
+   "reporting": "Withhold at payment; file modelo 216 / 296 for non-residents."
+  },
+  "reporting": {
+   "payerRegistration": "No separate registration; the payer files withholding returns electronically.",
+   "remittanceDeadline": "Modelo 111 quarterly: first 20 calendar days of April, July, October and January.",
+   "remittanceDeadlines": [
+    {
+     "period": "Quarterly (modelo 111)",
+     "deadline": "1-20 April, July, October and January"
+    },
+    {
+     "period": "Annual summary (modelo 190)",
+     "deadline": "January of the following year"
+    }
+   ],
+   "informationReturns": [
+    {
+     "form": "Modelo 190",
+     "deadline": "January of the following year",
+     "notes": "Annual summary of IRPF withholdings; payer gives the recipient a certificate before the Renta campaign."
+    }
+   ],
+   "recipientStatement": "Certificado de retenciones issued before the income-tax return campaign."
+  },
+  "changes": [],
+  "sources": [
+   {
+    "title": "Retenciones e ingresos a cuenta del IRPF – ejercicio 2026 (cuadro de tipos)",
+    "publisher": "Agencia Tributaria",
+    "url": "https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/CUADRO_TIPOS_RETENCION_IRPF_2026.pdf",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Retenciones en el IRNR sin establecimiento permanente – Retención a un profesional",
+    "publisher": "Agencia Tributaria",
+    "url": "https://sede.agenciatributaria.gob.es/Sede/no-residentes/irnr-sin-establecimiento-permanente/retenciones-irnr-sin-establecimiento-permanente/retencion-profesional.html",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Tipos de gravamen en el IRNR sin establecimiento permanente",
+    "publisher": "Agencia Tributaria",
+    "url": "https://sede.agenciatributaria.gob.es/Sede/no-residentes/irnr-sin-establecimiento-permanente/tipos-gravamen-irnr-sin-establecimiento-permanente.html",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

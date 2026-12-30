@@ -1,0 +1,100 @@
+{
+ "api": "Global Withholding Tax API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-fr.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "iso2": "FR",
+  "name": "France",
+  "currency": "EUR",
+  "region": "Europe",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "residentWithholdingApplies": true,
+   "residentGeneralRatePercent": 0.0,
+   "residentLocalSurtaxPercentOfTax": 0.0,
+   "residentCombinedPercent": 0.0,
+   "nonResidentRatePercent": 25.0,
+   "oneLine": "No withholding on fees paid to resident freelancers; the client reports fees above €2,400 a year on DAS2. Payments to non-residents without a permanent professional establishment in France are withheld at 25% under article 182 B CGI."
+  },
+  "residentContractor": {
+   "generalRule": "Payments to resident independent contractors for fees are not subject to the prélèvement à la source; freelancers pay income tax through advance payments. The payer must file an annual declaration of fees (DAS2) for amounts above €2,400 per beneficiary per year (art. 240 CGI).",
+   "rates": [
+    {
+     "label": "Fees to a resident independent contractor",
+     "incomeTaxPercent": 0.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 0.0,
+     "basis": "n/a",
+     "effectiveFrom": "n/a",
+     "legalBasis": "No general withholding; art. 240 CGI (DAS2 declaration)"
+    }
+   ],
+   "exemptions": [
+    "Annual DAS2 declaration is required only for amounts above €2,400 per beneficiary per year (applies to income paid from 2024, declared in 2025)."
+   ],
+   "thresholds": [
+    "DAS2 reporting threshold: €2,400 per beneficiary per year."
+   ]
+  },
+  "nonResidentContractor": {
+   "applies": true,
+   "incomeTaxPercent": 25.0,
+   "localSurtaxPercentOfIncomeTax": 0.0,
+   "combinedPercent": 25.0,
+   "basis": "gross remuneration of non-commercial/professional activities performed or used in France",
+   "legalBasis": "CGI art. 182 B; BOI-IR-DOMIC-10-20-20-50",
+   "treaties": "Treaties may reduce or exempt the withholding. Rate for sports performances is 15%; rate is 75% for persons in non-cooperative states.",
+   "reporting": "Withhold at payment; declaration 2494 and payment by the 15th of the month following the quarter."
+  },
+  "reporting": {
+   "payerRegistration": "No separate registration; online filing of DAS2 and declaration 2494.",
+   "remittanceDeadline": "Non-resident withholding (art. 182 B): quarterly, by the 15th of the month following the quarter (declaration 2494). DAS2: annual.",
+   "remittanceDeadlines": [
+    {
+     "period": "DAS2 (fees to residents and non-residents)",
+     "deadline": "Annual, by 15 May of the following year for the standard campaign"
+    },
+    {
+     "period": "Non-resident withholding (art. 182 B)",
+     "deadline": "By the 15th of the month following the quarter"
+    }
+   ],
+   "informationReturns": [
+    {
+     "form": "DAS2 (Déclaration des honoraires, vacations, commissions)",
+     "deadline": "Annual (May campaign)",
+     "notes": "Required for fees above €2,400 per beneficiary per year."
+    }
+   ],
+   "recipientStatement": "No annual withholding certificate; DAS2 allows the recipient to check reported amounts."
+  },
+  "changes": [],
+  "sources": [
+   {
+    "title": "BOI-BIC-DECLA-30-70-20 – Déclaration des commissions, courtages, honoraires…",
+    "publisher": "bofip.impots.gouv.fr",
+    "url": "https://bofip.impots.gouv.fr/bofip/8661-PGP.html/identifiant%3DBOI-BIC-DECLA-30-70-20-20250212",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Déclaration d'honoraires ou de commissions",
+    "publisher": "Service Public Entreprendre",
+    "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F31431",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Article 182 B – Code général des impôts",
+    "publisher": "Légifrance",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045765660",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "BOI-IR-DOMIC-10-20-20-50 – Retenue à la source applicable à certains revenus non-salariaux",
+    "publisher": "bofip.impots.gouv.fr",
+    "url": "https://bofip.impots.gouv.fr/bofip/2280-PGP.html/identifiant%3DBOI-IR-DOMIC-10-20-20-50-20240703",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

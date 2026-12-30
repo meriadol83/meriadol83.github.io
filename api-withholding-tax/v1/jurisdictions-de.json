@@ -1,0 +1,106 @@
+{
+ "api": "Global Withholding Tax API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-de.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "iso2": "DE",
+  "name": "Germany",
+  "currency": "EUR",
+  "region": "Europe",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "residentWithholdingApplies": true,
+   "residentGeneralRatePercent": 0.0,
+   "residentLocalSurtaxPercentOfTax": 0.0,
+   "residentCombinedPercent": 0.0,
+   "nonResidentRatePercent": 15.0,
+   "oneLine": "No general withholding on fees paid to resident freelancers. Construction payments carry a 15% Bauabzugsteuer unless the contractor presents a Freistellungsbescheinigung; payments to non-resident performers and rights holders are withheld at 15% (30% for supervisory board members)."
+  },
+  "residentContractor": {
+   "generalRule": "Payments to a resident self-employed contractor for general services are not subject to wage-type withholding; the contractor pays income tax through advance payments and assessment. Withholding applies only in specific cases, most notably construction services (Bauabzugsteuer, §48 EStG).",
+   "rates": [
+    {
+     "label": "Construction services (Bauleistungen) — Bauabzugsteuer",
+     "incomeTaxPercent": 15.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 15.0,
+     "basis": "consideration including VAT",
+     "effectiveFrom": "2026-01-01",
+     "threshold": "No deduction if the contractor presents a valid Freistellungsbescheinigung, or the expected consideration for the same client in the calendar year does not exceed €5,000 (€15,000 for certain residential landlords)",
+     "legalBasis": "§48 EStG; §48b EStG; BMF-LStH 2026"
+    },
+    {
+     "label": "General services paid to a resident freelancer",
+     "incomeTaxPercent": 0.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 0.0,
+     "basis": "n/a",
+     "effectiveFrom": "n/a",
+     "legalBasis": "No general withholding rule; tax paid by advance payments/assessment"
+    }
+   ],
+   "exemptions": [
+    "Bauabzugsteuer: valid Freistellungsbescheinigung (§48b EStG) at the time of payment.",
+    "Bauabzugsteuer small-volume exemption: expected annual consideration to the same contractor ≤ €5,000 (or ≤ €15,000 where the client only lets up to two apartments)."
+   ],
+   "thresholds": [
+    "Bauabzugsteuer: €5,000 / €15,000 annual expected consideration.",
+    "§50a: withholding is not taken where the income per performance is €250 or less (performances under §50a(1) no. 1)."
+   ]
+  },
+  "nonResidentContractor": {
+   "applies": true,
+   "incomeTaxPercent": 15.0,
+   "localSurtaxPercentOfIncomeTax": 0.0,
+   "combinedPercent": 15.0,
+   "basis": "gross income from domestic artistic, sporting, entertainment or similar performances; exploitation of rights; certain know-how and similar rights",
+   "legalBasis": "§50a EStG; BMF-LStH 2026",
+   "treaties": "Treaties may reduce the rate or exempt the income; the payer applies the treaty relief on request.",
+   "reporting": "Withhold at payment; file and remit to the Bundeszentralamt für Steuern by the 10th of the month after the quarter."
+  },
+  "reporting": {
+   "payerRegistration": "No separate registration; Bauabzugsteuer reported to the tax office, §50a tax to the BZSt.",
+   "remittanceDeadline": "Bauabzugsteuer: monthly return and payment (Lohnsteuer-Anmeldung rules). §50a tax: by the 10th of the month following the calendar quarter.",
+   "remittanceDeadlines": [
+    {
+     "period": "§50a tax",
+     "deadline": "10th of the month following the quarter (BZSt)"
+    },
+    {
+     "period": "Bauabzugsteuer",
+     "deadline": "Monthly return/payment following the Lohnsteuer-Anmeldung rules"
+    }
+   ],
+   "informationReturns": [
+    {
+     "form": "§50a Anmeldung (BZSt)",
+     "deadline": "10th of the month following the quarter",
+     "notes": "Report and pay the §50a withholding for the quarter."
+    }
+   ],
+   "recipientStatement": "The withholding is credited to the recipient; no annual certificate like a W-2."
+  },
+  "changes": [],
+  "sources": [
+   {
+    "title": "§ 48 EStG – Steuerabzug",
+    "publisher": "gesetze-im-internet.de",
+    "url": "https://www.gesetze-im-internet.de/estg/__48.html",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "§ 48b EStG – Freistellungsbescheinigung",
+    "publisher": "Bundesfinanzministerium – LStH 2026",
+    "url": "https://amtliche-handbuecher.bundesfinanzministerium.de/lsth/2026/A-Einkommensteuergesetz/VII-Steuerabzug-bei-Bauleistungen-48-48d/Paragraf-48b/inhalt.html",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "§ 50a EStG – Steuerabzug bei beschränkt Steuerpflichtigen",
+    "publisher": "gesetze-im-internet.de",
+    "url": "https://www.gesetze-im-internet.de/estg/__50a.html",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

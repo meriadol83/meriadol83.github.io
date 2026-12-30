@@ -1,0 +1,92 @@
+{
+ "api": "Global E-Commerce Customs & De Minimis Duty API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-gb.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "code": "GB",
+  "name": "United Kingdom",
+  "type": "country",
+  "currency": "GBP",
+  "region": "Europe",
+  "authority": "HM Revenue & Customs (HMRC)",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 135,
+    "currency": "GBP"
+   },
+   "thresholdCurrency": "GBP",
+   "oneLine": "Consignments of £135 or less: the seller charges VAT at the point of sale and no customs duty applies today. The duty relief for low-value imports will be removed by October 2028 at the latest, with normal UKGT rates paid by the seller or marketplace."
+  },
+  "lowValueImport": {
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 135,
+    "currency": "GBP"
+   },
+   "thresholdBasis": "total consignment value (intrinsic value of goods; goods in a consignment summed unless sent individually)",
+   "dutyRelief": "customs duty relief for consignments of £135 or less (to be removed by October 2028)",
+   "currentRule": "For non-excise goods in a consignment valued at £135 or less, there is no customs duty; the seller accounts for VAT at the point of sale. For consignments above £135, customs duty (UK Global Tariff rate by origin and goods) and import VAT apply at the border. Excise goods are dutiable at any value.",
+   "effectiveFrom": "2026-01-01",
+   "goodsValueDefinition": "Intrinsic value: the price the goods were sold for, excluding transport, insurance and taxes unless included in the price and not shown separately. The values of all goods in a consignment are added unless sent individually.",
+   "exceptions": [
+    "Alcohol, tobacco and other excise goods: duty and VAT at any value.",
+    "Gifts between private individuals worth £39 or less: VAT and duty relief (non-commercial consignments).",
+    "Consignments from Jersey and Guernsey collecting import VAT under the Import VAT Accounting Scheme have separate rules."
+   ]
+  },
+  "importVatGst": {
+   "taxAtImport": "UK VAT at the standard or reduced rate (20% standard, 5% reduced, 0% zero-rated).",
+   "lowValueTaxRule": "Consignments of £135 or less (non-excise): the overseas seller or marketplace must charge and account for VAT at the point of sale (a UK VAT number is needed; VAT-registered business buyers may use the reverse charge). Above £135: import VAT is collected at the border or via postponed VAT accounting.",
+   "collection": "Point-of-sale VAT by the seller/marketplace; import VAT at the border otherwise."
+  },
+  "clearance": {
+   "entryTypes": [
+    "Consignment value ≤ £135: point-of-sale VAT; simplified customs declarations for low-value imports",
+    "Above £135: standard import declaration with duty and import VAT"
+   ],
+   "dataRequirements": [
+    "Accurate goods description, customs value, origin and VAT treatment.",
+    "From the reform date (no later than October 2028): sellers and marketplaces without a UK presence will need a fiscal representative; new data and payment requirements."
+   ]
+  },
+  "registration": [
+   "Overseas sellers or marketplaces charge UK VAT on sales of £135 or less and must register for UK VAT.",
+   "Reform (no later than October 2028): duty collected at the point of sale by the seller or marketplace, paid quarterly; an additional fee on low-value imports; fiscal representative required for overseas sellers/marketplaces."
+  ],
+  "changes": [
+   {
+    "date": "2026-07-13",
+    "change": "Government published the response and draft primary legislation to remove the £135 customs duty relief for low-value imports and introduce new arrangements (data, payment, fiscal representative).",
+    "legalBasis": "HM Treasury / HMRC policy paper 'Reforming the customs treatment of low value imports into the UK' (updated 28 October 2026)"
+   },
+   {
+    "date": "2028-10-01",
+    "change": "Reform comes into force on a day appointed by Treasury regulations, no later than October 2028 (accelerated by six months from March 2029). Normal UK Global Tariff rates apply; no flat or simplified duty rate.",
+    "legalBasis": "Finance Bill 2026-27; GOV.UK 'Government backs high street with acceleration of cheap import reforms' (23 June 2026)"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Tax and customs for goods sent from abroad: Tax and duty",
+    "publisher": "GOV.UK",
+    "url": "https://www.gov.uk/goods-sent-from-abroad/tax-and-duty",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Reforming the customs treatment of low value imports into the UK",
+    "publisher": "GOV.UK (updated 28 October 2026)",
+    "url": "https://www.gov.uk/government/publications/reforming-customs-rules-for-low-value-imports/reforming-the-customs-treatment-of-low-value-imports-into-the-uk",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Charging VAT on goods sold direct to customers in the UK",
+    "publisher": "GOV.UK (updated 30 January 2026)",
+    "url": "https://www.gov.uk/guidance/charging-vat-on-goods-sold-direct-to-customers-in-the-uk",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

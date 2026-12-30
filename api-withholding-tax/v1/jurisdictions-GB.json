@@ -1,0 +1,129 @@
+{
+ "api": "Global Withholding Tax API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-gb.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "iso2": "GB",
+  "name": "United Kingdom",
+  "currency": "GBP",
+  "region": "Europe",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "residentWithholdingApplies": true,
+   "residentGeneralRatePercent": 0.0,
+   "residentLocalSurtaxPercentOfTax": 0.0,
+   "residentCombinedPercent": 0.0,
+   "nonResidentRatePercent": null,
+   "oneLine": "No general withholding on fees paid to self-employed contractors. Construction subcontractors are deducted 20% (registered) or 30% (unregistered) under CIS, or 0% with gross payment status."
+  },
+  "residentContractor": {
+   "generalRule": "Payments to a self-employed contractor for general services are not subject to withholding; the contractor pays tax through self assessment. Construction operations are covered by the Construction Industry Scheme (CIS), under which the contractor deducts 20% from registered subcontractors, 30% from unregistered subcontractors and 0% where the subcontractor has gross payment status.",
+   "rates": [
+    {
+     "label": "CIS — registered subcontractor (net payment status)",
+     "incomeTaxPercent": 20.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 20.0,
+     "basis": "invoice amount less VAT, materials and certain other items",
+     "effectiveFrom": "2026-04-06",
+     "legalBasis": "GOV.UK Construction Industry Scheme; SI 2007/46; CISR13080"
+    },
+    {
+     "label": "CIS — unregistered subcontractor",
+     "incomeTaxPercent": 30.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 30.0,
+     "basis": "invoice amount less VAT, materials and certain other items",
+     "effectiveFrom": "2026-04-06",
+     "legalBasis": "GOV.UK Construction Industry Scheme"
+    },
+    {
+     "label": "CIS — gross payment status",
+     "incomeTaxPercent": 0.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 0.0,
+     "basis": "n/a",
+     "effectiveFrom": "2026-04-06",
+     "legalBasis": "GOV.UK Construction Industry Scheme"
+    },
+    {
+     "label": "General services paid to a self-employed contractor",
+     "incomeTaxPercent": 0.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 0.0,
+     "basis": "n/a",
+     "effectiveFrom": "n/a",
+     "legalBasis": "No general withholding rule"
+    }
+   ],
+   "exemptions": [
+    "CIS gross payment status: 0% deduction.",
+    "Amounts charged for VAT, materials paid for directly, plant hire, consumable stores, fuel (except travelling) and manufacturing/prefabricating materials are excluded from the CIS deduction base."
+   ],
+   "thresholds": [
+    "CIS applies to construction operations; a non-construction business spending more than £3 million on construction in 12 months can also be a CIS contractor.",
+    "Gross payment status turnover test: at least £30,000 for a sole trader (or per partner/director, £100,000 for the partnership/company)."
+   ]
+  },
+  "nonResidentContractor": {
+   "applies": true,
+   "incomeTaxPercent": null,
+   "localSurtaxPercentOfIncomeTax": 0.0,
+   "combinedPercent": null,
+   "basis": "CIS deductions apply to UK construction operations regardless of residence; no general withholding for other services",
+   "legalBasis": "GOV.UK Construction Industry Scheme",
+   "treaties": "Treaty relief for other categories is claimed separately; CIS applies to construction work in the UK.",
+   "reporting": "CIS monthly return by the 19th; payment by the 22nd (electronic)."
+  },
+  "reporting": {
+   "payerRegistration": "CIS contractors must register with HMRC before taking on subcontractors and verify each new subcontractor.",
+   "remittanceDeadline": "CIS: monthly return by the 19th; payment by the 22nd (electronic) or 19th (post). Statement to the subcontractor within 14 days of the end of the tax month.",
+   "remittanceDeadlines": [
+    {
+     "period": "CIS monthly return",
+     "deadline": "19th of each month"
+    },
+    {
+     "period": "CIS payment",
+     "deadline": "22nd of each month (electronic)"
+    }
+   ],
+   "informationReturns": [
+    {
+     "form": "CIS monthly return",
+     "deadline": "19th of each month",
+     "notes": "Covers the previous tax month; nil return if no payments."
+    }
+   ],
+   "recipientStatement": "Payment and deduction statement within 14 days of the end of the tax month."
+  },
+  "changes": [
+   {
+    "date": "2026-04-06",
+    "change": "Anti-fraud measures for CIS: HMRC can immediately remove gross payment status where a transaction is connected with fraudulent tax evasion, with a 30% penalty and a five-year wait to reapply.",
+    "legalBasis": "HMRC policy paper on tackling CIS fraud; Budget 2025"
+   }
+  ],
+  "sources": [
+   {
+    "title": "What you must do as a Construction Industry Scheme (CIS) contractor: Make deductions and pay subcontractors",
+    "publisher": "GOV.UK",
+    "url": "https://www.gov.uk/what-you-must-do-as-a-cis-contractor/make-deductions-and-pay-subcontractors",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "What you must do as a Construction Industry Scheme (CIS) subcontractor: Get paid",
+    "publisher": "GOV.UK",
+    "url": "https://www.gov.uk/what-you-must-do-as-a-cis-subcontractor/get-paid",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "CISR13080 – The Scheme: subcontractors: standard rate of deduction",
+    "publisher": "HMRC internal manual",
+    "url": "https://www.gov.uk/hmrc-internal-manuals/construction-industry-scheme-reform/cisr13080",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

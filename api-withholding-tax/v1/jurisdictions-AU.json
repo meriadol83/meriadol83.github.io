@@ -1,0 +1,110 @@
+{
+ "api": "Global Withholding Tax API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-au.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "iso2": "AU",
+  "name": "Australia",
+  "currency": "AUD",
+  "region": "Oceania",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "residentWithholdingApplies": true,
+   "residentGeneralRatePercent": 0.0,
+   "residentLocalSurtaxPercentOfTax": 0.0,
+   "residentCombinedPercent": 0.0,
+   "nonResidentRatePercent": null,
+   "oneLine": "No withholding when an independent contractor quotes an ABN. If no ABN is quoted and the payment exceeds $75, 47% is withheld. Foreign residents are withheld at 5% for construction activities, 3% for casino junket activities, and at set rates for entertainment or sports."
+  },
+  "residentContractor": {
+   "generalRule": "A payer generally does not withhold from payments to an independent contractor who quotes an ABN. If the supplier does not quote an ABN and the payment for the supply exceeds $75 (excluding GST), the payer withholds 47% (top marginal rate) unless an exception or a Statement by a supplier applies. The payer and contractor may also sign a voluntary agreement to withhold at the contractor's instalment rate or a flat 20%.",
+   "rates": [
+    {
+     "label": "No ABN quoted (no-ABN withholding)",
+     "incomeTaxPercent": 47.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 47.0,
+     "basis": "total payment for the supply (excluding GST)",
+     "effectiveFrom": "2017-07-01",
+     "threshold": "Payment exceeds $75 (excluding GST)",
+     "legalBasis": "Taxation Administration Act 1953 Sch 1 s.12-190; ATO 'Withholding if ABN is not provided'"
+    },
+    {
+     "label": "Voluntary agreement – flat rate",
+     "incomeTaxPercent": 20.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 20.0,
+     "basis": "invoice amount excluding GST",
+     "effectiveFrom": "2025-06-11",
+     "legalBasis": "TAA 1953 Sch 1 s.12-55; ATO 'Payments to contractors under a voluntary agreement'"
+    },
+    {
+     "label": "Independent contractor quoting an ABN",
+     "incomeTaxPercent": 0.0,
+     "localSurtaxPercentOfIncomeTax": 0.0,
+     "combinedPercent": 0.0,
+     "basis": "n/a",
+     "effectiveFrom": "n/a",
+     "legalBasis": "No withholding required"
+    }
+   ],
+   "exemptions": [
+    "Statement by a supplier: the supplier is not carrying on an enterprise in Australia, payment is $75 or less excluding GST, or other listed exceptions.",
+    "Voluntary agreement may use the contractor's Commissioner's instalment rate if it is higher than 20%."
+   ],
+   "thresholds": [
+    "No-ABN withholding applies where the payment exceeds $75 (excluding GST)."
+   ]
+  },
+  "nonResidentContractor": {
+   "applies": true,
+   "incomeTaxPercent": null,
+   "localSurtaxPercentOfIncomeTax": 0.0,
+   "combinedPercent": null,
+   "basis": "foreign resident PAYG withholding on construction and related activities (5%), casino gaming junket activities (3%), entertainment and sports activities (set rates)",
+   "legalBasis": "ATO 'Foreign resident PAYG withholding – for individuals'",
+   "treaties": "Treaty exemptions can apply; no-ABN withholding takes precedence over foreign resident withholding.",
+   "reporting": "Withhold at payment; report and pay through PAYG withholding."
+  },
+  "reporting": {
+   "payerRegistration": "Withholding payers register for PAYG withholding.",
+   "remittanceDeadline": "PAYG withholding is reported and paid according to the payer's activity statement cycle (monthly, quarterly or annually); annual payment summary by 14 August.",
+   "remittanceDeadlines": [
+    {
+     "period": "Payment summary annual report",
+     "deadline": "14 August of the following year"
+    }
+   ],
+   "informationReturns": [
+    {
+     "form": "PAYG payment summary – withholding where ABN not quoted",
+     "deadline": "Provided with or soon after the payment; annual report by 14 August",
+     "notes": "Required when 47% no-ABN withholding is taken."
+    }
+   ],
+   "recipientStatement": "PAYG payment summary."
+  },
+  "changes": [],
+  "sources": [
+   {
+    "title": "Withholding if ABN is not provided",
+    "publisher": "Australian Taxation Office",
+    "url": "https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/payg-withholding/payments-you-need-to-withhold-from/withholding-from-suppliers/withholding-if-abn-not-provided",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Payments to contractors under a voluntary agreement",
+    "publisher": "Australian Taxation Office",
+    "url": "https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/payg-withholding/payments-you-need-to-withhold-from/payments-under-a-voluntary-agreement",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Foreign resident PAYG withholding – for individuals",
+    "publisher": "Australian Taxation Office",
+    "url": "https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/australian-income-of-foreign-residents/foreign-resident-payg-withholding-individual-entities",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

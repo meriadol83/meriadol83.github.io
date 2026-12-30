@@ -1,0 +1,175 @@
+{
+ "api": "Global E-Commerce Customs & De Minimis Duty API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions.json",
+ "generated": "2026-12-30",
+ "jurisdictions": [
+  {
+   "code": "US",
+   "name": "United States",
+   "type": "country",
+   "region": "North America",
+   "currency": "USD",
+   "status": "suspended",
+   "dutyFreeThreshold": null,
+   "dutyRelief": "none",
+   "oneLine": "The $800 de minimis exemption is suspended for all countries and all modes. Low-value commercial shipments need an entry and pay duties, taxes and fees by HTSUS classification and origin.",
+   "detailPath": "/v1/jurisdictions-us.json",
+   "lastVerified": "2026-12-30"
+  },
+  {
+   "code": "EU",
+   "name": "European Union",
+   "type": "customs-union",
+   "region": "Europe",
+   "currency": "EUR",
+   "status": "abolished",
+   "dutyFreeThreshold": null,
+   "dutyRelief": "temporary €3 flat duty per item",
+   "oneLine": "The €150 customs duty exemption ended on 1 July 2026. Consignments of €150 or less in distance sales pay a temporary €3 customs duty per item (per declaration line) until 1 July 2028, when normal tariffs apply.",
+   "detailPath": "/v1/jurisdictions-eu.json",
+   "lastVerified": "2026-12-30"
+  },
+  {
+   "code": "KR",
+   "name": "South Korea",
+   "type": "country",
+   "region": "Asia",
+   "currency": "KRW",
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 150,
+    "currency": "USD"
+   },
+   "dutyRelief": "duty and import VAT exempt within the threshold",
+   "oneLine": "Self-use goods valued at US$150 or less (US$200 for eligible US-origin KORUS FTA courier shipments) clear by list clearance with no duty or VAT. From 1 January 2027 e-commerce shipments must be declared with an e-commerce business code.",
+   "detailPath": "/v1/jurisdictions-kr.json",
+   "lastVerified": "2026-12-30"
+  },
+  {
+   "code": "JP",
+   "name": "Japan",
+   "type": "country",
+   "region": "Asia",
+   "currency": "JPY",
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 10000,
+    "currency": "JPY"
+   },
+   "dutyRelief": "duty and import consumption tax exempt within the threshold (except certain goods)",
+   "oneLine": "Consignments with a total customs value of ¥10,000 or less are exempt from customs duty and import consumption tax (except certain goods). From 1 April 2028, distance sales of goods priced ¥10,000 or less per item become taxable at the seller level (platform taxation above ¥5 billion).",
+   "detailPath": "/v1/jurisdictions-jp.json",
+   "lastVerified": "2026-12-30"
+  },
+  {
+   "code": "GB",
+   "name": "United Kingdom",
+   "type": "country",
+   "region": "Europe",
+   "currency": "GBP",
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 135,
+    "currency": "GBP"
+   },
+   "dutyRelief": "customs duty relief for consignments of £135 or less (to be removed by October 2028)",
+   "oneLine": "Consignments of £135 or less: the seller charges VAT at the point of sale and no customs duty applies today. The duty relief for low-value imports will be removed by October 2028 at the latest, with normal UKGT rates paid by the seller or marketplace.",
+   "detailPath": "/v1/jurisdictions-gb.json",
+   "lastVerified": "2026-12-30"
+  },
+  {
+   "code": "CA",
+   "name": "Canada",
+   "type": "country",
+   "region": "North America",
+   "currency": "CAD",
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 20,
+    "currency": "CAD"
+   },
+   "dutyRelief": "remission of customs duties and excise taxes within the thresholds",
+   "oneLine": "Courier shipments from the US or Mexico: duty-free up to CAD 150, tax-free only up to CAD 40. From all other countries: duty and tax free up to CAD 20. By mail: CAD 20 from any country.",
+   "detailPath": "/v1/jurisdictions-ca.json",
+   "lastVerified": "2026-12-30"
+  },
+  {
+   "code": "AU",
+   "name": "Australia",
+   "type": "country",
+   "region": "Oceania",
+   "currency": "AUD",
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 1000,
+    "currency": "AUD"
+   },
+   "dutyRelief": "duty and GST free at the border up to AUD 1,000 (except tobacco and alcohol)",
+   "oneLine": "Goods with a customs value of AUD 1,000 or less are free of duty and GST at the border (except tobacco and alcohol). GST on low-value goods is collected at the point of sale by GST-registered sellers.",
+   "detailPath": "/v1/jurisdictions-au.json",
+   "lastVerified": "2026-12-30"
+  },
+  {
+   "code": "SG",
+   "name": "Singapore",
+   "type": "country",
+   "region": "Asia",
+   "currency": "SGD",
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 400,
+    "currency": "SGD"
+   },
+   "dutyRelief": "GST import relief up to S$400 CIF for air/post imports (not liquor/tobacco); dutiable goods remain dutiable",
+   "oneLine": "GST import relief applies to air/post consignments with a CIF value of S$400 or less (except liquor and tobacco). GST at 9% on low-value goods (sales value S$400 or less) is collected at the point of sale by GST-registered overseas sellers and marketplaces.",
+   "detailPath": "/v1/jurisdictions-sg.json",
+   "lastVerified": "2026-12-30"
+  },
+  {
+   "code": "CN",
+   "name": "China",
+   "type": "country",
+   "region": "Asia",
+   "currency": "CNY",
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 5000,
+    "currency": "CNY"
+   },
+   "dutyRelief": "temporary 0% import tariff within the limits; import VAT and consumption tax at 70% of the statutory amount",
+   "oneLine": "Cross-border e-commerce retail imports on the positive list are limited to RMB 5,000 per order and RMB 26,000 per person per year, with 0% tariff and import VAT/consumption tax at 70% of the statutory amount within the limits. Personal postal parcels have a RMB 2,000 per parcel limit.",
+   "detailPath": "/v1/jurisdictions-cn.json",
+   "lastVerified": "2026-12-30"
+  },
+  {
+   "code": "IN",
+   "name": "India",
+   "type": "country",
+   "region": "Asia",
+   "currency": "INR",
+   "status": "active",
+   "dutyFreeThreshold": null,
+   "dutyRelief": "none (duty below ₹100 not collected)",
+   "oneLine": "India has no general value-based de minimis; duty is not collected only when the duty leviable is ₹100 or less. Personal-use imports and gifts by post or courier pay about 30.98% total (10% BCD + 10% SWS + 18% IGST) from 1 April 2026.",
+   "detailPath": "/v1/jurisdictions-in.json",
+   "lastVerified": "2026-12-30"
+  },
+  {
+   "code": "BR",
+   "name": "Brazil",
+   "type": "country",
+   "region": "South America",
+   "currency": "BRL",
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 50,
+    "currency": "USD"
+   },
+   "dutyRelief": "0% import duty up to US$50 for individuals buying from Remessa Conforme-certified platforms",
+   "oneLine": "Individuals buying from Remessa Conforme-certified sites pay 0% import duty up to US$50 (since 12 May 2026) and 60% with a US$30 discount above US$50 up to US$3,000; ICMS of 17-20% applies. Non-certified sites and legal entities pay 60% regardless of value.",
+   "detailPath": "/v1/jurisdictions-br.json",
+   "lastVerified": "2026-12-30"
+  }
+ ]
+}

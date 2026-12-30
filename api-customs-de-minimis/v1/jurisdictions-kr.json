@@ -1,0 +1,111 @@
+{
+ "api": "Global E-Commerce Customs & De Minimis Duty API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-kr.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "code": "KR",
+  "name": "South Korea",
+  "type": "country",
+  "currency": "KRW",
+  "region": "Asia",
+  "authority": "Korea Customs Service (관세청)",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 150,
+    "currency": "USD"
+   },
+   "thresholdCurrency": "USD",
+   "oneLine": "Self-use goods valued at US$150 or less (US$200 for eligible US-origin KORUS FTA courier shipments) clear by list clearance with no duty or VAT. From 1 January 2027 e-commerce shipments must be declared with an e-commerce business code."
+  },
+  "lowValueImport": {
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 150,
+    "currency": "USD"
+   },
+   "thresholdBasis": "goods value per consignment (goods price including taxes, inland freight and insurance in the origin country; international freight and insurance to Korea may be excluded if clearly separable)",
+   "dutyRelief": "duty and import VAT exempt within the threshold",
+   "currentRule": "Self-use goods valued at US$150 or less (US$200 where the KORUS FTA special courier rule applies) are eligible for list clearance (목록통관): the courier submits a clearance list and no import declaration is required; customs duty and VAT are not charged. Goods above the threshold up to US$2,000 may use a simplified import declaration; above US$2,000 a general import declaration is required. When the value exceeds the threshold, duty and VAT are charged on the whole taxable value, with no deduction of the threshold.",
+   "effectiveFrom": "2019-01-01",
+   "goodsValueDefinition": "Goods price (물품가격) = price of the goods plus taxes, inland freight and insurance incurred in the origin country; international freight and insurance to Korea may be excluded when clearly separable from the goods price.",
+   "exceptions": [
+    "List clearance exclusions: medicines, herbal medicines, wildlife products, quarantine agricultural/fishery/livestock products, health functional foods, suspected IP-infringing goods, foods/alcohol/tobacco, functional/placenta/steroid cosmetics and other restricted goods. If excluded goods are in a consignment, the whole consignment must be declared and the US$150 exemption applies.",
+    "Combined assessment (합산과세): goods consolidated under one bill of lading/air waybill, or purchased from the same overseas supplier on the same date, may be combined to test the threshold.",
+    "Alcohol and tobacco are taxed even within the threshold for excise-type taxes; list clearance exclusions apply."
+   ]
+  },
+  "importVatGst": {
+   "taxAtImport": "VAT 10% on the taxable value (customs value + duty + excise taxes etc.).",
+   "lowValueTaxRule": "Goods within the list-clearance threshold are exempt from duty and VAT (관세법 시행규칙 제45조; 부가가치세법 제27조제6호). Above the threshold, duty and 10% VAT apply to the whole taxable value.",
+   "collection": "Courier or importer pays at clearance; the Korea Customs Service provides an online expected-tax calculator."
+  },
+  "clearance": {
+   "entryTypes": [
+    "List clearance (목록통관) — ≤ US$150 (or US$200 for KORUS FTA special courier goods)",
+    "Simplified import declaration (간이수입신고) — > US$150 up to US$2,000",
+    "General import declaration (일반수입신고) — > US$2,000 or excluded goods"
+   ],
+   "dataRequirements": [
+    "Recipient's Personal Customs Clearance Code (개인통관고유부호, P + 13 digits).",
+    "From 1 January 2027 (for declarations filed on or after that date): e-commerce business code (전자상거래업자부호 / 해외전자상거래업자부호, K or F + 2-digit year + 6 digits), one-time clearance code (O + 13 digits) and the 6-digit clearance authentication number on the e-commerce clearance list or import declaration."
+   ]
+  },
+  "registration": [
+   "E-commerce business registration (전자상거래업자 등록) with the Korea Customs Service: domestic/overseas cyber-mall operators selling or brokering e-commerce goods into Korea, domestic sellers hosted on a marketplace, and purchase-agency/delivery-agency operators. Individuals are not registration targets; a foreign seller hosted on a marketplace (e.g. Ali, Naver) is not required to register. Registration is valid for 3 years and renewable.",
+   "2027-01-01: e-commerce business code required for e-commerce clearance lists/import declarations (Customs Notice 2026-51, art. 11 effective 2027-01-01; art. 12 effective 2027-07-01).",
+   "Personal Customs Clearance Code: identity verification with a one-time authentication number (일회용 인증번호) introduced from 28 August 2026 under the dedicated e-commerce clearance platform."
+  ],
+  "changes": [
+   {
+    "date": "2026-08-24",
+    "change": "Customs Notice 2026-51 revised the special clearance rules for e-commerce goods; the dedicated e-commerce clearance platform began pilot operation on 28 August 2026 with one-time authentication numbers for personal clearance codes.",
+    "legalBasis": "전자상거래물품의 특별통관에 관한 고시 (관세청고시 제2026-51호, 시행 2026-08-24)"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "E-commerce shipments filed on or after 1 January 2027 must use the e-commerce clearance list with the e-commerce business code, personal clearance code, one-time clearance code and 6-digit authentication number. Orders placed in December 2026 but declared in January 2027 are covered.",
+    "legalBasis": "관세청고시 제2026-51호 제11조; 관세법 제254조"
+   },
+   {
+    "date": "2027-07-01",
+    "change": "Article 12 of the notice applies from 1 July 2027; cooperative-recognized businesses are treated as such during a transition period through 31 January 2027.",
+    "legalBasis": "관세청고시 제2026-51호 부칙"
+   }
+  ],
+  "sources": [
+   {
+    "title": "특송물품 통관 – 목록통관·간이수입신고·면세제도",
+    "publisher": "관세청",
+    "url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?cntntsId=819&mi=2821",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "해외직구물품 예상세액 조회 – 자가사용물품 면세기준",
+    "publisher": "관세청",
+    "url": "https://customs.go.kr/kcs/ad/tax/BuyTaxCalculation.do",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "전자상거래물품의 특별통관에 관한 고시 [시행 2026. 8. 24.] [관세청고시 제2026-51호]",
+    "publisher": "국가법령정보센터",
+    "url": "https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000284188",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "전자상거래업자부호 등록 관련 FAQ",
+    "publisher": "관세청 UNI-PASS (23 July 2026)",
+    "url": "https://unipass.customs.go.kr/ecb/dmst/custsppt/NtarMtCtr/openECB0107007Q.do?ntarId=202607237",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "2027년 통관 변경: 전자상거래업자부호 등록과 통관 인증번호 자동 발급",
+    "publisher": "리펀디 매니저 (29 December 2026)",
+    "url": "https://docs.channel.io/oms_refundy/ko/articles/c10eae1d",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}

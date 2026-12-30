@@ -1,0 +1,84 @@
+{
+ "api": "Global E-Commerce Customs & De Minimis Duty API",
+ "version": "1.0.0",
+ "endpoint": "/v1/jurisdictions-br.json",
+ "generated": "2026-12-30",
+ "jurisdiction": {
+  "code": "BR",
+  "name": "Brazil",
+  "type": "country",
+  "currency": "BRL",
+  "region": "South America",
+  "authority": "Receita Federal do Brasil",
+  "lastVerified": "2026-12-30",
+  "headline": {
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 50,
+    "currency": "USD"
+   },
+   "thresholdCurrency": "USD",
+   "oneLine": "Individuals buying from Remessa Conforme-certified sites pay 0% import duty up to US$50 (since 12 May 2026) and 60% with a US$30 discount above US$50 up to US$3,000; ICMS of 17-20% applies. Non-certified sites and legal entities pay 60% regardless of value."
+  },
+  "lowValueImport": {
+   "status": "active",
+   "dutyFreeThreshold": {
+    "amount": 50,
+    "currency": "USD"
+   },
+   "thresholdBasis": "customs value (goods + freight + insurance) per international parcel, simplified regime up to US$3,000",
+   "dutyRelief": "0% import duty up to US$50 for individuals buying from Remessa Conforme-certified platforms",
+   "currentRule": "Under the Regime de Tributação Simplificada (RTS), international parcels up to US$3,000 from individuals or legal entities are taxed on import duty only (IPI, PIS, COFINS exempt). For individuals buying from sites certified in the Receita Federal's Remessa Conforme Program: 0% import duty up to US$50; 60% import duty above US$50 with a US$30 discount from the tax due (applies to DIR registered from 12 May 2026). For non-certified sites or legal entities: 60% regardless of value, with no US$30 discount. ICMS of 17%-20% (by state) applies in all cases.",
+   "effectiveFrom": "2026-05-12",
+   "goodsValueDefinition": "Customs value = goods + freight + insurance.",
+   "exceptions": [
+    "Medicines up to US$10,000 imported by an individual for own use: 0% import duty, subject to conditions.",
+    "From 1 August 2024 to 11 May 2026 the rate up to US$50 in the Remessa Conforme Program was 20% (with a US$20 discount above US$50); replaced by the 0% / US$30 rule on 12 May 2026."
+   ]
+  },
+  "importVatGst": {
+   "taxAtImport": "ICMS (state VAT) 17%-20% by state, calculated on the value including import duty: (goods + freight + insurance + import duty) / (1 - ICMS rate). IPI, PIS and COFINS exempt under the RTS.",
+   "lowValueTaxRule": "ICMS applies to RTS imports regardless of value or Remessa Conforme certification.",
+   "collection": "For Remessa Conforme-certified sites, tax is paid at the time of purchase; otherwise paid through Correios/courier after release."
+  },
+  "clearance": {
+   "entryTypes": [
+    "Regime de Tributação Simplificada (RTS) up to US$3,000 — international postal or express parcels",
+    "DI / DSI standard import declaration if the recipient opts out of the RTS"
+   ],
+   "dataRequirements": [
+    "Remessa Conforme participants provide customs information in advance and collect taxes at the time of purchase."
+   ]
+  },
+  "registration": [
+   "Remessa Conforme Program certification from the Receita Federal for e-commerce platforms."
+  ],
+  "changes": [
+   {
+    "date": "2026-05-12",
+    "change": "For individuals buying from Remessa Conforme-certified platforms: import duty 0% up to US$50; 60% above US$50 with a US$30 discount.",
+    "legalBasis": "Lei n.º 15.502/2026; Receita Federal 'Tributação – remessas postal e expressa'"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Tributação – Remessas postal e expressa",
+    "publisher": "Receita Federal do Brasil (updated 12 June 2026)",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/topicos/tributacao",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Lei n.º 15.502, de 2026 – altera o Decreto-Lei nº 1.804/1980",
+    "publisher": "Planalto",
+    "url": "https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15502.htm",
+    "checked": "2026-12-30"
+   },
+   {
+    "title": "Encomendas com valor até US$ 50,00",
+    "publisher": "Receita Federal",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/problemas-frequentes/encomendas-com-valor-ate-us-50-00",
+    "checked": "2026-12-30"
+   }
+  ]
+ }
+}
