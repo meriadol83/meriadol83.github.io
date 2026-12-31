@@ -2,7 +2,7 @@
   "api": "Korea Public Data API",
   "endpoint": "bid",
   "schema_version": "1.0",
-  "generated_at": "2026-12-31T07:23:44+09:00",
+  "generated_at": "2027-01-01T07:30:33+09:00",
   "timezone": "Asia/Seoul",
   "count": 10,
   "sources": "나라장터 g2b.go.kr (추정가격 1억 원 이하, 마감 전 소액입찰)",
@@ -28,40 +28,13 @@
       "posted_at": "2026-12-28",
       "deadline": "2027-01-04",
       "deadline_time": "10:00",
-      "days_left": 4,
+      "days_left": 3,
       "period_text": "2026-12-28 16:27 ~ 2027-01-04 10:00",
       "estimated_price_krw": 38358273,
       "estimated_price_text": "38,358,273원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01926740&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01926740&bidPbancOrd=000",
-      "verified_at": "2026-12-31"
-    },
-    {
-      "id": "R26BK01929248-000",
-      "type": "bid",
-      "source": "나라장터",
-      "title": "[성균관대(6-20261201-2)]AI 클러스터 확장용 GPU 서버 구축(서울시 지역혁신중심 대학지원체계(RISE)사업)",
-      "organization": "성균관대학교 (인)산학협력단",
-      "agency": "성균관대학교 (인)산학협력단",
-      "category": "물품",
-      "sectors": [
-        "물품"
-      ],
-      "region": "서울",
-      "region_group": "수도권",
-      "bid_no": "R26BK01929248-000",
-      "procurement_method": "규격가격동시입찰",
-      "status": "재공고",
-      "posted_at": "2026-12-29",
-      "deadline": "2027-01-04",
-      "deadline_time": "10:00",
-      "days_left": 4,
-      "period_text": "2026-12-29 19:45 ~ 2027-01-04 10:00",
-      "estimated_price_krw": 90909091,
-      "estimated_price_text": "90,909,091원",
-      "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01929248&bidPbancOrd=000",
-      "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01929248&bidPbancOrd=000",
-      "verified_at": "2026-12-31"
+      "verified_at": "2027-01-01"
     },
     {
       "id": "R26BK01929375-000",
@@ -82,13 +55,13 @@
       "posted_at": "2026-12-29",
       "deadline": "2027-01-05",
       "deadline_time": "10:00",
-      "days_left": 5,
+      "days_left": 4,
       "period_text": "2026-12-29 22:23 ~ 2027-01-05 10:00",
       "estimated_price_krw": 99990000,
       "estimated_price_text": "99,990,000원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01929375&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01929375&bidPbancOrd=000",
-      "verified_at": "2026-12-31"
+      "verified_at": "2027-01-01"
     },
     {
       "id": "R26BK01927345-000",
@@ -109,13 +82,13 @@
       "posted_at": "2026-12-29",
       "deadline": "2027-01-05",
       "deadline_time": "10:00",
-      "days_left": 5,
+      "days_left": 4,
       "period_text": "2026-12-29 20:08 ~ 2027-01-05 10:00",
       "estimated_price_krw": 64900000,
       "estimated_price_text": "64,900,000원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01927345&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01927345&bidPbancOrd=000",
-      "verified_at": "2026-12-31"
+      "verified_at": "2027-01-01"
     },
     {
       "id": "R26BK01929147-000",
@@ -136,13 +109,13 @@
       "posted_at": "2026-12-29",
       "deadline": "2027-01-05",
       "deadline_time": "10:00",
-      "days_left": 5,
+      "days_left": 4,
       "period_text": "2026-12-29 18:25 ~ 2027-01-05 10:00",
       "estimated_price_krw": 45000000,
       "estimated_price_text": "45,000,000원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01929147&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01929147&bidPbancOrd=000",
-      "verified_at": "2026-12-31"
+      "verified_at": "2027-01-01"
     },
     {
       "id": "R26BK01927201-000",
@@ -163,13 +136,13 @@
       "posted_at": "2026-12-28",
       "deadline": "2027-01-05",
       "deadline_time": "10:00",
-      "days_left": 5,
+      "days_left": 4,
       "period_text": "2026-12-28 19:51 ~ 2027-01-05 10:00",
       "estimated_price_krw": 27846182,
       "estimated_price_text": "27,846,182원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01927201&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01927201&bidPbancOrd=000",
-      "verified_at": "2026-12-31"
+      "verified_at": "2027-01-01"
     },
     {
       "id": "R26BK01931038-000",
@@ -190,13 +163,13 @@
       "posted_at": "2026-12-30",
       "deadline": "2027-01-06",
       "deadline_time": "10:00",
-      "days_left": 6,
+      "days_left": 5,
       "period_text": "2026-12-30 18:13 ~ 2027-01-06 10:00",
       "estimated_price_krw": 44205455,
       "estimated_price_text": "44,205,455원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01931038&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01931038&bidPbancOrd=000",
-      "verified_at": "2026-12-31"
+      "verified_at": "2027-01-01"
     },
     {
       "id": "R26BK01930819-000",
@@ -217,13 +190,40 @@
       "posted_at": "2026-12-30",
       "deadline": "2027-01-06",
       "deadline_time": "10:00",
-      "days_left": 6,
+      "days_left": 5,
       "period_text": "2026-12-30 16:51 ~ 2027-01-06 10:00",
       "estimated_price_krw": 34934545,
       "estimated_price_text": "34,934,545원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01930819&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01930819&bidPbancOrd=000",
-      "verified_at": "2026-12-31"
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "R26BK01931192-000",
+      "type": "bid",
+      "source": "나라장터",
+      "title": "2027년도 원도심 도로구조물 정비공사(연간단가)",
+      "organization": "인천광역시 연수구",
+      "agency": "인천광역시 연수구",
+      "category": "공사",
+      "sectors": [
+        "공사"
+      ],
+      "region": "인천",
+      "region_group": "수도권",
+      "bid_no": "R26BK01931192-000",
+      "procurement_method": "소액수의견적",
+      "status": "등록공고",
+      "posted_at": "2026-12-31",
+      "deadline": "2027-01-07",
+      "deadline_time": "10:00",
+      "days_left": 6,
+      "period_text": "2026-12-31 16:56 ~ 2027-01-07 10:00",
+      "estimated_price_krw": 72710000,
+      "estimated_price_text": "72,710,000원",
+      "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01931192&bidPbancOrd=000",
+      "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01931192&bidPbancOrd=000",
+      "verified_at": "2027-01-01"
     },
     {
       "id": "R26BK01930726-000",
@@ -244,13 +244,13 @@
       "posted_at": "2026-12-30",
       "deadline": "2027-01-07",
       "deadline_time": "14:00",
-      "days_left": 7,
+      "days_left": 6,
       "period_text": "2026-12-30 16:42 ~ 2027-01-07 14:00",
       "estimated_price_krw": 53693400,
       "estimated_price_text": "53,693,400원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01930726&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01930726&bidPbancOrd=000",
-      "verified_at": "2026-12-31"
+      "verified_at": "2027-01-01"
     },
     {
       "id": "R26BK01929920-000",
@@ -271,13 +271,13 @@
       "posted_at": "2026-12-30",
       "deadline": "2027-01-07",
       "deadline_time": "14:00",
-      "days_left": 7,
+      "days_left": 6,
       "period_text": "2026-12-30 15:07 ~ 2027-01-07 14:00",
       "estimated_price_krw": 69552500,
       "estimated_price_text": "69,552,500원",
       "official_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01929920&bidPbancOrd=000",
       "source_url": "https://www.g2b.go.kr/link/PNPE027_01/?bidPbancNo=R26BK01929920&bidPbancOrd=000",
-      "verified_at": "2026-12-31"
+      "verified_at": "2027-01-01"
     }
   ]
 }
